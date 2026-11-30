@@ -10,8 +10,11 @@ name: Build and Release EPUBs
 #            version inside the books is read from the tag (checked by
 #            gen_release_body.py in the first seconds)
 #   test:    manual workflow_dispatch: build+validate+catalog, results as a
-#            workflow artifact; optionally refreshes the rolling
-#            `test-build` pre-release (publish_test input)
+#            workflow artifact; optionally refreshes the test channel
+#            (publish_test input): the rolling `test-build` pre-release
+#            and its OPDS feeds on gh-pages under test/. A pre-release is
+#            never "Latest", and the stable catalog (the root of gh-pages)
+#            is not touched
 #
 # Which books (computed into ROSTER below): a tag build (release, pre)
 # builds and publishes the release set, the books listed in
@@ -50,7 +53,7 @@ on:
           - release
         default: all
       publish_test:
-        description: 'Also refresh the rolling test-build pre-release with the results'
+        description: 'Also refresh the test channel with the results: the rolling test-build pre-release and its OPDS feeds on gh-pages under test/'
         type: boolean
         default: false
       skip_epubcheck:
@@ -470,8 +473,25 @@ jobs:
           EPUBCHECK_SKIPPED: ${{ inputs.skip_epubcheck }}
         run: python scripts/publish_test_build.py "${{ github.sha }}"
 
-      # Publish the OPDS catalog + manifest to gh-pages — STABLE RELEASES
-      # ONLY (pre/test must never overwrite the live catalog).
+      # The test channel's OPDS feeds: the whole tree (facets, OPDS 2.0
+      # twins) that the step above wrote to output/opds-test/, published
+      # on gh-pages under test/opds/ and nowhere else. Every book link in
+      # these feeds points at the test-build pre-release. After the books:
+      # a feed never links a file that is not up yet.
+      # KOReader OPDS URL: https://zeeyado.github.io/quran-ebook/test/opds/root.xml
+      - name: Publish the test OPDS feeds to gh-pages (test/ only)
+        if: env.MODE == 'test' && inputs.publish_test
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output/opds-test
+          destination_dir: test/opds
+
+      # Publish the OPDS catalog + manifest to the root of gh-pages:
+      # STABLE RELEASES ONLY (a pre-release or a test run must never
+      # overwrite the live catalog; a test run writes under test/ only,
+      # above). This step replaces the whole branch, test/ included: the
+      # next test run with publish_test puts the test feeds back.
       # KOReader OPDS URL: https://zeeyado.github.io/quran-ebook/opds/root.xml
       - name: Assemble gh-pages site
         if: env.MODE == 'release'

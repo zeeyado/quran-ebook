@@ -12,11 +12,16 @@ Usage:
     python scripts/gen_books_md.py --check      # exit 1 if BOOKS.md is not current
     python scripts/gen_books_md.py --stdout     # print it instead
     python scripts/gen_books_md.py --tag v1.2.3-beta1   # links to that release's files
+    python scripts/gen_books_md.py --tag test-build     # links to the test channel's files
 
 --tag is for a pre-release (a beta, a release candidate). A pre-release is
 never "the latest release", so a table for it has to name it: then every
 link on the page works while the pre-release is tried. For the release
 itself, write the table again without --tag.
+
+--tag test-build is the table of the test channel: the rolling pre-release
+that a test run of the release workflow refreshes. The page then says that
+its books are test builds, and where the stable release is.
 
 The release workflow runs --check on a tag build (with --tag on a
 pre-release): a release never goes out with a table that does not match
@@ -38,6 +43,8 @@ DEFAULT_SET = "release_set.txt"
 REPO_URL = "https://github.com/zeeyado/quran-ebook"
 # The README section that says how to build a book that is not published.
 BUILD_HEADING = "Build Your Own EPUBs"
+# The rolling pre-release of the test channel (scripts/publish_test_build.py).
+TEST_TAG = "test-build"
 
 # Column order: the Arabic text of the book (riwayah and script).
 SCRIPTS = ["qpc_uthmani_hafs", "text_indopak_nastaleeq", "qpc_uthmani_warsh"]
@@ -154,6 +161,15 @@ def render(catalog: dict, tag: str | None = None) -> str:
 
     which = f"Release **{tag}**" if tag else "The latest release"
     where = f"release {tag}" if tag else "the latest release"
+    test_note = []
+    if tag == TEST_TAG:
+        which = "The **test channel**"
+        where = f"the test channel (the rolling pre-release `{tag}`)"
+        test_note = [
+            "- These are test builds. Every test run replaces them, and a run may "
+            "skip the EPUB validator. The stable release is "
+            f"[here]({REPO_URL}/releases/latest).",
+        ]
     out = [
         "# Books",
         "",
@@ -164,6 +180,7 @@ def render(catalog: dict, tag: str | None = None) -> str:
         f"and with {n_editions} translations in {n_languages} languages.",
         "",
         f"- Each link downloads one EPUB from {where}.",
+        *test_note,
         "- The columns are the Arabic text of the book: its riwayah and its script.",
         f"- {n_beta} books are marked *beta*: they are complete, and they wait for "
         "readers' feedback on that script or layout.",
