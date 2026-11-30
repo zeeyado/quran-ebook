@@ -13,6 +13,9 @@ resumable, sha256-compared) instead of delete-and-recreating it:
   publish_test_components.py (zips + dicts.json) survive a refresh now;
 - EPUBs upload first, the catalog last, so the advertised links flip
   only once the files behind them are up;
+- renamed-files.csv (the old and the new file name of every book of
+  v0.10.0) is written and uploaded too, as a release does, so that the
+  pages that link it can be tried on the test channel;
 - the OPDS feeds are NOT release assets any more (since 2026-11-30): the
   whole tree, facets and OPDS 2.0 twins included, is written to
   output/opds-test/ and the workflow publishes that folder on gh-pages
@@ -84,6 +87,10 @@ def main() -> None:
          "--base-url", f"{TEST_SITE_BASE}/opds", "--asset-base", TEST_URL_BASE])
     feeds = sorted((ROOT / TEST_OPDS_DIR).glob("*.xml"))
 
+    # The list of old and new file names, as a release attaches it.
+    run([sys.executable, "scripts/gen_renamed_files.py"])
+    renamed = ROOT / "output" / "renamed-files.csv"
+
     stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     epubcheck_note = (
         "SKIPPED this run (unvalidated test assets)"
@@ -103,7 +110,7 @@ def main() -> None:
 
     # EPUBs first, the catalog last (links go live only once the files
     # behind them are up). The feeds are not uploaded here.
-    files = assets + [catalog]
+    files = assets + [renamed, catalog]
 
     if get_release(TAG) is None:
         if dry_run:
@@ -117,7 +124,7 @@ def main() -> None:
 
     reconcile(TAG, files, delete_stale=True, dry_run=dry_run)
     print(f"\nTest channel '{TAG}' reconciled: {len(assets)} EPUBs + "
-          f"catalog.json.\n"
+          f"renamed-files.csv + catalog.json.\n"
           f"{len(feeds)} OPDS feeds (and their OPDS 2.0 twins) are in "
           f"{TEST_OPDS_DIR}/: the workflow publishes them on gh-pages.\n"
           f"KOReader OPDS URL: {TEST_SITE_BASE}/opds/root.xml")
