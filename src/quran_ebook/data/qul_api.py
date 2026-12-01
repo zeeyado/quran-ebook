@@ -8,6 +8,8 @@ tafsirs.
 No authentication required. Response format is similar to Quran.com v4.
 """
 
+import hashlib
+
 import click
 import httpx
 
@@ -17,6 +19,76 @@ QUL_BASE_URL = "https://qul.tarteel.ai/api/v1"
 
 MAX_RETRIES = 3
 RETRY_DELAY = 5  # seconds
+
+
+# ---------------------------------------------------------------------
+# One passage, cut anew
+# ---------------------------------------------------------------------
+# The source's copy of the abridged Tafsir Ibn Kathir in English (tafsir
+# 169) cuts the commentary on surah 1 at the wrong places. A hadith at the
+# start of that commentary quotes the seven ayahs one after another, and
+# the copy starts a new entry at every quote: ayahs 2 to 5 hold one
+# sentence of the hadith each, and the commentary on all of them lies
+# under ayahs 6-7 (a reader found it, 2026-12-01). No text is missing. The
+# entries are joined again and cut where the work's own sections start: a
+# section opens with the ayah in Arabic and its numbered translation,
+# "(N. ...)"; the section on ayah 6 has no such line and opens with its
+# heading. Quran.com's copy of the same work is cut at these six places.
+# Measured over all 114 surahs, these four ayahs are the only ones where
+# this copy holds a fragment and the other copy holds a commentary.
+#
+# The digest is of the joined text as the source served it. When it no
+# longer matches, the source has changed its text or its cut: the build
+# stops, so that someone looks again.
+_FATIHA_169_DIGEST = "9f556c89a21b19d9cd36b5917ed5f803633845902f7c06284f20f199198970dd"
+_FATIHA_169_AYAH_6 = '<p lang="en" class="en ">The Meaning of Guidance mentioned in the Surah</p>'
+
+
+def _recut_ibn_kathir_fatiha(verses: list[dict]) -> list[dict]:
+    """The seven ayahs of surah 1, each with the section of the work that
+    is about it. The text is the source's own, letter for letter."""
+    texts: list[str] = []
+    for verse in verses:
+        if not texts or verse["text"] != texts[-1]:   # 6 and 7 share one entry
+            texts.append(verse["text"])
+    joined = "".join(texts)
+    digest = hashlib.sha256(joined.encode("utf-8")).hexdigest()
+    if len(verses) != 7 or digest != _FATIHA_169_DIGEST:
+        raise RuntimeError(
+            "Tafsir 169, surah 1: the source's text is not the one this repair "
+            f"was written for (digest {digest[:16]}, {len(verses)} ayahs). Look "
+            "at how the source cuts the passage now, then update or remove "
+            "_recut_ibn_kathir_fatiha in data/qul_api.py.")
+    cuts: list[int] = []
+    for ayah in (2, 3, 4, 5, 6, 7):
+        if ayah == 6:
+            at = joined.find(_FATIHA_169_AYAH_6)
+        else:
+            numbered = joined.find(f"({ayah}. ")
+            # the section starts with the ayah in Arabic, one paragraph before
+            at = joined.rfind('<p class="ar ', 0, numbered) if numbered >= 0 else -1
+        if at < 0 or (cuts and at <= cuts[-1]):
+            raise RuntimeError(
+                f"Tafsir 169, surah 1: the start of the section on ayah {ayah} "
+                "was not found where it should be.")
+        cuts.append(at)
+    bounds = [0, *cuts, len(joined)]
+    return [
+        {"text": joined[bounds[i]:bounds[i + 1]], "foot_notes": {},
+         "group_start": i + 1, "group_end": i + 1}
+        for i in range(7)
+    ]
+
+
+# (tafsir id, surah) -> the function that mends that passage. Applied to
+# what the cache or the source gives, so the cache (and the pinned snapshot)
+# keep the source's own answer.
+_RECUT = {(169, 1): _recut_ibn_kathir_fatiha}
+
+
+def _mended(resource_id: int, chapter_number: int, verses: list[dict]) -> list[dict]:
+    recut = _RECUT.get((resource_id, chapter_number))
+    return recut(verses) if recut else verses
 
 
 def _api_get(client: httpx.Client, url: str, **kwargs) -> httpx.Response:
@@ -95,7 +167,7 @@ def fetch_qul_tafsir(
     cache_key = f"qul_tafsir{resource_id}_ch{chapter_number}_g2"
     cached = cache_get(cache_key)
     if cached:
-        return cached, True
+        return _mended(resource_id, chapter_number, cached), True
 
     resp = _api_get(
         client,
@@ -106,7 +178,7 @@ def fetch_qul_tafsir(
 
     result = _parse_qul_response(data, total_verses)
     cache_set(cache_key, result)
-    return result, False
+    return _mended(resource_id, chapter_number, result), False
 
 
 def _parse_qul_response(data: dict, total_verses: int) -> list[dict]:
