@@ -73,6 +73,10 @@ CONTENT_TYPES = {
 
 BACKOFF = [60, 120, 300, 600, 900, 900, 900, 900]  # s, per-call retries
 
+# How long a release that must exist is looked for (wait_for_release).
+FIND_TRIES = 21
+FIND_PAUSE = 3  # s between two looks
+
 
 class Pacer:
     """Rolling-window budget for content-creating API calls."""
@@ -129,6 +133,30 @@ def get_release(tag: str, repo: str = REPO) -> dict | None:
     return None
 
 
+def wait_for_release(tag: str, repo: str = REPO) -> dict | None:
+    """get_release() for a release that must exist: asked again for a while
+    before giving up.
+
+    GitHub's list of releases lags behind a create call. A release made one
+    moment ago (the first test publish, the draft of a tag build) can be
+    missing from the list for some seconds; asked in the same second, the
+    list said "no such release" and the upload stopped before its first
+    file (seen on the first publish to a new test release, 2026-12-01).
+    """
+    for attempt in range(FIND_TRIES):
+        release = get_release(tag, repo)
+        if release is not None:
+            return release
+        if attempt == FIND_TRIES - 1:
+            break
+        if attempt == 0:
+            print(f"release '{tag}' is not in GitHub's list yet: asking "
+                  f"again for up to {FIND_PAUSE * (FIND_TRIES - 1)}s",
+                  flush=True)
+        time.sleep(FIND_PAUSE)
+    return None
+
+
 def list_assets(release_id: int, repo: str = REPO) -> list[dict]:
     return _gh_json_lines(
         f"repos/{repo}/releases/{release_id}/assets?per_page=100")
@@ -180,7 +208,7 @@ def reconcile(tag: str, files: list[Path], repo: str = REPO,
               delete_stale: bool = False, dry_run: bool = False) -> None:
     """Bring the release's assets in line with `files` (order preserved:
     callers put catalog/feeds last so links flip only once EPUBs are up)."""
-    release = get_release(tag, repo)
+    release = wait_for_release(tag, repo)
     if release is None:
         sys.exit(f"release '{tag}' not found — create it first")
     upload_url = release["upload_url"].split("{")[0]
@@ -253,7 +281,7 @@ def reconcile(tag: str, files: list[Path], repo: str = REPO,
 
 def publish(tag: str, repo: str = REPO, make_latest: bool = False) -> None:
     """Flip a draft release public (atomic go-live after all assets are up)."""
-    release = get_release(tag, repo)
+    release = wait_for_release(tag, repo)
     if release is None:
         sys.exit(f"release '{tag}' not found")
     if not release.get("draft"):
