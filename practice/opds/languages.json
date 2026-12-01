@@ -1,0 +1,28 @@
+{
+ "metadata": {
+  "title": "By language",
+  "modified": "2026-12-01T03:04:46Z"
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/languages.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/languages.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=navigation"
+  }
+ ],
+ "navigation": [
+  {
+   "title": "English",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 3
+   }
+  }
+ ]
+}
