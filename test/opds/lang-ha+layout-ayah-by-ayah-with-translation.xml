@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ha+layout-ayah-by-ayah-with-translation</id>
   <title>Hausa · Ayah-by-ayah with translation</title>
-  <updated>2026-12-01T01:24:01Z</updated>
+  <updated>2026-12-01T02:30:18Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ha+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ha-gumi</id>
     <title>Abubakar Mahmoud Gumi · Hafs · IndoPak · beta</title>
-    <updated>2026-12-01T01:24:01Z</updated>
+    <updated>2026-12-01T02:30:18Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Hausa — BETA: feedback welcome</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ha-gumi</id>
     <title>Abubakar Mahmoud Gumi · Hafs · Uthmani</title>
-    <updated>2026-12-01T01:24:01Z</updated>
+    <updated>2026-12-01T02:30:18Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Hausa</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ha-gumi</id>
     <title>Abubakar Mahmoud Gumi · Warsh · Uthmani · beta</title>
-    <updated>2026-12-01T01:24:01Z</updated>
+    <updated>2026-12-01T02:30:18Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Hausa — BETA: feedback welcome</content>

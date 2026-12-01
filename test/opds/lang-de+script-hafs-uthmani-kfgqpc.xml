@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-de+script-hafs-uthmani-kfgqpc</id>
   <title>German · Deutsch · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-01T01:24:01Z</updated>
+  <updated>2026-12-01T02:30:18Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-de+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · ayah-by-ayah</title>
-    <updated>2026-12-01T01:24:01Z</updated>
+    <updated>2026-12-01T02:30:18Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Deutsch</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · continuous + tap-translation</title>
-    <updated>2026-12-01T01:24:01Z</updated>
+    <updated>2026-12-01T02:30:18Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Deutsch</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · word-by-word · English glosses</title>
-    <updated>2026-12-01T01:24:01Z</updated>
+    <updated>2026-12-01T02:30:18Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Deutsch · English WBW</content>
