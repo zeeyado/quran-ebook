@@ -334,6 +334,22 @@ def cmd_channel(args) -> None:
         waiting_tag, args.sha, f"{ch['title']} (being filled)",
         "Being filled. Not public.", prerelease=True)
 
+    # A waiting page left by a run that stopped can hold the books of
+    # another build. Replacing a file is two calls, and every book of a new
+    # build differs: it is cheaper, and under GitHub's hourly limit, to
+    # start the page anew. (The same build, begun and stopped, is the same
+    # files: those are kept and the fill goes on.)
+    on_page = {a["name"]: a for a in list_assets(draft["id"])}
+    other_build = [p.name for p in ours
+                   if p.name in on_page
+                   and (on_page[p.name].get("digest") or "") != f"sha256:{sha256_file(p)}"]
+    leftover = [n for n in on_page if n.endswith(".epub") and n not in {p.name for p in ours}]
+    if other_build or leftover:
+        say(f"- the waiting page held {len(other_build) + len(leftover)} files of another build: started anew")
+        api("DELETE", f"repos/{REPO}/releases/{draft['id']}", ok_404=True)
+        draft = make_draft(waiting_tag, args.sha, f"{ch['title']} (being filled)",
+                           "Being filled. Not public.", prerelease=True)
+
     # The files of others on the public page: carried over. A file that is
     # on the waiting page already, with the same checksum, is not fetched.
     carried: list[Path] = []
