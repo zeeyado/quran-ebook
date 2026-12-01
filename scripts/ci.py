@@ -192,11 +192,17 @@ def follow(run_id: int) -> int:
     return 1
 
 
+# The build job's step whose plain lines are shown too: which books kept
+# their published file (and so their version), and which changed.
+KEEP_STEP = "Keep the published file of a book that did not change"
+
+
 def what_the_run_said(run_id: int, jobs: list[dict]) -> str:
-    """The plain lines that the publishing scripts print (### and - lines)."""
+    """The plain lines that the scripts of a run print (### and - lines):
+    the build job's step that keeps unchanged books, then the publish job."""
     out = []
     for job in jobs:
-        if job["name"] != "publish" or not job.get("databaseId"):
+        if job["name"] not in ("build", "publish") or not job.get("databaseId"):
             continue
         log = subprocess.run(["gh", "run", "view", str(run_id), "--job", str(job["databaseId"]), "--log"],
                              cwd=ROOT, capture_output=True, text=True).stdout
@@ -204,6 +210,8 @@ def what_the_run_said(run_id: int, jobs: list[dict]) -> str:
             parts = line.split("\t", 2)
             if len(parts) == 3 and parts[1] == "Take the built files":
                 continue   # that step's own list of files also starts with "- "
+            if job["name"] == "build" and not (len(parts) == 3 and parts[1] == KEEP_STEP):
+                continue   # of the build job only that one step
             text = parts[-1]
             text = text[29:] if len(text) > 29 and text[4] == "-" and text[27] == "Z" else text
             if text.startswith(("### ", "- ", "  - ")):
