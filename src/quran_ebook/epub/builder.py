@@ -32,6 +32,7 @@ from pathlib import Path
 import click
 import jinja2
 from fontTools.subset import Options, Subsetter
+from fontTools.ttLib.tables.otBase import USE_HARFBUZZ_REPACKER
 from fontTools.ttLib import TTFont
 
 # Suppress fonttools "TSIS NOT subset; don't know how to subset; dropped"
@@ -239,6 +240,13 @@ def _subset_font(font_bytes: bytes, codepoints: set[int]) -> bytes:
     # subsetting isn't a design change, and a wall-clock stamp here breaks
     # byte-reproducible builds.
     font = TTFont(BytesIO(font_bytes), recalcTimestamp=False)
+    # The font tool writes the layout tables (GSUB, GPOS) with HarfBuzz's
+    # repacker when the optional package uharfbuzz happens to be installed,
+    # and with its own writer when it is not: two valid fonts, not the same
+    # bytes. Always its own writer, so that a book's fonts are the same on a
+    # machine that has that package and on one that does not (the machines
+    # that build the published books do not have it).
+    font.cfg[USE_HARFBUZZ_REPACKER] = False
     options = Options()
     options.layout_features = ["*"]
     subsetter = Subsetter(options=options)
