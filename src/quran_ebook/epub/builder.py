@@ -54,6 +54,7 @@ from ..config.registry import (
 )
 from ..config.schema import BuildConfig
 from ..models import Mushaf, Surah
+from .. import texts as text_gate
 from ..data.quran_api import (
     decode_char_refs,
     get_language_direction,
@@ -1387,6 +1388,10 @@ def build_epub(config: BuildConfig) -> Path:
             _load_tafsir_into_mushaf_warsh(mushaf, config.tafsir)
         else:
             _load_tafsir_into_mushaf(mushaf, config.tafsir)
+
+    # 2c. The texts this book has just been given, against the list of
+    # checked texts (reads only; a text that may not ship stops the book)
+    text_gate.check_book(config, mushaf, echo=click.echo)
 
     # 3. Compute page markers (before rendering templates)
     _compute_page_markers(mushaf)

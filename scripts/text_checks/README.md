@@ -1,0 +1,136 @@
+# Text checks
+
+Every text the books carry (a translation, a tafsir) and every package the reader's plugin downloads is checked here before it ships, the same way each time. The checks are mechanical: they read letters, lengths, positions, labels, and a second copy of the same work where one exists. They cannot judge meaning.
+
+Three parts work together:
+
+| Part | Where | What it does |
+|---|---|---|
+| The list | `data/texts.json` | One entry per text: the state it was last checked in (a digest), the day, what the checks counted, every known fault, and what was decided about it |
+| The checks | `scripts/text_checks/` | Two suites, one for translations and one for tafsir and commentary, and `record.py`, which writes their outcome into the list |
+| The gate | `src/quran_ebook/texts.py` | Every build compares the texts it has just loaded with the list; the publisher of the plugin's packages does the same |
+
+## The rules of the gate
+
+- A text that is **not in the list** was never checked. A build of the release set stops.
+- A text whose **digest differs** has changed since its check: its source, a repair, or the loader. It is checked again before it ships.
+- A text the list marks **out** does not ship: a build of the release set stops, and the publisher takes the package off the channel.
+- A fault is **open** until a person decides: `accepted` (it ships as it is, with the fault on record), `repaired` (a repair is in place and the check no longer finds it), or the text goes out. A test build goes on with open faults and names them. A release does not: `quran-ebook texts gate --set release_set.txt --release` stops on every open fault.
+
+The tools write digests, dates and counts. They never write a fault's state or `out`: those lines are a person's.
+
+## Commands
+
+```zsh
+# Would the release set pass? (offline, under a minute, changes nothing)
+quran-ebook texts gate --set release_set.txt
+
+# The list as a table
+quran-ebook texts list
+
+# The translation checks: about 6 minutes. The work folder must be new and outside the repository.
+python -I scripts/text_checks/translations/load_sets.py --work <work folder>
+python -I scripts/text_checks/translations/run_checks.py --work <work folder> --out <results folder>
+python -I scripts/text_checks/translations/calibrate.py --work <work folder> --out <results folder>
+
+# The tafsir and commentary checks: about 4 minutes
+python scripts/text_checks/tafsir/run_audit.py --out <results folder>
+python scripts/text_checks/tafsir/calibrate.py --out <results folder>
+
+# Write what was checked into the list
+python scripts/text_checks/record.py --translations <results folder> --tafsir <results folder> \
+    --packages output/test_components/dicts.json
+```
+
+A build applies the gate by itself: `quran-ebook build --set release_set.txt` stops a book whose text is unlisted, changed or out; a build of single books says it in a line and goes on (`--texts` chooses).
+
+Both suites run offline: the data cache is set to "offline" and every network call in the process is refused. They read the books' texts through the builder's own loaders (repairs applied), the plugin's packages from the staged zips in `output/test_components/`, and second copies from the data cache where it has them. What is not there is left out, and the run says so.
+
+## When a text changes or a new one comes
+
+1. Run the suite for its kind. Read what the reliable checks flag (the tables below say which those are).
+2. For every real fault, write a line into the text's entry in `data/texts.json`: where, what, whose (the source's, ours, not established), which check found it, and `"state": "open"`.
+3. Run `record.py`. It records the new state. Where a count of a reliable check has risen, it refuses until someone has looked: `--reviewed`.
+4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader), accept it, or take the text out (`"out": {"since": ..., "why": ...}`).
+
+A fault found by reading a book is a sign that a check is missing: add the check for its kind, run it over every text, and keep it.
+
+## The translation checks
+
+Thresholds are constants at the top of `translations/checks.py`.
+
+| Check | What it looks for |
+|---|---|
+| T1 coverage | An ayah that is missing, empty, or has no letters |
+| T2 repeats | The same text on ayahs whose Arabic differs (a refrain is skipped); an ayah's text, or a long sentence of it, inside its neighbour; a sentence twice in one ayah |
+| T3 second copy | Where two copies of an edition differ in letters: is the text one ayah off, does one copy hold two ayahs, does one copy hold the other's text and much more |
+| T3b stretch | No second copy needed. Over windows of 10 ayahs: do the edition's lengths follow the usual lengths of the ayah before or after better than those of the same ayah. Two or more overlapping windows make a stretch |
+| T4 length | The length of an ayah against its Arabic and against the usual length, far outside the edition's own spread |
+| T5 characters | The replacement character, control, private-use and unassigned characters, tags and entities shown as text, text decoded twice, escape codes, letters of a script foreign to the edition, note numbers left in the text, typo-like forms |
+| T6 notes | A mark without a note, a note without a mark, damaged characters, a note that ends on a colon or comma, a note equal to the one before |
+| T7 edges | A number or label at the start or end, a basmala glued to a first or last ayah, unbalanced brackets, an ayah that ends on a colon while its Arabic has the words that were said |
+| T8 | The classes of difference between two copies |
+
+The usual length of every ayah (for T3b and T4) is kept in `data/ayah_length_profile.json`, made from 202 editions, so the checks give the same answer on any machine. `run_checks.py --write-profile` makes it again where those editions are all there.
+
+### How often a flag is real (first run, 2026-12-01; "real" means lost, extra, misplaced or damaged text)
+
+| Check | Flagged | Read | Real |
+|---|---|---|---|
+| T3 shift or merge against a second copy | 21 | all | 21 |
+| T3 one copy holds the other and more | 70 | all | 54 (16 are a revision that adds clarifications) |
+| T3b stretches of two or more windows | 8 places | all | 7 |
+| T3b single windows | 11 places | all | 0 |
+| T5 damaged characters, markup, script | 142 | all | 121 |
+| T6 a note ends on a colon or comma | 224 | 10 | 10 |
+| T7 a number at the start | 223 | 10 | 10 |
+| T2 whole text inside a neighbour | 51 | 10 | 10 |
+| T2 same text, Arabic differs | about 100 | 15 | 5 |
+| T4 far (outside three known patterns) | about 280 | 20 | 4 |
+| T7 unbalanced brackets | about 620 | 10 | 6 |
+| T7 ends on a colon | 87 | 16 | 7 |
+
+In short: T1, T3, T3b (stretches), T5 (damaged characters and markup) and T6 are right nearly every time they fire, and `record.py` asks for a look when one of them rises. T2, T4 and T7 find real faults too, but mostly flag an edition's style: they need reading.
+
+`calibrate.py` proves that the checks find the faults already on record (the same ones as before each release), and plants 42 faults of every kind in a clean text: all must fire.
+
+## The tafsir and commentary checks
+
+All rules are in `tafsir/checks.py`, the same for every work.
+
+| Check | What it looks for |
+|---|---|
+| F1 coverage and spans | Ayahs and whole surahs without an entry; spans that are reversed, overlap, or name ayahs that show another entry |
+| F2 fragment | An entry under a tenth of the work's usual length, beside one at least ten times longer |
+| F3 cut | An end with a lead-in; an end without the script's full stop; an English end inside an Arabic quote; a start with a small letter |
+| F4 repeats | One text on several entries; an entry that holds most of another; a surah's first entry that repeats the surah before |
+| F5 two copies | Where each ayah's entry starts in each copy; a fragment in one copy where the other has a commentary; volume per surah |
+| F6 characters | The replacement character, control, private-use and unassigned characters, tags or entities shown as text, text decoded twice; paragraphs glued together |
+| F7 self-reference | The ayah numbers a work gives itself must lie inside the entry's span (only for works that number themselves) |
+| F8 labels | A leftover number label; an entry that is only a pointer or a placeholder; print page marks; a translation line that runs on into the commentary |
+
+### How often a flag is real (first run, 2026-12-01)
+
+| Check | Read | Real | What the false flags are |
+|---|---|---|---|
+| F6 characters | 20 | 20 | |
+| F8 pointers, labels, page marks | 26 | 26 | |
+| F8 a translation line that runs on | 33 | 25 | 8 not settled |
+| F7, a work with numbered lines | 7 | 6 | a hadith that quotes ayahs |
+| F7, a work with leading labels | 12 | 12 | |
+| F4 an entry holds another | 16 | 15 | a split by design |
+| F5 against a second copy | 48 | 17 | one copy groups what the other splits |
+| F3 cut, a work with long entries | 59 | 34 | an entry that ends with a quoted ayah |
+| F3 cut, other works | 20 | 1 | the work's own sentence across ayahs |
+| F2 fragment | 31 | 5 | short ayahs, short explanations |
+
+A copy of al-Mukhtasar from its publisher's own channel can serve as a second copy: name its folder in `QURAN_QURANENC_DIR` (one file per surah as that channel's API answers, `english_mokhtasar_<n>.json` and `arabic_mokhtasar_<n>.json`). Without it that comparison is left out, and the run says so.
+
+## What no check here can find
+
+- **Meaning.** A text on the right ayah with wrong or weak wording passes every check unless its length is far off.
+- **A fault every copy has.** Three of the five misplaced stretches of the first run stand in every copy that could be compared: a comparison of copies sees nothing there. T3b found the long ones by length alone; a short one (eight ayahs) showed only through a leftover label. A test by names (a name the translation gives one ayah while the Arabic has it in the next) would find short ones too: not built.
+- **A loss with the right label and a usual length**, where there is no second copy.
+- **Not looked at:** quotation marks across ayahs, spelling and grammar, word-by-word meanings, the wording of a note.
+
+So a text also gets a reading: a fixed sample, beside a second copy or the Arabic, by a person. The checks say where to look first.

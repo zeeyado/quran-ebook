@@ -98,11 +98,14 @@ def _build_one(config_path: str) -> bool:
     return True
 
 
-def _build_worker_init(policy: str) -> None:
-    """Start of a worker process of a parallel build: the data rule of the run."""
+def _build_worker_init(policy: str, text_mode: str = "note") -> None:
+    """Start of a worker process of a parallel build: the data rule of the
+    run, and what the build does with a text the list does not cover."""
+    from . import texts
     from .data.cache import set_stale_policy
 
     set_stale_policy(policy)
+    texts.set_mode(text_mode)
 
 
 def _build_one_captured(config_path: str) -> tuple[str, bool, str]:
@@ -170,6 +173,17 @@ def _build_one_captured(config_path: str) -> tuple[str, bool, str]:
     "(counted from 0): the share of one of N machines that divide the "
     "work. The N slices together are the whole list, each config once.",
 )
+@click.option(
+    "--texts",
+    "text_mode",
+    type=click.Choice(["off", "note", "set", "release"]),
+    default=None,
+    help="What to do with a book's translation or tafsir that the list of "
+    "texts (data/texts.json) does not cover as it is now. note: say it and "
+    "go on (the default for single books). set: stop the book when a text "
+    "is unlisted, changed since its check, or out (the default with --set). "
+    "release: also stop on a known fault nobody decided about.",
+)
 @_logged("build")
 def build(
     config_paths: tuple[str, ...],
@@ -180,6 +194,7 @@ def build(
     offline: bool,
     jobs: int,
     slice_spec: str | None,
+    text_mode: str | None,
 ):
     """Build EPUBs from one or more YAML configuration files.
 
@@ -203,6 +218,11 @@ def build(
         from .data.cache import set_stale_policy
 
         set_stale_policy("offline" if offline else "reuse" if cached else "refetch")
+
+    from . import texts
+
+    text_mode = text_mode or ("set" if set_file is not None else "note")
+    texts.set_mode(text_mode)
 
     if set_file is not None:
         if build_all is not None or config_paths:
@@ -265,7 +285,7 @@ def build(
             max_workers=jobs,
             mp_context=multiprocessing.get_context("spawn"),
             initializer=_build_worker_init,
-            initargs=("offline",),
+            initargs=("offline", text_mode),
         ) as pool:
             for config_path, ok, text in pool.map(_build_one_captured, config_paths):
                 click.echo(text, nl=False)
@@ -606,6 +626,108 @@ def clear_cache():
     """Clear all cached data and fonts."""
     count = cache_clear()
     click.echo(f"Cleared {count} cached files.")
+
+
+@main.group()
+def texts():
+    """The list of texts (data/texts.json) and the gate a build passes."""
+
+
+@texts.command("gate")
+@click.argument("config_paths", nargs=-1, type=click.Path(exists=True))
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="The configs listed in this file (release_set.txt).")
+@click.option("--release", is_flag=True,
+              help="As for a release: a known fault that nobody decided about stops too.")
+@click.option("--fetch", is_flag=True,
+              help="Allow fetching what the data cache lacks (default: offline, a miss is an error).")
+def texts_gate(config_paths: tuple[str, ...], set_file: str | None, release: bool, fetch: bool):
+    """Would the texts of these books pass the gate of a build?
+
+    Loads every distinct translation and tafsir of the given configs the way
+    a book gets it, and compares it with the list: is it listed, is it the
+    state that was checked, is it out, has it faults nobody decided about.
+    Changes nothing. The same check runs inside every build; this command
+    gives the answer for the whole set in its first minute.
+    """
+    from . import texts as T
+    from .data.cache import set_stale_policy
+
+    if not fetch:
+        set_stale_policy("offline")
+    if set_file is not None:
+        from .release_set import load_release_set
+
+        try:
+            config_paths = tuple(os.path.relpath(p) for p in load_release_set(set_file, _REPO_ROOT))
+        except ValueError as e:
+            click.secho(str(e), fg="red", err=True)
+            raise SystemExit(1) from None
+    if not config_paths:
+        click.secho("Provide config paths, or use --set.", fg="red", err=True)
+        raise SystemExit(1)
+
+    entries = T.load_list()
+    wanted = T.texts_of_configs(load_config(p) for p in config_paths)
+    # one line per text: its forms (the numberings it is laid on) together
+    stops: list[str] = []
+    per_text: dict[str, dict] = {}
+    for (key, form), item in sorted(wanted.items()):
+        try:
+            digest = T.digest_of_text(item["slot"], form, item["config"])
+        except Exception as e:
+            stops.append(f"{key} [{form}]: could not be loaded: {e}")
+            continue
+        v = T.judge(key, form, digest, entries)
+        seen = per_text.setdefault(key, {"books": 0, "forms": [], "stop": None})
+        seen["books"] += item["books"]
+        seen["forms"].append(form)
+        if v.stops_a_set and not seen["stop"]:
+            seen["stop"] = v.message
+    waiting = []
+    passed = 0
+    for key, seen in per_text.items():
+        where = f"{seen['books']} book(s); {', '.join(seen['forms'])}"
+        if seen["stop"]:
+            stops.append(f"{seen['stop']} ({where})")
+            continue
+        open_ = T.open_faults(entries[key])
+        if open_:
+            name = entries[key].get("name") or ""
+            places = "; ".join(f.get("where", "?") for f in open_)
+            waiting.append(f"{key} {name}: {len(open_)} fault(s) at {places} ({where})")
+        else:
+            passed += 1
+    click.echo(f"texts of {len(config_paths)} books: {len(per_text)} texts; {passed} as checked, "
+               f"{len(waiting)} with known faults that nobody decided about, {len(stops)} stopped")
+    for line in waiting:
+        click.echo(f"  known, open: {line}")
+    for line in stops:
+        click.secho(f"  STOP: {line}", fg="red", err=True)
+    if stops or (release and waiting):
+        if release and waiting and not stops:
+            click.secho("  A release needs a decision on each open fault (data/texts.json): "
+                        "accepted, repaired, or the text out.", fg="red", err=True)
+        raise SystemExit(1)
+    click.secho("  the gate is passed", fg="green")
+
+
+@texts.command("list")
+def texts_list():
+    """The list as a table: every text, its state, when it was checked."""
+    from . import texts as T
+
+    entries = T.load_list()
+    if not entries:
+        click.echo("data/texts.json has no entries")
+        return
+    for key, e in sorted(entries.items()):
+        faults = e.get("faults", [])
+        by_state = {s: sum(1 for f in faults if f.get("state", "open") == s) for s in T.FAULT_STATES}
+        marks = ", ".join(f"{n} {s}" for s, n in by_state.items() if n)
+        click.echo(f"{T.state_of(e):9}  {key:38}  {e.get('checked') or '-':10}  "
+                   f"{(e.get('language') or ''):4} {e.get('name') or ''}"
+                   + (f"  [{marks}]" if marks else ""))
 
 
 @main.group()

@@ -28,7 +28,8 @@ run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} from {1}{
 # Four jobs, one after another:
 #   guard      what fails in seconds or minutes: the release set, the
 #              version the books will carry, the release text, the data
-#              snapshot, three sample books, and READY: the page that will
+#              snapshot, the texts of the set against the list of checked
+#              texts, three sample books, and READY: the page that will
 #              take the files is made and shown to take a file. Nothing
 #              else starts when one fails.
 #   epubcheck  eight machines share the slow check. Always on a version
@@ -205,6 +206,15 @@ jobs:
 
       - name: Verify snapshot against committed manifest
         run: quran-ebook snapshot verify
+
+      # The texts of the release set against the list of checked texts
+      # (data/texts.json): every translation and tafsir a book would carry
+      # is in the list, is in the state that was checked, and is not out.
+      # The same check runs inside every build of the set; here it answers
+      # for all of them in seconds. A release also needs a decision on
+      # every known fault (accepted, repaired, or the text out).
+      - name: The texts of the release set (the list of checked texts)
+        run: quran-ebook texts gate --set release_set.txt ${{ env.MODE == 'release' && '--release' || '' }}
 
       # Preflight is a drift MONITOR, not a build gate: the build is
       # pinned to the snapshot, so a dead upstream endpoint must not block a

@@ -73,7 +73,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "src"))
 from check_channel import package_faults  # noqa: E402
+from quran_ebook import texts as text_list  # noqa: E402
 from package_release import (  # noqa: E402
     DATA_ASSETS,
     DICT_OUTPUT_DIRS,
@@ -415,6 +417,29 @@ def main():
         note(f"data {name}", dver, dchanged, z)
     manifest["data"] = data_out
 
+    # --- the list of texts (data/texts.json) -----------------------------
+    # A dictionary or a data package goes up only in a state the list
+    # knows: listed, with the files it has now. One the list marks "out"
+    # is left out of the file list and taken off the page.
+    left_out, refused = [], []
+    for part in ("dicts", "data"):
+        kept = []
+        for e in manifest[part]:
+            verdict = text_list.check_package(e["name"], e.get("files") or [])
+            if verdict.level == "out":
+                left_out.append((e, verdict.message))
+                continue
+            if verdict.stops_a_set:
+                refused.append(verdict.message)
+            kept.append(e)
+        manifest[part] = kept
+    gone = {e["filename"] for e, _why in left_out}
+    gone_labels = {f"{kind} {e['name']}" for e, _why in left_out for kind in ("dict", "data")}
+    uploads = [u for u in uploads if u.name not in gone]
+    packages = [pkg for pkg in packages if pkg[2].name not in gone]
+    changed = [c for c in changed if c[0] not in gone_labels]
+    unchanged = [c for c in unchanged if c[0] not in gone_labels]
+
     mpath = STAGING / "dicts.json"
     mpath.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n",
                      "utf-8")
@@ -442,6 +467,21 @@ def main():
         for n in notes:
             print(f"  ! {n}")
 
+    if left_out:
+        print(f"\nLEFT OUT ({len(left_out)}): the list of texts (data/texts.json) "
+              f"says these are out. They leave the file list and the page:")
+        for _e, why in left_out:
+            print(f"  {why}")
+    if refused:
+        print("\nSTOPPED, nothing was uploaded: the list of texts (data/texts.json) "
+              "does not know these packages as they are now:")
+        for why in refused:
+            print(f"  ! {why}")
+        print("  A package that was built anew is recorded first (a commentary "
+              "dictionary after its checks):\n"
+              "    python scripts/text_checks/record.py --packages output/test_components/dicts.json")
+        sys.exit(1)
+
     total_mb = sum(u.stat().st_size for u in uploads) / (1 << 20)
     print(f"\nstaged {len(uploads)} assets, {total_mb:.0f} MB -> {STAGING}")
 
@@ -465,9 +505,18 @@ def main():
                         "quran_koplugin_v99.0-test.zip", "-y", "--repo", REPO],
                        capture_output=True)
     reconcile(TAG, uploads, repo=REPO, delete_stale=False, dry_run=args.dry_run)
+    # a package that is out: its file comes off the page (only these, by name)
+    for e, _why in left_out:
+        if args.dry_run:
+            print(f"  would take {e['filename']} off {TAG}")
+            continue
+        done = subprocess.run(["gh", "release", "delete-asset", TAG, e["filename"],
+                               "-y", "--repo", REPO], capture_output=True, text=True)
+        print(f"  {e['filename']}: " + ("taken off the page" if done.returncode == 0
+                                        else "was not on the page"))
     if not args.dry_run:
         print(f"components reconciled onto {TAG}. In the plugin: Library & "
-              f"assets -> Refresh catalogs, then Content & features.")
+              f"assets -> Check for updates.")
         # The look from outside, as the plugin on a reader's device asks:
         # the list answers, and every file it names is there with its size
         # (the small ones are fetched whole and their checksum compared).
