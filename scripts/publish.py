@@ -330,6 +330,13 @@ def cmd_channel(args) -> None:
     live = public_release(live_tag)
     if live is not None and not checked(live, ours):
         say(f"- already published: the page `{live_tag}` holds exactly these files. Nothing to do.")
+        # The same files, built again and this time run through epubcheck:
+        # the page's text should say so.
+        if args.epubcheck == "passed" and "epubcheck: passed" not in (live.get("body") or ""):
+            change(live, live_tag, None, {
+                "body": channel_body(ch, args.sha, len(books), "passed"),
+                "draft": False, "prerelease": True, "make_latest": "false"})
+            say("- its text now says that epubcheck passed: these very files went through it in this run")
         return
 
     draft = find_or_make_draft(
