@@ -1,0 +1,113 @@
+{
+ "metadata": {
+  "title": "Arabic only · Continuous flow",
+  "modified": "2026-12-01T22:08:05Z",
+  "numberOfItems": 3
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/arabic+layout-continuous-flow.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/arabic+layout-continuous-flow.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_flow_ar",
+    "title": "Arabic · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Quran"
+     }
+    ],
+    "language": "ar",
+    "description": "القرآن الکریم بالرسم الهندي — BETA: feedback welcome",
+    "modified": "2026-12-01T22:08:05Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_flow_ar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow_ar",
+    "title": "Arabic · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Quran"
+     }
+    ],
+    "language": "ar",
+    "description": "القرآن الكريم برواية حفص عن عاصم",
+    "modified": "2026-12-01T22:08:05Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_flow_ar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_flow_ar",
+    "title": "Arabic · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Quran"
+     }
+    ],
+    "language": "ar",
+    "description": "القرآن الكريم برواية ورش عن نافع — BETA: feedback welcome",
+    "modified": "2026-12-01T22:08:05Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_flow_ar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah (Arabic only)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/arabic+layout-ayah-by-ayah-arabic-only.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Continuous flow",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/arabic+layout-continuous-flow.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3,
+      "activeFacet": true
+     }
+    }
+   ]
+  }
+ ]
+}

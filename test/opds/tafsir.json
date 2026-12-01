@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "With tafsir",
-  "modified": "2026-12-01T18:58:43Z",
+  "modified": "2026-12-01T22:08:05Z",
   "numberOfItems": 2
  },
  "links": [
@@ -29,7 +29,7 @@
     ],
     "language": "ar",
     "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · تفسير",
-    "modified": "2026-12-01T18:58:43Z"
+    "modified": "2026-12-01T22:08:05Z"
    },
    "links": [
     {
@@ -51,13 +51,38 @@
     ],
     "language": "en",
     "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English — BETA: feedback welcome",
-    "modified": "2026-12-01T18:58:43Z"
+    "modified": "2026-12-01T22:08:05Z"
    },
    "links": [
     {
      "rel": "http://opds-spec.org/acquisition",
      "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih_tafsir-ibnkathir.epub",
      "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Language"
+   },
+   "links": [
+    {
+     "title": "Arabic · العربية",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/tafsir+lang-ar.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "English",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/tafsir+lang-en.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
     }
    ]
   }

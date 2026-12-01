@@ -2,14 +2,19 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:arabic</id>
   <title>Arabic only</title>
-  <updated>2026-12-01T18:58:43Z</updated>
+  <updated>2026-12-01T22:08:05Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic+layout-ayah-by-ayah-arabic-only.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ayah-by-ayah (Arabic only)" opds:facetGroup="Layout" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic+layout-continuous-flow.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Continuous flow" opds:facetGroup="Layout" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · IndoPak (Nastaleeq)" opds:facetGroup="Script" thr:count="2"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="2"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic+script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Warsh · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="2"/>
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah_ar</id>
     <title>Arabic · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Quran</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية — BETA: feedback welcome</content>
@@ -18,7 +23,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_flow_ar</id>
     <title>Arabic · Hafs · IndoPak · continuous text · beta</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Quran</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي — BETA: feedback welcome</content>
@@ -27,7 +32,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah_ar</id>
     <title>Arabic · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Quran</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية</content>
@@ -36,7 +41,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow_ar</id>
     <title>Arabic · Hafs · Uthmani · continuous text</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Quran</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم</content>
@@ -45,7 +50,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah_ar</id>
     <title>Arabic · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Quran</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية — BETA: feedback welcome</content>
@@ -54,7 +59,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_flow_ar</id>
     <title>Arabic · Warsh · Uthmani · continuous text · beta</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Quran</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع — BETA: feedback welcome</content>

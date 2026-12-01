@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-tg+script-hafs-uthmani-kfgqpc</id>
   <title>Tajik · Тоҷикӣ · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-01T18:58:43Z</updated>
+  <updated>2026-12-01T22:08:05Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tg+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tg-mirof</id>
     <title>Хоҷа Мироф &amp; Хоҷа Мир · ayah-by-ayah</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Тоҷикӣ</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-tg-mirof</id>
     <title>Хоҷа Мироф &amp; Хоҷа Мир · continuous + tap-translation</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Тоҷикӣ</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tg-mirof_gloss-en</id>
     <title>Хоҷа Мироф &amp; Хоҷа Мир · word-by-word · English glosses</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Тоҷикӣ · English WBW</content>

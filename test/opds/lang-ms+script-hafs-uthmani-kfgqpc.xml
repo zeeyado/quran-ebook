@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ms+script-hafs-uthmani-kfgqpc</id>
   <title>Malay · Bahasa Melayu · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-01T18:58:43Z</updated>
+  <updated>2026-12-01T22:08:05Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ms+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih</id>
     <title>Abdullah Muhammad Basmeih · ayah-by-ayah</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Bahasa Melayu</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ms-basmeih</id>
     <title>Abdullah Muhammad Basmeih · continuous + tap-translation</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Bahasa Melayu</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-en</id>
     <title>Abdullah Muhammad Basmeih · word-by-word · English glosses</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Melayu · English WBW</content>
@@ -82,7 +82,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-id</id>
     <title>Abdullah Muhammad Basmeih · word-by-word · Indonesian glosses</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Melayu · Bahasa Indonesia WBW</content>

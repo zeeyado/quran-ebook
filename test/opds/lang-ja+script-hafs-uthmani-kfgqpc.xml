@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ja+script-hafs-uthmani-kfgqpc</id>
   <title>Japanese · 日本語 · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-01T18:58:43Z</updated>
+  <updated>2026-12-01T22:08:05Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ja+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ja-sato</id>
     <title>サイード佐藤 · ayah-by-ayah</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · 日本語</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ja-sato</id>
     <title>サイード佐藤 · continuous + tap-translation</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · 日本語</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ja-sato_gloss-en</id>
     <title>サイード佐藤 · word-by-word · English glosses</title>
-    <updated>2026-12-01T18:58:43Z</updated>
+    <updated>2026-12-01T22:08:05Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 日本語 · English WBW</content>
