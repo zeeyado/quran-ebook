@@ -632,3 +632,15 @@ jobs:
         run: |
           python3 scripts/publish.py remove --channel practice
           python3 scripts/publish.py remove --tag practice-release
+          mkdir -p practice-note
+          printf 'This folder is used by practice runs of the publishing. Nothing here is a real catalog.\n' > practice-note/README.txt
+
+      # The practice feeds point at pages that are gone now: the folder on
+      # the site is cleared, and a note is left in it.
+      - name: Practice, clear the practice folder on the site
+        if: always() && env.PUBLISH == 'practice'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./practice-note
+          destination_dir: practice

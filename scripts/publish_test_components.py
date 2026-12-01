@@ -279,11 +279,26 @@ def main():
     ap.add_argument("--version", help="override the full test version stamp")
     ap.add_argument("--dry-run", action="store_true",
                     help="stage, diff and show the upload plan; upload nothing")
+    ap.add_argument("--versions-from", metavar="FILE",
+                    help="a kept dicts.json: used as what is live when the "
+                         "page itself has no list (a page that was made "
+                         "anew), so that unchanged components keep their "
+                         "version")
     args = ap.parse_args()
 
-    live_flat = flatten(fetch_live_manifest())
+    live = fetch_live_manifest()
+    if live is None and args.versions_from:
+        live = json.loads(Path(args.versions_from).read_text("utf-8"))
+        print(f"{TAG} has no list of its own: the versions are taken from "
+              f"{args.versions_from}")
+    live_flat = flatten(live)
     print(f"live on {TAG}: {len(live_flat)} components"
           if live_flat else f"live on {TAG}: nothing yet (first publish)")
+    if not live_flat:
+        print("  NOTE: with no list to compare with, EVERY component gets a "
+              "new version and shows as an update in the plugin. If the page "
+              "was made anew and a list was kept, give it with "
+              "--versions-from FILE.")
     ver = args.version or next_stamp(live_flat, args.run)
     print(f"stamp for changed components: {ver}\n")
 
