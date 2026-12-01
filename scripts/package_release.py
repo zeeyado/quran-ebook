@@ -415,6 +415,28 @@ def _zip_root_and_bookname(zip_path: Path) -> tuple[str | None, str | None]:
         return root, bookname
 
 
+def inner_files(zip_path: Path) -> list[dict]:
+    """The files inside a package, without its root folder: the name, the
+    size and the sha256 of each, in name order.
+
+    The file list (dicts.json) carries this for every dictionary, data
+    package and translation package. The plugin installs a package by
+    unpacking it, so these are the files that then lie on a device. A
+    reader who unpacked a package by hand has those same files and no
+    record of an install: the plugin compares what lies there with this
+    list, and can then say which version it is.
+    """
+    out = []
+    with zipfile.ZipFile(zip_path) as zf:
+        for info in sorted(zf.infolist(), key=lambda i: i.filename):
+            if info.is_dir():
+                continue
+            name = info.filename.split("/", 1)[1] if "/" in info.filename else info.filename
+            out.append({"name": name, "size": info.file_size,
+                        "sha256": hashlib.sha256(zf.read(info)).hexdigest()})
+    return out
+
+
 def _translation_enrichment() -> dict[str, dict]:
     """name -> {trans_id, lang, lang_name, bookname, rows} for translation
     zips: the builder index when present, else carried over from the
@@ -455,7 +477,10 @@ def write_manifest():
         }
         if prefix == PLUGIN_ZIP_PREFIX:
             plugin = {"name": PLUGIN_FOLDER_IN_ZIP, **entry}
-        elif prefix in DATA_ASSETS:
+            continue
+        # every other kind is unpacked onto the device: name its files
+        entry["files"] = inner_files(f)
+        if prefix in DATA_ASSETS:
             data_assets.append({"name": prefix, **entry})
         elif prefix.startswith("text_"):
             # ND-28 per-translation packages, enriched for the plugin's

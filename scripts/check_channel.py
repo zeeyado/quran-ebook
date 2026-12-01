@@ -161,6 +161,37 @@ def package_faults(kind: str, name: str, data: bytes | Path) -> list[str]:
     return [f"the package {name} holds {entry}, which is not {what}" for entry in entries if not ok(entry)]
 
 
+def inner_list_faults(entry: dict, data: bytes | Path) -> list[str]:
+    """Where the file list's own account of what is inside a package (its
+    "files": name, size and sha256 of each) is not what the package holds,
+    as sentences. An entry without that account has no fault.
+
+    The plugin trusts this account: it compares files that lie on a device
+    without a record of their install with it, to say which version they are.
+    """
+    listed = entry.get("files")
+    if listed is None:
+        return []
+    name = entry.get("name", "?")
+    try:
+        with zipfile.ZipFile(io.BytesIO(data) if isinstance(data, bytes) else data) as zf:
+            real = {}
+            for info in zf.infolist():
+                if info.is_dir():
+                    continue
+                inner = info.filename.split("/", 1)[1] if "/" in info.filename else info.filename
+                real[inner] = (info.file_size, hashlib.sha256(zf.read(info)).hexdigest())
+    except (zipfile.BadZipFile, OSError) as e:
+        return [f"the package {name} cannot be read as a zip: {e}"]
+    said = {f.get("name"): (f.get("size"), f.get("sha256")) for f in listed}
+    if said == real:
+        return []
+    other = sorted(str(n) for n in set(said) ^ set(real)) \
+        or sorted(str(n) for n in said if said[n] != real.get(n))
+    return [f"the file list names other files inside {name} than the package holds "
+            f"({', '.join(other[:4])})"]
+
+
 def in_parallel(fn, items, workers: int = 8):
     """[(item, result or None, error or None)] in the order of items."""
     out = []
@@ -366,19 +397,35 @@ def main() -> None:
 
             def whole(e):
                 data = ask.get(f"{books_base}/{e['filename']}")
-                return hashlib.sha256(data).hexdigest(), package_faults(kinds.get(id(e), "plugin"), e["name"], data)
+                return (hashlib.sha256(data).hexdigest(),
+                        package_faults(kinds.get(id(e), "plugin"), e["name"], data),
+                        inner_list_faults(e, data))
 
             hashed = in_parallel(whole, small, workers=4)
-            off = strange = 0
+            off = strange = misnamed = 0
             for e, result, err in hashed:
                 if err or result[0] != e["sha256"]:
                     faults.append(f"plugin file fetched whole has another checksum than its list: {e['filename']}"); off += 1
-                elif result[1]:
+                    continue
+                if result[1]:
                     faults.extend(result[1])
                     strange += 1
+                if result[2]:
+                    faults.extend(result[2])
+                    misnamed += 1
             say(f"- the plugin's file list answers: {len(entries) - wrong} of {len(entries)} files answer with "
                 f"their size; {len(small) - off} of {len(small)} small ones fetched whole have their checksum; "
                 f"{len(small) - off - strange} of them hold only files of their own kind")
+            # what the list says is inside each package (the plugin compares
+            # files a reader unpacked by hand with it)
+            listed = [e for e in entries if e.get("files") is not None]
+            if listed:
+                seen = [e for e in small if e.get("files") is not None]
+                say(f"- the list names the files inside {len(listed)} packages; for {len(seen) - misnamed} of "
+                    f"the {len(seen)} fetched whole that is what the package holds")
+            else:
+                say("- the list does not name the files inside the packages (an older list): the "
+                    "plugin cannot say which version a package unpacked by hand is")
 
     if faults:
         say(f"- **{len(faults)} fault(s):**")

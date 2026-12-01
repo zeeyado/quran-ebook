@@ -78,6 +78,7 @@ from package_release import (  # noqa: E402
     DATA_ASSETS,
     DICT_OUTPUT_DIRS,
     PLUGIN_SOURCE,
+    inner_files,
     plugin_runtime_files,
 )
 from release_upload import reconcile  # noqa: E402
@@ -159,12 +160,17 @@ def ifo_bookname(ifo: Path) -> str:
     return m.group(1).strip() if m else ifo.stem
 
 
-def entry_for(name, bookname, filename, version, path):
+def entry_for(name, bookname, filename, version, path, unpacked=True):
+    """One entry of the file list. unpacked: the package's files end up on
+    the device as they are (a dictionary, a data package), so the entry
+    names them (inner_files); the plugin's own package does not."""
     e = {"name": name, "version": version, "filename": filename,
          "url": f"{URL_BASE}/{filename}",
          "sha256": sha256(path), "size": path.stat().st_size}
     if bookname:
         e = {"name": name, "bookname": bookname, **{k: v for k, v in e.items() if k != "name"}}
+    if unpacked:
+        e["files"] = inner_files(path)
     return e
 
 
@@ -355,7 +361,8 @@ def main():
             pver, pchanged = prev_plugin["version"], False
     if pchanged:
         build_plugin(ver)
-    manifest["plugin"] = entry_for("quran.koplugin", None, pzip.name, pver, pzip)
+    manifest["plugin"] = entry_for("quran.koplugin", None, pzip.name, pver, pzip,
+                                   unpacked=False)
     uploads.append(pzip)
     packages = [("plugin", "quran.koplugin", pzip)]   # (kind, name, zip)
     note("plugin", pver, pchanged, pzip)
