@@ -40,6 +40,10 @@ The link still goes to the part's start. The number of words is in the
 tables below, with the name's plain letters as a check: the build stops
 when the words it takes do not spell them. The letters are a check only; a
 book shows the words as its own text writes them.
+
+The Warsh books also list the sixty ahzab (hizb), after the thirty parts:
+where each starts and its name, the first words there (`hizb_names`, and
+the tables at the end of this module).
 """
 
 import re
@@ -221,4 +225,113 @@ def juz_names(mushaf: Mushaf) -> dict[int, str]:
                 f"{name!r}, letters {plain_letters(name)!r}, expected {letters!r}"
             )
         names[juz] = name
+    return names
+
+
+# The sixty ahzab of the Warsh books: the first ayah of each hizb, in the
+# Warsh text's own numbering. Worked out from the publisher's own file (the
+# King Fahd Complex's Warsh data, version 2.1): its part field gives where
+# each part starts, and a part is two ahzab of eight eighths each. The file
+# writes the sign U+06DE where an eighth starts, except where an eighth
+# starts with a surah (there the print has the surah's header), so the
+# second hizb of a part starts at its ninth eighth: at a sign, or at the
+# first ayah of a surah (which surah starts are eighths was chosen by the
+# eighths' lengths). Every hizb starts at the start of an ayah; hizb 2n-1
+# starts where part n starts. Their opening words are the names in the
+# index of the ahzab of the Moroccan Ministry of Awqaf's mushaf (compared 60
+# of 60, 2026-11-21), which bears out every start.
+WARSH_HIZB_STARTS = (
+    (1, 1), (2, 75), (2, 141), (2, 201), (2, 251), (3, 15), (3, 91), (3, 171),
+    (4, 24), (4, 86), (4, 147), (5, 25), (5, 84), (6, 37), (6, 112), (7, 4),
+    (7, 87), (7, 171), (8, 41), (9, 34), (9, 94), (10, 26), (11, 6), (11, 83),
+    (12, 53), (13, 21), (15, 1), (16, 51), (17, 1), (17, 99), (18, 74), (20, 1),
+    (21, 1), (22, 1), (23, 1), (24, 21), (25, 21), (26, 111), (27, 58), (28, 51),
+    (29, 46), (31, 21), (33, 31), (34, 24), (36, 27), (37, 145), (39, 31), (40, 41),
+    (41, 46), (43, 23), (46, 1), (48, 18), (51, 31), (55, 1), (58, 1), (62, 1),
+    (67, 1), (72, 1), (78, 1), (87, 1),
+)
+
+# The names: {hizb: (how many words, their plain letters)}, taken from the
+# hizb's first ayah. The words are those of the index of the ahzab in the
+# Moroccan Ministry of Awqaf's mushaf; the letters are those of the Warsh
+# text, which spells some words otherwise than the index does. Where the
+# index writes "ya ayyuha" and "ya qawmi" as two words, the text writes one
+# (hizb 20, 34, 36, 48), so the number of words there is one less than in
+# the index.
+_HIZB_NAMES_WARSH = {
+    1: (4, "الحمد لله رب العلمين"), 2: (2, "واذا لقوا"), 3: (1, "سيقول"),
+    4: (2, "واذكروا الله"), 5: (2, "تلك الرسل"), 6: (2, "قل اونبيكم"),
+    7: (2, "لن تنالوا"), 8: (1, "يستبشرون"), 9: (1, "والمحصنت"),
+    10: (5, "الله لا اله الا هو"), 11: (5, "لا يحب الله الجهر بالسوء"),
+    12: (2, "قال رجلن"), 13: (1, "لتجدن"), 14: (2, "انما يستجيب"),
+    15: (2, "ولو اننا"), 16: (3, "فما كان دعويهم"), 17: (2, "قال الملا"),
+    18: (2, "واذ نتقنا"), 19: (1, "واعلموا"), 20: (5, "يايها الذين ءامنوا ان كثيرا"),
+    21: (2, "انما السبيل"), 22: (3, "للذين احسنوا الحسني"), 23: (3, "وما من دابة"),
+    24: (2, "والي مدين"), 25: (3, "وما ابري نفسي"), 26: (2, "افمن يعلم"),
+    27: (1, "الر"), 28: (4, "وقال الله لا تتخذوا"), 29: (1, "سبحن"),
+    30: (2, "اولم يروا"), 31: (3, "قال الم اقل"), 32: (1, "طه"), 33: (1, "اقترب"),
+    34: (4, "يايها الناس اتقوا ربكم"), 35: (3, "قد افلح المومنون"),
+    36: (7, "يايها الذين ءامنوا لا تتبعوا خطوت الشيطن"), 37: (4, "وقال الذين لا يرجون"),
+    38: (2, "قالوا انومن"), 39: (3, "فما كان جواب"), 40: (2, "ولقد وصلنا"),
+    41: (2, "ولا تجدلوا"), 42: (2, "ومن يسلم"), 43: (2, "ومن يقنت"),
+    44: (3, "قل من يرزقكم"), 45: (2, "وما انزلنا"), 46: (1, "فنبذنه"),
+    47: (2, "فمن اظلم"), 48: (1, "ويقوم"), 49: (4, "اليه يرد علم الساعة"),
+    50: (3, "قل اولو جيتكم"), 51: (1, "حم"), 52: (5, "لقد رضي الله عن المومنين"),
+    53: (3, "قال فما خطبكم"), 54: (1, "الرحمن"), 55: (3, "قد سمع الله"),
+    56: (2, "يسبح لله"), 57: (1, "تبرك"), 58: (3, "قل اوحي الي"),
+    59: (2, "عم يتساءلون"), 60: (3, "سبح اسم ربك"),
+}
+
+
+def hizb_names(mushaf: Mushaf) -> dict[int, tuple[int, int, str]]:
+    """{hizb: (surah, ayah, its name)}: the sixty ahzab of a Warsh book, or {} for another script.
+
+    Stops the build when a start is not an ayah of the book or the starts
+    are not in reading order, when a start that does not open a surah has
+    no hizb sign in the publisher's text, when an odd hizb does not start
+    where its part starts, or when a name does not spell the letters the
+    table expects.
+    """
+    if mushaf.script != "qpc_uthmani_warsh":
+        return {}
+    order: dict[tuple[int, int], int] = {}
+    ayahs = {}
+    part_starts = []
+    for surah in mushaf.surahs:
+        for ayah in surah.ayahs:
+            key = (surah.number, ayah.ayah_number)
+            order[key] = len(order)
+            ayahs[key] = ayah
+            if ayah.juz_number is None:
+                raise ValueError(f"{key[0]}:{key[1]} has no part: the ahzab cannot be checked against the parts")
+            if not part_starts or ayah.juz_number != ayahs[part_starts[-1]].juz_number:
+                part_starts.append(key)
+    if len(part_starts) != 30 or len(WARSH_HIZB_STARTS) != 60:
+        raise ValueError(f"{len(part_starts)} parts and {len(WARSH_HIZB_STARTS)} ahzab: expected 30 and 60")
+    names = {}
+    before = -1
+    for hizb, key in enumerate(WARSH_HIZB_STARTS, 1):
+        surah, ayah_number = key
+        ayah = ayahs.get(key)
+        if ayah is None:
+            raise ValueError(f"hizb {hizb}: {surah}:{ayah_number} is no ayah of this book")
+        if order[key] <= before:
+            raise ValueError(f"hizb {hizb}: {surah}:{ayah_number} does not come after the hizb before it")
+        before = order[key]
+        if ayah_number != 1 and not ayah.hizb_marker:
+            raise ValueError(f"hizb {hizb}: {surah}:{ayah_number} has no hizb sign in the text")
+        if hizb % 2 and part_starts[hizb // 2] != key:
+            part = hizb // 2 + 1
+            raise ValueError(
+                f"hizb {hizb} starts at {surah}:{ayah_number}, part {part} at "
+                f"{part_starts[hizb // 2][0]}:{part_starts[hizb // 2][1]}: they must start together"
+            )
+        words, letters = _HIZB_NAMES_WARSH[hizb]
+        name = juz_name(ayah.text, words)
+        if plain_letters(name) != letters:
+            raise ValueError(
+                f"hizb {hizb} (starts {surah}:{ayah_number}): its name from the text is "
+                f"{name!r}, letters {plain_letters(name)!r}, expected {letters!r}"
+            )
+        names[hizb] = (surah, ayah_number, name)
     return names

@@ -34,6 +34,18 @@
         .toc-juz .toc-row a { width: 16.66%; -cr-hint: noteref-ignore; }
 {%- endif %}
         .toc-surahs .toc-row a { width: 33.3%; }
+{%- if hizb_entries %}
+        /* The sixty ahzab (the Warsh books), on a new page after the parts
+           (the two properties in the order of .toc-surahs): two to a row,
+           so that a row holds the two ahzab of one part. A link as on the
+           juz page: the Quran font, the number its own font, the name the
+           size of a juz name. A link is half the row wide; a long name
+           wraps inside its own box, and the row is still one line of two
+           boxes, which is never cut between two pages. */
+        .toc-hizb { margin: 0; padding: 0; text-indent: 0; text-align: center; font-size: 0.5rem; line-height: 1; break-before: page; page-break-before: always; }
+        .toc-hizb .toc-row a { width: 50%; font-family: '{{ quran_font_family }}', serif; -cr-hint: noteref-ignore; }
+        .toc-hizb-name { font-size: {{ juz_name_size }}; }
+{%- endif %}
         /* The heading stands off from its rows: the room under it is larger
            than the room between two rows (with 0.2em it was smaller, and
            the heading read as a row of the table). Not more than 0.8em:
@@ -61,6 +73,14 @@
         <div class="toc-row">{% for juz in row %}<a href="{{ juz.href }}"><span class="plain-num">{{ juz.label_num }}</span></a>{% endfor %}</div>
 {%- endfor %}
 {%- endif %}
+    </div>
+{%- endif %}
+{%- if hizb_entries %}
+    <div class="toc-hizb" id="hizb">
+        <div class="toc-head">الأحزاب</div>
+{%- for row in hizb_entries | batch(2) %}
+        <div class="toc-row">{% for hizb in row %}<a href="{{ hizb.href }}"><span class="plain-num">{{ hizb.label_num }}</span> <span class="toc-hizb-name">{{ hizb.name }}</span></a>{% endfor %}</div>
+{%- endfor %}
     </div>
 {%- endif %}
     <div class="toc-surahs">

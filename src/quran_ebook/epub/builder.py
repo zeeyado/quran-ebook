@@ -60,7 +60,7 @@ from ..data.quran_api import (
     load_quran_qcf,
 )
 from ..data.qul_api import fetch_qul_tafsir, fetch_qul_translation
-from ..data.juz import apply_juz_division, juz_names
+from ..data.juz import apply_juz_division, hizb_names, juz_names
 from ..data.kfgqpc import load_quran_kfgqpc
 from ..data.tanzil import load_quran as load_quran_tanzil
 from ..data.validate import validate_and_report
@@ -560,6 +560,25 @@ def _compute_juz_entries(mushaf: Mushaf, href_fn) -> list[dict]:
                 })
                 prev_juz = ayah.juz_number
     return entries
+
+
+def _compute_hizb_entries(mushaf: Mushaf, href_fn) -> list[dict]:
+    """The sixty ahzab for the contents page of a Warsh book; empty for any other.
+
+    Returns a list of dicts with keys: hizb, href, label_num, name. The
+    starts and the names: data/juz.py (hizb_names). The same href function
+    as the juz links, so a hizb link goes where a juz link to the same ayah
+    goes (in a flowing book the mark of the ayah before).
+    """
+    return [
+        {
+            "hizb": hizb,
+            "href": href_fn(surah, ayah),
+            "label_num": _arabic_numerals(hizb),
+            "name": name,
+        }
+        for hizb, (surah, ayah, name) in sorted(hizb_names(mushaf).items())
+    ]
 
 
 def _render_cover_image(
@@ -1657,6 +1676,7 @@ def build_epub(config: BuildConfig) -> Path:
 
     # TOC
     juz_entries = _compute_juz_entries(mushaf, href_fn=href_fn)
+    hizb_entries = _compute_hizb_entries(mushaf, href_fn=href_fn)
     page_list = _compute_page_list(mushaf, page_href_fn=page_href_fn)
     # Endnotes get their own TOC entry so the non-linear pages self-identify
     # (KOReader headers inherit the preceding entry's title otherwise).
@@ -1673,6 +1693,7 @@ def build_epub(config: BuildConfig) -> Path:
         juz_named=bool(juz_entries) and all(juz["name"] for juz in juz_entries),
         quran_font_family=font_info.family,
         juz_name_size=mark_look.juz_name_size,
+        hizb_entries=hizb_entries,
         page_list=page_list,
         chapter_href=chapter_href,
         is_bilingual=is_bilingual,
