@@ -125,6 +125,15 @@ jobs:
           pip install -r requirements.lock
           pip install -e . --no-deps
 
+      # The version that every book of this run will carry (title page,
+      # package file) is worked out from the git tags when the package is
+      # installed. Worked out here a second time, from git alone: a tag
+      # that is no version but was read as one, or a wrong setting, stops
+      # the run in its first minute (a tag "test-build-2026-07" once made
+      # every book say "8.dev46").
+      - name: Check the version the books will carry
+        run: python scripts/check_version.py
+
       # BOOKS.md is the table of every book that the release text links
       # to. It is committed, so a tag must carry the table of its own set.
       # A pre-release is never "the latest release", so its table links

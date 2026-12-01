@@ -32,6 +32,13 @@ quran-ebook = "quran_ebook.cli:main"
 [tool.hatch.version]
 source = "vcs"
 
+# Only a version tag (v1.2.3, v1.2.3-beta1) says what the version is. The
+# tool's default looks at every tag with a digit in its name: a tag named
+# "test-build-2026-07" was read as version 7, and every book of a test
+# build said "8.dev46" on its title page (2026-12-01).
+[tool.hatch.version.raw-options]
+git_describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--match", "v[0-9]*"]
+
 [tool.hatch.build.targets.wheel]
 packages = ["src/quran_ebook"]
 
