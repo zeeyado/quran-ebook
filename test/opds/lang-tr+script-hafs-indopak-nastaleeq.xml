@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-tr+script-hafs-indopak-nastaleeq</id>
   <title>Turkish · Türkçe · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-01T04:42:31Z</updated>
+  <updated>2026-12-01T18:58:43Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tr+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tr-diyanet</id>
     <title>Diyanet İşleri Başkanlığı · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Türkçe — BETA: feedback welcome</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-tr-diyanet_gloss-en</id>
     <title>Diyanet İşleri Başkanlığı · word-by-word · English glosses · beta</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Türkçe · English WBW — BETA: feedback welcome</content>

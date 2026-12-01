@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-yo+script-hafs-indopak-nastaleeq</id>
   <title>Yoruba · Yorùbá · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-01T04:42:31Z</updated>
+  <updated>2026-12-01T18:58:43Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-yo+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-yo-mikael</id>
     <title>Shaykh Abu Rahimah Mikael Aykyuni · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Yorùbá — BETA: feedback welcome</content>

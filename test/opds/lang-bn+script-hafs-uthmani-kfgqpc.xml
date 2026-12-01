@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-bn+script-hafs-uthmani-kfgqpc</id>
   <title>Bengali · বাংলা · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-01T04:42:31Z</updated>
+  <updated>2026-12-01T18:58:43Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bn+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul</id>
     <title>তাইসীরুল কুরআন · ayah-by-ayah</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · বাংলা</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-bn-taisirul</id>
     <title>তাইসীরুল কুরআন · continuous + tap-translation</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · বাংলা</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul</id>
     <title>তাইসীরুল কুরআন · word-by-word</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · বাংলা</content>
@@ -82,7 +82,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul_gloss-en</id>
     <title>তাইসীরুল কুরআন · word-by-word · English glosses</title>
-    <updated>2026-12-01T04:42:31Z</updated>
+    <updated>2026-12-01T18:58:43Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · বাংলা · English WBW</content>
