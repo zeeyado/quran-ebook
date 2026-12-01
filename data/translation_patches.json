@@ -60,5 +60,701 @@
    "The annotated Asad text bundled in data/asad (18:12 without its note marks), word for word; it equals the served text with the passage taken out."
   ],
   "patched": "2026-11-18"
+ },
+ "42:17:32": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:32",
+  "defect": "Holds the translation of 17:33. Its own translation stands at 17:81: the source's texts of 17:32 to 17:81 are turned by one ayah.",
+  "upstream": "I nie pozbawiajcie nikogo życia, które Bóg uczynił świętym, chyba że zgodnie z prawem! A jeśli kto został zabity niesprawiedliwie, to My dajemy jego bliskiemu władzę. Lecz niech on nie przesadza w zabijaniu; on z pewnością otrzyma pomoc!",
+  "fixed": "I nie zbliżajcie się do cudzołóstwa! Zaprawdę, jest to czyn szpetny i jakże to zła droga!"
+ },
+ "42:17:33": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:33",
+  "defect": "Holds the translation of 17:34. Its own translation stands at 17:32.",
+  "upstream": "Zbliżajcie się do majątku sieroty w sposób najbardziej odpowiedni; zanim ona dojdzie do wieku dojrzałego. Wypełniajcie wasze zobowiązania, ponieważ o zobowiązanie zapytają.",
+  "fixed": "I nie pozbawiajcie nikogo życia, które Bóg uczynił świętym, chyba że zgodnie z prawem! A jeśli kto został zabity niesprawiedliwie, to My dajemy jego bliskiemu władzę. Lecz niech on nie przesadza w zabijaniu; on z pewnością otrzyma pomoc!"
+ },
+ "42:17:34": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:34",
+  "defect": "Holds the translation of 17:35. Its own translation stands at 17:33.",
+  "upstream": "Dawajcie pełną miarę, kiedy mierzycie, i ważcie wagą sprawiedliwą! To jest lepsze i piękniejsze w swoim rezultacie.",
+  "fixed": "Zbliżajcie się do majątku sieroty w sposób najbardziej odpowiedni; zanim ona dojdzie do wieku dojrzałego. Wypełniajcie wasze zobowiązania, ponieważ o zobowiązanie zapytają."
+ },
+ "42:17:35": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:35",
+  "defect": "Holds the translation of 17:36. Its own translation stands at 17:34.",
+  "upstream": "I nie idź w ślad za tym, o czym nie masz wcale wiedzy! Zaprawdę, słuch, wzrok i serce bądź z tego zdawały sprawę!",
+  "fixed": "Dawajcie pełną miarę, kiedy mierzycie, i ważcie wagą sprawiedliwą! To jest lepsze i piękniejsze w swoim rezultacie."
+ },
+ "42:17:36": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:36",
+  "defect": "Holds the translation of 17:37. Its own translation stands at 17:35.",
+  "upstream": "I nie stąpaj dumnie po ziemi, bo przecież nie rozerwiesz ziemi ani nie osiągniesz wysokości gór.",
+  "fixed": "I nie idź w ślad za tym, o czym nie masz wcale wiedzy! Zaprawdę, słuch, wzrok i serce bądź z tego zdawały sprawę!"
+ },
+ "42:17:37": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:37",
+  "defect": "Holds the translation of 17:38. Its own translation stands at 17:36.",
+  "upstream": "To, co jest złe w tym wszystkim, jest dla twego Pana wstrętne.",
+  "fixed": "I nie stąpaj dumnie po ziemi, bo przecież nie rozerwiesz ziemi ani nie osiągniesz wysokości gór."
+ },
+ "42:17:38": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:38",
+  "defect": "Holds the translation of 17:39. Its own translation stands at 17:37.",
+  "upstream": "Oto co objawił ci twój Pan z mądrości. I nie umieszczaj obok Boga żadnego innego boga, bo zostaniesz wrzucony do Gehenny, zganiony, wzgardzony.",
+  "fixed": "To, co jest złe w tym wszystkim, jest dla twego Pana wstrętne."
+ },
+ "42:17:39": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:39",
+  "defect": "Holds the translation of 17:40. Its own translation stands at 17:38.",
+  "upstream": "Czyż wasz Pan tylko dla was wybrał synów, a dla Siebie wziął córki spośród aniołów? Zaprawdę, mówicie straszne słowo!",
+  "fixed": "Oto co objawił ci twój Pan z mądrości. I nie umieszczaj obok Boga żadnego innego boga, bo zostaniesz wrzucony do Gehenny, zganiony, wzgardzony."
+ },
+ "42:17:40": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:40",
+  "defect": "Holds the translation of 17:41. Its own translation stands at 17:39.",
+  "upstream": "Daliśmy w tym Koranie wyjaśnienia, aby byli napomniani, lecz to powiększyło tylko ich niechęć.",
+  "fixed": "Czyż wasz Pan tylko dla was wybrał synów, a dla Siebie wziął córki spośród aniołów? Zaprawdę, mówicie straszne słowo!"
+ },
+ "42:17:41": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:41",
+  "defect": "Holds the translation of 17:42. Its own translation stands at 17:40.",
+  "upstream": "Powiedz: \"Jeśliby razem z Nim byli jacyś bogowie, jak mówią, to oni poszukiwaliby drogi aż do Władcy Tronu.\"",
+  "fixed": "Daliśmy w tym Koranie wyjaśnienia, aby byli napomniani, lecz to powiększyło tylko ich niechęć."
+ },
+ "42:17:42": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:42",
+  "defect": "Holds the translation of 17:43. Its own translation stands at 17:41.",
+  "upstream": "Niech Mu będzie chwała! On jest wynioślejszy ponad to, co mówią, wyniosłością wielką!",
+  "fixed": "Powiedz: \"Jeśliby razem z Nim byli jacyś bogowie, jak mówią, to oni poszukiwaliby drogi aż do Władcy Tronu.\""
+ },
+ "42:17:43": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:43",
+  "defect": "Holds the translation of 17:44. Its own translation stands at 17:42.",
+  "upstream": "Wysławia Go siedem niebios i ziemia oraz ci, którzy się tam znajdują. I nie ma żadnej rzeczy, która by nie głosiła Jego chwały. Lecz wy nie pojmujecie ich wysławiania. Zaprawdę, On jest Wspaniałomyślny, Przebaczający!",
+  "fixed": "Niech Mu będzie chwała! On jest wynioślejszy ponad to, co mówią, wyniosłością wielką!"
+ },
+ "42:17:44": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:44",
+  "defect": "Holds the translation of 17:45. Its own translation stands at 17:43.",
+  "upstream": "A kiedy recytujesz Koran, to My zaciągamy zasłonę między tobą a tymi, którzy nie wierzą w życie ostateczne.",
+  "fixed": "Wysławia Go siedem niebios i ziemia oraz ci, którzy się tam znajdują. I nie ma żadnej rzeczy, która by nie głosiła Jego chwały. Lecz wy nie pojmujecie ich wysławiania. Zaprawdę, On jest Wspaniałomyślny, Przebaczający!"
+ },
+ "42:17:45": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:45",
+  "defect": "Holds the translation of 17:46. Its own translation stands at 17:44.",
+  "upstream": "Położyliśmy na ich serca osłony, aby nie pojmowali, a na ich uszy - głuchotę. Kiedy wspominasz w Koranie swego Pana, Jedynego, oni odwracają się plecami ze wstrętem.",
+  "fixed": "A kiedy recytujesz Koran, to My zaciągamy zasłonę między tobą a tymi, którzy nie wierzą w życie ostateczne."
+ },
+ "42:17:46": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:46",
+  "defect": "Holds the translation of 17:47. Its own translation stands at 17:45.",
+  "upstream": "My wiemy doskonale, czemu oni się przysłuchują, kiedy się tobie przysłuchują, a także, kiedy się potajemnie zmawiają, gdy niesprawiedliwi mówią: \"Wy postępujecie tylko za człowiekiem zaczarowanym!\"",
+  "fixed": "Położyliśmy na ich serca osłony, aby nie pojmowali, a na ich uszy - głuchotę. Kiedy wspominasz w Koranie swego Pana, Jedynego, oni odwracają się plecami ze wstrętem."
+ },
+ "42:17:47": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:47",
+  "defect": "Holds the translation of 17:48. Its own translation stands at 17:46.",
+  "upstream": "Popatrz, jakie oni przytaczają tobie przypowieści; w ten sposób błądzą i nie mogą znaleźć drogi!",
+  "fixed": "My wiemy doskonale, czemu oni się przysłuchują, kiedy się tobie przysłuchują, a także, kiedy się potajemnie zmawiają, gdy niesprawiedliwi mówią: \"Wy postępujecie tylko za człowiekiem zaczarowanym!\""
+ },
+ "42:17:48": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:48",
+  "defect": "Holds the translation of 17:49. Its own translation stands at 17:47.",
+  "upstream": "Oni powiedzieli: \"Kiedy będziemy kośćmi i prochem, to czyż będziemy wskrzeszeni w nowym stworzeniu?\"",
+  "fixed": "Popatrz, jakie oni przytaczają tobie przypowieści; w ten sposób błądzą i nie mogą znaleźć drogi!"
+ },
+ "42:17:49": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:49",
+  "defect": "Holds the translation of 17:50. Its own translation stands at 17:48.",
+  "upstream": "Powiedz: \"Moglibyście nawet być kamieniem lub żelazem,",
+  "fixed": "Oni powiedzieli: \"Kiedy będziemy kośćmi i prochem, to czyż będziemy wskrzeszeni w nowym stworzeniu?\""
+ },
+ "42:17:50": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:50",
+  "defect": "Holds the translation of 17:51. Its own translation stands at 17:49.",
+  "upstream": "Lub jakimkolwiek tworem, który wyda się wam wielki!\" Wtedy oni powiedzą: \"Kto spowoduje, iż powrócimy?\" Powiedz: \"Ten, który was stworzył po raz pierwszy.\" Oni wtedy potrząsną głowami i powiedzą: \"Kiedy to?\" Powiedz: \"Być może, wkrótce.\"",
+  "fixed": "Powiedz: \"Moglibyście nawet być kamieniem lub żelazem,"
+ },
+ "42:17:51": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:51",
+  "defect": "Holds the translation of 17:52. Its own translation stands at 17:50.",
+  "upstream": "W tym Dniu, kiedy On was wezwie, a wy odpowiecie przez Jego wysławienie, pomyślicie sobie, iż przebywaliście tylko małą chwilę.",
+  "fixed": "Lub jakimkolwiek tworem, który wyda się wam wielki!\" Wtedy oni powiedzą: \"Kto spowoduje, iż powrócimy?\" Powiedz: \"Ten, który was stworzył po raz pierwszy.\" Oni wtedy potrząsną głowami i powiedzą: \"Kiedy to?\" Powiedz: \"Być może, wkrótce.\""
+ },
+ "42:17:52": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:52",
+  "defect": "Holds the translation of 17:53. Its own translation stands at 17:51.",
+  "upstream": "I powiedz Moim sługom, żeby mówili to, co jest lepsze. Zaprawdę, szatan wznieca spory pomiędzy nimi; zaprawdę, szatan jest dla człowieka wrogiem oczywistym!",
+  "fixed": "W tym Dniu, kiedy On was wezwie, a wy odpowiecie przez Jego wysławienie, pomyślicie sobie, iż przebywaliście tylko małą chwilę."
+ },
+ "42:17:53": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:53",
+  "defect": "Holds the translation of 17:54. Its own translation stands at 17:52.",
+  "upstream": "Wasz Pan zna was najlepiej. Jeśli On zechce, okaże wam miłosierdzie, albo jeśli zechce, On was ukarze. I My nie posłaliśmy ciebie jako opiekuna nad nimi.",
+  "fixed": "I powiedz Moim sługom, żeby mówili to, co jest lepsze. Zaprawdę, szatan wznieca spory pomiędzy nimi; zaprawdę, szatan jest dla człowieka wrogiem oczywistym!"
+ },
+ "42:17:54": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:54",
+  "defect": "Holds the translation of 17:55. Its own translation stands at 17:53.",
+  "upstream": "Twój Pan zna najlepiej tych, którzy są w niebiosach i na ziemi. My już wyróżniliśmy jednych proroków nad innymi i Dawidowi daliśmy Psalmy.",
+  "fixed": "Wasz Pan zna was najlepiej. Jeśli On zechce, okaże wam miłosierdzie, albo jeśli zechce, On was ukarze. I My nie posłaliśmy ciebie jako opiekuna nad nimi."
+ },
+ "42:17:55": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:55",
+  "defect": "Holds the translation of 17:56. Its own translation stands at 17:54.",
+  "upstream": "Powiedz: \"Wzywajcie tych, których wy uznajecie poza Nim! Oni nie są w stanie usunąć od was zła ani nawet go przesunąć.\"",
+  "fixed": "Twój Pan zna najlepiej tych, którzy są w niebiosach i na ziemi. My już wyróżniliśmy jednych proroków nad innymi i Dawidowi daliśmy Psalmy."
+ },
+ "42:17:56": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:56",
+  "defect": "Holds the translation of 17:57. Its own translation stands at 17:55.",
+  "upstream": "Ci, których oni wzywają, sami poszukują sposobu największego przybliżenia się do ich Pana; mają oni nadzieję na Jego miłosierdzie i obawiają się Jego kary. Zaprawdę, kary twego Pana należy się strzec!",
+  "fixed": "Powiedz: \"Wzywajcie tych, których wy uznajecie poza Nim! Oni nie są w stanie usunąć od was zła ani nawet go przesunąć.\""
+ },
+ "42:17:57": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:57",
+  "defect": "Holds the translation of 17:58. Its own translation stands at 17:56.",
+  "upstream": "I nie ma miasta, którego byśmy nie zniszczyli przed Dniem Zmartwychwstania lub którego byśmy nie ukarali karą okrutną. To jest zaznaczone w księdze.",
+  "fixed": "Ci, których oni wzywają, sami poszukują sposobu największego przybliżenia się do ich Pana; mają oni nadzieję na Jego miłosierdzie i obawiają się Jego kary. Zaprawdę, kary twego Pana należy się strzec!"
+ },
+ "42:17:58": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:58",
+  "defect": "Holds the translation of 17:59. Its own translation stands at 17:57.",
+  "upstream": "Od wysłania znaków mogłoby powstrzymać Nas jedynie to, iż przodkowie uznali je za kłamstwo. I tak daliśmy ludowi Samud wielbłądzicę, jak jasny znak, lecz oni postąpili z nią niesprawiedliwie. My posyłamy Nasze znaki tylko po to, by przestraszyć.",
+  "fixed": "I nie ma miasta, którego byśmy nie zniszczyli przed Dniem Zmartwychwstania lub którego byśmy nie ukarali karą okrutną. To jest zaznaczone w księdze."
+ },
+ "42:17:59": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:59",
+  "defect": "Holds the translation of 17:60. Its own translation stands at 17:58.",
+  "upstream": "Oto powiedzieliśmy tobie: \"Zaprawdę, twój Pan obejmuje ludzi!\" I uczyniliśmy to widzenie, które tobie pokazaliśmy, tylko doświadczeniem dla ludzi, podobnie jak drzewo przeklęte w Koranie. My ich straszymy, lecz to tylko powiększa ich wielki bunt.",
+  "fixed": "Od wysłania znaków mogłoby powstrzymać Nas jedynie to, iż przodkowie uznali je za kłamstwo. I tak daliśmy ludowi Samud wielbłądzicę, jak jasny znak, lecz oni postąpili z nią niesprawiedliwie. My posyłamy Nasze znaki tylko po to, by przestraszyć."
+ },
+ "42:17:60": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:60",
+  "defect": "Holds the translation of 17:61. Its own translation stands at 17:59.",
+  "upstream": "I oto powiedzieliśmy do aniołów: \"Oddajcie pokłon Adamowi!\" I oni oddali mu pokłon, z wyjątkiem Iblisa, który powiedział: \"Czyż mam oddać pokłon temu, którego stworzyłeś z gliny?\"",
+  "fixed": "Oto powiedzieliśmy tobie: \"Zaprawdę, twój Pan obejmuje ludzi!\" I uczyniliśmy to widzenie, które tobie pokazaliśmy, tylko doświadczeniem dla ludzi, podobnie jak drzewo przeklęte w Koranie. My ich straszymy, lecz to tylko powiększa ich wielki bunt."
+ },
+ "42:17:61": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:61",
+  "defect": "Holds the translation of 17:62. Its own translation stands at 17:60.",
+  "upstream": "I dalej mówił: \"Czy Ty widzisz? Oto ten, którego uczciłeś bardziej ode mnie. Jeśli mi dasz zwłokę do Dnia Zmartwychwstania, to ja niezawodnie zniszczę jego potomstwo, z wyjątkiem nielicznych.\"",
+  "fixed": "I oto powiedzieliśmy do aniołów: \"Oddajcie pokłon Adamowi!\" I oni oddali mu pokłon, z wyjątkiem Iblisa, który powiedział: \"Czyż mam oddać pokłon temu, którego stworzyłeś z gliny?\""
+ },
+ "42:17:62": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:62",
+  "defect": "Holds the translation of 17:63. Its own translation stands at 17:61.",
+  "upstream": "Powiedział On: \"Idź precz! A ci spośród nich, którzy pójdą za tobą... zaprawdę, Gehenna będzie waszą zapłatą, zapłatą obfitą!",
+  "fixed": "I dalej mówił: \"Czy Ty widzisz? Oto ten, którego uczciłeś bardziej ode mnie. Jeśli mi dasz zwłokę do Dnia Zmartwychwstania, to ja niezawodnie zniszczę jego potomstwo, z wyjątkiem nielicznych.\""
+ },
+ "42:17:63": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:63",
+  "defect": "Holds the translation of 17:64. Its own translation stands at 17:62.",
+  "upstream": "Zwódź swoim głosem, kogo potrafisz spośród nich! Zbieraj przeciwko nim twoją konnicę i twoją piechotę! Miej uczestnictwo z nimi w ich bogactwach i w ich dzieciach! Czyń im obietnice! - Ale szatan obiecuje im tylko dla zmylenia -",
+  "fixed": "Powiedział On: \"Idź precz! A ci spośród nich, którzy pójdą za tobą... zaprawdę, Gehenna będzie waszą zapłatą, zapłatą obfitą!"
+ },
+ "42:17:64": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:64",
+  "defect": "Holds the translation of 17:65. Its own translation stands at 17:63.",
+  "upstream": "Lecz, zaprawdę, ty nad Moimi sługami nie masz władzy! Twój Pan wystarczy jako opiekun!\"",
+  "fixed": "Zwódź swoim głosem, kogo potrafisz spośród nich! Zbieraj przeciwko nim twoją konnicę i twoją piechotę! Miej uczestnictwo z nimi w ich bogactwach i w ich dzieciach! Czyń im obietnice! - Ale szatan obiecuje im tylko dla zmylenia -"
+ },
+ "42:17:65": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:65",
+  "defect": "Holds the translation of 17:66. Its own translation stands at 17:64.",
+  "upstream": "Wasz Pan jest Tym, który dla was pędzi statek po morzu, abyście poszukiwali Jego dobroci. Zaprawdę, On jest dla was miłosierny!",
+  "fixed": "Lecz, zaprawdę, ty nad Moimi sługami nie masz władzy! Twój Pan wystarczy jako opiekun!\""
+ },
+ "42:17:66": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:66",
+  "defect": "Holds the translation of 17:67. Its own translation stands at 17:65.",
+  "upstream": "A kiedy dotknie was na morzu nieszczęście, daleko od was są ci, których wzywacie, poza Nim. Lecz kiedy On wyratuje was, wyprowadzając na ląd, wy się odwracacie. Zaprawdę, człowiek jest niewdzięczny!",
+  "fixed": "Wasz Pan jest Tym, który dla was pędzi statek po morzu, abyście poszukiwali Jego dobroci. Zaprawdę, On jest dla was miłosierny!"
+ },
+ "42:17:67": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:67",
+  "defect": "Holds the translation of 17:68. Its own translation stands at 17:66.",
+  "upstream": "Czy jesteście pewni tego, iż On nie pogrąży razem z wami szmat lądu albo iż nie wyśle przeciwko wam wichru z kamieniami - a wtedy nie znajdziecie żadnego opiekuna?!",
+  "fixed": "A kiedy dotknie was na morzu nieszczęście, daleko od was są ci, których wzywacie, poza Nim. Lecz kiedy On wyratuje was, wyprowadzając na ląd, wy się odwracacie. Zaprawdę, człowiek jest niewdzięczny!"
+ },
+ "42:17:68": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:68",
+  "defect": "Holds the translation of 17:69. Its own translation stands at 17:67.",
+  "upstream": "Albo czy jesteście zabezpieczeni przed tym, iż On zawróci was tutaj po raz drugi i rozpęta przeciwko wam gwałtowny huragan, i potopi was za to, iż pozostaliście niewiernymi? Wtedy nie znajdziecie przeciwko Nam żadnego wspomożyciela.",
+  "fixed": "Czy jesteście pewni tego, iż On nie pogrąży razem z wami szmat lądu albo iż nie wyśle przeciwko wam wichru z kamieniami - a wtedy nie znajdziecie żadnego opiekuna?!"
+ },
+ "42:17:69": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:69",
+  "defect": "Holds the translation of 17:70. Its own translation stands at 17:68.",
+  "upstream": "My obdarzyliśmy szlachetnością synów Adama. My nosiliśmy ich na lądzie i na morzu. My zaopatrzyliśmy ich wspaniałymi dobrami. My wyróżniliśmy ich wielkim wyróżnieniem ponad wielu spośród tych, których stworzyliśmy.",
+  "fixed": "Albo czy jesteście zabezpieczeni przed tym, iż On zawróci was tutaj po raz drugi i rozpęta przeciwko wam gwałtowny huragan, i potopi was za to, iż pozostaliście niewiernymi? Wtedy nie znajdziecie przeciwko Nam żadnego wspomożyciela."
+ },
+ "42:17:70": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:70",
+  "defect": "Holds the translation of 17:71. Its own translation stands at 17:69.",
+  "upstream": "W Dniu, kiedy wezwiemy wszystkich ludzi razem z ich przewodnikiem, to ci, którym zostanie dana księga do ich prawicy - będą czytać swoją księgę i nie zostanie im wyrządzona niesprawiedliwość, nawet na łupinkę daktyla.",
+  "fixed": "My obdarzyliśmy szlachetnością synów Adama. My nosiliśmy ich na lądzie i na morzu. My zaopatrzyliśmy ich wspaniałymi dobrami. My wyróżniliśmy ich wielkim wyróżnieniem ponad wielu spośród tych, których stworzyliśmy."
+ },
+ "42:17:71": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:71",
+  "defect": "Holds the translation of 17:72. Its own translation stands at 17:70.",
+  "upstream": "A kto był ślepy w tym życiu, będzie ślepy w życiu ostatecznym i jeszcze bardziej zabłądzi z drogi.",
+  "fixed": "W Dniu, kiedy wezwiemy wszystkich ludzi razem z ich przewodnikiem, to ci, którym zostanie dana księga do ich prawicy - będą czytać swoją księgę i nie zostanie im wyrządzona niesprawiedliwość, nawet na łupinkę daktyla."
+ },
+ "42:17:72": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:72",
+  "defect": "Holds the translation of 17:73. Its own translation stands at 17:71.",
+  "upstream": "Oni byli już bliscy tego, by pokusą odwieść cię od wszystkiego, co tobie objawiliśmy; abyś wymyślił przeciwko Nam coś innego. I wtedy oni wzięliby sobie ciebie jako bliskiego przyjaciela.",
+  "fixed": "A kto był ślepy w tym życiu, będzie ślepy w życiu ostatecznym i jeszcze bardziej zabłądzi z drogi."
+ },
+ "42:17:73": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:73",
+  "defect": "Holds the translation of 17:74. Its own translation stands at 17:72.",
+  "upstream": "I gdybyśmy cię nie umocnili, to byłbyś gotów skłonić się ku nim.",
+  "fixed": "Oni byli już bliscy tego, by pokusą odwieść cię od wszystkiego, co tobie objawiliśmy; abyś wymyślił przeciwko Nam coś innego. I wtedy oni wzięliby sobie ciebie jako bliskiego przyjaciela."
+ },
+ "42:17:74": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:74",
+  "defect": "Holds the translation of 17:75. Its own translation stands at 17:73.",
+  "upstream": "Wtedy dalibyśmy ci zakosztować podwójnie życia i podwójnie śmierci. Potem już nie znalazłbyś dla siebie, przeciwko Nam, żadnego pomocnika.",
+  "fixed": "I gdybyśmy cię nie umocnili, to byłbyś gotów skłonić się ku nim."
+ },
+ "42:17:75": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:75",
+  "defect": "Holds the translation of 17:76. Its own translation stands at 17:74.",
+  "upstream": "Oni omal nie zdołali cię skłonić do opuszczenia tej ziemi, by ciebie z niej wypędzić; ale oni wtedy przebywaliby na niej tylko niewiele czasu po tobie.",
+  "fixed": "Wtedy dalibyśmy ci zakosztować podwójnie życia i podwójnie śmierci. Potem już nie znalazłbyś dla siebie, przeciwko Nam, żadnego pomocnika."
+ },
+ "42:17:76": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:76",
+  "defect": "Holds the translation of 17:77. Its own translation stands at 17:75.",
+  "upstream": "Taki był zwyczaj w postępowaniu względem tych, których wysłaliśmy przed tobą, spośród Naszych posłańców; a ty nie znajdziesz zmiany dla Naszego zwyczaju.",
+  "fixed": "Oni omal nie zdołali cię skłonić do opuszczenia tej ziemi, by ciebie z niej wypędzić; ale oni wtedy przebywaliby na niej tylko niewiele czasu po tobie."
+ },
+ "42:17:77": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:77",
+  "defect": "Holds the translation of 17:78. Its own translation stands at 17:76.",
+  "upstream": "Odprawiaj modlitwę przy skłanianiu się słońca, aż do ciemności nocy, a recytację - o świcie. Zaprawdę, recytacja o świcie znajduje świadków!",
+  "fixed": "Taki był zwyczaj w postępowaniu względem tych, których wysłaliśmy przed tobą, spośród Naszych posłańców; a ty nie znajdziesz zmiany dla Naszego zwyczaju."
+ },
+ "42:17:78": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:78",
+  "defect": "Holds the translation of 17:79. Its own translation stands at 17:77.",
+  "upstream": "A nocą czuwaj na modlitwie, to będzie dla ciebie zasługa dobrowolna; być może, twój Pan pośle cię na miejsce chwalebne.",
+  "fixed": "Odprawiaj modlitwę przy skłanianiu się słońca, aż do ciemności nocy, a recytację - o świcie. Zaprawdę, recytacja o świcie znajduje świadków!"
+ },
+ "42:17:79": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:79",
+  "defect": "Holds the translation of 17:80. Its own translation stands at 17:78.",
+  "upstream": "I powiedz: \"Panie mój! Wprowadź mnie wejściem prawdy i wyprowadź mnie wyjściem prawdy! I daj mi, z Twojej strony, władzę wspomagającą!\"",
+  "fixed": "A nocą czuwaj na modlitwie, to będzie dla ciebie zasługa dobrowolna; być może, twój Pan pośle cię na miejsce chwalebne."
+ },
+ "42:17:80": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:80",
+  "defect": "Holds the translation of 17:81. Its own translation stands at 17:79.",
+  "upstream": "I powiedz: \"Przyszła prawda i zniknął fałsz. Zaprawdę, fałsz musi zniknąć!\"",
+  "fixed": "I powiedz: \"Panie mój! Wprowadź mnie wejściem prawdy i wyprowadź mnie wyjściem prawdy! I daj mi, z Twojej strony, władzę wspomagającą!\""
+ },
+ "42:17:81": {
+  "resource_id": 42,
+  "edition": "Polish, Józef Bielawski",
+  "verse_key": "17:81",
+  "defect": "Holds the translation of 17:32. Its own translation stands at 17:80.",
+  "upstream": "I nie zbliżajcie się do cudzołóstwa! Zaprawdę, jest to czyn szpetny i jakże to zła droga!",
+  "fixed": "I powiedz: \"Przyszła prawda i zniknął fałsz. Zaprawdę, fałsz musi zniknąć!\""
+ },
+ "89:17:47": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:47",
+  "defect": "Holds the translation of 17:48. Its own translation is in no copy of this source: the words here are those of a second copy of the same translation (of another origin), which has all of 17:47 to 17:75 at their ayahs. That copy keeps no punctuation at an ayah's end: the closing quotation mark and the full stop are set here in the form this text most often has.",
+  "upstream": "Shih se si të mveshin ty epitete (i çmendur, poet, i magjepsur), andaj ata kanë humbur dhe nuk mund të gjejnë rrugën (e vërtetë).",
+  "fixed": "Ne e dimë më së miri përse ata e dëgjojnë atë (Kur’anin) kur vijnë të dëgjojnë ty dhe kur ata bisedojnë fshehtazi dhe kur ata zullumqarë thonë: “Ju nuk jeni kah pasoni tjetër, përveç një njeri të magjepsur”."
+ },
+ "89:17:48": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:48",
+  "defect": "Holds the translation of 17:49. Its own translation stands at 17:47.",
+  "upstream": "Ata thanë: “Apasi të bëhemi eshtra të kalbur, dhe e pluhur, a mos do të bëhemi krijesë e re e ringjallur?”",
+  "fixed": "Shih se si të mveshin ty epitete (i çmendur, poet, i magjepsur), andaj ata kanë humbur dhe nuk mund të gjejnë rrugën (e vërtetë)."
+ },
+ "89:17:49": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:49",
+  "defect": "Holds the translation of 17:50. Its own translation stands at 17:48.",
+  "upstream": "Thuaj: “Edhe nëse të jeni gurë a hekur!”",
+  "fixed": "Ata thanë: “Apasi të bëhemi eshtra të kalbur, dhe e pluhur, a mos do të bëhemi krijesë e re e ringjallur?”"
+ },
+ "89:17:50": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:50",
+  "defect": "Holds the translation of 17:51. Its own translation stands at 17:49.",
+  "upstream": "Ose ndonjë krijesë që ju duket e madhe! Ata do të thonë: “Kush do të në rikthejë neve në jetë?” Thuaj: “Ai që ju krijoi për të parën herë!?? E ata do të tundin kokat e tyre nga ti e do të thonë: “Kur është ajo (ringjallja)?” Thuaj: “Ndoshta do të jetë afër!”",
+  "fixed": "Thuaj: “Edhe nëse të jeni gurë a hekur!”"
+ },
+ "89:17:51": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:51",
+  "defect": "Holds the translation of 17:52. Its own translation stands at 17:50.",
+  "upstream": "(ringjallja është) Atë ditë kur Ai j thërret, kurse ju i përgjigjeni të përulur e duke lavdëruar Atë, e ju duket se ju qëndruat (në dynja) vetëëm pak kohë.",
+  "fixed": "Ose ndonjë krijesë që ju duket e madhe! Ata do të thonë: “Kush do të në rikthejë neve në jetë?” Thuaj: “Ai që ju krijoi për të parën herë!?? E ata do të tundin kokat e tyre nga ti e do të thonë: “Kur është ajo (ringjallja)?” Thuaj: “Ndoshta do të jetë afër!”"
+ },
+ "89:17:52": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:52",
+  "defect": "Holds the translation of 17:53. Its own translation stands at 17:51.",
+  "upstream": "E ti robve të Mi thuaju: “Le ta thon ata që është më e mira, pse djalli ndësen mes tyre, e është e ditur se djalli është armik i hapët i njeriut”.",
+  "fixed": "(ringjallja është) Atë ditë kur Ai j thërret, kurse ju i përgjigjeni të përulur e duke lavdëruar Atë, e ju duket se ju qëndruat (në dynja) vetëëm pak kohë."
+ },
+ "89:17:53": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:53",
+  "defect": "Holds the translation of 17:54. Its own translation stands at 17:52.",
+  "upstream": "Zoti i juaj më së miri e di gjendjen tuaj, nëse Ai do, ju mëshiron dhe nëse Ai do, ju dënon, e ty (Muhammed) nuk të kemi dërguar rojë të tyre (nuk të besuam ty punën e tyre e t’i fusësh me dhunë në besim).",
+  "fixed": "E ti robve të Mi thuaju: “Le ta thon ata që është më e mira, pse djalli ndësen mes tyre, e është e ditur se djalli është armik i hapët i njeriut”."
+ },
+ "89:17:54": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:54",
+  "defect": "Holds the translation of 17:55. Its own translation stands at 17:53.",
+  "upstream": "Zoti yt e di më së miri gjenden e atij që është në qiej e tokë. Ne kemi dalluar disa pejgamberë nga të tjerët, prandaj, Davudit i kemi dhënë Zebur (shënime).",
+  "fixed": "Zoti i juaj më së miri e di gjendjen tuaj, nëse Ai do, ju mëshiron dhe nëse Ai do, ju dënon, e ty (Muhammed) nuk të kemi dërguar rojë të tyre (nuk të besuam ty punën e tyre e t’i fusësh me dhunë në besim)."
+ },
+ "89:17:55": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:55",
+  "defect": "Holds the translation of 17:56. Its own translation stands at 17:54.",
+  "upstream": "Thuaj: “Ftoni ata, të cilët i menduat (zota) pos Atij, e ata nuk mund të heqin prej jush mjerimin, as nuk mund të mënjanojnë”.",
+  "fixed": "Zoti yt e di më së miri gjenden e atij që është në qiej e tokë. Ne kemi dalluar disa pejgamberë nga të tjerët, prandaj, Davudit i kemi dhënë Zebur (shënime)."
+ },
+ "89:17:56": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:56",
+  "defect": "Holds the translation of 17:57. Its own translation stands at 17:55.",
+  "upstream": "Të tillë (zotat) që këta po lusin (pos Zotit), vetë ata (zotat e tyre) kërkojnë afrimin (te Zoti i vërtetë), shpresojnë në mëshirën e Tij dhe i frikësohen dënimit të Tij. Vërtet, dënimit të Zotit tënf ëshë për t’iu ruajtur.",
+  "fixed": "Thuaj: “Ftoni ata, të cilët i menduat (zota) pos Atij, e ata nuk mund të heqin prej jush mjerimin, as nuk mund të mënjanojnë”."
+ },
+ "89:17:57": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:57",
+  "defect": "Holds the translation of 17:58. Its own translation stands at 17:56.",
+  "upstream": "Nuk ka asnjë nga fshatrat (nga vendbanimet e kundërshtarëve) e që Ne nuk do ta shkatërrojmë ose ndëshkojmë atë me dënim të ashpër para ditës së kijametit. Kjo është theksuar në Libër (lehvi mahfudh).",
+  "fixed": "Të tillë (zotat) që këta po lusin (pos Zotit), vetë ata (zotat e tyre) kërkojnë afrimin (te Zoti i vërtetë), shpresojnë në mëshirën e Tij dhe i frikësohen dënimit të Tij. Vërtet, dënimit të Zotit tënf ëshë për t’iu ruajtur."
+ },
+ "89:17:58": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:58",
+  "defect": "Holds the translation of 17:59. Its own translation stands at 17:57.",
+  "upstream": "Neve nuk na pengoi asgjë që t’u sjellim argumente (mrekulli0, pos asaj që ata të parët i përgënjeshtruan ato. Ne i dhamë Themudit deven (mrekulli) konkrete, e ata e mohuan atë. E mrekullitë (ose fenomenet natyrore që shkatërrojnë), Ne nuk i dërgojmë për tjetër vetëm për frikësim.",
+  "fixed": "Nuk ka asnjë nga fshatrat (nga vendbanimet e kundërshtarëve) e që Ne nuk do ta shkatërrojmë ose ndëshkojmë atë me dënim të ashpër para ditës së kijametit. Kjo është theksuar në Libër (lehvi mahfudh)."
+ },
+ "89:17:59": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:59",
+  "defect": "Holds the translation of 17:60. Its own translation stands at 17:58.",
+  "upstream": "përkujto, kur Ne të thamë: “Zoti yt ka përfshirë (me dijen e Vet) të gjithë njerëzit (e di që këta nuk besojmë edhe në ju sjellësh mrekulli). E atë pamjen tënde që të treguam (natën e Miraxhit) dhe pemën e mallkuar (të përmendur në Kur’an), nuk ibëmë tjetër vetëm sprovë për njerëz. Ne i frikësojmë ata (idhujtarët), po nuk shton ai tjetër vetëm se rebelim të madh.",
+  "fixed": "Neve nuk na pengoi asgjë që t’u sjellim argumente (mrekulli0, pos asaj që ata të parët i përgënjeshtruan ato. Ne i dhamë Themudit deven (mrekulli) konkrete, e ata e mohuan atë. E mrekullitë (ose fenomenet natyrore që shkatërrojnë), Ne nuk i dërgojmë për tjetër vetëm për frikësim."
+ },
+ "89:17:60": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:60",
+  "defect": "Holds the translation of 17:61. Its own translation stands at 17:59.",
+  "upstream": "Përkujto kur Ne u thamë engjëjve: “Bëni sexhde Ademit!” (në shenjë përshëndetjeje) e ata i bënë, me përjashtim të Iblisit. Ai tha: “A t’i bej sexhde atij që e krijove nga balta?”",
+  "fixed": "përkujto, kur Ne të thamë: “Zoti yt ka përfshirë (me dijen e Vet) të gjithë njerëzit (e di që këta nuk besojmë edhe në ju sjellësh mrekulli). E atë pamjen tënde që të treguam (natën e Miraxhit) dhe pemën e mallkuar (të përmendur në Kur’an), nuk ibëmë tjetër vetëm sprovë për njerëz. Ne i frikësojmë ata (idhujtarët), po nuk shton ai tjetër vetëm se rebelim të madh."
+ },
+ "89:17:61": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:61",
+  "defect": "Holds the translation of 17:62. Its own translation stands at 17:60.",
+  "upstream": "(mandej vazhdoi e) tha: “A e sheh (i tha Zotit) këtë që Ti e vlerësove mbi mua, nëse më lë të jetojë deri në ditën e kijametit, unë gjithsesi do t’i shfaros pasardhësit e tij, më përjashtim të një pakice”.",
+  "fixed": "Përkujto kur Ne u thamë engjëjve: “Bëni sexhde Ademit!” (në shenjë përshëndetjeje) e ata i bënë, me përjashtim të Iblisit. Ai tha: “A t’i bej sexhde atij që e krijove nga balta?”"
+ },
+ "89:17:62": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:62",
+  "defect": "Holds the translation of 17:63. Its own translation stands at 17:61.",
+  "upstream": "(Zoti) tha: “Shko, ekush prej tyre vjen pas teje, shpërblimi juaj është Xhehennemi, shpërblim i plotë”.",
+  "fixed": "(mandej vazhdoi e) tha: “A e sheh (i tha Zotit) këtë që Ti e vlerësove mbi mua, nëse më lë të jetojë deri në ditën e kijametit, unë gjithsesi do t’i shfaros pasardhësit e tij, më përjashtim të një pakice”."
+ },
+ "89:17:63": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:63",
+  "defect": "Holds the translation of 17:64. Its own translation stands at 17:62.",
+  "upstream": "Dhe me atë alarmin e zërit tënd, mashtroje atë që mundesh prej tyre, me kalorësit e këmbësorët tu thirri (bërtitu) ata, përzieju me ta në pasuri dhe në fëmijë dhe premtoju atyre, po shejtani nuk u premton tjetër, përveç mashtrim.",
+  "fixed": "(Zoti) tha: “Shko, ekush prej tyre vjen pas teje, shpërblimi juaj është Xhehennemi, shpërblim i plotë”."
+ },
+ "89:17:64": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:64",
+  "defect": "Holds the translation of 17:65. Its own translation stands at 17:63.",
+  "upstream": "Në të vërtet, ti nuk ke kurrfarë fuqie ndaj robërve të Mi. Mbrojtja e Zotit tënd është e mjaftueshme (për ata).",
+  "fixed": "Dhe me atë alarmin e zërit tënd, mashtroje atë që mundesh prej tyre, me kalorësit e këmbësorët tu thirri (bërtitu) ata, përzieju me ta në pasuri dhe në fëmijë dhe premtoju atyre, po shejtani nuk u premton tjetër, përveç mashtrim."
+ },
+ "89:17:65": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:65",
+  "defect": "Holds the translation of 17:66. Its own translation stands at 17:64.",
+  "upstream": "Zoti juaj është Ai që për ju mundëssoi lundrimin e anijeve në det në mënyrë që të kërkoni nga të mirat e Tij. Vërtet, Ai është shumë mëshirues ndaj jush.",
+  "fixed": "Në të vërtet, ti nuk ke kurrfarë fuqie ndaj robërve të Mi. Mbrojtja e Zotit tënd është e mjaftueshme (për ata)."
+ },
+ "89:17:66": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:66",
+  "defect": "Holds the translation of 17:67. Its own translation stands at 17:65.",
+  "upstream": "E kur ju kap juve paniku (frika) në det, i humbni (nga kujtesa) ata që i lutni, u mbete vetëm Ai (All-llahu), mirpo pasi që Ai t’ju shpëtojë e të arrini në tokë, ia ktheni shpinën. Ashtu, njeriu është përbuzës.",
+  "fixed": "Zoti juaj është Ai që për ju mundëssoi lundrimin e anijeve në det në mënyrë që të kërkoni nga të mirat e Tij. Vërtet, Ai është shumë mëshirues ndaj jush."
+ },
+ "89:17:67": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:67",
+  "defect": "Holds the translation of 17:68. Its own translation stands at 17:66.",
+  "upstream": "A mos jeni të siguruar që nuk do t’u shafitë në tokë ose nuk do t’ju lëshojëndonjë shtërngatë e ju nuk do të keni mbrojtës.",
+  "fixed": "E kur ju kap juve paniku (frika) në det, i humbni (nga kujtesa) ata që i lutni, u mbete vetëm Ai (All-llahu), mirpo pasi që Ai t’ju shpëtojë e të arrini në tokë, ia ktheni shpinën. Ashtu, njeriu është përbuzës."
+ },
+ "89:17:68": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:68",
+  "defect": "Holds the translation of 17:69. Its own translation stands at 17:67.",
+  "upstream": "A mos jeni të sigurt se Ai nuk do t’ju kthejë njëherë tjetër në det, et’ju lëshojë ndonje furtunë të erës, e për shkak të mosbesimit tuaj t’ju fndosë, e pastaj nuk do të gjeni kiush do të hakmerrej kundër nesh për ju.",
+  "fixed": "A mos jeni të siguruar që nuk do t’u shafitë në tokë ose nuk do t’ju lëshojëndonjë shtërngatë e ju nuk do të keni mbrojtës."
+ },
+ "89:17:69": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:69",
+  "defect": "Holds the translation of 17:70. Its own translation stands at 17:68.",
+  "upstream": "Ne, vërtet nderuam pasardhësit e Ademit (njerëzit), u mundësuam të udhëtojnë hipur në tokë e në det, ibegatuam me ushqime të mira, i vlerësuam ata (i lartësuam) ndaj shumicës së krijesave që Ne i krijuam.",
+  "fixed": "A mos jeni të sigurt se Ai nuk do t’ju kthejë njëherë tjetër në det, et’ju lëshojë ndonje furtunë të erës, e për shkak të mosbesimit tuaj t’ju fndosë, e pastaj nuk do të gjeni kiush do të hakmerrej kundër nesh për ju."
+ },
+ "89:17:70": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:70",
+  "defect": "Holds the translation of 17:71. Its own translation stands at 17:69.",
+  "upstream": "(përkujto) Ditën kur do të thërrasim secilin njeri me prijësin (librin, pejgamberin, shënimet e veprave) e tyre. E atij që i jepet libri i tij nga e djathta e tij, të tillët i lexojnë shënimet e tyre (të mira), dhe nuk u bëhet e padrejtë asnjë fije.",
+  "fixed": "Ne, vërtet nderuam pasardhësit e Ademit (njerëzit), u mundësuam të udhëtojnë hipur në tokë e në det, ibegatuam me ushqime të mira, i vlerësuam ata (i lartësuam) ndaj shumicës së krijesave që Ne i krijuam."
+ },
+ "89:17:71": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:71",
+  "defect": "Holds the translation of 17:72. Its own translation stands at 17:70.",
+  "upstream": "E kush ka qenë i verbër në këtë (botë), ai do të jetë edhe në botën tjetër i verbër dhe më i humburi i rrugës së drejtë.",
+  "fixed": "(përkujto) Ditën kur do të thërrasim secilin njeri me prijësin (librin, pejgamberin, shënimet e veprave) e tyre. E atij që i jepet libri i tij nga e djathta e tij, të tillët i lexojnë shënimet e tyre (të mira), dhe nuk u bëhet e padrejtë asnjë fije."
+ },
+ "89:17:72": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:72",
+  "defect": "Holds the translation of 17:73. Its own translation stands at 17:71.",
+  "upstream": "Në të vërtetë ata (idhujtarët) gati arritën të sprovijnë ty nga ajo që Ne ta shpallëm, e të trillosh tjetër nga çka të shpallëm, e atëherë do të zinin ty mik.",
+  "fixed": "E kush ka qenë i verbër në këtë (botë), ai do të jetë edhe në botën tjetër i verbër dhe më i humburi i rrugës së drejtë."
+ },
+ "89:17:73": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:73",
+  "defect": "Holds the translation of 17:74. Its own translation stands at 17:72.",
+  "upstream": "Dhe sikur Ne të mos të kishim forcuar ty, ti gati anove diçka pak te ta.",
+  "fixed": "Në të vërtetë ata (idhujtarët) gati arritën të sprovijnë ty nga ajo që Ne ta shpallëm, e të trillosh tjetër nga çka të shpallëm, e atëherë do të zinin ty mik."
+ },
+ "89:17:74": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:74",
+  "defect": "Holds the translation of 17:75. Its own translation stands at 17:73.",
+  "upstream": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të gjeje mbrojtës kundër nesh.",
+  "fixed": "Dhe sikur Ne të mos të kishim forcuar ty, ti gati anove diçka pak te ta."
+ },
+ "89:17:75": {
+  "resource_id": 89,
+  "edition": "Albanian, Sherif Ahmeti",
+  "verse_key": "17:75",
+  "defect": "The words 'do të' are there twice. The source has this ayah's translation a second time, without the doubled words, at 17:74: that text is used.",
+  "upstream": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të do të gjeje mbrojtës kundër nesh.",
+  "fixed": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të gjeje mbrojtës kundër nesh."
+ },
+ "32:27:48": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:48",
+  "defect": "Holds the translations of 27:48 and 27:49 as one text. It is cut where the second ayah starts ('Suka ce:', 'They said:'); the label '49.' that stood there is at 27:55.",
+  "upstream": "Kuma waɗansu jama'a tara sun kasance a cikin birnin, sunã yin ɓarna, kuma bã su kyautatãwa. Suka ce: &quot;Ku yi rantsuwa da Allah, lalle zã mu kwãnan masa, shi da mutãnensa sa'an nan mu ce wa waliyyinsa. 'Ba mu halarci halakar mutãnensa ba kuma mũ, haƙĩ ƙa, mãsu gaskiya ne'.&quot;",
+  "fixed": "Kuma waɗansu jama'a tara sun kasance a cikin birnin, sunã yin ɓarna, kuma bã su kyautatãwa."
+ },
+ "32:27:49": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:49",
+  "defect": "Holds the translation of 27:50. Its own translation is the second half of the source's 27:48.",
+  "upstream": "Kuma suka ƙulla mãkirci, kuma Muka ƙulla sakamakon mãkirci, alhãli sũ ba su sani ba.",
+  "fixed": "Suka ce: &quot;Ku yi rantsuwa da Allah, lalle zã mu kwãnan masa, shi da mutãnensa sa'an nan mu ce wa waliyyinsa. 'Ba mu halarci halakar mutãnensa ba kuma mũ, haƙĩ ƙa, mãsu gaskiya ne'.&quot;"
+ },
+ "32:27:50": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:50",
+  "defect": "Holds the translation of 27:51. Its own translation stands at 27:49.",
+  "upstream": "Ka dũba yadda ãƙibar mãkircinsu ta kasance lalle Mũ Mun darkãke su da mutãnensu, gabã ɗaya.",
+  "fixed": "Kuma suka ƙulla mãkirci, kuma Muka ƙulla sakamakon mãkirci, alhãli sũ ba su sani ba."
+ },
+ "32:27:51": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:51",
+  "defect": "Holds the translation of 27:52. Its own translation stands at 27:50.",
+  "upstream": "Waɗancan, gidãjensu ne, wõfintattu sabõda zãluncin da suka yi, lalle ne a wancan akwai ãyã ga mutãne waɗanda suke sani.",
+  "fixed": "Ka dũba yadda ãƙibar mãkircinsu ta kasance lalle Mũ Mun darkãke su da mutãnensu, gabã ɗaya."
+ },
+ "32:27:52": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:52",
+  "defect": "Holds the translation of 27:53. Its own translation stands at 27:51.",
+  "upstream": "Muka tsĩrar da waɗanda suka yi ĩmãni, kuma sun kasance sunã taƙawa.",
+  "fixed": "Waɗancan, gidãjensu ne, wõfintattu sabõda zãluncin da suka yi, lalle ne a wancan akwai ãyã ga mutãne waɗanda suke sani."
+ },
+ "32:27:53": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:53",
+  "defect": "Holds the translation of 27:54. Its own translation stands at 27:52.",
+  "upstream": "Da Lũdu, a lõkacin da ya ce wa mutãnensa, &quot;Shin kunã jẽ wa alfasha ne, alhãli, kuwa kunã gani?&quot;",
+  "fixed": "Muka tsĩrar da waɗanda suka yi ĩmãni, kuma sun kasance sunã taƙawa."
+ },
+ "32:27:54": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:54",
+  "defect": "Holds the translation of 27:55. Its own translation stands at 27:53.",
+  "upstream": "&quot;Shin lalle kũ haƙĩƙa kunã je wa maza da sha'awa baicin mãtã? Ã'a, kũ wasu irin mutãne ne kuna aikin jãhilci.&quot;",
+  "fixed": "Da Lũdu, a lõkacin da ya ce wa mutãnensa, &quot;Shin kunã jẽ wa alfasha ne, alhãli, kuwa kunã gani?&quot;"
+ },
+ "32:27:55": {
+  "resource_id": 32,
+  "edition": "Hausa, Abubakar Mahmoud Gumi",
+  "verse_key": "27:55",
+  "defect": "Holds only the label '49.'. Its own translation stands at 27:54.",
+  "upstream": "49.",
+  "fixed": "&quot;Shin lalle kũ haƙĩƙa kunã je wa maza da sha'awa baicin mãtã? Ã'a, kũ wasu irin mutãne ne kuna aikin jãhilci.&quot;"
  }
 }
