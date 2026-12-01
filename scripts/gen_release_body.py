@@ -59,7 +59,10 @@ SHORT_CHARS = 15_000
 PRE_RELEASE = re.compile(r"^(v\d+\.\d+\.\d+)-(alpha|beta|rc)(\d+)$")
 STAGE_NAMES = {"alpha": "alpha", "beta": "beta", "rc": "release candidate"}
 
-# The direct links of "Pick a book": config, file name, label.
+# The direct links of "Pick a book": config, file name, label. Every pick
+# must be a book of the release set: a book that is suspended there loses
+# its line here (2026-12-02: the book with the abridged Ibn Kathir in its
+# popups), or a tag's run stops in its first seconds.
 PICKS = [
     ("configs/arabic/hafs_ayah.yaml",
      "quran_hafs-uthmani_kfgqpc_ayah_ar.epub",
@@ -76,9 +79,6 @@ PICKS = [
     ("configs/wbw/en_sahih.yaml",
      "quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih.epub",
      "Word by word, English"),
-    ("configs/bilingual-interactive/en_sahih_ibnkathir.yaml",
-     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih_tafsir-ibnkathir.epub",
-     "English under each ayah, with Tafsir Ibn Kathir (abridged) in a popup (beta)"),
     ("configs/arabic/indopak_ayah.yaml",
      "quran_hafs-indopak_nastaleeq_ayah_ar.epub",
      "IndoPak script, Arabic (beta)"),
