@@ -30,11 +30,10 @@ lists, facets as Feed objects with numberOfItems. KOReader parses these
 since 2026.07 (#15696). The XML root links rel=alternate to the JSON
 root and vice versa.
 
-HOSTING BUDGET: gh-pages (stable channel) carries the full tree (~380
-files per format — plain files, no cap). The TEST channel stages feeds
-as release assets under the 1000-asset hard cap, so
-publish_test_build.py passes --no-facets --no-json there (level-1 XML
-only, the channel-e2e surface).
+HOSTING: the site (gh-pages) carries the full tree, for the stable
+catalog and, in its own folder, for the test channel (plain files, no
+cap). The feeds are never release files: the whole tree would not fit
+under a release's cap of 1000 files beside the books.
 
 Usage:
     python scripts/gen_opds.py [-i output/catalog.json] [-o output/opds]

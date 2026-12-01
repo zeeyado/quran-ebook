@@ -43,7 +43,7 @@ DEFAULT_SET = "release_set.txt"
 REPO_URL = "https://github.com/zeeyado/quran-ebook"
 # The README section that says how to build a book that is not published.
 BUILD_HEADING = "Build Your Own EPUBs"
-# The rolling pre-release of the test channel (scripts/publish_test_build.py).
+# The rolling pre-release of the test channel (scripts/publish.py).
 TEST_TAG = "test-build"
 
 # Column order: the Arabic text of the book (riwayah and script).

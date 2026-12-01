@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Reconcile a GitHub release's assets with a local file set, paced and
-resumable — the shared uploader behind publish_test_build.py,
+resumable: the shared uploader behind publish.py,
 publish_test_components.py, and the tag-release path in release.yml.
 
 Why this exists: GitHub caps
@@ -205,10 +205,17 @@ def _is_managed(name: str) -> bool:
 
 
 def reconcile(tag: str, files: list[Path], repo: str = REPO,
-              delete_stale: bool = False, dry_run: bool = False) -> None:
+              delete_stale: bool = False, dry_run: bool = False,
+              release: dict | None = None) -> None:
     """Bring the release's assets in line with `files` (order preserved:
-    callers put catalog/feeds last so links flip only once EPUBs are up)."""
-    release = wait_for_release(tag, repo)
+    callers put catalog/feeds last so links flip only once EPUBs are up).
+
+    `release`: the release itself, when the caller already holds it (the
+    answer of the call that created it). It is then not looked up in
+    GitHub's list, which lags behind a create call.
+    """
+    if release is None:
+        release = wait_for_release(tag, repo)
     if release is None:
         sys.exit(f"release '{tag}' not found — create it first")
     upload_url = release["upload_url"].split("{")[0]

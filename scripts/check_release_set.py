@@ -5,7 +5,10 @@ Fails (exit 1) when
 - a line is not a config path under configs/, names a config that does not
   exist, or is listed twice;
 - a book that release v0.10.0 published is missing from the set. Readers
-  who follow releases/latest would lose that book without a word.
+  who follow releases/latest would lose that book without a word;
+- one of the three sample books (canary_set.txt) is not in the set. A
+  workflow run builds them first, and the catalog refuses a built book
+  that the set does not list.
 
 Prints the size of the set by folder. Stdlib only, so the release workflow
 runs it in its first seconds, before anything is installed.
@@ -44,6 +47,13 @@ def main() -> int:
     for config in lost:
         problems.append(
             f"published in v0.10.0 as {before[config][0]} but not in the set: {config}")
+
+    canary_file = ROOT / "canary_set.txt"
+    if set_file.resolve() == (ROOT / DEFAULT_NAME).resolve() and canary_file.exists():
+        for config in read_release_set(canary_file):
+            if config not in listed:
+                problems.append(
+                    f"a sample book of canary_set.txt is not in the set: {config}")
 
     by_folder = Counter(Path(e).parts[1] for e in entries if len(Path(e).parts) > 2)
     all_configs = sum(1 for _ in (ROOT / "configs").rglob("*.yaml"))

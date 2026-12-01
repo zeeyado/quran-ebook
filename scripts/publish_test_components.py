@@ -2,8 +2,8 @@
 """Publish the NON-EPUB components to the rolling `test-build` pre-release.
 
 The test channel (plugin "Asset source" = test build) mirrors a real release
-from the plugin's perspective: catalog.json + feeds + EPUBs come from
-`publish_test_build.py` (CI publish_test); THIS script supplies the rest —
+from the plugin's perspective: catalog.json + EPUBs come from a workflow
+run with publish=test (scripts/publish.py); THIS script supplies the rest:
 dicts.json, dictionary ZIPs, data-package ZIPs, and the plugin ZIP — built
 from the CURRENT working tree, so the owner (and testers) can exercise the
 full asset pipeline (install / update / plugin self-update) before anything
@@ -48,8 +48,9 @@ Test-channel rules (packaging policy stays intact):
   ZIPs (uploaded under the release filename, release version — honest
   "current" state for unchanged content).
 - Uploads go through release_upload.py (paced, sha256-reconciled).
-  publish_test_build.py reconciles the EPUB roster in place and never
-  touches component assets, so the two publishers are independent.
+  A publish of the books (scripts/publish.py) puts a new page in the
+  place of the old one and carries these files over to it, so the two
+  publishers are independent.
 
 Usage:
   python scripts/publish_test_components.py             # stage, diff, upload

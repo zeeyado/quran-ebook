@@ -1,0 +1,7 @@
+# The three sample books: one per script. A workflow run builds and checks
+# them first, before the long work, and a practice run publishes them to a
+# scratch page. One config path per line, as in release_set.txt.
+# Each must also stand in release_set.txt (scripts/check_release_set.py).
+configs/bilingual/en_sahih.yaml
+configs/bilingual/en_sahih_warsh.yaml
+configs/wbw/en_indopak.yaml

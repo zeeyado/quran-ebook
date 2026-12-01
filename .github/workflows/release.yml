@@ -1,73 +1,84 @@
-name: Build and Release EPUBs
+name: Build the books
 
-# Three modes (computed into MODE below):
-#   release: a plain version tag (v1.2.3): full release + gh-pages/OPDS
-#            publish
-#   pre:     a version tag with a hyphen (v1.2.3-beta1, v1.2.3-rc1): a
-#            PRE-release (never captures releases/latest), no gh-pages;
-#            same release text, and the notes may still be marked DRAFT.
-#            The stage must be alpha, beta or rc with a number: the
-#            version inside the books is read from the tag (checked by
-#            gen_release_body.py in the first seconds)
-#   test:    manual workflow_dispatch: build+validate+catalog, results as a
-#            workflow artifact; optionally refreshes the test channel
-#            (publish_test input): the rolling `test-build` pre-release
-#            and its OPDS feeds on gh-pages under test/. A pre-release is
-#            never "Latest", and the stable catalog (the root of gh-pages)
-#            is not touched
+# What a run is called in the list of runs, so that its name says what it
+# does. A run started by hand publishes nothing unless it is asked to; only
+# a version tag makes a release.
+#   "Build only (publishes nothing) from main"
+#   "Practice run (scratch pages only) from dev"
+#   "Test publish (test channel only) from dev, with epubcheck"
+#   "Pre-release v1.2.3-beta1", "Release v1.2.3"
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} from {1}{2}', inputs.publish == 'test' && 'Test publish (test channel only)' || (inputs.publish == 'practice' && 'Practice run (scratch pages only)' || 'Build only (publishes nothing)'), github.ref_name, inputs.epubcheck && ', with epubcheck' || '') || format('{0} {1}', contains(github.ref_name, '-') && 'Pre-release' || 'Release', github.ref_name) }}"
+
+# What a run does, by how it was started.
 #
-# Which books (computed into ROSTER below): a tag build (release, pre)
-# builds and publishes the release set, the books listed in
-# release_set.txt. A manual run builds every config, as it always did,
-# unless its `roster` input asks for the release set.
+#   A version tag (v1.2.3): a release. A version tag with a hyphen
+#   (v1.2.3-beta1, v1.2.3-rc1): a pre-release, never "Latest", no feeds.
+#   The stage must be alpha, beta or rc with a number: the version inside
+#   the books is read from the tag.
 #
-# What a tag build attaches to the release: the books, the word dictionary
-# (the one zip release/quran_qpc_en_stardict_v*.zip), catalog.json and
-# renamed-files.csv.
+#   By hand (workflow_dispatch), the input `publish` decides:
+#     none      build and check; the books are kept on the run's page
+#     practice  three sample books, published to scratch pages that are
+#               removed again. It runs every publishing step for real, in
+#               about five minutes. Run it after any change to this file
+#               or to a publishing script, BEFORE a real publish.
+#     test      the test channel: the pre-release "test-build" and its
+#               feeds on the site under test/. Never "Latest".
 #
-# Three jobs, one after another (since 2026-11-21). epubcheck is nine
-# tenths of the work and does not get faster on one machine, so it is
-# shared:
-#   guard:     the checks that fail in seconds or minutes (the release
-#              set, the release text, the data snapshot, three canary
-#              books); nothing else starts when one fails
-#   epubcheck: eight machines; each builds every eighth book of the list
-#              (build --slice), runs epubcheck on it and hands over the
-#              names and checksums of the books that passed
-#   build:     builds every book, as before; a book whose checksum one of
-#              the eight machines passed is not run through epubcheck
-#              again (builds are the same byte for byte), every other book
-#              is checked here. Then the catalog, the release, the upload.
-# The three jobs repeat their setup steps: keep them in step.
+# Four jobs, one after another:
+#   guard      what fails in seconds or minutes: the release set, the
+#              version the books will carry, the release text, the data
+#              snapshot, three sample books, and READY: the page that will
+#              take the files is made and shown to take a file. Nothing
+#              else starts when one fails.
+#   epubcheck  eight machines share the slow check. Always on a version
+#              tag; by hand only when asked (`epubcheck`).
+#   build      builds every book, the catalog, the feeds, and keeps them
+#              as one artifact. It publishes nothing.
+#   publish    takes that artifact and publishes it: to a page nobody sees
+#              yet, checked there file by file, then made public; then the
+#              feeds; then a check from the outside, as a reader's device
+#              sees it. When this job fails, the others need not run
+#              again: `gh run rerun <run id> --failed` repeats only this
+#              one, with the same files.
+# The first three jobs repeat their setup steps: keep them in step.
 on:
   push:
     tags:
       - 'v*'
   workflow_dispatch:
     inputs:
-      roster:
-        description: 'Books to build: all = every config; release = only release_set.txt, as a tag build does (with publish_test, the test channel then shrinks to that set)'
+      publish:
+        description: 'What to publish: none = build only; practice = three books to scratch pages (tries the publishing itself); test = the test channel'
         type: choice
         options:
-          - all
+          - none
+          - practice
+          - test
+        default: none
+      epubcheck:
+        description: 'Also run epubcheck on every book (eight machines, about 6 minutes more). A version tag always does.'
+        type: boolean
+        default: false
+      roster:
+        description: 'Books to build: release = the books of release_set.txt; all = every config (not for publishing)'
+        type: choice
+        options:
           - release
-        default: all
-      publish_test:
-        description: 'Also refresh the test channel with the results: the rolling test-build pre-release and its OPDS feeds on gh-pages under test/'
-        type: boolean
-        default: false
-      skip_epubcheck:
-        description: 'Skip epubcheck (the longest step of a run; test runs only: the test-build release body then marks the books unvalidated; never on tag builds)'
-        type: boolean
-        default: false
+          - all
+        default: release
 
+# Each job asks for what it needs.
 permissions:
-  contents: write
+  contents: read
 
 # Read by every job.
 env:
   MODE: ${{ github.event_name == 'workflow_dispatch' && 'test' || (contains(github.ref_name, '-') && 'pre' || 'release') }}
-  ROSTER: ${{ (github.event_name == 'workflow_dispatch' && inputs.roster != 'release') && 'all' || 'release' }}
+  # none, practice or test for a run by hand; a tag publishes its version.
+  PUBLISH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish || 'version' }}
+  # Which books: the release set, every config, or the three sample books.
+  ROSTER: ${{ github.event_name == 'workflow_dispatch' && (inputs.publish == 'practice' && 'practice' || inputs.roster) || 'release' }}
 
 jobs:
   guard:
@@ -75,47 +86,69 @@ jobs:
     # dropped libgdk-pixbuf2.0-dev). A release build should not change its OS
     # under us; bump deliberately after a dispatch run on the new image.
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write   # READY makes the page that will take the files
 
     steps:
-      # fetch-depth 0: hatch-vcs derives the package version (stamped into
-      # every EPUB's generator meta) from git tags — a shallow tagless
-      # checkout silently yields a bogus 0.1.dev1 version on dispatch runs.
-      # Full history gives: stable tag → clean X.Y.Z · pre-release tag →
-      # X.Y.Zb1 or X.Y.Zrc1 ·
-      # dispatch → honest X.Y.Z.devN+g<sha> that self-identifies as a test.
+      # fetch-depth 0: the package version (stamped into every book) is
+      # worked out from the git tags. A shallow checkout has none.
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       # The release set: fail in seconds on a path that does not exist, a
-      # duplicate, or a book of v0.10.0 that fell out of the set (its
-      # readers follow releases/latest).
+      # duplicate, a book of v0.10.0 that fell out of the set (its
+      # readers follow releases/latest), or a sample book that is not in
+      # the set.
       - name: Check the release set
         run: python3 scripts/check_release_set.py
 
-      # Cap-and-curate guard: GitHub
-      # hard-caps a release at 1000 assets — fail in seconds if the roster
-      # outgrew the budget, not at asset 1001 after a 40-minute build.
+      # GitHub caps a release at 1000 files: fail in seconds if the
+      # roster outgrew the budget, not at file 1001 after the build.
       - name: Check release asset budget
         run: |
-          if [ "$ROSTER" = "all" ]; then
-            python3 scripts/release_upload.py --preflight-configs configs/
-          else
-            python3 scripts/release_upload.py --preflight-set release_set.txt
-          fi
+          case "$ROSTER" in
+            all)      python3 scripts/release_upload.py --preflight-configs configs/ ;;
+            practice) python3 scripts/release_upload.py --preflight-set canary_set.txt ;;
+            *)        python3 scripts/release_upload.py --preflight-set release_set.txt ;;
+          esac
+
+      - name: A run that publishes builds the release set
+        if: env.PUBLISH == 'test' && env.ROSTER != 'release'
+        run: |
+          echo "::error::publish=test goes with roster=release: the test channel holds the books of the release set."
+          exit 1
 
       # Fail in seconds, not after the build: stale or draft release notes,
       # a picked book that left the release set, or a release text over the
-      # length limit kill the job here (gen_release_body.py). A
+      # length limit stop the job here (gen_release_body.py). A
       # pre-release rehearses the same text; its notes may still say DRAFT.
       - name: Check the release text
         if: env.MODE != 'test'
         run: python3 scripts/gen_release_body.py "${{ github.ref_name }}" ${{ env.MODE == 'pre' && '--rehearsal' || '' }} > /dev/null
 
+      # READY: before a single book is built, the page that will take the
+      # files is made (a draft nobody sees) and shown to take files: a
+      # small file goes up, is seen there, and comes off again. A fault in
+      # the publishing costs twenty seconds here, not the whole build.
+      - name: Ready to publish? (the page that will take the files)
+        if: env.PUBLISH != 'none'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "$PUBLISH" = "version" ]; then
+            python3 scripts/publish.py ready --tag "${{ github.ref_name }}"
+          else
+            python3 scripts/publish.py ready --channel "$PUBLISH" --target "${{ github.sha }}"
+          fi
+
       - name: Set up Python
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
 
       # Locked deps = the third pin (data / timestamps / tools): CI and
       # local install the same requirements.lock, so builds are mutually
@@ -152,7 +185,7 @@ jobs:
       # Snapshot model: builds run --offline from the pinned data snapshot
       # (manifest committed at data/snapshot_manifest.json, tarball on the
       # rolling `data-snapshot` pre-release). The only external dependency
-      # is one hash-verified download — local and CI outputs are
+      # is one hash-verified download: local and CI outputs are
       # byte-comparable, and upstream drift can never ship untested.
       - name: Restore data snapshot from Actions cache
         id: snapshot-cache
@@ -173,9 +206,9 @@ jobs:
       - name: Verify snapshot against committed manifest
         run: quran-ebook snapshot verify
 
-      # Preflight is now a drift MONITOR, not a build gate: the build is
+      # Preflight is a drift MONITOR, not a build gate: the build is
       # pinned to the snapshot, so a dead upstream endpoint must not block a
-      # release — but drift is still surfaced here (and weekly in
+      # release. Drift is still surfaced here (and weekly in
       # drift-check.yml).
       - name: Preflight endpoint checks (drift monitor, non-blocking)
         continue-on-error: true
@@ -187,26 +220,22 @@ jobs:
           sudo apt-get install -y -qq default-jre-headless libpango1.0-dev libcairo2-dev libgdk-pixbuf-2.0-dev
           pip install epubcheck
 
-      # Canary gate: three configs end-to-end (build + epubcheck) before
-      # committing to the full sweep — one Hafs (standard path), one Warsh
-      # (kfgqpc + alignment-table translation), one IndoPak (Nastaleeq font
-      # + marker split + 15-line page map + WBW). All three must stay in
-      # release_set.txt: the catalog step refuses a built book it does not
-      # list.
-      - name: Canary builds (Hafs, Warsh, IndoPak)
+      # The three sample books (canary_set.txt), built and run through
+      # epubcheck before the full sweep: one Hafs (standard path), one
+      # Warsh (kfgqpc + alignment-table translation), one IndoPak
+      # (Nastaleeq font + marker split + 15-line page map + word by word).
+      - name: Sample books (Hafs, Warsh, IndoPak)
         run: |
-          quran-ebook build --offline configs/bilingual/en_sahih.yaml
-          quran-ebook build --offline configs/bilingual/en_sahih_warsh.yaml
-          quran-ebook build --offline configs/wbw/en_indopak.yaml
+          quran-ebook build --offline --set canary_set.txt
           quran-ebook validate
 
       # The word dictionary (the zip in release/) is attached to the
       # release. It must answer every Quran word of the books, cut the way
-      # KOReader cuts a word. Here on the three canary books, so that an
+      # KOReader cuts a word. Here on the three sample books, so that an
       # old dictionary stops the run in minutes; after the build on all.
       # The same step checks the dictionary's own entries: every Arabic
       # word an entry shows and every link in it must be a headword.
-      - name: Check the word dictionary (canary books)
+      - name: Check the word dictionary (sample books)
         if: env.MODE != 'test'
         run: python scripts/check_dictionary_coverage.py
 
@@ -215,8 +244,12 @@ jobs:
   # job's outputs cannot be named by an expression.
   epubcheck:
     needs: guard
-    if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.skip_epubcheck) }}
+    # Always on a version tag. By hand only when asked, and never on a
+    # practice run (its three books went through epubcheck in the first
+    # job).
+    if: ${{ github.event_name != 'workflow_dispatch' || (inputs.epubcheck && inputs.publish != 'practice') }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     strategy:
       # every machine runs to its end, so that one run names every book
       # that fails
@@ -245,6 +278,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
 
       - name: Install dependencies
         run: |
@@ -307,10 +342,10 @@ jobs:
 
   build:
     needs: [guard, epubcheck]
-    # Also when the epubcheck job was skipped (a test run that asks for
-    # it); never when it failed.
+    # Also when the epubcheck job was skipped; never when it failed.
     if: ${{ !cancelled() && needs.guard.result == 'success' && (needs.epubcheck.result == 'success' || needs.epubcheck.result == 'skipped') }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
 
     steps:
       # fetch-depth 0, as in the first job: the version inside the books is
@@ -324,6 +359,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.lock
 
       - name: Install dependencies
         run: |
@@ -360,11 +397,11 @@ jobs:
       # books are the same byte for byte as when built one after another.
       - name: Build the EPUBs
         run: |
-          if [ "$ROSTER" = "all" ]; then
-            quran-ebook build --offline --jobs "$(nproc)" --all configs/
-          else
-            quran-ebook build --offline --jobs "$(nproc)" --set release_set.txt
-          fi
+          case "$ROSTER" in
+            all)      quran-ebook build --offline --jobs "$(nproc)" --all configs/ ;;
+            practice) quran-ebook build --offline --jobs "$(nproc)" --set canary_set.txt ;;
+            *)        quran-ebook build --offline --jobs "$(nproc)" --set release_set.txt ;;
+          esac
 
       # The lists of the eight machines, one book per line. Empty when the
       # epubcheck job was skipped.
@@ -382,136 +419,216 @@ jobs:
           printf '%s\n' "$PASSED_0" "$PASSED_1" "$PASSED_2" "$PASSED_3" \
             "$PASSED_4" "$PASSED_5" "$PASSED_6" "$PASSED_7" > "$RUNNER_TEMP/passed.sha256"
 
-      # skip_epubcheck = test mode only (tag builds always epubcheck).
-      # Skipped-and-published test assets are marked unvalidated in the
-      # test-build release body (EPUBCHECK_SKIPPED below). The content-
-      # verification pass (surah/ayah counts, covers) always runs, on
-      # every book. epubcheck runs here only on a book that none of the
-      # eight machines passed under the same name and checksum: none when
-      # all went well, every book when the lists are empty. One epubcheck
-      # run keeps three of this machine's four processors busy, so more
-      # at a time here would not help (measured 2026-11-20).
+      # The content check (surah and ayah counts, covers) always runs, on
+      # every book. epubcheck runs here only when the eight machines ran,
+      # and then only on a book that none of them passed under the same
+      # name and checksum: none when all went well. One epubcheck run
+      # keeps three of this machine's four processors busy, so more at a
+      # time here would not help (measured 2026-11-20).
       - name: Validate EPUBs (epubcheck only on a book no machine passed)
-        run: quran-ebook validate --passed "$RUNNER_TEMP/passed.sha256" ${{ (env.MODE == 'test' && inputs.skip_epubcheck) && '--no-epubcheck' || '' }}
+        run: quran-ebook validate --passed "$RUNNER_TEMP/passed.sha256" ${{ needs.epubcheck.result == 'skipped' && '--no-epubcheck' || '' }}
 
       - name: Check the word dictionary (every book)
         if: env.MODE != 'test'
         run: python scripts/check_dictionary_coverage.py
 
-      # catalog.json = the variant manifest (OPDS input, plugin update
-      # manifest, machine-readable rename map). Fails if any EPUB is missing,
-      # or if output/ holds an EPUB the catalog does not list.
-      - name: Generate catalog.json + OPDS feeds
+      # catalog.json = the list of the books (input of the feeds, the
+      # plugin's list, the machine-readable rename map). Fails if a book is
+      # missing, or if output/ holds a book the catalog does not list.
+      # Then the feeds in their stable form, the list of old and new file
+      # names, and the version the books carry.
+      - name: The catalog, the feeds, the list of renamed files
         run: |
-          if [ "$ROSTER" = "all" ]; then
-            python scripts/gen_catalog.py --require-artifacts
-          else
-            python scripts/gen_catalog.py --require-artifacts --set release_set.txt
-          fi
+          case "$ROSTER" in
+            all)      python scripts/gen_catalog.py --require-artifacts
+                      python scripts/gen_renamed_files.py ;;
+            practice) python scripts/gen_catalog.py --require-artifacts --set canary_set.txt
+                      python scripts/gen_renamed_files.py --set canary_set.txt ;;
+            *)        python scripts/gen_catalog.py --require-artifacts --set release_set.txt
+                      python scripts/gen_renamed_files.py --set release_set.txt ;;
+          esac
           python scripts/gen_opds.py
+          python -c "from importlib.metadata import version; print(version('quran-ebook'))" > output/version.txt
 
-      # The short release text, and the list of old and new file names
-      # that it links to (attached to the release as renamed-files.csv).
-      - name: Generate release text + renamed-files.csv
+      # The same feeds with a channel's own addresses (its page, its
+      # folder on the site), for a run that publishes to a channel.
+      - name: The feeds of the channel
+        if: env.PUBLISH == 'test' || env.PUBLISH == 'practice'
+        run: python scripts/publish.py feeds --channel "$PUBLISH" --out output/opds-channel
+
+      # The short release text, and the version tag before this one (for
+      # GitHub's own list of changes: without it GitHub compares with the
+      # newest release of any kind, which can be a test page). A release
+      # is compared with the release before it, a pre-release with the
+      # newest version tag of any kind.
+      - name: The release text
         if: env.MODE != 'test'
         run: |
-          python scripts/gen_renamed_files.py
-          python scripts/gen_release_body.py "${{ github.ref_name }}" ${{ env.MODE == 'pre' && '--rehearsal' || '' }} > release_body.md
+          python scripts/gen_release_body.py "${{ github.ref_name }}" ${{ env.MODE == 'pre' && '--rehearsal' || '' }} > output/release_body.md
+          if [ "$MODE" = "release" ]; then
+            git describe --tags --abbrev=0 --match 'v[0-9]*' --exclude '*-*' "${{ github.ref_name }}^" > output/previous_tag.txt 2>/dev/null || : > output/previous_tag.txt
+          else
+            git describe --tags --abbrev=0 --match 'v[0-9]*' "${{ github.ref_name }}^" > output/previous_tag.txt 2>/dev/null || : > output/previous_tag.txt
+          fi
 
-      # Release flow since 2026-07-26:
-      # create as DRAFT (notes only, no files), pace the asset uploads
-      # through release_upload.py (GitHub allows ~500 content calls/hour;
-      # the release set fits one window, every config would span two),
-      # then flip public
-      # atomically — releases/latest never points at a half-populated set,
-      # and a re-run after a failure resumes (byte-identical assets skip).
-      - name: Create GitHub Release (draft)
-        if: env.MODE == 'release'
-        uses: softprops/action-gh-release@v3
-        with:
-          draft: true
-          body_path: release_body.md
-          generate_release_notes: true
-
-      - name: Upload release assets + publish (paced)
-        if: env.MODE == 'release'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Say what was built
         run: |
-          python scripts/release_upload.py --tag "${{ github.ref_name }}" \
-            --publish --make-latest output/*.epub release/quran_qpc_en_stardict_v*.zip \
-            output/catalog.json output/renamed-files.csv
+          {
+            echo "### Built $(find output -maxdepth 1 -name '*.epub' | wc -l | tr -d ' ') books, version $(cat output/version.txt)"
+            echo "- from \`${{ github.ref_name }}\` at \`${{ github.sha }}\`"
+            echo "- epubcheck on every book: ${{ needs.epubcheck.result == 'success' && 'passed' || 'not run in this build' }}"
+            echo "- kept on this run's page as the artifact \`books-${{ github.run_number }}\` for 14 days"
+          } >> "$GITHUB_STEP_SUMMARY"
 
-      # Pre-release: identical asset set, release text and draft flow,
-      # marked PRE-release so it never captures releases/latest.
-      - name: Create pre-release (draft)
-        if: env.MODE == 'pre'
-        uses: softprops/action-gh-release@v3
-        with:
-          draft: true
-          prerelease: true
-          body_path: release_body.md
-          generate_release_notes: true
-
-      - name: Upload pre-release assets + publish (paced)
-        if: env.MODE == 'pre'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scripts/release_upload.py --tag "${{ github.ref_name }}" \
-            --publish output/*.epub release/quran_qpc_en_stardict_v*.zip \
-            output/catalog.json output/renamed-files.csv
-
-      # Dry runs always leave the full asset set as a workflow artifact
-      # (downloadable from the run page; needs a GitHub login).
-      - name: Upload build artifact
-        if: env.MODE == 'test'
+      # Everything the publish job needs, and what a person may want to
+      # download from the run's page. All of it lies in output/, so that
+      # the artifact's layout is always the same.
+      - name: Keep the built files (for the publish job, and for download)
         uses: actions/upload-artifact@v7
         with:
-          name: epubs-${{ github.run_number }}
+          name: books-${{ github.run_number }}
           retention-days: 14
+          overwrite: true
           path: |
             output/*.epub
             output/catalog.json
+            output/renamed-files.csv
+            output/version.txt
+            output/previous_tag.txt
+            output/release_body.md
             output/opds/
+            output/opds-channel/
 
-      - name: Refresh rolling test-build pre-release
-        if: env.MODE == 'test' && inputs.publish_test
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EPUBCHECK_SKIPPED: ${{ inputs.skip_epubcheck }}
-        run: python scripts/publish_test_build.py "${{ github.sha }}"
+  # Publishing, by itself: it takes the files the build job kept and
+  # installs nothing. When it fails, `gh run rerun <run id> --failed`
+  # repeats only this job, with the same files. How a publish goes (a page
+  # nobody sees yet, checked file by file, then public): scripts/publish.py.
+  publish:
+    needs: [guard, epubcheck, build]
+    if: ${{ !cancelled() && needs.build.result == 'success' && (github.event_name != 'workflow_dispatch' || inputs.publish != 'none') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    # Two publishes to the same place never run at the same time.
+    concurrency:
+      group: publish-${{ github.event_name == 'workflow_dispatch' && inputs.publish || github.ref_name }}
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      EPUBCHECK: ${{ needs.epubcheck.result == 'success' && 'passed' || 'skipped' }}
 
-      # The test channel's OPDS feeds: the whole tree (facets, OPDS 2.0
-      # twins) that the step above wrote to output/opds-test/, published
-      # on gh-pages under test/opds/ and nowhere else. Every book link in
-      # these feeds points at the test-build pre-release. After the books:
-      # a feed never links a file that is not up yet.
-      # KOReader OPDS URL: https://zeeyado.github.io/quran-ebook/test/opds/root.xml
-      - name: Publish the test OPDS feeds to gh-pages (test/ only)
-        if: env.MODE == 'test' && inputs.publish_test
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Take the built files
+        uses: actions/download-artifact@v8
+        with:
+          name: books-${{ github.run_number }}
+          path: output
+
+      # --- a channel (test, practice) ---------------------------------
+      - name: Publish to the channel
+        if: env.PUBLISH == 'test' || env.PUBLISH == 'practice'
+        run: python3 scripts/publish.py channel --channel "$PUBLISH" --sha "${{ github.sha }}" --epubcheck "$EPUBCHECK"
+
+      # The channel's feeds go to its own folder on the site and nowhere
+      # else. After the books: a feed never links a file that is not up.
+      - name: The channel's feeds to the site
+        if: env.PUBLISH == 'test' || env.PUBLISH == 'practice'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./output/opds-test
-          destination_dir: test/opds
+          publish_dir: ./output/opds-channel
+          destination_dir: ${{ env.PUBLISH }}/opds
 
-      # Publish the OPDS catalog + manifest to the root of gh-pages:
-      # STABLE RELEASES ONLY (a pre-release or a test run must never
-      # overwrite the live catalog; a test run writes under test/ only,
-      # above). This step replaces the whole branch, test/ included: the
-      # next test run with publish_test puts the test feeds back.
-      # KOReader OPDS URL: https://zeeyado.github.io/quran-ebook/opds/root.xml
-      - name: Assemble gh-pages site
-        if: env.MODE == 'release'
+      - name: Check the channel from the outside
+        if: env.PUBLISH == 'test' || env.PUBLISH == 'practice'
         run: |
-          mkdir -p site
-          cp -r output/opds site/opds
-          cp output/catalog.json site/catalog.json
+          python3 scripts/check_channel.py --channel "$PUBLISH" \
+            --catalog output/catalog.json --feeds-dir output/opds-channel \
+            --version "$(cat output/version.txt)" --plugin-files-if-any
 
-      - name: Publish OPDS to gh-pages
+      # --- a version tag (release, pre-release) -------------------------
+      # A draft, filled and checked, then public. A release becomes
+      # "Latest"; a pre-release never does.
+      - name: Publish the version
+        if: env.PUBLISH == 'version'
+        run: |
+          previous="$(cat output/previous_tag.txt 2>/dev/null || true)"
+          python3 scripts/publish.py version --tag "${{ github.ref_name }}" \
+            --notes output/release_body.md --generate-notes ${previous:+--previous-tag "$previous"} \
+            ${{ env.MODE == 'pre' && '--prerelease' || '--latest' }} \
+            output/*.epub release/quran_qpc_en_stardict_v*.zip \
+            output/catalog.json output/renamed-files.csv
+
+      # The stable feeds and the catalog on the site: RELEASES ONLY (a
+      # pre-release or a test run never touches them). Each step replaces
+      # its own part of the site and leaves the rest (the test channel's
+      # folder) alone.
+      # KOReader OPDS URL: https://zeeyado.github.io/quran-ebook/opds/root.xml
+      - name: The release's feeds to the site
         if: env.MODE == 'release'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./site
+          publish_dir: ./output/opds
+          destination_dir: opds
+
+      - name: Lay the catalog out for the site
+        if: env.MODE == 'release' || env.PUBLISH == 'practice'
+        run: |
+          mkdir -p site-root
+          cp output/catalog.json site-root/catalog.json
+
+      - name: The release's catalog to the site
+        if: env.MODE == 'release'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site-root
+          keep_files: true
+
+      - name: Check the version from the outside
+        if: env.PUBLISH == 'version'
+        run: |
+          if [ "$MODE" = "release" ]; then
+            python3 scripts/check_channel.py \
+              --books-base "https://github.com/${{ github.repository }}/releases/latest/download" \
+              --feeds-base "https://zeeyado.github.io/quran-ebook/opds" --feeds-dir output/opds \
+              --catalog output/catalog.json --version "$(cat output/version.txt)"
+          else
+            python3 scripts/check_channel.py \
+              --books-base "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}" \
+              --no-feeds --catalog output/catalog.json --version "$(cat output/version.txt)"
+          fi
+
+      # --- practice only: the version path too, on a scratch tag ---------
+      # The same script and the same site steps as a release, on names
+      # that are no version. Then everything is removed again.
+      - name: Practice, a version on a scratch tag
+        if: env.PUBLISH == 'practice'
+        run: |
+          printf 'A practice release. The text of a release would stand here.\n' > "$RUNNER_TEMP/notes.md"
+          python3 scripts/publish.py ready --tag practice-release --target "${{ github.sha }}"
+          python3 scripts/publish.py version --tag practice-release --target "${{ github.sha }}" \
+            --notes "$RUNNER_TEMP/notes.md" --prerelease --generate-notes --previous-tag v0.10.0 \
+            output/*.epub output/catalog.json output/renamed-files.csv
+          python3 scripts/check_channel.py \
+            --books-base "https://github.com/${{ github.repository }}/releases/download/practice-release" \
+            --no-feeds --catalog output/catalog.json --version "$(cat output/version.txt)"
+
+      - name: Practice, the catalog to the site (as a release does, in the practice folder)
+        if: env.PUBLISH == 'practice'
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site-root
+          destination_dir: practice
+          keep_files: true
+
+      - name: Practice, remove the scratch pages
+        if: always() && env.PUBLISH == 'practice'
+        run: |
+          python3 scripts/publish.py remove --channel practice
+          python3 scripts/publish.py remove --tag practice-release
