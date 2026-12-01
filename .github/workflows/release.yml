@@ -214,11 +214,16 @@ jobs:
         continue-on-error: true
         run: quran-ebook preflight configs/
 
-      - name: Install system dependencies
+      # What the build needs from the system: Pango and HarfBuzz's subsetter
+      # (the cover picture) and Java (epubcheck). The script looks first and
+      # installs only what the machine lacks; until 2026-12-01 this step
+      # installed 69 packages on every machine, 55 of them developer headers
+      # that nothing here uses. epubcheck is pinned: the version every run
+      # of 2026-12-01 used.
+      - name: System libraries and epubcheck
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq default-jre-headless libpango1.0-dev libcairo2-dev libgdk-pixbuf-2.0-dev
-          pip install epubcheck
+          sh scripts/ci_system_setup.sh
+          pip install epubcheck==5.4.0
 
       # The three sample books (canary_set.txt), built and run through
       # epubcheck before the full sweep: one Hafs (standard path), one
@@ -306,11 +311,11 @@ jobs:
       - name: Verify snapshot against committed manifest
         run: quran-ebook snapshot verify
 
-      - name: Install system dependencies
+      # As in the first job: only what the machine lacks; epubcheck pinned.
+      - name: System libraries and epubcheck
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq default-jre-headless libpango1.0-dev libcairo2-dev libgdk-pixbuf-2.0-dev
-          pip install epubcheck
+          sh scripts/ci_system_setup.sh
+          pip install epubcheck==5.4.0
 
       - name: Build this machine's share of the books
         run: |
@@ -387,11 +392,11 @@ jobs:
       - name: Verify snapshot against committed manifest
         run: quran-ebook snapshot verify
 
-      - name: Install system dependencies
+      # As in the first job: only what the machine lacks; epubcheck pinned.
+      - name: System libraries and epubcheck
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq default-jre-headless libpango1.0-dev libcairo2-dev libgdk-pixbuf-2.0-dev
-          pip install epubcheck
+          sh scripts/ci_system_setup.sh
+          pip install epubcheck==5.4.0
 
       # One book per processor at a time (--jobs; offline builds only). The
       # books are the same byte for byte as when built one after another.
