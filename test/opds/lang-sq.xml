@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-sq</id>
   <title>Albanian · Shqip</title>
-  <updated>2026-12-01T02:30:18Z</updated>
+  <updated>2026-12-01T03:35:28Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sq-ahmeti</id>
     <title>Sherif Ahmeti · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Shqip — BETA: feedback welcome</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti</id>
     <title>Sherif Ahmeti · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Shqip</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-sq-ahmeti</id>
     <title>Sherif Ahmeti · Hafs · Uthmani · continuous + tap-translation</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Shqip</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sq-ahmeti_gloss-en</id>
     <title>Sherif Ahmeti · Hafs · Uthmani · word-by-word · English glosses</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Shqip · English WBW</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti</id>
     <title>Sherif Ahmeti · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Shqip — BETA: feedback welcome</content>

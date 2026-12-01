@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:layout-continuous-tap-translation+script-hafs-uthmani-kfgqpc</id>
   <title>Continuous + tap-translation · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-01T02:30:18Z</updated>
+  <updated>2026-12-01T03:35:28Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-tap-translation+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -14,7 +14,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-sq-ahmeti</id>
     <title>Albanian · Sherif Ahmeti</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Shqip</content>
@@ -23,7 +23,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-am-sadiq</id>
     <title>Amharic · ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · አማርኛ</content>
@@ -32,7 +32,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-az-musayev</id>
     <title>Azerbaijani · Əlixan Musayev</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Əlixan Musayev</name></author>
     <dc:language>az</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Azərbaycanca</content>
@@ -41,7 +41,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-bn-taisirul</id>
     <title>Bengali · তাইসীরুল কুরআন</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · বাংলা</content>
@@ -50,7 +50,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-bs-korkut</id>
     <title>Bosnian · Besim Korkut</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Besim Korkut</name></author>
     <dc:language>bs</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Bosanski</content>
@@ -59,7 +59,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-zh-majian</id>
     <title>Chinese · 马坚</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · 中文</content>
@@ -68,7 +68,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-nl-siregar</id>
     <title>Dutch · Sofian S. Siregar</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sofian S. Siregar</name></author>
     <dc:language>nl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Nederlands</content>
@@ -77,7 +77,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-hilali-khan</id>
     <title>English · Al-Hilali &amp; Khan</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Al-Hilali &amp; Khan</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -86,7 +86,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-khattab</id>
     <title>English · Dr. Mustafa Khattab (The Clear Quran)</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -95,7 +95,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-khattab-fn</id>
     <title>English · Dr. Mustafa Khattab (The Clear Quran, Annotated)</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -104,7 +104,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-haleem</id>
     <title>English · M.A.S. Abdel Haleem</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>M.A.S. Abdel Haleem</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -113,7 +113,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-asad</id>
     <title>English · Muhammad Asad (The Message of the Quran)</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -122,7 +122,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-asad-fn</id>
     <title>English · Muhammad Asad (The Message of the Quran, Annotated)</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -131,7 +131,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-sahih</id>
     <title>English · Sahih International</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -140,7 +140,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-maududi</id>
     <title>English · Sayyid Abul Ala Maududi (Tafhim ul-Quran)</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sayyid Abul Ala Maududi (Tafhim ul-Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -149,7 +149,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-tl-darsalam</id>
     <title>Filipino · Dar Al-Salam Center</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Dar Al-Salam Center</name></author>
     <dc:language>tl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Filipino</content>
@@ -158,7 +158,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-fr-hamidullah</id>
     <title>French · Muhammad Hamidullah</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Français</content>
@@ -167,7 +167,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ff-ruwwad</id>
     <title>Fulfulde · Rowad Translation Center</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Rowad Translation Center</name></author>
     <dc:language>ff</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Fulfulde</content>
@@ -176,7 +176,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-de-bubenheim</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Deutsch</content>
@@ -185,7 +185,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ha-gumi</id>
     <title>Hausa · Abubakar Mahmoud Gumi</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Hausa</content>
@@ -194,7 +194,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-hi-umari</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · हिन्दी</content>
@@ -203,7 +203,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-id-ministry</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Bahasa Indonesia</content>
@@ -212,7 +212,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-it-piccardo</id>
     <title>Italian · Hamza Roberto Piccardo</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Hamza Roberto Piccardo</name></author>
     <dc:language>it</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Italiano</content>
@@ -221,7 +221,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ja-sato</id>
     <title>Japanese · サイード佐藤</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · 日本語</content>
@@ -230,7 +230,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-kk-altay</id>
     <title>Kazakh · Халифа Алтай</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Халифа Алтай</name></author>
     <dc:language>kk</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Қазақша</content>
@@ -239,7 +239,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ko-choi</id>
     <title>Korean · 최영길</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>최영길</name></author>
     <dc:language>ko</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · 한국어</content>
@@ -248,7 +248,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ku-bamoki</id>
     <title>Kurdish · محمد صالح باموکی</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>محمد صالح باموکی</name></author>
     <dc:language>ku</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · کوردی</content>
@@ -257,7 +257,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ms-basmeih</id>
     <title>Malay · Abdullah Muhammad Basmeih</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Bahasa Melayu</content>
@@ -266,7 +266,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ml-hameed</id>
     <title>Malayalam · അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · മലയാളം</content>
@@ -275,7 +275,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-no-berg</id>
     <title>Norwegian · Einar Berg</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Einar Berg</name></author>
     <dc:language>no</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Norsk</content>
@@ -284,7 +284,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ps-abulsalam</id>
     <title>Pashto · ابو زکریا عبدالسلام</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>ابو زکریا عبدالسلام</name></author>
     <dc:language>ps</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · پښتو</content>
@@ -293,7 +293,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-fa-dari</id>
     <title>Persian · حسین تاجی گله داری</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · فارسی</content>
@@ -302,7 +302,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-pl-bielawski</id>
     <title>Polish · Józef Bielawski</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Józef Bielawski</name></author>
     <dc:language>pl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Polski</content>
@@ -311,7 +311,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-pt-nasr</id>
     <title>Portuguese · Helmi Nasr</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Helmi Nasr</name></author>
     <dc:language>pt</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Português</content>
@@ -320,7 +320,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ru-kuliev</id>
     <title>Russian · Эльмир Кулиев</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Русский</content>
@@ -329,7 +329,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-so-abduh</id>
     <title>Somali · Mahmud Muhammad Abduh</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Mahmud Muhammad Abduh</name></author>
     <dc:language>so</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Soomaali</content>
@@ -338,7 +338,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-es-garcia</id>
     <title>Spanish · Sheikh Isa Garcia</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Español</content>
@@ -347,7 +347,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-sw-barwani</id>
     <title>Swahili · Ali Muhsin Al-Barwani</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Ali Muhsin Al-Barwani</name></author>
     <dc:language>sw</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Kiswahili</content>
@@ -356,7 +356,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-sv-bernstrom</id>
     <title>Swedish · Knut Bernström</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Knut Bernström</name></author>
     <dc:language>sv</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Svenska</content>
@@ -365,7 +365,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-tg-mirof</id>
     <title>Tajik · Хоҷа Мироф &amp; Хоҷа Мир</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Тоҷикӣ</content>
@@ -374,7 +374,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ta-baqavi</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · தமிழ்</content>
@@ -383,7 +383,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-th-fahad</id>
     <title>Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</name></author>
     <dc:language>th</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · ไทย</content>
@@ -392,7 +392,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-tr-diyanet</id>
     <title>Turkish · Diyanet İşleri Başkanlığı</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Türkçe</content>
@@ -401,7 +401,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-uk-yaqubovic</id>
     <title>Ukrainian · Михайло Якубович</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Михайло Якубович</name></author>
     <dc:language>uk</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Українська</content>
@@ -410,7 +410,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ur-maududi</id>
     <title>Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>تفہیم القرآن - سید ابو الاعلیٰ مودودی</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · اردو</content>
@@ -419,7 +419,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ur-jalandhari</id>
     <title>Urdu · فتح محمد جالندھری</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · اردو</content>
@@ -428,7 +428,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ug-saleh</id>
     <title>Uyghur · مۇھەممەد سالىھ</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · ئۇيغۇرچە</content>
@@ -437,7 +437,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-uz-yusuf</id>
     <title>Uzbek · Muhammad Sodiq Muhammad Yusuf</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Oʻzbekcha</content>
@@ -446,7 +446,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-vi-ruwwad</id>
     <title>Vietnamese · Trung tâm Dịch thuật Rowwad</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Trung tâm Dịch thuật Rowwad</name></author>
     <dc:language>vi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Tiếng Việt</content>
@@ -455,7 +455,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-yo-mikael</id>
     <title>Yoruba · Shaykh Abu Rahimah Mikael Aykyuni</title>
-    <updated>2026-12-01T02:30:18Z</updated>
+    <updated>2026-12-01T03:35:28Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Yorùbá</content>
