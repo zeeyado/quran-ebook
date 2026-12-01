@@ -22,7 +22,20 @@ are PRE-BAKED PAIR feeds (lang-en+layout-….xml …): one narrowing step
 deep, empty combos pruned, pair feeds switch within their two consumed
 groups but never offer the third axis (triples would triple the file
 count for a tail nobody browses: 472 triples vs 319 pairs at 679
-variants). The Arabic-only / With-tafsir filter shelves stay flat.
+variants).
+
+EVERY PAGE CARRIES FILTERS (2026-12-01). KOReader shows its catalog menu
+(with the filters) only on a page that has facet links; on any other
+page the title bar's button adds the page as a new catalog, the first
+page included. So the four navigation pages (root, By language, By
+layout, By script) carry the three groups too, every option, as links
+to the level-1 shelves: a reader can filter from the first page. The
+two shelves that cut across the axes (Arabic only, With tafsir) carry
+the axes on which their own books differ, as narrowing feeds of their
+own (arabic+layout-….xml …). The specification describes facets for
+acquisition feeds; on a navigation feed a client that does not read
+them shows the page as before. A page ends up without filters only
+when its books differ on no axis; the summary line names such pages.
 
 OPDS 2.0 (--json, default ON): every feed gets an application/opds+json
 twin (same slug, .json) — navigation, publications, groups-free flat
@@ -226,9 +239,30 @@ def _facet_link_xml(base: str, target_slug: str, title: str, group: str,
             f' thr:count="{count}"/>')
 
 
+def _facet_lines(base: str, groups: list) -> list[str]:
+    return [_facet_link_xml(base, l["slug"], l["title"], group, l["count"],
+                            l["active"])
+            for group, links in groups for l in links]
+
+
 # ---------------------------------------------------------------------------
 # JSON (OPDS 2.0) twins
 # ---------------------------------------------------------------------------
+
+def _facets_json(base: str, groups: list) -> list[dict]:
+    return [{
+        "metadata": {"title": group},
+        "links": [{
+            "title": l["title"],
+            "href": f"{base}/{l['slug']}.json",
+            "type": JSONFEED,
+            "properties": {
+                "numberOfItems": l["count"],
+                **({"activeFacet": True} if l["active"] else {}),
+            },
+        } for l in links],
+    } for group, links in groups]
+
 
 def _json_links(base: str, slug: str, xml_kind: str) -> list[dict]:
     return [
@@ -362,24 +396,66 @@ def main() -> None:
         slug = _combo_slug(opts, combo)
         acq[slug] = {"title": _combo_title(opts, combo), "members": members,
                      "omit": set(combo), "combo": combo}
-    # filter shelves (flat, facet-free: they are filters, not axes)
+    # The shelves that cut across the axes. A shelf offers an axis as a
+    # filter when its own books differ on it; each option is a narrowing
+    # feed of its own (<shelf>+<option>), which offers that one axis again
+    # to switch (the rule of the pair feeds).
     arabic = [v for v in variants if _entry_lang(v) is None]
     tafsir = [v for v in variants
               if v["axes"]["tafsir"] or v["axes"]["tafsir_as_text"]]
-    acq["arabic"] = {"title": "Arabic only", "members": arabic,
-                     "omit": None, "combo": None}
-    acq["tafsir"] = {"title": "With tafsir", "members": tafsir,
-                     "omit": None, "combo": None}
+    shelf_axes: dict[str, dict[str, dict]] = {}
+    for shelf, title, members in (("arabic", "Arabic only", arabic),
+                                  ("tafsir", "With tafsir", tafsir)):
+        acq[shelf] = {"title": title, "members": members, "omit": None,
+                      "combo": None, "shelf": shelf, "fixed": None}
+        shelf_axes[shelf] = {}
+        if not facets:
+            continue
+        for axis in AXIS_ORDER:
+            inside = {}
+            for key, o in opts[axis].items():
+                part = [v for v in members if _variant_keys(v)[axis] == key]
+                if part:
+                    inside[key] = {"slug": f"{shelf}+{o['slug']}",
+                                   "label": o["label"], "members": part}
+            if len(inside) < 2:
+                continue    # no choice on this axis: nothing to filter
+            shelf_axes[shelf][axis] = inside
+            for key, o in inside.items():
+                acq[o["slug"]] = {"title": f"{title} · {o['label']}",
+                                  "members": o["members"], "omit": {axis},
+                                  "combo": None, "shelf": shelf,
+                                  "fixed": (axis, key)}
+
+    def _sorted(links: list[dict]) -> list[dict]:
+        return sorted(links, key=lambda l: l["title"].lower())
 
     def facet_groups(feed: dict) -> list[tuple[str, list[dict]]]:
         """[(group_label, [{slug,title,count,active}])] for one acq feed.
 
         Consumed axes: switch within the group at the SAME depth (active
         on the current option). Unconsumed axes: narrowing links, only
-        while the target stays within pair depth.
+        while the target stays within pair depth. A cross-axis shelf:
+        the axes its books differ on; its narrowing feeds: their own
+        axis, to switch.
         """
+        if not facets:
+            return []
+        if feed.get("shelf"):
+            fixed = feed["fixed"]
+            groups = []
+            for axis in AXIS_ORDER:
+                inside = shelf_axes[feed["shelf"]].get(axis)
+                if not inside or (fixed and fixed[0] != axis):
+                    continue
+                groups.append((AXIS_GROUP_LABELS[axis], _sorted([{
+                    "slug": o["slug"], "title": o["label"],
+                    "count": len(o["members"]),
+                    "active": bool(fixed) and key == fixed[1],
+                } for key, o in inside.items()])))
+            return groups
         combo = feed["combo"]
-        if not facets or combo is None:
+        if combo is None:
             return []
         groups = []
         for axis in AXIS_ORDER:
@@ -407,9 +483,19 @@ def main() -> None:
                             "active": False,
                         })
             if len(links) > 1:
-                links.sort(key=lambda l: l["title"].lower())
-                groups.append((AXIS_GROUP_LABELS[axis], links))
+                groups.append((AXIS_GROUP_LABELS[axis], _sorted(links)))
         return groups
+
+    # The filters of a page on which nothing is chosen yet (the first page
+    # and the three "By ..." pages): every option of every axis.
+    nav_groups: list[tuple[str, list[dict]]] = []
+    if facets:
+        for axis in AXIS_ORDER:
+            links = [{"slug": o["slug"], "title": o["label"],
+                      "count": len(o["members"]), "active": False}
+                     for o in opts[axis].values()]
+            if len(links) > 1:
+                nav_groups.append((AXIS_GROUP_LABELS[axis], _sorted(links)))
 
     # --- write acquisition feeds (XML + JSON) -------------------------------
     for slug, feed in acq.items():
@@ -418,10 +504,7 @@ def main() -> None:
                          key=lambda v: _entry_title(v, languages, omit).lower())
         groups = facet_groups(feed)
         lines = _feed_head(slug, feed["title"], base, ACQ, updated)
-        for group, links in groups:
-            for l in links:
-                lines.append(_facet_link_xml(base, l["slug"], l["title"],
-                                             group, l["count"], l["active"]))
+        lines += _facet_lines(base, groups)
         for v in members:
             lines += _book_entry(v, updated, asset_base, languages, omit)
         lines.append("</feed>")
@@ -436,18 +519,7 @@ def main() -> None:
                     for v in members],
             }
             if groups:
-                doc["facets"] = [{
-                    "metadata": {"title": group},
-                    "links": [{
-                        "title": l["title"],
-                        "href": f"{base}/{l['slug']}.json",
-                        "type": JSONFEED,
-                        "properties": {
-                            "numberOfItems": l["count"],
-                            **({"activeFacet": True} if l["active"] else {}),
-                        },
-                    } for l in links],
-                } for group, links in groups]
+                doc["facets"] = _facets_json(base, groups)
             _write_json(out, slug, doc)
 
     # --- axis navigation feeds ----------------------------------------------
@@ -459,13 +531,14 @@ def main() -> None:
     for slug, title, axis in nav_specs:
         entries = sorted(opts[axis].values(), key=lambda o: o["label"].lower())
         lines = _feed_head(slug, title, base, NAV, updated)
+        lines += _facet_lines(base, nav_groups)
         for o in entries:
             lines += _nav_entry(o["slug"], o["label"], len(o["members"]),
                                 base, ACQ, updated)
         lines.append("</feed>")
         (out / f"{slug}.xml").write_text("\n".join(lines) + "\n")
         if emit_json:
-            _write_json(out, slug, {
+            doc = {
                 "metadata": {"title": title, "modified": updated},
                 "links": _json_links(base, slug, NAV),
                 "navigation": [{
@@ -474,7 +547,10 @@ def main() -> None:
                     "type": JSONFEED,
                     "properties": {"numberOfItems": len(o["members"])},
                 } for o in entries],
-            })
+            }
+            if nav_groups:
+                doc["facets"] = _facets_json(base, nav_groups)
+            _write_json(out, slug, doc)
 
     # --- root ---------------------------------------------------------------
     translated = sum(len(o["members"]) for o in opts["lang"].values())
@@ -482,6 +558,7 @@ def main() -> None:
     if emit_json:
         root.append(f'  <link rel="alternate" href="{base}/root.json"'
                     f' type="{JSONFEED}"/>')
+    root += _facet_lines(base, nav_groups)
     root += _nav_entry("languages", "By language", translated, base, NAV, updated)
     root += _nav_entry("layouts", "By layout", len(variants), base, NAV, updated)
     root += _nav_entry("scripts", "By script", len(variants), base, NAV, updated)
@@ -494,6 +571,7 @@ def main() -> None:
             "metadata": {"title": "Quran EPUBs (quran-ebook)",
                          "modified": updated},
             "links": _json_links(base, "root", NAV),
+            **({"facets": _facets_json(base, nav_groups)} if nav_groups else {}),
             "navigation": [
                 {"title": "By language", "href": f"{base}/languages.json",
                  "type": JSONFEED, "properties": {"numberOfItems": translated}},
@@ -510,22 +588,39 @@ def main() -> None:
             ],
         })
 
-    # --- self-check: every facet target must have been emitted --------------
-    missing = []
-    for slug, feed in acq.items():
-        for group, links in facet_groups(feed):
+    # --- self-check: every facet target must have been emitted, in both
+    # forms, and must list as many books as its link says ---------------------
+    pages = [(slug, facet_groups(feed)) for slug, feed in acq.items()]
+    pages += [(slug, nav_groups)
+              for slug in ("root", "languages", "layouts", "scripts")]
+    missing, miscounted = [], []
+    for slug, groups in pages:
+        for group, links in groups:
             for l in links:
-                if not (out / f"{l['slug']}.xml").exists():
+                forms = [".xml"] + ([".json"] if emit_json else [])
+                if not all((out / (l["slug"] + f)).exists() for f in forms):
                     missing.append(f"{slug} -> {l['slug']}")
+                elif len(acq[l["slug"]]["members"]) != l["count"]:
+                    miscounted.append(f"{slug} -> {l['slug']}")
     if missing:
         raise SystemExit("facet targets missing: " + ", ".join(missing[:10]))
+    if miscounted:
+        raise SystemExit("facet counts wrong: " + ", ".join(miscounted[:10]))
+    # A small roster (a practice run's three books) can leave a page with
+    # no choice on any axis: said in the summary, never a stop.
+    bare = sorted(slug for slug, groups in pages if not groups) if facets else []
 
     n_pairs = len(pair_members)
+    n_shelf = sum(len(inside) for axes in shelf_axes.values()
+                  for inside in axes.values())
     n_xml = len(list(out.glob("*.xml")))
     n_json = len(list(out.glob("*.json")))
     print(f"OPDS feeds -> {out}: {n_xml} xml + {n_json} json "
           f"(level-1 {sum(len(o) for o in opts.values())} shelves, "
-          f"{n_pairs} pair feeds, facets={'on' if facets else 'off'})")
+          f"{n_pairs} pair feeds, {n_shelf} narrowing feeds of the "
+          f"cross-axis shelves, facets={'on' if facets else 'off'}"
+          + (f"; pages without filters: {', '.join(bare)}" if bare else "")
+          + ")")
 
 
 if __name__ == "__main__":
