@@ -1,0 +1,44 @@
+{
+ "metadata": {
+  "title": "By script",
+  "modified": "2026-12-01T02:55:19Z"
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/scripts.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/scripts.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=navigation"
+  }
+ ],
+ "navigation": [
+  {
+   "title": "Hafs · IndoPak (Nastaleeq)",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-indopak-nastaleeq.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 1
+   }
+  },
+  {
+   "title": "Hafs · Uthmani (KFGQPC)",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-uthmani-kfgqpc.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 1
+   }
+  },
+  {
+   "title": "Warsh · Uthmani (KFGQPC)",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-warsh-uthmani-kfgqpc.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 1
+   }
+  }
+ ]
+}
