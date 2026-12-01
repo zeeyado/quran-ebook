@@ -1,0 +1,547 @@
+{
+ "metadata": {
+  "title": "Swedish · Svenska",
+  "modified": "2026-12-01T01:24:01Z",
+  "numberOfItems": 5
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sv-bernstrom",
+    "title": "Knut Bernström · Hafs · IndoPak · ayah-by-ayah · beta",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Svenska — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom",
+    "title": "Knut Bernström · Hafs · Uthmani · ayah-by-ayah",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Svenska",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-sv-bernstrom",
+    "title": "Knut Bernström · Hafs · Uthmani · continuous + tap-translation",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية حفص عن عاصم · نص مستمر · Svenska",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_flow-popup_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sv-bernstrom_gloss-en",
+    "title": "Knut Bernström · Hafs · Uthmani · word-by-word · English glosses",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Svenska · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-sv-bernstrom_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom",
+    "title": "Knut Bernström · Warsh · Uthmani · ayah-by-ayah · beta",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Svenska — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Language"
+   },
+   "links": [
+    {
+     "title": "Albanian · Shqip",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Amharic · አማርኛ",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-am.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Arabic · العربية",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ar.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Azerbaijani · Azərbaycanca",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-az.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Bengali · বাংলা",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-bn.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 7
+     }
+    },
+    {
+     "title": "Bosnian · Bosanski",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-bs.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Chinese · 中文",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-zh.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Dutch · Nederlands",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-nl.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "English",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 28
+     }
+    },
+    {
+     "title": "Filipino",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tl.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "French · Français",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-fr.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 6
+     }
+    },
+    {
+     "title": "Fulfulde",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ff.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "German · Deutsch",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-de.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 6
+     }
+    },
+    {
+     "title": "Hausa",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ha.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Hindi · हिन्दी",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-hi.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 7
+     }
+    },
+    {
+     "title": "Indonesian · Bahasa Indonesia",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-id.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 7
+     }
+    },
+    {
+     "title": "Italian · Italiano",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-it.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Japanese · 日本語",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ja.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Kazakh · Қазақша",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-kk.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Korean · 한국어",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ko.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Kurdish · کوردی",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Malay · Bahasa Melayu",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ms.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 7
+     }
+    },
+    {
+     "title": "Malayalam · മലയാളം",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ml.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Norwegian · Norsk",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-no.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Pashto · پښتو",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ps.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Persian · فارسی",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-fa.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 7
+     }
+    },
+    {
+     "title": "Polish · Polski",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-pl.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Portuguese · Português",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-pt.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Russian · Русский",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ru.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 6
+     }
+    },
+    {
+     "title": "Somali · Soomaali",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-so.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Spanish · Español",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-es.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 6
+     }
+    },
+    {
+     "title": "Swahili · Kiswahili",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sw.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Swedish · Svenska",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5,
+      "activeFacet": true
+     }
+    },
+    {
+     "title": "Tajik · Тоҷикӣ",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tg.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Tamil · தமிழ்",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ta.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 6
+     }
+    },
+    {
+     "title": "Thai · ไทย",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-th.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Turkish · Türkçe",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tr.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 7
+     }
+    },
+    {
+     "title": "Ukrainian · Українська",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-uk.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Urdu · اردو",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ur.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 11
+     }
+    },
+    {
+     "title": "Uyghur · ئۇيغۇرچە",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ug.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Uzbek · Oʻzbekcha",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-uz.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Vietnamese · Tiếng Việt",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-vi.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    },
+    {
+     "title": "Yoruba · Yorùbá",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-yo.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 5
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Continuous + tap-translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+layout-continuous-tap-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+layout-word-by-word.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Warsh · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1393 @@
+{
+ "metadata": {
+  "title": "Word-by-word · Hafs · Uthmani (KFGQPC)",
+  "modified": "2026-12-01T01:24:01Z",
+  "numberOfItems": 59
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-uthmani-kfgqpc.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-uthmani-kfgqpc.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sq-ahmeti_gloss-en",
+    "title": "Albanian · Sherif Ahmeti · English glosses",
+    "author": [
+     {
+      "name": "Sherif Ahmeti"
+     }
+    ],
+    "language": "sq",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Shqip · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-sq-ahmeti_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-am-sadiq_gloss-en",
+    "title": "Amharic · ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ · English glosses",
+    "author": [
+     {
+      "name": "ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ"
+     }
+    ],
+    "language": "am",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · አማርኛ · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-am-sadiq_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-az-musayev_gloss-en",
+    "title": "Azerbaijani · Əlixan Musayev · English glosses",
+    "author": [
+     {
+      "name": "Əlixan Musayev"
+     }
+    ],
+    "language": "az",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Azərbaycanca · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-az-musayev_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul",
+    "title": "Bengali · তাইসীরুল কুরআন",
+    "author": [
+     {
+      "name": "তাইসীরুল কুরআন"
+     }
+    ],
+    "language": "bn",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · বাংলা",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul_gloss-en",
+    "title": "Bengali · তাইসীরুল কুরআন · English glosses",
+    "author": [
+     {
+      "name": "তাইসীরুল কুরআন"
+     }
+    ],
+    "language": "bn",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · বাংলা · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bs-korkut_gloss-en",
+    "title": "Bosnian · Besim Korkut · English glosses",
+    "author": [
+     {
+      "name": "Besim Korkut"
+     }
+    ],
+    "language": "bs",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bosanski · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-bs-korkut_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-zh-majian_gloss-en",
+    "title": "Chinese · 马坚 · English glosses",
+    "author": [
+     {
+      "name": "马坚"
+     }
+    ],
+    "language": "zh",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 中文 · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-zh-majian_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-nl-siregar_gloss-en",
+    "title": "Dutch · Sofian S. Siregar · English glosses",
+    "author": [
+     {
+      "name": "Sofian S. Siregar"
+     }
+    ],
+    "language": "nl",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Nederlands · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-nl-siregar_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-hilali-khan",
+    "title": "English · Al-Hilali & Khan",
+    "author": [
+     {
+      "name": "Al-Hilali & Khan"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-hilali-khan.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-khattab",
+    "title": "English · Dr. Mustafa Khattab (The Clear Quran)",
+    "author": [
+     {
+      "name": "Dr. Mustafa Khattab (The Clear Quran)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-khattab.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-khattab-fn",
+    "title": "English · Dr. Mustafa Khattab (The Clear Quran, Annotated)",
+    "author": [
+     {
+      "name": "Dr. Mustafa Khattab (The Clear Quran, Annotated)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-khattab-fn.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-haleem",
+    "title": "English · M.A.S. Abdel Haleem",
+    "author": [
+     {
+      "name": "M.A.S. Abdel Haleem"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-haleem.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-asad",
+    "title": "English · Muhammad Asad (The Message of the Quran)",
+    "author": [
+     {
+      "name": "Muhammad Asad (The Message of the Quran)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-asad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-asad-fn",
+    "title": "English · Muhammad Asad (The Message of the Quran, Annotated)",
+    "author": [
+     {
+      "name": "Muhammad Asad (The Message of the Quran, Annotated)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-asad-fn.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih",
+    "title": "English · Sahih International",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-maududi",
+    "title": "English · Sayyid Abul Ala Maududi (Tafhim ul-Quran)",
+    "author": [
+     {
+      "name": "Sayyid Abul Ala Maududi (Tafhim ul-Quran)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-maududi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tl-darsalam_gloss-en",
+    "title": "Filipino · Dar Al-Salam Center · English glosses",
+    "author": [
+     {
+      "name": "Dar Al-Salam Center"
+     }
+    ],
+    "language": "tl",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Filipino · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-tl-darsalam_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fr-hamidullah_gloss-en",
+    "title": "French · Muhammad Hamidullah · English glosses",
+    "author": [
+     {
+      "name": "Muhammad Hamidullah"
+     }
+    ],
+    "language": "fr",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Français · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-fr-hamidullah_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ff-ruwwad_gloss-en",
+    "title": "Fulfulde · Rowad Translation Center · English glosses",
+    "author": [
+     {
+      "name": "Rowad Translation Center"
+     }
+    ],
+    "language": "ff",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Fulfulde · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ff-ruwwad_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-de-bubenheim_gloss-en",
+    "title": "German · Frank Bubenheim and Dr. Nadeem Elyas · English glosses",
+    "author": [
+     {
+      "name": "Frank Bubenheim and Dr. Nadeem Elyas"
+     }
+    ],
+    "language": "de",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Deutsch · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-de-bubenheim_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ha-gumi_gloss-en",
+    "title": "Hausa · Abubakar Mahmoud Gumi · English glosses",
+    "author": [
+     {
+      "name": "Abubakar Mahmoud Gumi"
+     }
+    ],
+    "language": "ha",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Hausa · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ha-gumi_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari",
+    "title": "Hindi · अज़ीज़ुल हक़ उमरी",
+    "author": [
+     {
+      "name": "अज़ीज़ुल हक़ उमरी"
+     }
+    ],
+    "language": "hi",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · हिन्दी",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari_gloss-en",
+    "title": "Hindi · अज़ीज़ुल हक़ उमरी · English glosses",
+    "author": [
+     {
+      "name": "अज़ीज़ुल हक़ उमरी"
+     }
+    ],
+    "language": "hi",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · हिन्दी · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry",
+    "title": "Indonesian · Kementerian Agama Republik Indonesia",
+    "author": [
+     {
+      "name": "Kementerian Agama Republik Indonesia"
+     }
+    ],
+    "language": "id",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Indonesia",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry_gloss-en",
+    "title": "Indonesian · Kementerian Agama Republik Indonesia · English glosses",
+    "author": [
+     {
+      "name": "Kementerian Agama Republik Indonesia"
+     }
+    ],
+    "language": "id",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Indonesia · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-it-piccardo_gloss-en",
+    "title": "Italian · Hamza Roberto Piccardo · English glosses",
+    "author": [
+     {
+      "name": "Hamza Roberto Piccardo"
+     }
+    ],
+    "language": "it",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Italiano · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-it-piccardo_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ja-sato_gloss-en",
+    "title": "Japanese · サイード佐藤 · English glosses",
+    "author": [
+     {
+      "name": "サイード佐藤"
+     }
+    ],
+    "language": "ja",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 日本語 · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ja-sato_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-kk-altay_gloss-en",
+    "title": "Kazakh · Халифа Алтай · English glosses",
+    "author": [
+     {
+      "name": "Халифа Алтай"
+     }
+    ],
+    "language": "kk",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Қазақша · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-kk-altay_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ko-choi_gloss-en",
+    "title": "Korean · 최영길 · English glosses",
+    "author": [
+     {
+      "name": "최영길"
+     }
+    ],
+    "language": "ko",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 한국어 · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ko-choi_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ku-bamoki_gloss-en",
+    "title": "Kurdish · محمد صالح باموکی · English glosses",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · کوردی · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ku-bamoki_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-en",
+    "title": "Malay · Abdullah Muhammad Basmeih · English glosses",
+    "author": [
+     {
+      "name": "Abdullah Muhammad Basmeih"
+     }
+    ],
+    "language": "ms",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Melayu · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-id",
+    "title": "Malay · Abdullah Muhammad Basmeih · Indonesian glosses",
+    "author": [
+     {
+      "name": "Abdullah Muhammad Basmeih"
+     }
+    ],
+    "language": "ms",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Melayu · Bahasa Indonesia WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-id.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ml-hameed_gloss-en",
+    "title": "Malayalam · അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ് · English glosses",
+    "author": [
+     {
+      "name": "അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ്"
+     }
+    ],
+    "language": "ml",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · മലയാളം · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ml-hameed_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-no-berg_gloss-en",
+    "title": "Norwegian · Einar Berg · English glosses",
+    "author": [
+     {
+      "name": "Einar Berg"
+     }
+    ],
+    "language": "no",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Norsk · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-no-berg_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ps-abulsalam_gloss-en",
+    "title": "Pashto · ابو زکریا عبدالسلام · English glosses",
+    "author": [
+     {
+      "name": "ابو زکریا عبدالسلام"
+     }
+    ],
+    "language": "ps",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · پښتو · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ps-abulsalam_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fa-dari",
+    "title": "Persian · حسین تاجی گله داری",
+    "author": [
+     {
+      "name": "حسین تاجی گله داری"
+     }
+    ],
+    "language": "fa",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · فارسی",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-fa-dari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fa-dari_gloss-en",
+    "title": "Persian · حسین تاجی گله داری · English glosses",
+    "author": [
+     {
+      "name": "حسین تاجی گله داری"
+     }
+    ],
+    "language": "fa",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · فارسی · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-fa-dari_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-pl-bielawski_gloss-en",
+    "title": "Polish · Józef Bielawski · English glosses",
+    "author": [
+     {
+      "name": "Józef Bielawski"
+     }
+    ],
+    "language": "pl",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Polski · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-pl-bielawski_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-pt-nasr_gloss-en",
+    "title": "Portuguese · Helmi Nasr · English glosses",
+    "author": [
+     {
+      "name": "Helmi Nasr"
+     }
+    ],
+    "language": "pt",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Português · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-pt-nasr_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ru-kuliev_gloss-en",
+    "title": "Russian · Эльмир Кулиев · English glosses",
+    "author": [
+     {
+      "name": "Эльмир Кулиев"
+     }
+    ],
+    "language": "ru",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Русский · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ru-kuliev_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-so-abduh_gloss-en",
+    "title": "Somali · Mahmud Muhammad Abduh · English glosses",
+    "author": [
+     {
+      "name": "Mahmud Muhammad Abduh"
+     }
+    ],
+    "language": "so",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Soomaali · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-so-abduh_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-es-garcia_gloss-en",
+    "title": "Spanish · Sheikh Isa Garcia · English glosses",
+    "author": [
+     {
+      "name": "Sheikh Isa Garcia"
+     }
+    ],
+    "language": "es",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Español · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-es-garcia_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sw-barwani_gloss-en",
+    "title": "Swahili · Ali Muhsin Al-Barwani · English glosses",
+    "author": [
+     {
+      "name": "Ali Muhsin Al-Barwani"
+     }
+    ],
+    "language": "sw",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Kiswahili · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-sw-barwani_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sv-bernstrom_gloss-en",
+    "title": "Swedish · Knut Bernström · English glosses",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Svenska · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-sv-bernstrom_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tg-mirof_gloss-en",
+    "title": "Tajik · Хоҷа Мироф & Хоҷа Мир · English glosses",
+    "author": [
+     {
+      "name": "Хоҷа Мироф & Хоҷа Мир"
+     }
+    ],
+    "language": "tg",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Тоҷикӣ · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-tg-mirof_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ta-baqavi",
+    "title": "Tamil · அப்துல் ஹமீத் பாகவி",
+    "author": [
+     {
+      "name": "அப்துல் ஹமீத் பாகவி"
+     }
+    ],
+    "language": "ta",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · தமிழ்",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ta-baqavi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ta-baqavi_gloss-en",
+    "title": "Tamil · அப்துல் ஹமீத் பாகவி · English glosses",
+    "author": [
+     {
+      "name": "அப்துல் ஹமீத் பாகவி"
+     }
+    ],
+    "language": "ta",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · தமிழ் · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ta-baqavi_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-th-fahad_gloss-en",
+    "title": "Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · English glosses",
+    "author": [
+     {
+      "name": "ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน"
+     }
+    ],
+    "language": "th",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · ไทย · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-th-fahad_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet",
+    "title": "Turkish · Diyanet İşleri Başkanlığı",
+    "author": [
+     {
+      "name": "Diyanet İşleri Başkanlığı"
+     }
+    ],
+    "language": "tr",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet_gloss-en",
+    "title": "Turkish · Diyanet İşleri Başkanlığı · English glosses",
+    "author": [
+     {
+      "name": "Diyanet İşleri Başkanlığı"
+     }
+    ],
+    "language": "tr",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-uk-yaqubovic_gloss-en",
+    "title": "Ukrainian · Михайло Якубович · English glosses",
+    "author": [
+     {
+      "name": "Михайло Якубович"
+     }
+    ],
+    "language": "uk",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Українська · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-uk-yaqubovic_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-maududi_gloss-en",
+    "title": "Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی · English glosses",
+    "author": [
+     {
+      "name": "تفہیم القرآن - سید ابو الاعلیٰ مودودی"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-maududi_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-maududi",
+    "title": "Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی",
+    "author": [
+     {
+      "name": "تفہیم القرآن - سید ابو الاعلیٰ مودودی"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-maududi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-jalandhari",
+    "title": "Urdu · فتح محمد جالندھری",
+    "author": [
+     {
+      "name": "فتح محمد جالندھری"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-jalandhari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-jalandhari_gloss-en",
+    "title": "Urdu · فتح محمد جالندھری · English glosses",
+    "author": [
+     {
+      "name": "فتح محمد جالندھری"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-jalandhari_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ug-saleh_gloss-en",
+    "title": "Uyghur · مۇھەممەد سالىھ · English glosses",
+    "author": [
+     {
+      "name": "مۇھەممەد سالىھ"
+     }
+    ],
+    "language": "ug",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · ئۇيغۇرچە · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-ug-saleh_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-uz-yusuf_gloss-en",
+    "title": "Uzbek · Muhammad Sodiq Muhammad Yusuf · English glosses",
+    "author": [
+     {
+      "name": "Muhammad Sodiq Muhammad Yusuf"
+     }
+    ],
+    "language": "uz",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Oʻzbekcha · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-uz-yusuf_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-vi-ruwwad_gloss-en",
+    "title": "Vietnamese · Trung tâm Dịch thuật Rowwad · English glosses",
+    "author": [
+     {
+      "name": "Trung tâm Dịch thuật Rowwad"
+     }
+    ],
+    "language": "vi",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Tiếng Việt · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-vi-ruwwad_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-yo-mikael_gloss-en",
+    "title": "Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · English glosses",
+    "author": [
+     {
+      "name": "Shaykh Abu Rahimah Mikael Aykyuni"
+     }
+    ],
+    "language": "yo",
+    "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Yorùbá · English WBW",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-yo-mikael_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah (Arabic only)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 52
+     }
+    },
+    {
+     "title": "Continuous + tap-translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-tap-translation+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 50
+     }
+    },
+    {
+     "title": "Continuous flow",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 59,
+      "activeFacet": true
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 12
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 59,
+      "activeFacet": true
+     }
+    }
+   ]
+  }
+ ]
+}

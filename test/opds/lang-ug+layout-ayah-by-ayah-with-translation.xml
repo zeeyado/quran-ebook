@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:quran-ebook:opds:lang-ug+layout-ayah-by-ayah-with-translation</id>
+  <title>Uyghur · ئۇيغۇرچە · Ayah-by-ayah with translation</title>
+  <updated>2026-12-01T01:24:01Z</updated>
+  <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <author><name>quran-ebook</name></author>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sq+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Albanian · Shqip" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-am+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Amharic · አማርኛ" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ar+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Arabic · العربية" opds:facetGroup="Language" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-az+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Azerbaijani · Azərbaycanca" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bn+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Bengali · বাংলা" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bs+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Bosnian · Bosanski" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-zh+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Chinese · 中文" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-nl+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Dutch · Nederlands" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="English" opds:facetGroup="Language" thr:count="11"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tl+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Filipino" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fr+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="French · Français" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ff+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Fulfulde" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-de+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="German · Deutsch" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ha+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hausa" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-hi+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hindi · हिन्दी" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-id+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Indonesian · Bahasa Indonesia" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-it+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Italian · Italiano" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ja+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Japanese · 日本語" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-kk+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Kazakh · Қазақша" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ko+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Korean · 한국어" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Kurdish · کوردی" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ms+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Malay · Bahasa Melayu" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ml+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Malayalam · മലയാളം" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-no+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Norwegian · Norsk" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ps+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Pashto · پښتو" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fa+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Persian · فارسی" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-pl+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Polish · Polski" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-pt+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Portuguese · Português" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ru+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Russian · Русский" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-so+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Somali · Soomaali" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-es+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Spanish · Español" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sw+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Swahili · Kiswahili" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Swedish · Svenska" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tg+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Tajik · Тоҷикӣ" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ta+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Tamil · தமிழ்" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-th+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Thai · ไทย" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tr+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Turkish · Türkçe" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-uk+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ukrainian · Українська" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ur+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Urdu · اردو" opds:facetGroup="Language" thr:count="4"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Uyghur · ئۇيغۇرچە" opds:facetGroup="Language" opds:activeFacet="true" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-uz+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Uzbek · Oʻzbekcha" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-vi+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Vietnamese · Tiếng Việt" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-yo+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Yoruba · Yorùbá" opds:facetGroup="Language" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ayah-by-ayah with translation" opds:facetGroup="Layout" opds:activeFacet="true" thr:count="3"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-continuous-tap-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Continuous + tap-translation" opds:facetGroup="Layout" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Word-by-word" opds:facetGroup="Layout" thr:count="1"/>
+  <entry>
+    <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ug-saleh</id>
+    <title>مۇھەممەد سالىھ · Hafs · IndoPak · beta</title>
+    <updated>2026-12-01T01:24:01Z</updated>
+    <author><name>مۇھەممەد سالىھ</name></author>
+    <dc:language>ug</dc:language>
+    <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · ئۇيغۇرچە — BETA: feedback welcome</content>
+    <link rel="http://opds-spec.org/acquisition" href="https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ug-saleh.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ug-saleh</id>
+    <title>مۇھەممەد سالىھ · Hafs · Uthmani</title>
+    <updated>2026-12-01T01:24:01Z</updated>
+    <author><name>مۇھەممەد سالىھ</name></author>
+    <dc:language>ug</dc:language>
+    <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · ئۇيغۇرچە</content>
+    <link rel="http://opds-spec.org/acquisition" href="https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ug-saleh.epub" type="application/epub+zip"/>
+  </entry>
+  <entry>
+    <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ug-saleh</id>
+    <title>مۇھەممەد سالىھ · Warsh · Uthmani · beta</title>
+    <updated>2026-12-01T01:24:01Z</updated>
+    <author><name>مۇھەممەد سالىھ</name></author>
+    <dc:language>ug</dc:language>
+    <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · ئۇيغۇرچە — BETA: feedback welcome</content>
+    <link rel="http://opds-spec.org/acquisition" href="https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ug-saleh.epub" type="application/epub+zip"/>
+  </entry>
+</feed>

@@ -1,0 +1,473 @@
+{
+ "metadata": {
+  "title": "Kurdish · کوردی · Ayah-by-ayah with translation",
+  "modified": "2026-12-01T01:24:01Z",
+  "numberOfItems": 3
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-ayah-by-ayah-with-translation.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-ayah-by-ayah-with-translation.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ku-bamoki",
+    "title": "محمد صالح باموکی · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · کوردی — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ku-bamoki.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki",
+    "title": "محمد صالح باموکی · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · کوردی",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki",
+    "title": "محمد صالح باموکی · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · کوردی — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Language"
+   },
+   "links": [
+    {
+     "title": "Albanian · Shqip",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sq+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Amharic · አማርኛ",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-am+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Arabic · العربية",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ar+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Azerbaijani · Azərbaycanca",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-az+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Bengali · বাংলা",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-bn+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Bosnian · Bosanski",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-bs+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Chinese · 中文",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-zh+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Dutch · Nederlands",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-nl+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "English",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 11
+     }
+    },
+    {
+     "title": "Filipino",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tl+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "French · Français",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-fr+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Fulfulde",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ff+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "German · Deutsch",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-de+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Hausa",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ha+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Hindi · हिन्दी",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-hi+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Indonesian · Bahasa Indonesia",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-id+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Italian · Italiano",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-it+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Japanese · 日本語",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ja+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Kazakh · Қазақша",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-kk+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Korean · 한국어",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ko+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Kurdish · کوردی",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3,
+      "activeFacet": true
+     }
+    },
+    {
+     "title": "Malay · Bahasa Melayu",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ms+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Malayalam · മലയാളം",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ml+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Norwegian · Norsk",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-no+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Pashto · پښتو",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ps+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Persian · فارسی",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-fa+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Polish · Polski",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-pl+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Portuguese · Português",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-pt+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Russian · Русский",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ru+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Somali · Soomaali",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-so+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Spanish · Español",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-es+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Swahili · Kiswahili",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sw+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Swedish · Svenska",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Tajik · Тоҷикӣ",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tg+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Tamil · தமிழ்",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ta+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Thai · ไทย",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-th+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Turkish · Türkçe",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tr+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Ukrainian · Українська",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-uk+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Urdu · اردو",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ur+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 4
+     }
+    },
+    {
+     "title": "Uyghur · ئۇيغۇرچە",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Uzbek · Oʻzbekcha",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-uz+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Vietnamese · Tiếng Việt",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-vi+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Yoruba · Yorùbá",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-yo+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3,
+      "activeFacet": true
+     }
+    },
+    {
+     "title": "Continuous + tap-translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-continuous-tap-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-word-by-word.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  }
+ ]
+}

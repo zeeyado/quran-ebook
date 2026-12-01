@@ -1,0 +1,109 @@
+{
+ "metadata": {
+  "title": "Ayah-by-ayah (Arabic only) · Warsh · Uthmani (KFGQPC)",
+  "modified": "2026-12-01T01:24:01Z",
+  "numberOfItems": 1
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-warsh-uthmani-kfgqpc.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-warsh-uthmani-kfgqpc.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah_ar",
+    "title": "Arabic · beta",
+    "author": [
+     {
+      "name": "Quran"
+     }
+    ],
+    "language": "ar",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah_ar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah (Arabic only)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1,
+      "activeFacet": true
+     }
+    },
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 42
+     }
+    },
+    {
+     "title": "Continuous flow",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Warsh · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1,
+      "activeFacet": true
+     }
+    }
+   ]
+  }
+ ]
+}

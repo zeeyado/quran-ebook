@@ -1,0 +1,351 @@
+{
+ "metadata": {
+  "title": "Word-by-word · Hafs · IndoPak (Nastaleeq)",
+  "modified": "2026-12-01T01:24:01Z",
+  "numberOfItems": 12
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-bn-taisirul_gloss-en",
+    "title": "Bengali · তাইসীরুল কুরআন · English glosses · beta",
+    "author": [
+     {
+      "name": "তাইসীরুল কুরআন"
+     }
+    ],
+    "language": "bn",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · বাংলা · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-bn-taisirul_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih",
+    "title": "English · Sahih International · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · English — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fr-hamidullah_gloss-en",
+    "title": "French · Muhammad Hamidullah · English glosses · beta",
+    "author": [
+     {
+      "name": "Muhammad Hamidullah"
+     }
+    ],
+    "language": "fr",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Français · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-fr-hamidullah_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-de-bubenheim_gloss-en",
+    "title": "German · Frank Bubenheim and Dr. Nadeem Elyas · English glosses · beta",
+    "author": [
+     {
+      "name": "Frank Bubenheim and Dr. Nadeem Elyas"
+     }
+    ],
+    "language": "de",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Deutsch · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-de-bubenheim_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-hi-umari_gloss-en",
+    "title": "Hindi · अज़ीज़ुल हक़ उमरी · English glosses · beta",
+    "author": [
+     {
+      "name": "अज़ीज़ुल हक़ उमरी"
+     }
+    ],
+    "language": "hi",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · हिन्दी · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-hi-umari_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-id-ministry_gloss-en",
+    "title": "Indonesian · Kementerian Agama Republik Indonesia · English glosses · beta",
+    "author": [
+     {
+      "name": "Kementerian Agama Republik Indonesia"
+     }
+    ],
+    "language": "id",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Indonesia · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-id-ministry_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ms-basmeih_gloss-en",
+    "title": "Malay · Abdullah Muhammad Basmeih · English glosses · beta",
+    "author": [
+     {
+      "name": "Abdullah Muhammad Basmeih"
+     }
+    ],
+    "language": "ms",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Melayu · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-ms-basmeih_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fa-dari_gloss-en",
+    "title": "Persian · حسین تاجی گله داری · English glosses · beta",
+    "author": [
+     {
+      "name": "حسین تاجی گله داری"
+     }
+    ],
+    "language": "fa",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · فارسی · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-fa-dari_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ru-kuliev_gloss-en",
+    "title": "Russian · Эльмир Кулиев · English glosses · beta",
+    "author": [
+     {
+      "name": "Эльмир Кулиев"
+     }
+    ],
+    "language": "ru",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Русский · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-ru-kuliev_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-es-garcia_gloss-en",
+    "title": "Spanish · Sheikh Isa Garcia · English glosses · beta",
+    "author": [
+     {
+      "name": "Sheikh Isa Garcia"
+     }
+    ],
+    "language": "es",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Español · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-es-garcia_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-tr-diyanet_gloss-en",
+    "title": "Turkish · Diyanet İşleri Başkanlığı · English glosses · beta",
+    "author": [
+     {
+      "name": "Diyanet İşleri Başkanlığı"
+     }
+    ],
+    "language": "tr",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Türkçe · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-tr-diyanet_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ur-jalandhari_gloss-en",
+    "title": "Urdu · فتح محمد جالندھری · English glosses · beta",
+    "author": [
+     {
+      "name": "فتح محمد جالندھری"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · اردو · English WBW — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-ur-jalandhari_gloss-en.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah (Arabic only)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 42
+     }
+    },
+    {
+     "title": "Continuous flow",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 12,
+      "activeFacet": true
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 12,
+      "activeFacet": true
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 59
+     }
+    }
+   ]
+  }
+ ]
+}

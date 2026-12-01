@@ -1,0 +1,3445 @@
+{
+ "metadata": {
+  "title": "Ayah-by-ayah with translation",
+  "modified": "2026-12-01T01:24:01Z",
+  "numberOfItems": 136
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sq-ahmeti",
+    "title": "Albanian · Sherif Ahmeti · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Sherif Ahmeti"
+     }
+    ],
+    "language": "sq",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Shqip — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-sq-ahmeti.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti",
+    "title": "Albanian · Sherif Ahmeti · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Sherif Ahmeti"
+     }
+    ],
+    "language": "sq",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Shqip",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti",
+    "title": "Albanian · Sherif Ahmeti · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Sherif Ahmeti"
+     }
+    ],
+    "language": "sq",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Shqip — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-am-sadiq",
+    "title": "Amharic · ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ"
+     }
+    ],
+    "language": "am",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · አማርኛ — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-am-sadiq.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-am-sadiq",
+    "title": "Amharic · ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ"
+     }
+    ],
+    "language": "am",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · አማርኛ",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-am-sadiq.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-am-sadiq",
+    "title": "Amharic · ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "ሙሐመድ ሳዲቅ & ሙሐመድ ሳኒ ሐቢብ"
+     }
+    ],
+    "language": "am",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · አማርኛ — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-am-sadiq.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar_tafsir-mukhtasar-ar",
+    "title": "Arabic · المختصر في التفسير · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "المختصر في التفسير"
+     }
+    ],
+    "language": "ar",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · تفسير",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar_tafsir-mukhtasar-ar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-az-musayev",
+    "title": "Azerbaijani · Əlixan Musayev · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Əlixan Musayev"
+     }
+    ],
+    "language": "az",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Azərbaycanca — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-az-musayev.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-az-musayev",
+    "title": "Azerbaijani · Əlixan Musayev · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Əlixan Musayev"
+     }
+    ],
+    "language": "az",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Azərbaycanca",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-az-musayev.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-az-musayev",
+    "title": "Azerbaijani · Əlixan Musayev · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Əlixan Musayev"
+     }
+    ],
+    "language": "az",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Azərbaycanca — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-az-musayev.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-bn-taisirul",
+    "title": "Bengali · তাইসীরুল কুরআন · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "তাইসীরুল কুরআন"
+     }
+    ],
+    "language": "bn",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · বাংলা — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-bn-taisirul.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul",
+    "title": "Bengali · তাইসীরুল কুরআন · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "তাইসীরুল কুরআন"
+     }
+    ],
+    "language": "bn",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · বাংলা",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul",
+    "title": "Bengali · তাইসীরুল কুরআন · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "তাইসীরুল কুরআন"
+     }
+    ],
+    "language": "bn",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · বাংলা — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-bs-korkut",
+    "title": "Bosnian · Besim Korkut · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Besim Korkut"
+     }
+    ],
+    "language": "bs",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Bosanski — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-bs-korkut.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bs-korkut",
+    "title": "Bosnian · Besim Korkut · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Besim Korkut"
+     }
+    ],
+    "language": "bs",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Bosanski",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bs-korkut.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-bs-korkut",
+    "title": "Bosnian · Besim Korkut · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Besim Korkut"
+     }
+    ],
+    "language": "bs",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Bosanski — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-bs-korkut.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-zh-majian",
+    "title": "Chinese · 马坚 · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "马坚"
+     }
+    ],
+    "language": "zh",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · 中文 — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-zh-majian.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-zh-majian",
+    "title": "Chinese · 马坚 · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "马坚"
+     }
+    ],
+    "language": "zh",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · 中文",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-zh-majian.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-zh-majian",
+    "title": "Chinese · 马坚 · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "马坚"
+     }
+    ],
+    "language": "zh",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · 中文 — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-zh-majian.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-nl-siregar",
+    "title": "Dutch · Sofian S. Siregar · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Sofian S. Siregar"
+     }
+    ],
+    "language": "nl",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Nederlands — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-nl-siregar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-nl-siregar",
+    "title": "Dutch · Sofian S. Siregar · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Sofian S. Siregar"
+     }
+    ],
+    "language": "nl",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Nederlands",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-nl-siregar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-nl-siregar",
+    "title": "Dutch · Sofian S. Siregar · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Sofian S. Siregar"
+     }
+    ],
+    "language": "nl",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Nederlands — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-nl-siregar.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-hilali-khan",
+    "title": "English · Al-Hilali & Khan · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Al-Hilali & Khan"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-hilali-khan.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-khattab",
+    "title": "English · Dr. Mustafa Khattab (The Clear Quran) · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Dr. Mustafa Khattab (The Clear Quran)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-khattab.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-khattab-fn",
+    "title": "English · Dr. Mustafa Khattab (The Clear Quran, Annotated) · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Dr. Mustafa Khattab (The Clear Quran, Annotated)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-khattab-fn.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-haleem",
+    "title": "English · M.A.S. Abdel Haleem · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "M.A.S. Abdel Haleem"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-haleem.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad",
+    "title": "English · Muhammad Asad (The Message of the Quran) · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Muhammad Asad (The Message of the Quran)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad-fn",
+    "title": "English · Muhammad Asad (The Message of the Quran, Annotated) · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Muhammad Asad (The Message of the Quran, Annotated)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad-fn.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-en-sahih",
+    "title": "English · Sahih International · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · English — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+    "title": "English · Sahih International · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih_tafsir-ibnkathir",
+    "title": "English · Sahih International · Hafs · Uthmani · Tafsir Ibn Kathir (abridged) popup · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih_tafsir-ibnkathir.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+    "title": "English · Sahih International · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · English — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-maududi",
+    "title": "English · Sayyid Abul Ala Maududi (Tafhim ul-Quran) · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Sayyid Abul Ala Maududi (Tafhim ul-Quran)"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-maududi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tl-darsalam",
+    "title": "Filipino · Dar Al-Salam Center · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Dar Al-Salam Center"
+     }
+    ],
+    "language": "tl",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Filipino — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-tl-darsalam.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tl-darsalam",
+    "title": "Filipino · Dar Al-Salam Center · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Dar Al-Salam Center"
+     }
+    ],
+    "language": "tl",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Filipino",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tl-darsalam.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tl-darsalam",
+    "title": "Filipino · Dar Al-Salam Center · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Dar Al-Salam Center"
+     }
+    ],
+    "language": "tl",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Filipino — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tl-darsalam.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-fr-hamidullah",
+    "title": "French · Muhammad Hamidullah · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Muhammad Hamidullah"
+     }
+    ],
+    "language": "fr",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Français — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-fr-hamidullah.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah",
+    "title": "French · Muhammad Hamidullah · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Muhammad Hamidullah"
+     }
+    ],
+    "language": "fr",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Français",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah",
+    "title": "French · Muhammad Hamidullah · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Muhammad Hamidullah"
+     }
+    ],
+    "language": "fr",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Français — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ff-ruwwad",
+    "title": "Fulfulde · Rowad Translation Center · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Rowad Translation Center"
+     }
+    ],
+    "language": "ff",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Fulfulde — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ff-ruwwad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ff-ruwwad",
+    "title": "Fulfulde · Rowad Translation Center · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Rowad Translation Center"
+     }
+    ],
+    "language": "ff",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Fulfulde",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ff-ruwwad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ff-ruwwad",
+    "title": "Fulfulde · Rowad Translation Center · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Rowad Translation Center"
+     }
+    ],
+    "language": "ff",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Fulfulde — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ff-ruwwad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-de-bubenheim",
+    "title": "German · Frank Bubenheim and Dr. Nadeem Elyas · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Frank Bubenheim and Dr. Nadeem Elyas"
+     }
+    ],
+    "language": "de",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Deutsch — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-de-bubenheim.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim",
+    "title": "German · Frank Bubenheim and Dr. Nadeem Elyas · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Frank Bubenheim and Dr. Nadeem Elyas"
+     }
+    ],
+    "language": "de",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Deutsch",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim",
+    "title": "German · Frank Bubenheim and Dr. Nadeem Elyas · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Frank Bubenheim and Dr. Nadeem Elyas"
+     }
+    ],
+    "language": "de",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Deutsch — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ha-gumi",
+    "title": "Hausa · Abubakar Mahmoud Gumi · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Abubakar Mahmoud Gumi"
+     }
+    ],
+    "language": "ha",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Hausa — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ha-gumi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ha-gumi",
+    "title": "Hausa · Abubakar Mahmoud Gumi · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Abubakar Mahmoud Gumi"
+     }
+    ],
+    "language": "ha",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Hausa",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ha-gumi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ha-gumi",
+    "title": "Hausa · Abubakar Mahmoud Gumi · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Abubakar Mahmoud Gumi"
+     }
+    ],
+    "language": "ha",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Hausa — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ha-gumi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-hi-umari",
+    "title": "Hindi · अज़ीज़ुल हक़ उमरी · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "अज़ीज़ुल हक़ उमरी"
+     }
+    ],
+    "language": "hi",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · हिन्दी — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-hi-umari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-hi-umari",
+    "title": "Hindi · अज़ीज़ुल हक़ उमरी · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "अज़ीज़ुल हक़ उमरी"
+     }
+    ],
+    "language": "hi",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · हिन्दी",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-hi-umari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-hi-umari",
+    "title": "Hindi · अज़ीज़ुल हक़ उमरी · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "अज़ीज़ुल हक़ उमरी"
+     }
+    ],
+    "language": "hi",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · हिन्दी — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-hi-umari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-id-ministry",
+    "title": "Indonesian · Kementerian Agama Republik Indonesia · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Kementerian Agama Republik Indonesia"
+     }
+    ],
+    "language": "id",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Bahasa Indonesia — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-id-ministry.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-id-ministry",
+    "title": "Indonesian · Kementerian Agama Republik Indonesia · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Kementerian Agama Republik Indonesia"
+     }
+    ],
+    "language": "id",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Bahasa Indonesia",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-id-ministry.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-id-ministry",
+    "title": "Indonesian · Kementerian Agama Republik Indonesia · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Kementerian Agama Republik Indonesia"
+     }
+    ],
+    "language": "id",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Bahasa Indonesia — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-id-ministry.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-it-piccardo",
+    "title": "Italian · Hamza Roberto Piccardo · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Hamza Roberto Piccardo"
+     }
+    ],
+    "language": "it",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Italiano — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-it-piccardo.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-it-piccardo",
+    "title": "Italian · Hamza Roberto Piccardo · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Hamza Roberto Piccardo"
+     }
+    ],
+    "language": "it",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Italiano",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-it-piccardo.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-it-piccardo",
+    "title": "Italian · Hamza Roberto Piccardo · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Hamza Roberto Piccardo"
+     }
+    ],
+    "language": "it",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Italiano — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-it-piccardo.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ja-sato",
+    "title": "Japanese · サイード佐藤 · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "サイード佐藤"
+     }
+    ],
+    "language": "ja",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · 日本語 — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ja-sato.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ja-sato",
+    "title": "Japanese · サイード佐藤 · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "サイード佐藤"
+     }
+    ],
+    "language": "ja",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · 日本語",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ja-sato.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ja-sato",
+    "title": "Japanese · サイード佐藤 · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "サイード佐藤"
+     }
+    ],
+    "language": "ja",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · 日本語 — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ja-sato.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-kk-altay",
+    "title": "Kazakh · Халифа Алтай · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Халифа Алтай"
+     }
+    ],
+    "language": "kk",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Қазақша — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-kk-altay.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-kk-altay",
+    "title": "Kazakh · Халифа Алтай · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Халифа Алтай"
+     }
+    ],
+    "language": "kk",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Қазақша",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-kk-altay.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-kk-altay",
+    "title": "Kazakh · Халифа Алтай · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Халифа Алтай"
+     }
+    ],
+    "language": "kk",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Қазақша — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-kk-altay.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ko-choi",
+    "title": "Korean · 최영길 · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "최영길"
+     }
+    ],
+    "language": "ko",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · 한국어 — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ko-choi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ko-choi",
+    "title": "Korean · 최영길 · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "최영길"
+     }
+    ],
+    "language": "ko",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · 한국어",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ko-choi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ko-choi",
+    "title": "Korean · 최영길 · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "최영길"
+     }
+    ],
+    "language": "ko",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · 한국어 — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ko-choi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ku-bamoki",
+    "title": "Kurdish · محمد صالح باموکی · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · کوردی — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ku-bamoki.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki",
+    "title": "Kurdish · محمد صالح باموکی · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · کوردی",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki",
+    "title": "Kurdish · محمد صالح باموکی · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "محمد صالح باموکی"
+     }
+    ],
+    "language": "ku",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · کوردی — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ms-basmeih",
+    "title": "Malay · Abdullah Muhammad Basmeih · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Abdullah Muhammad Basmeih"
+     }
+    ],
+    "language": "ms",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Bahasa Melayu — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ms-basmeih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih",
+    "title": "Malay · Abdullah Muhammad Basmeih · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Abdullah Muhammad Basmeih"
+     }
+    ],
+    "language": "ms",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Bahasa Melayu",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih",
+    "title": "Malay · Abdullah Muhammad Basmeih · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Abdullah Muhammad Basmeih"
+     }
+    ],
+    "language": "ms",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Bahasa Melayu — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ml-hameed",
+    "title": "Malayalam · അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ് · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ്"
+     }
+    ],
+    "language": "ml",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · മലയാളം — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ml-hameed.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ml-hameed",
+    "title": "Malayalam · അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ് · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ്"
+     }
+    ],
+    "language": "ml",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · മലയാളം",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ml-hameed.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ml-hameed",
+    "title": "Malayalam · അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ് · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "അബ്ദുൽ ഹമീദ് & കുഞ്ഞിമുഹമ്മദ്"
+     }
+    ],
+    "language": "ml",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · മലയാളം — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ml-hameed.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-no-berg",
+    "title": "Norwegian · Einar Berg · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Einar Berg"
+     }
+    ],
+    "language": "no",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Norsk — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-no-berg.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-no-berg",
+    "title": "Norwegian · Einar Berg · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Einar Berg"
+     }
+    ],
+    "language": "no",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Norsk",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-no-berg.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-no-berg",
+    "title": "Norwegian · Einar Berg · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Einar Berg"
+     }
+    ],
+    "language": "no",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Norsk — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-no-berg.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ps-abulsalam",
+    "title": "Pashto · ابو زکریا عبدالسلام · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "ابو زکریا عبدالسلام"
+     }
+    ],
+    "language": "ps",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · پښتو — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ps-abulsalam.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ps-abulsalam",
+    "title": "Pashto · ابو زکریا عبدالسلام · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "ابو زکریا عبدالسلام"
+     }
+    ],
+    "language": "ps",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · پښتو",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ps-abulsalam.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ps-abulsalam",
+    "title": "Pashto · ابو زکریا عبدالسلام · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "ابو زکریا عبدالسلام"
+     }
+    ],
+    "language": "ps",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · پښتو — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ps-abulsalam.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-fa-dari",
+    "title": "Persian · حسین تاجی گله داری · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "حسین تاجی گله داری"
+     }
+    ],
+    "language": "fa",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · فارسی — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-fa-dari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fa-dari",
+    "title": "Persian · حسین تاجی گله داری · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "حسین تاجی گله داری"
+     }
+    ],
+    "language": "fa",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · فارسی",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fa-dari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-fa-dari",
+    "title": "Persian · حسین تاجی گله داری · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "حسین تاجی گله داری"
+     }
+    ],
+    "language": "fa",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · فارسی — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-fa-dari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-pl-bielawski",
+    "title": "Polish · Józef Bielawski · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Józef Bielawski"
+     }
+    ],
+    "language": "pl",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Polski — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-pl-bielawski.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-pl-bielawski",
+    "title": "Polish · Józef Bielawski · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Józef Bielawski"
+     }
+    ],
+    "language": "pl",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Polski",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-pl-bielawski.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-pl-bielawski",
+    "title": "Polish · Józef Bielawski · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Józef Bielawski"
+     }
+    ],
+    "language": "pl",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Polski — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-pl-bielawski.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-pt-nasr",
+    "title": "Portuguese · Helmi Nasr · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Helmi Nasr"
+     }
+    ],
+    "language": "pt",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Português — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-pt-nasr.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-pt-nasr",
+    "title": "Portuguese · Helmi Nasr · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Helmi Nasr"
+     }
+    ],
+    "language": "pt",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Português",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-pt-nasr.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-pt-nasr",
+    "title": "Portuguese · Helmi Nasr · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Helmi Nasr"
+     }
+    ],
+    "language": "pt",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Português — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-pt-nasr.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ru-kuliev",
+    "title": "Russian · Эльмир Кулиев · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Эльмир Кулиев"
+     }
+    ],
+    "language": "ru",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Русский — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ru-kuliev.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev",
+    "title": "Russian · Эльмир Кулиев · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Эльмир Кулиев"
+     }
+    ],
+    "language": "ru",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Русский",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev",
+    "title": "Russian · Эльмир Кулиев · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Эльмир Кулиев"
+     }
+    ],
+    "language": "ru",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Русский — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-so-abduh",
+    "title": "Somali · Mahmud Muhammad Abduh · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Mahmud Muhammad Abduh"
+     }
+    ],
+    "language": "so",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Soomaali — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-so-abduh.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-so-abduh",
+    "title": "Somali · Mahmud Muhammad Abduh · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Mahmud Muhammad Abduh"
+     }
+    ],
+    "language": "so",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Soomaali",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-so-abduh.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-so-abduh",
+    "title": "Somali · Mahmud Muhammad Abduh · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Mahmud Muhammad Abduh"
+     }
+    ],
+    "language": "so",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Soomaali — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-so-abduh.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-es-garcia",
+    "title": "Spanish · Sheikh Isa Garcia · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Sheikh Isa Garcia"
+     }
+    ],
+    "language": "es",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Español — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-es-garcia.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-es-garcia",
+    "title": "Spanish · Sheikh Isa Garcia · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Sheikh Isa Garcia"
+     }
+    ],
+    "language": "es",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Español",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-es-garcia.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-es-garcia",
+    "title": "Spanish · Sheikh Isa Garcia · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Sheikh Isa Garcia"
+     }
+    ],
+    "language": "es",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Español — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-es-garcia.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sw-barwani",
+    "title": "Swahili · Ali Muhsin Al-Barwani · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Ali Muhsin Al-Barwani"
+     }
+    ],
+    "language": "sw",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Kiswahili — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-sw-barwani.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sw-barwani",
+    "title": "Swahili · Ali Muhsin Al-Barwani · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Ali Muhsin Al-Barwani"
+     }
+    ],
+    "language": "sw",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Kiswahili",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sw-barwani.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sw-barwani",
+    "title": "Swahili · Ali Muhsin Al-Barwani · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Ali Muhsin Al-Barwani"
+     }
+    ],
+    "language": "sw",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Kiswahili — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sw-barwani.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sv-bernstrom",
+    "title": "Swedish · Knut Bernström · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Svenska — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom",
+    "title": "Swedish · Knut Bernström · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Svenska",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom",
+    "title": "Swedish · Knut Bernström · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Knut Bernström"
+     }
+    ],
+    "language": "sv",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Svenska — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tg-mirof",
+    "title": "Tajik · Хоҷа Мироф & Хоҷа Мир · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Хоҷа Мироф & Хоҷа Мир"
+     }
+    ],
+    "language": "tg",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Тоҷикӣ — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-tg-mirof.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tg-mirof",
+    "title": "Tajik · Хоҷа Мироф & Хоҷа Мир · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Хоҷа Мироф & Хоҷа Мир"
+     }
+    ],
+    "language": "tg",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Тоҷикӣ",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tg-mirof.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tg-mirof",
+    "title": "Tajik · Хоҷа Мироф & Хоҷа Мир · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Хоҷа Мироф & Хоҷа Мир"
+     }
+    ],
+    "language": "tg",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Тоҷикӣ — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tg-mirof.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ta-baqavi",
+    "title": "Tamil · அப்துல் ஹமீத் பாகவி · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "அப்துல் ஹமீத் பாகவி"
+     }
+    ],
+    "language": "ta",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · தமிழ் — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ta-baqavi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi",
+    "title": "Tamil · அப்துல் ஹமீத் பாகவி · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "அப்துல் ஹமீத் பாகவி"
+     }
+    ],
+    "language": "ta",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · தமிழ்",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi",
+    "title": "Tamil · அப்துல் ஹமீத் பாகவி · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "அப்துல் ஹமீத் பாகவி"
+     }
+    ],
+    "language": "ta",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · தமிழ் — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-th-fahad",
+    "title": "Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน"
+     }
+    ],
+    "language": "th",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · ไทย — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-th-fahad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-th-fahad",
+    "title": "Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน"
+     }
+    ],
+    "language": "th",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · ไทย",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-th-fahad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-th-fahad",
+    "title": "Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน"
+     }
+    ],
+    "language": "th",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · ไทย — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-th-fahad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tr-diyanet",
+    "title": "Turkish · Diyanet İşleri Başkanlığı · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Diyanet İşleri Başkanlığı"
+     }
+    ],
+    "language": "tr",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Türkçe — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-tr-diyanet.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tr-diyanet",
+    "title": "Turkish · Diyanet İşleri Başkanlığı · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Diyanet İşleri Başkanlığı"
+     }
+    ],
+    "language": "tr",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Türkçe",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tr-diyanet.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tr-diyanet",
+    "title": "Turkish · Diyanet İşleri Başkanlığı · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Diyanet İşleri Başkanlığı"
+     }
+    ],
+    "language": "tr",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Türkçe — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tr-diyanet.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uk-yaqubovic",
+    "title": "Ukrainian · Михайло Якубович · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Михайло Якубович"
+     }
+    ],
+    "language": "uk",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Українська — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-uk-yaqubovic.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-uk-yaqubovic",
+    "title": "Ukrainian · Михайло Якубович · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Михайло Якубович"
+     }
+    ],
+    "language": "uk",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Українська",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-uk-yaqubovic.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-uk-yaqubovic",
+    "title": "Ukrainian · Михайло Якубович · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Михайло Якубович"
+     }
+    ],
+    "language": "uk",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Українська — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-uk-yaqubovic.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-maududi",
+    "title": "Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "تفہیم القرآن - سید ابو الاعلیٰ مودودی"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · اردو",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-maududi.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ur-jalandhari",
+    "title": "Urdu · فتح محمد جالندھری · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "فتح محمد جالندھری"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · اردو — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ur-jalandhari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-jalandhari",
+    "title": "Urdu · فتح محمد جالندھری · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "فتح محمد جالندھری"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · اردو",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-jalandhari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ur-jalandhari",
+    "title": "Urdu · فتح محمد جالندھری · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "فتح محمد جالندھری"
+     }
+    ],
+    "language": "ur",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · اردو — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ur-jalandhari.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ug-saleh",
+    "title": "Uyghur · مۇھەممەد سالىھ · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "مۇھەممەد سالىھ"
+     }
+    ],
+    "language": "ug",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · ئۇيغۇرچە — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-ug-saleh.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ug-saleh",
+    "title": "Uyghur · مۇھەممەد سالىھ · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "مۇھەممەد سالىھ"
+     }
+    ],
+    "language": "ug",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · ئۇيغۇرچە",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ug-saleh.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ug-saleh",
+    "title": "Uyghur · مۇھەممەد سالىھ · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "مۇھەممەد سالىھ"
+     }
+    ],
+    "language": "ug",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · ئۇيغۇرچە — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ug-saleh.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uz-yusuf",
+    "title": "Uzbek · Muhammad Sodiq Muhammad Yusuf · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Muhammad Sodiq Muhammad Yusuf"
+     }
+    ],
+    "language": "uz",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Oʻzbekcha — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-uz-yusuf.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-uz-yusuf",
+    "title": "Uzbek · Muhammad Sodiq Muhammad Yusuf · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Muhammad Sodiq Muhammad Yusuf"
+     }
+    ],
+    "language": "uz",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Oʻzbekcha",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-uz-yusuf.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-uz-yusuf",
+    "title": "Uzbek · Muhammad Sodiq Muhammad Yusuf · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Muhammad Sodiq Muhammad Yusuf"
+     }
+    ],
+    "language": "uz",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Oʻzbekcha — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-uz-yusuf.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-vi-ruwwad",
+    "title": "Vietnamese · Trung tâm Dịch thuật Rowwad · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Trung tâm Dịch thuật Rowwad"
+     }
+    ],
+    "language": "vi",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Tiếng Việt — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-vi-ruwwad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-vi-ruwwad",
+    "title": "Vietnamese · Trung tâm Dịch thuật Rowwad · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Trung tâm Dịch thuật Rowwad"
+     }
+    ],
+    "language": "vi",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Tiếng Việt",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-vi-ruwwad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-vi-ruwwad",
+    "title": "Vietnamese · Trung tâm Dịch thuật Rowwad · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Trung tâm Dịch thuật Rowwad"
+     }
+    ],
+    "language": "vi",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Tiếng Việt — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-vi-ruwwad.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-yo-mikael",
+    "title": "Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Hafs · IndoPak · beta",
+    "author": [
+     {
+      "name": "Shaykh Abu Rahimah Mikael Aykyuni"
+     }
+    ],
+    "language": "yo",
+    "description": "القرآن الکریم بالرسم الهندي · آية بآية · Yorùbá — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah-inline_ar-yo-mikael.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-yo-mikael",
+    "title": "Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Hafs · Uthmani",
+    "author": [
+     {
+      "name": "Shaykh Abu Rahimah Mikael Aykyuni"
+     }
+    ],
+    "language": "yo",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Yorùbá",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-yo-mikael.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-yo-mikael",
+    "title": "Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Warsh · Uthmani · beta",
+    "author": [
+     {
+      "name": "Shaykh Abu Rahimah Mikael Aykyuni"
+     }
+    ],
+    "language": "yo",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Yorùbá — BETA: feedback welcome",
+    "modified": "2026-12-01T01:24:01Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-yo-mikael.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Language"
+   },
+   "links": [
+    {
+     "title": "Albanian · Shqip",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sq+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Amharic · አማርኛ",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-am+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Arabic · العربية",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ar+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Azerbaijani · Azərbaycanca",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-az+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Bengali · বাংলা",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-bn+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Bosnian · Bosanski",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-bs+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Chinese · 中文",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-zh+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Dutch · Nederlands",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-nl+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "English",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 11
+     }
+    },
+    {
+     "title": "Filipino",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tl+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "French · Français",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-fr+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Fulfulde",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ff+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "German · Deutsch",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-de+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Hausa",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ha+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Hindi · हिन्दी",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-hi+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Indonesian · Bahasa Indonesia",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-id+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Italian · Italiano",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-it+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Japanese · 日本語",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ja+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Kazakh · Қазақша",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-kk+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Korean · 한국어",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ko+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Kurdish · کوردی",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ku+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Malay · Bahasa Melayu",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ms+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Malayalam · മലയാളം",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ml+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Norwegian · Norsk",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-no+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Pashto · پښتو",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ps+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Persian · فارسی",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-fa+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Polish · Polski",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-pl+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Portuguese · Português",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-pt+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Russian · Русский",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ru+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Somali · Soomaali",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-so+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Spanish · Español",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-es+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Swahili · Kiswahili",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sw+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Swedish · Svenska",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-sv+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Tajik · Тоҷикӣ",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tg+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Tamil · தமிழ்",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ta+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Thai · ไทย",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-th+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Turkish · Türkçe",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-tr+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Ukrainian · Українська",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-uk+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Urdu · اردو",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ur+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 4
+     }
+    },
+    {
+     "title": "Uyghur · ئۇيغۇرچە",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Uzbek · Oʻzbekcha",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-uz+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Vietnamese · Tiếng Việt",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-vi+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Yoruba · Yorùbá",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-yo+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah (Arabic only)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 136,
+      "activeFacet": true
+     }
+    },
+    {
+     "title": "Continuous + tap-translation",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-tap-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 50
+     }
+    },
+    {
+     "title": "Continuous flow",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 3
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 71
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 42
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 52
+     }
+    },
+    {
+     "title": "Warsh · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 42
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "metadata": {
+  "title": "By layout",
+  "modified": "2026-12-01T01:24:01Z"
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layouts.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layouts.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=navigation"
+  }
+ ],
+ "navigation": [
+  {
+   "title": "Ayah-by-ayah (Arabic only)",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 3
+   }
+  },
+  {
+   "title": "Ayah-by-ayah with translation",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 136
+   }
+  },
+  {
+   "title": "Continuous + tap-translation",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-tap-translation.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 50
+   }
+  },
+  {
+   "title": "Continuous flow",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 3
+   }
+  },
+  {
+   "title": "Word-by-word",
+   "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 71
+   }
+  }
+ ]
+}
