@@ -37,6 +37,8 @@ Usage:
   release_upload.py --preflight-set release_set.txt
 """
 
+from __future__ import annotations
+
 import argparse
 import collections
 import hashlib

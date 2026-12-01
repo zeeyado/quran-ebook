@@ -30,6 +30,8 @@ this script.
 Stdlib and the gh command only.
 """
 
+from __future__ import annotations
+
 import argparse
 import calendar
 import json
@@ -131,7 +133,7 @@ def follow(run_id: int) -> int:
     first = True
     while True:
         run = gh_json(["run", "view", str(run_id), "--json",
-                       "status,conclusion,displayTitle,url,jobs,createdAt,updatedAt"])
+                       "status,conclusion,displayTitle,url,jobs,createdAt,startedAt,updatedAt"])
         if first:
             print(f"Run {run_id}: {run['displayTitle']}")
             print(f"  {run['url']}\n")
@@ -158,7 +160,8 @@ def follow(run_id: int) -> int:
             break
         time.sleep(15)
 
-    took = minutes(stamp(run["updatedAt"]) - stamp(run["createdAt"]))
+    # startedAt: when this attempt began (a repeated job is a new attempt).
+    took = minutes(stamp(run["updatedAt"]) - stamp(run.get("startedAt") or run["createdAt"]))
     print()
     if run["conclusion"] == "success":
         print(f"RESULT: passed, in {took}.")

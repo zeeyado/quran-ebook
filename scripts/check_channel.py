@@ -35,6 +35,8 @@ Usage:
 Exit code 1 when a reader would meet a fault. Stdlib only, no login.
 """
 
+from __future__ import annotations
+
 import argparse
 import concurrent.futures
 import hashlib

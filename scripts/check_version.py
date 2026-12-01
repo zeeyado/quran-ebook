@@ -25,6 +25,8 @@ Usage:
 Exit code 1 when the version is not what the tags say. Stdlib only.
 """
 
+from __future__ import annotations
+
 import re
 import subprocess
 import sys

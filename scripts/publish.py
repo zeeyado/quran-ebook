@@ -51,6 +51,8 @@ Usage (GH_TOKEN or a logged-in gh; run from the repository's root):
 Stdlib and the gh command only.
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os
