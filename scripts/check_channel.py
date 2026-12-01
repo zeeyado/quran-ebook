@@ -9,8 +9,9 @@ comes back with what the catalog says:
     catalog     catalog.json is there, and (with --catalog) is the built one
     books       every book of the catalog answers, with the size the
                 catalog gives; a few are fetched whole and their checksum
-                is compared; with --version the version on their title
-                page must be the given one
+                is compared, and the version on their title page must
+                be the one their catalog entry names (a book keeps its
+                version until it changes)
     lists       renamed-files.csv is there (a channel carries it)
     feeds       the OPDS feeds answer, as XML and as OPDS 2.0; every feed
                 is read, and every book link in it must be a book of the
@@ -216,7 +217,8 @@ def main() -> None:
     ap.add_argument("--plugin-files", action="store_true", help="also check dicts.json and the files it names")
     ap.add_argument("--plugin-files-if-any", action="store_true",
                     help="the same, when the channel has a dicts.json; no fault when it has none")
-    ap.add_argument("--version", help="the version the books must show on their title page")
+    ap.add_argument("--version", help="the version of the run: a book whose catalog entry names "
+                                     "no version must show this one on its title page")
     ap.add_argument("--sample", type=int, default=3, help="books fetched whole (default 3)")
     ap.add_argument("--wait", type=int, default=240, help="seconds a failing address is asked again (default 240)")
     args = ap.parse_args()
@@ -271,17 +273,30 @@ def main() -> None:
                 whole += 1
             else:
                 faults.append(f"book fetched whole has another checksum than the catalog: {v['filename']}")
-            # The version a reader sees on the title page.
+            # The version a reader sees on the title page. A book keeps its
+            # version until it changes, so the books of one channel can say
+            # different versions: each must say the one its catalog entry
+            # names (a catalog from before that rule names none: then the
+            # version of the run, when it was given).
             page = zipfile.ZipFile(io.BytesIO(data)).read("OEBPS/cover.xhtml").decode("utf-8")
             m = re.search(r'class="cover-version"[^>]*>([^<]+)<', page)
-            shown.add(m.group(1).strip() if m else "(none)")
+            says = m.group(1).strip() if m else "(none)"
+            shown.add(says)
+            wanted = v.get("version") or args.version
+            if wanted and says != wanted:
+                faults.append(f"{v['filename']} says version {says} on its title page; "
+                              f"it must say {wanted}")
         except Exception as e:  # noqa: BLE001
             faults.append(f"book could not be fetched whole or opened: {v['filename']} ({e})")
     if picks:
         say(f"- {whole} of {len(picks)} books fetched whole have the catalog's checksum; "
             f"their title page says version {', '.join(sorted(shown)) or '?'}")
-        if args.version and shown != {args.version}:
-            faults.append(f"the books say version {', '.join(sorted(shown))}; it must be {args.version}")
+    versions = sorted({v["version"] for v in variants if v.get("version")})
+    if versions:
+        say(f"- the catalog names a version for {sum(1 for v in variants if v.get('version'))} of "
+            f"{len(variants)} books: {', '.join(versions)}")
+        if args.version and args.version not in versions:
+            say(f"  (no book has this run's version, {args.version}: none changed)")
 
     # --- the list of renamed files ----------------------------------------
     try:

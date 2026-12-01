@@ -25,6 +25,14 @@ Fields per variant:
   url           floating download URL (releases/latest/download/)
   sha256, size  of the built EPUB (only when --output-dir has the file;
                 CI runs this after `build --all`)
+  version       the version the book itself carries (its title page and
+                its package file). A book keeps its version until it
+                changes: a publish keeps the published file of a book
+                whose content is the same (scripts/keep_unchanged.py), so
+                the books of one catalog can carry different versions
+  content       a digest of the book's content, without the version text
+                and the build's date: the same for two builds of an
+                unchanged book (src/quran_ebook/book_version.py)
 
 Usage:
     python scripts/gen_catalog.py [-o output/catalog.json] [--output-dir output]
@@ -48,6 +56,7 @@ from quran_ebook.config.registry import (  # noqa: E402
     SCRIPT_SHELF_LABELS,
     get_riwayah,
 )
+from quran_ebook.book_version import content_digest, version_of  # noqa: E402
 from quran_ebook.config.schema import load_config  # noqa: E402
 from quran_ebook.epub.builder import _build_descriptive_title  # noqa: E402
 from quran_ebook.release_set import (  # noqa: E402
@@ -212,11 +221,13 @@ def build_catalog(config_paths: list[Path], out_dir: Path | None = None
             sys.exit(f"ERROR: {RENAME_TABLE.name} says {old} became {renamed_to}, "
                      f"but {p.relative_to(ROOT)} now builds {filename}")
         epub = out_dir / filename if out_dir else None
-        sha = size = None
+        sha = size = version = content = None
         if epub and epub.exists():
             data = epub.read_bytes()
             sha = hashlib.sha256(data).hexdigest()
             size = len(data)
+            version = version_of(epub)
+            content = content_digest(epub)
         else:
             missing.append(filename)
         axes = _axes(c)
@@ -231,6 +242,8 @@ def build_catalog(config_paths: list[Path], out_dir: Path | None = None
             "url": f"{RELEASE_URL_BASE}/{filename}",
             "sha256": sha,
             "size": size,
+            "version": version,
+            "content": content,
         })
 
     ids = [v["id"] for v in variants]
@@ -299,6 +312,13 @@ def main() -> None:
     for v in variants:
         by_status[v["status"]] = by_status.get(v["status"], 0) + 1
     print(f"catalog.json: {len(variants)} variants ({by_status}) -> {out}")
+    by_version: dict[str, int] = {}
+    for v in variants:
+        if v["version"]:
+            by_version[v["version"]] = by_version.get(v["version"], 0) + 1
+    if by_version:
+        print("  versions the books carry: "
+              + ", ".join(f"{ver} ({n})" for ver, n in sorted(by_version.items())))
 
 
 if __name__ == "__main__":

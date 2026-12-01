@@ -34,7 +34,9 @@ run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} from {1}{
 #              else starts when one fails.
 #   epubcheck  eight machines share the slow check. Always on a version
 #              tag; by hand only when asked (`epubcheck`).
-#   build      builds every book, the catalog, the feeds, and keeps them
+#   build      builds every book, keeps the published file of a book that
+#              did not change (so a book keeps its version until it
+#              changes), writes the catalog and the feeds, and keeps all
 #              as one artifact. It publishes nothing.
 #   publish    takes that artifact and publishes it: to a page nobody sees
 #              yet, checked there file by file, then made public; then the
@@ -446,6 +448,30 @@ jobs:
       - name: Check the word dictionary (every book)
         if: env.MODE != 'test'
         run: python scripts/check_dictionary_coverage.py
+
+      # A book keeps its version until it changes. Every built book is
+      # compared with the book of the same name that the channel has now,
+      # by its content (the book without the version text and the build's
+      # date). A book that is the same keeps the published file, byte for
+      # byte, and so its version; only a changed book goes out with the
+      # version of this build. After the checks above, which ran on the
+      # freshly built books; a kept file was checked by the run that
+      # first published it.
+      #   the test channel, a practice run   against the test channel
+      #   a release                          against the last release
+      #   a pre-release, a run that
+      #   publishes nothing, every config    against nothing: all are new
+      - name: Keep the published file of a book that did not change
+        run: |
+          case "$MODE/$PUBLISH/$ROSTER" in
+            test/test/release|test/practice/practice)
+              base="https://github.com/${{ github.repository }}/releases/download/test-build" ;;
+            release/*)
+              base="https://github.com/${{ github.repository }}/releases/latest/download" ;;
+            *)
+              base="none" ;;
+          esac
+          python scripts/keep_unchanged.py --base "$base" --report output/kept.json
 
       # catalog.json = the list of the books (input of the feeds, the
       # plugin's list, the machine-readable rename map). Fails if a book is
