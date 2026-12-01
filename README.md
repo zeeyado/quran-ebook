@@ -6,6 +6,8 @@
 
 </div>
 
+> **A new version is being prepared.** The books, the plugin and this page are being reworked. You can try the preview now: the [`dev` branch](https://github.com/zeeyado/quran-ebook/tree/dev) has the new README, all 263 books with their download links, and the new KOReader plugin. Those are test builds and are replaced often. Everything below is the last finished release, v0.10.0, and it keeps working as it is.
+
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/zeeyado/quran-ebook" alt="Latest Release"></a>
 </p>
