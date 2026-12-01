@@ -428,6 +428,19 @@ def main():
     if not args.dry_run:
         print(f"components reconciled onto {TAG}. In the plugin: Library & "
               f"assets -> Refresh catalogs, then Content & features.")
+        # The look from outside, as the plugin on a reader's device asks:
+        # the list answers, and every file it names is there with its size
+        # (the small ones are fetched whole and their checksum compared).
+        print("\nChecking the plugin's files from the outside ...", flush=True)
+        check = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "check_channel.py"),
+             "--books-base", f"https://github.com/{REPO}/releases/download/{TAG}",
+             "--no-feeds", "--plugin-files", "--sample", "0", "--wait", "120"])
+        if check.returncode != 0:
+            sys.exit("The files went up, but the look from outside found a "
+                     "fault (the lines above say which). Run this script "
+                     "again; if the fault stays, the plugin cannot install "
+                     "from the test channel.")
 
 
 if __name__ == "__main__":
