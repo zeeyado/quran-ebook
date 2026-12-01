@@ -78,7 +78,9 @@ configs/bilingual/ar_mukhtasar.yaml
 # Suspended on 2026-11-19: the six books that carry the English Al-Mukhtasar.
 # The publisher's digital text lacks the explanation of the first ayah at six
 # places (2:3, 4:98, 11:54, 14:49, 37:165, 42:49); the printed edition has it.
-# The configs still build on request. To publish a book again, take its "# " away.
+# The configs still build on request. To publish a book again, take its "# "
+# away and the "out" from the text's entries in the list of texts
+# (data/texts.json).
 # configs/ayah-popup/en_mukhtasar.yaml
 # configs/bilingual/en_mukhtasar.yaml
 # configs/interactive/en_mukhtasar.yaml
@@ -86,8 +88,14 @@ configs/bilingual/ar_mukhtasar.yaml
 # configs/bilingual-interactive/en_sahih_mukhtasar.yaml
 # configs/wbw/en_sahih_mukhtasar.yaml
 
-# English with a tafsir in a popup
-configs/bilingual-interactive/en_sahih_ibnkathir.yaml
+# Suspended on 2026-12-01: the book with the abridged English Ibn Kathir in
+# its popups. The digital text has the commentary on the wrong ayah in surah
+# 30 (the popups of 30:8 and 30:9 hold the commentary on 30:4 to 30:6), more
+# cuts at the wrong place, and 33 translation lines that run on, 25 of them
+# with a cut word. The list of texts (data/texts.json) has the lines. The
+# config still builds on request. To publish it again, take its "# " away
+# and the "out" from the text's entry in that list.
+# configs/bilingual-interactive/en_sahih_ibnkathir.yaml
 
 # IndoPak script, a translation under each ayah: nine languages
 configs/bilingual/bn_taisirul_nastaleeq.yaml

@@ -320,7 +320,11 @@
      "state": "open",
      "since": "2026-12-01"
     }
-   ]
+   ],
+   "out": {
+    "since": "2026-12-01",
+    "why": "Off the channel until its source has the texts (the maintainer, 2026-12-01): every surah shows the overview of surah 3."
+   }
   },
   "package:quran_surah_overview_ur": {
    "kind": "package",
@@ -3014,7 +3018,11 @@
      "state": "open",
      "since": "2026-12-01"
     }
-   ]
+   ],
+   "out": {
+    "since": "2026-12-01",
+    "why": "Out of the release set until it is mended (the maintainer, 2026-12-01): commentary on the wrong ayah in surah 30, wrong cuts, and translation lines that run on with cut words."
+   }
   },
   "tafsir:qul_tafsir:171": {
    "kind": "tafsir in popups",

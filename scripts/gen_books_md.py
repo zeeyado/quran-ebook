@@ -216,6 +216,9 @@ def render(catalog: dict, tag: str | None = None) -> str:
         out += _edition_table(by_lang[code], languages, script_names, "tafsir_as_text")
         out.append("")
 
+    if not tafsir_popup:
+        # no book of this kind in the set: no heading over an empty table
+        return "\n".join(out).rstrip("\n") + "\n"
     out += ["## Arabic with a translation, and a tafsir in a popup", "",
             "A tap on an ayah's number opens the tafsir of that ayah.", ""]
     popup_sorted = sorted(tafsir_popup, key=lambda v: (
