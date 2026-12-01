@@ -18,9 +18,12 @@ comes back with what the catalog says:
                 site must show exactly the feeds that were built
     plugin      (--plugin-files) the list of the plugin's files is there,
                 and every file it names answers with its size; the small
-                ones are fetched whole and their checksum is compared.
-                --plugin-files-if-any does the same when the channel has
-                such a list, and says so when it has none.
+                ones are fetched whole, their checksum is compared, and
+                each must hold only files of its own kind (a plugin
+                package: modules, LICENSE, README.md; nothing else that
+                lay in a folder). --plugin-files-if-any does the same
+                when the channel has such a list, and says so when it has
+                none.
 
 A page that was published a moment ago can take a minute to show: an
 address that fails is asked again for a while before it counts as a fault.
@@ -119,6 +122,43 @@ class Asker:
                 attempt += 1
                 if not self._again(attempt):
                     raise RuntimeError(f"{url}: {e}") from None
+
+
+# What a package of the plugin's files may hold, by kind. A file of another
+# kind is a fault: a package once went out with a file that lay in the
+# plugin's folder and was no part of the plugin (2026-12-01). A new kind of
+# file in a package is a decision: it gets its line here first.
+#   the plugin        quran.koplugin/<module>.lua, LICENSE, README.md
+#   a dictionary      <name>/<name>.ifo .idx .dict .dict.dz .syn
+#   a data package    <name>/<file>.sqlite
+_PLUGIN_ENTRY = re.compile(r"quran\.koplugin/(?:[a-z_0-9]+\.lua|LICENSE|README\.md)")
+
+
+def package_faults(kind: str, name: str, data: bytes | Path) -> list[str]:
+    """The entries of a package that are not of its kind, as sentences.
+
+    kind: "plugin", "dict" or "data"; name: the package's own name (the
+    folder inside it); data: the zip, as bytes or as a file.
+    """
+    try:
+        with zipfile.ZipFile(io.BytesIO(data) if isinstance(data, bytes) else data) as zf:
+            entries = [n for n in zf.namelist() if not n.endswith("/")]
+    except (zipfile.BadZipFile, OSError) as e:
+        return [f"the package {name} cannot be read as a zip: {e}"]
+    if kind == "plugin":
+        ok = _PLUGIN_ENTRY.fullmatch
+        what = "a plugin file (a module, LICENSE, README.md)"
+        if "quran.koplugin/_meta.lua" not in entries:
+            return ["the plugin package holds no quran.koplugin/_meta.lua"]
+    elif kind == "dict":
+        ok = re.compile(re.escape(name) + "/" + re.escape(name) + r"\.(?:ifo|idx|dict|dict\.dz|syn)").fullmatch
+        what = "a file of this dictionary"
+    else:
+        ok = re.compile(re.escape(name) + r"/[A-Za-z0-9_.-]+\.sqlite").fullmatch
+        what = "a data file"
+    if not entries:
+        return [f"the package {name} is empty"]
+    return [f"the package {name} holds {entry}, which is not {what}" for entry in entries if not ok(entry)]
 
 
 def in_parallel(fn, items, workers: int = 8):
@@ -320,15 +360,25 @@ def main() -> None:
                     faults.append(f"plugin file does not answer: {e['filename']} ({err})"); wrong += 1
                 elif size != e["size"]:
                     faults.append(f"plugin file has {size} bytes, its list says {e['size']}: {e['filename']}"); wrong += 1
+            kinds = {id(e): "dict" for e in manifest.get("dicts") or []}
+            kinds.update({id(e): "data" for e in manifest.get("data") or []})
             small = [e for e in entries if e["size"] <= SMALL]
-            hashed = in_parallel(
-                lambda e: hashlib.sha256(ask.get(f"{books_base}/{e['filename']}")).hexdigest(), small, workers=4)
-            off = 0
-            for e, digest, err in hashed:
-                if err or digest != e["sha256"]:
+
+            def whole(e):
+                data = ask.get(f"{books_base}/{e['filename']}")
+                return hashlib.sha256(data).hexdigest(), package_faults(kinds.get(id(e), "plugin"), e["name"], data)
+
+            hashed = in_parallel(whole, small, workers=4)
+            off = strange = 0
+            for e, result, err in hashed:
+                if err or result[0] != e["sha256"]:
                     faults.append(f"plugin file fetched whole has another checksum than its list: {e['filename']}"); off += 1
+                elif result[1]:
+                    faults.extend(result[1])
+                    strange += 1
             say(f"- the plugin's file list answers: {len(entries) - wrong} of {len(entries)} files answer with "
-                f"their size; {len(small) - off} of {len(small)} small ones fetched whole have their checksum")
+                f"their size; {len(small) - off} of {len(small)} small ones fetched whole have their checksum; "
+                f"{len(small) - off - strange} of them hold only files of their own kind")
 
     if faults:
         say(f"- **{len(faults)} fault(s):**")

@@ -28,6 +28,7 @@ import argparse
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import zipfile
 from pathlib import Path
@@ -44,6 +45,42 @@ PLUGIN_SOURCE = ROOT.parent / "quran.koplugin"
 PLUGIN_META = PLUGIN_SOURCE / "_meta.lua"
 PLUGIN_ZIP_PREFIX = "quran_koplugin"
 PLUGIN_FOLDER_IN_ZIP = "quran.koplugin"
+
+
+def plugin_runtime_files() -> tuple[list[Path], list[str]]:
+    """(the files a plugin package holds, what lies in the folder beside them).
+
+    The files are the ones git tracks in the plugin's checkout, without
+    dotfiles and without dev/: the same set as the repository's own archive.
+    They are read from git, never from a walk of the folder. A checkout also
+    holds files that are no part of the plugin (a person's notes, local
+    tools), and a walk of the folder once put such a file into a published
+    package (2026-12-01). A new module must be known to git (`git add`)
+    before a package holds it; the second list names what was left out, so
+    that a forgotten module shows.
+    """
+    proc = subprocess.run(["git", "-C", str(PLUGIN_SOURCE), "ls-files", "-z"],
+                          capture_output=True)
+    if proc.returncode != 0:
+        sys.exit(f"ERROR: {PLUGIN_SOURCE} is no git checkout of the plugin: the "
+                 f"list of its files comes from git.\n"
+                 + proc.stderr.decode("utf-8", "replace").strip())
+    files = []
+    for rel in proc.stdout.decode("utf-8").split("\0"):
+        parts = Path(rel).parts
+        if not parts or parts[0] == "dev" or any(p.startswith(".") for p in parts):
+            continue
+        f = PLUGIN_SOURCE / rel
+        if f.is_file():
+            files.append(f)
+    if not any(f.name == "_meta.lua" for f in files):
+        sys.exit(f"ERROR: git lists no _meta.lua in {PLUGIN_SOURCE}: this is not "
+                 f"the plugin's checkout")
+    packaged = {f.relative_to(PLUGIN_SOURCE).parts[0] for f in files}
+    left_out = sorted(
+        p.name + ("/" if p.is_dir() else "") for p in PLUGIN_SOURCE.iterdir()
+        if p.name not in packaged and not p.name.startswith(".") and p.name != "dev")
+    return sorted(files), left_out
 
 # --- Dict source locations ---
 # The .ifo basename (minus extension) becomes both the folder name
@@ -184,15 +221,11 @@ def package_plugin():
     PLUGIN_META.write_text(meta_text, "utf-8")
     print(f"  _meta.lua: version = \"{new_version}\"")
 
-    # Build ZIP (runtime files only: the sister checkout also holds .git/,
-    # dev/ tooling, and dotfiles, mirroring the export-ignore zipball)
-    source_files = sorted(PLUGIN_SOURCE.rglob("*"))
-    source_files = [
-        f for f in source_files
-        if f.is_file()
-        and not any(p.startswith(".") or p == "dev"
-                    for p in f.relative_to(PLUGIN_SOURCE).parts)
-    ]
+    # Build ZIP: the files git tracks, without dev/ and dotfiles (the same
+    # set as the repository's own archive); never a walk of the folder.
+    source_files, left_out = plugin_runtime_files()
+    if left_out:
+        print(f"  not packaged (git does not track them): {', '.join(left_out)}")
     with zipfile.ZipFile(new_zip, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.mkdir(PLUGIN_FOLDER_IN_ZIP)
         for f in source_files:

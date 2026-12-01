@@ -73,7 +73,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
-from package_release import DATA_ASSETS, DICT_OUTPUT_DIRS, PLUGIN_SOURCE  # noqa: E402
+from check_channel import package_faults  # noqa: E402
+from package_release import (  # noqa: E402
+    DATA_ASSETS,
+    DICT_OUTPUT_DIRS,
+    PLUGIN_SOURCE,
+    plugin_runtime_files,
+)
 from release_upload import reconcile  # noqa: E402
 
 RELEASE_MANIFEST = ROOT / "release" / "dicts.json"
@@ -318,13 +324,23 @@ def main():
     # restamp only on a real change. (installPlugin verifies the extracted
     # _meta version against the manifest, so the two must agree.)
     pzip = STAGING / "quran_koplugin_test.zip"
+    # The plugin's files are the ones git tracks (without dev/ and
+    # dotfiles), with their content as it is in the working tree. Never a
+    # walk of the folder: it also holds files that are no part of the plugin.
+    plugin_files, plugin_left_out = plugin_runtime_files()
+    print(f"the plugin package: {len(plugin_files)} files that git tracks"
+          + (f"; NOT packaged, because git does not track them: "
+             f"{', '.join(plugin_left_out)} (a new module needs `git add` first)"
+             if plugin_left_out else ""))
 
     def build_plugin(v):
         stage = STAGING / "quran.koplugin"
         if stage.exists():
             shutil.rmtree(stage)
-        shutil.copytree(PLUGIN_SOURCE, stage,
-                        ignore=shutil.ignore_patterns(".*", "dev"))
+        for f in plugin_files:
+            dest = stage / f.relative_to(PLUGIN_SOURCE)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(f, dest)
         meta = stage / "_meta.lua"
         meta.write_text(re.sub(r'(    version = ")[^"]*(",)', rf"\g<1>{v}\g<2>",
                                meta.read_text("utf-8")), "utf-8")
@@ -341,6 +357,7 @@ def main():
         build_plugin(ver)
     manifest["plugin"] = entry_for("quran.koplugin", None, pzip.name, pver, pzip)
     uploads.append(pzip)
+    packages = [("plugin", "quran.koplugin", pzip)]   # (kind, name, zip)
     note("plugin", pver, pchanged, pzip)
 
     # --- dicts: fresh output builds preferred, release/ zip fallback -----
@@ -371,6 +388,7 @@ def main():
             dicts_out.append(entry_for(name, booknames.get(name), z.name, dver, z))
             fell_back.append(name)
         uploads.append(z)
+        packages.append(("dict", name, z))
         note(f"dict {name}", dver, dchanged, z)
     manifest["dicts"] = dicts_out
 
@@ -386,6 +404,7 @@ def main():
         dver, dchanged = decide("data:" + name, z, ver, live_flat)
         data_out.append(entry_for(name, None, z.name, dver, z))
         uploads.append(z)
+        packages.append(("data", name, z))
         note(f"data {name}", dver, dchanged, z)
     manifest["data"] = data_out
 
@@ -418,6 +437,20 @@ def main():
 
     total_mb = sum(u.stat().st_size for u in uploads) / (1 << 20)
     print(f"\nstaged {len(uploads)} assets, {total_mb:.0f} MB -> {STAGING}")
+
+    # No package goes up with a file that is not of its kind (a module, a
+    # dictionary file, a data file). The same rule is applied to the
+    # published files by the look from outside (check_channel.py).
+    strange = [fault for kind, name, path in packages
+               for fault in package_faults(kind, name, path)]
+    if strange:
+        print("\nSTOPPED, nothing was uploaded: a package holds a file that "
+              "does not belong in it:")
+        for fault in strange:
+            print(f"  ! {fault}")
+        sys.exit(1)
+    print(f"every one of the {len(packages)} packages holds only files of its "
+          f"own kind")
 
     # stale experiment asset from the first update-flow proof, if present
     if not args.dry_run:
