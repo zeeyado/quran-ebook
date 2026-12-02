@@ -195,9 +195,9 @@ class MarkLook:
     # mark alone on a line.
     wbw_mark_room: str = ""
     # The size of a juz name on the juz page (the first words of the part,
-    # in this font), in the reader's base size: the widest name with its
-    # number must keep its line in a third of a page 320 points wide.
-    juz_name_size: str = "1rem"
+    # in this font), in the reader's base size: the size at which the name
+    # stands as high as a surah's name in the list after it (see below).
+    juz_name_size: str = "1.27rem"
 
 
 # Measured in the fonts (the height of the glyph's ink against the font
@@ -215,13 +215,20 @@ class MarkLook:
 # engines over every ayah of a book. The Hafs font draws every number 1.078
 # wide; the IndoPak font's own mark is 1.012 to 1.454 wide. Each with the
 # 0.16 of its box's side margins.
-# The juz names: measured in Chromium and WebKit on the juz page. A cell is
-# a third of the page (6.67 of the base size at 320 points); the number and
-# its space take 1.55 of it. The widest name at 1.15 of the base size: Hafs
-# 5.60 and IndoPak 5.72 ("qala fa-ma khatbukum"), Warsh 6.25 (the same, with
-# the long silah of its last word). So Hafs and IndoPak take 1rem (widest
-# cell 6.42 and 6.52), Warsh 0.92rem (6.55): the size of the Latin line of
-# the surah list.
+# The juz names (and, in a Warsh book, the names of the sixty ahzab): as
+# high as the surah names of the list after them. That list is set in the
+# names' font at 1.15 of the base size, where the letter alef is 0.81 of
+# the base size high; in the text fonts the alef is 0.64 (Hafs), 0.63
+# (Warsh) and 0.66 (IndoPak) of the font size, so the names take 1.27rem,
+# 1.27rem and 1.23rem. Until 2026-12-02 they were 1rem (Warsh 0.92rem), a
+# fifth to a quarter lower than the surah names: that size kept the widest
+# name ("qala fa-ma khatbukum" with its number) on one line in a third of
+# a page 320 points wide. At the present size all thirty names keep their
+# line on an e-reader's page, and the parts stand on one page there at the
+# default text size (two pages at KOReader's size 28); on a page 320 points
+# wide two of the thirty names take a second line inside their own box
+# (in a Warsh book's list of ahzab, a name in 6 of 30 rows). Chosen by the
+# owner from pictures of both.
 # A font that is not in the table: the rosette of the symbol font where the
 # script goes with the ornament fonts, else the Quran font's own sign.
 _MARK_LOOK_DEFAULT = MarkLook(number_size="1.2em", hizb_font="symbol", hizb_size="0.8em")
@@ -233,13 +240,12 @@ FONT_MARKS: dict[str, MarkLook] = {
     ),
     "kfgqpc_uthmanic_warsh": MarkLook(
         number_size="1em", hizb_font="text", hizb_size="1em",
-        juz_name_size="0.92rem",
     ),
     # The IndoPak fonts bring their own ayah mark; the books' IndoPak text
     # holds no hizb sign.
     "indopak_nastaleeq": MarkLook(
         number_size="1.2em", hizb_font="text", hizb_size="0.6em",
-        wbw_mark_room="1.62em",
+        wbw_mark_room="1.62em", juz_name_size="1.23rem",
     ),
 }
 
