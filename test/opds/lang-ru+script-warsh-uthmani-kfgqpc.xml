@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ru+script-warsh-uthmani-kfgqpc</id>
   <title>Russian · Русский · Warsh · Uthmani (KFGQPC)</title>
-  <updated>2026-12-02T00:22:46Z</updated>
+  <updated>2026-12-02T02:18:00Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ru+script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev</id>
     <title>Эльмир Кулиев · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T00:22:46Z</updated>
+    <updated>2026-12-02T02:18:00Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Русский — BETA: feedback welcome</content>
