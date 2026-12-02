@@ -968,6 +968,8 @@ def sources_holdings():
         click.echo(f"    address: {f['address']}")
         if f["note"]:
             click.echo(f"    note: {f['note']}")
+        if f["newer"]:
+            click.echo(f"    newer at the source: {f['newer']}")
 
 
 @sources.command("report")

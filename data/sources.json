@@ -394,7 +394,8 @@
   "quran_common": {
    "source": "qul",
    "maker": "qul",
-   "note": "the basmala, and the title on the title page"
+   "note": "the basmala, and the title on the title page",
+   "newer": "QUL serves version 2.0 of this font since 2026-10-12; the books carry version 1.0 (the file in the repository). The basmala is the same glyph. The title glyph is the same drawing with another width. Thirty ornament glyphs that the books do not use differ."
   },
   "me_quran": {
    "source": "qul",

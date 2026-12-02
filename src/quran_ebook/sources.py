@@ -204,6 +204,7 @@ def font_rows() -> list[dict]:
             "source": said.get(key, {}).get("source", ""),
             "maker": said.get(key, {}).get("maker", ""),
             "note": said.get(key, {}).get("note", ""),
+            "newer": said.get(key, {}).get("newer", ""),
         })
     return rows
 
