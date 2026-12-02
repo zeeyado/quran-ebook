@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:quran-ebook:opds:lang-en+script-hafs-uthmani-kfgqpc</id>
+  <title>English · Hafs · Uthmani (KFGQPC)</title>
+  <updated>2026-12-02T15:33:49Z</updated>
+  <link rel="self" href="https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://zeeyado.github.io/quran-ebook/practice/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <author><name>quran-ebook</name></author>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · IndoPak (Nastaleeq)" opds:facetGroup="Script" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" opds:activeFacet="true" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Warsh · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="1"/>
+  <entry>
+    <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih</id>
+    <title>Sahih International · ayah-by-ayah</title>
+    <updated>2026-12-02T15:33:49Z</updated>
+    <author><name>Sahih International</name></author>
+    <dc:language>en</dc:language>
+    <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
+    <link rel="http://opds-spec.org/acquisition" href="https://github.com/zeeyado/quran-ebook/releases/download/practice-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub" type="application/epub+zip"/>
+  </entry>
+</feed>
