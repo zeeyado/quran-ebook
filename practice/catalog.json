@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "languages": {
+  "en": {
+   "en": "English",
+   "native": "English"
+  }
+ },
+ "variants": [
+  {
+   "id": "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+   "filename": "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+   "old_filename": "quran_hafs_kfgqpc_bilin_ar-en-sahih.epub",
+   "title": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+   "title_en": "English · Sahih International · Hafs · Uthmani · ayah-by-ayah",
+   "status": "stable",
+   "axes": {
+    "riwayah": "hafs",
+    "orthography": "uthmani",
+    "font": "kfgqpc",
+    "granularity": "ayah",
+    "placement": "inline",
+    "layout": "by_surah",
+    "layout_label": "ayah-by-ayah",
+    "layout_shelf": "Ayah-by-ayah with translation",
+    "script_shelf": "Hafs · Uthmani (KFGQPC)",
+    "script": "qpc_uthmani_hafs",
+    "translation": {
+     "language": "en",
+     "language_name": "English",
+     "language_name_en": "English",
+     "name": "Sahih International",
+     "slug": "sahih"
+    },
+    "tafsir_as_text": null,
+    "gloss_language": null,
+    "tafsir": null,
+    "tafsir_name": null
+   },
+   "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+   "sha256": "832654bdc2fa3fa0ddfd97ce8ff3654b2a7d52abb8b1088611892bc03a0f05d9",
+   "size": 1466778,
+   "version": "0.10.1.dev244+g21ab118",
+   "content": "f64a55b5681658a70eb35452464eb18d2e3ce012d8343a927cec61f057b2350e"
+  },
+  {
+   "id": "quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+   "filename": "quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+   "old_filename": null,
+   "title": "القرآن الكريم برواية ورش عن نافع · آية بآية · English",
+   "title_en": "English · Sahih International · Warsh · Uthmani · ayah-by-ayah",
+   "status": "beta",
+   "axes": {
+    "riwayah": "warsh",
+    "orthography": "uthmani",
+    "font": "kfgqpc",
+    "granularity": "ayah",
+    "placement": "inline",
+    "layout": "by_surah",
+    "layout_label": "ayah-by-ayah",
+    "layout_shelf": "Ayah-by-ayah with translation",
+    "script_shelf": "Warsh · Uthmani (KFGQPC)",
+    "script": "qpc_uthmani_warsh",
+    "translation": {
+     "language": "en",
+     "language_name": "English",
+     "language_name_en": "English",
+     "name": "Sahih International",
+     "slug": "sahih"
+    },
+    "tafsir_as_text": null,
+    "gloss_language": null,
+    "tafsir": null,
+    "tafsir_name": null
+   },
+   "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+   "sha256": "930f7e8e9eeddc9464a388f6c0d58ff0a518d760825e597fc5952595e73c6cba",
+   "size": 1398126,
+   "version": "0.10.1.dev244+g21ab118",
+   "content": "d1bc66030638a1c0830e8cb5c304cddc1266ff94a9147842a3e27d2ce6f7bc06"
+  },
+  {
+   "id": "quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih",
+   "filename": "quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih.epub",
+   "old_filename": null,
+   "title": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · English",
+   "title_en": "English · Sahih International · Hafs · IndoPak · word-by-word",
+   "status": "beta",
+   "axes": {
+    "riwayah": "hafs",
+    "orthography": "indopak",
+    "font": "nastaleeq",
+    "granularity": "word",
+    "placement": "inline",
+    "layout": "wbw",
+    "layout_label": "word-by-word",
+    "layout_shelf": "Word-by-word",
+    "script_shelf": "Hafs · IndoPak (Nastaleeq)",
+    "script": "text_indopak_nastaleeq",
+    "translation": {
+     "language": "en",
+     "language_name": "English",
+     "language_name_en": "English",
+     "name": "Sahih International",
+     "slug": "sahih"
+    },
+    "tafsir_as_text": null,
+    "gloss_language": "en",
+    "tafsir": null,
+    "tafsir_name": null
+   },
+   "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih.epub",
+   "sha256": "609430165877dada037f89e916ef83f85c833106d5fabda6a9216bd69a10f0bb",
+   "size": 1910614,
+   "version": "0.10.1.dev244+g21ab118",
+   "content": "53c765a889c22f5cf6254a9b39c6de6268340eed0f324b07e5db03c6489e8ca5"
+  }
+ ]
+}
