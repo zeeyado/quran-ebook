@@ -83,23 +83,32 @@
 {%- endfor %}
     </div>
 {%- endif %}
-    <div class="toc-surahs">
+    <div class="toc-surahs" id="surahs">
 {%- for row in surahs | batch(3) %}
         <div class="toc-row">{% for surah in row %}<a href="{{ chapter_href(surah.number) }}"><span class="toc-ar"><span class="toc-num plain-num">{{ surah.number | arabic_numerals }}</span> سورة {{ surah.name_arabic }}</span>{% if is_bilingual %}<span class="toc-en" dir="ltr">{{ surah.number }}. {{ surah.name_transliteration }}</span>{% endif %}</a>{% endfor %}</div>
 {%- endfor %}
     </div>
-    {#- The contents list a reading app shows: the title page, the juz page
-        above (one entry, named by its place on this page: an entry that
-        points at a page with no place named is dead in one reading app),
-        then the surahs in reading order, then the notes. The juz starts are
-        on the juz page, not in this list: as entries they would stand out
-        of reading order, and a reader would name a juz where a surah is meant. #}
+    {#- The contents list a reading app shows: the title page, then one
+        entry for each list on this page (the parts, the ahzab of a book
+        that has them, the surahs), each named by its place on this page (an
+        entry that points at a page with no place named is dead in one
+        reading app), then the surahs in reading order, then the notes.
+        Without its own entry a list's pages count as part of the entry
+        before them. A list's entry has no number in front: a reading aid
+        that takes a numbered entry for a surah passes these over. The juz
+        starts are on the juz page, not in this list: as entries they would
+        stand out of reading order, and a reader would name a juz where a
+        surah is meant. #}
     <nav epub:type="toc" id="toc" hidden="hidden">
         <ol>
             <li><a href="cover.xhtml">القرآن الكريم</a></li>
 {%- if juz_entries %}
             <li><a href="toc.xhtml#juz">الأجزاء</a></li>
 {%- endif %}
+{%- if hizb_entries %}
+            <li><a href="toc.xhtml#hizb">الأحزاب</a></li>
+{%- endif %}
+            <li><a href="toc.xhtml#surahs">السور</a></li>
 {%- for surah in surahs %}
 {%- if is_bilingual %}
             <li><a href="{{ chapter_href(surah.number) }}">{{ surah.number }}. {{ surah.name_transliteration }} — سورة {{ surah.name_arabic }}</a></li>
