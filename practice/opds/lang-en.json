@@ -1,0 +1,143 @@
+{
+ "metadata": {
+  "title": "English",
+  "modified": "2026-12-02T02:16:11Z",
+  "numberOfItems": 3
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih",
+    "title": "Sahih International · Hafs · IndoPak · word-by-word · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · English — BETA: feedback welcome",
+    "modified": "2026-12-02T02:16:11Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/practice-build/quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+    "title": "Sahih International · Hafs · Uthmani · ayah-by-ayah",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · English",
+    "modified": "2026-12-02T02:16:11Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/practice-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+    "title": "Sahih International · Warsh · Uthmani · ayah-by-ayah · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · English — BETA: feedback welcome",
+    "modified": "2026-12-02T02:16:11Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/practice-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 2
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+layout-word-by-word.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Warsh · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en+script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  }
+ ]
+}

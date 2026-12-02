@@ -1,0 +1,77 @@
+{
+ "metadata": {
+  "title": "Warsh · Uthmani (KFGQPC)",
+  "modified": "2026-12-02T02:16:11Z",
+  "numberOfItems": 1
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-warsh-uthmani-kfgqpc.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-warsh-uthmani-kfgqpc.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": [
+  {
+   "metadata": {
+    "@type": "http://schema.org/Book",
+    "identifier": "urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih",
+    "title": "English · Sahih International · ayah-by-ayah · beta",
+    "author": [
+     {
+      "name": "Sahih International"
+     }
+    ],
+    "language": "en",
+    "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · English — BETA: feedback welcome",
+    "modified": "2026-12-02T02:16:11Z"
+   },
+   "links": [
+    {
+     "rel": "http://opds-spec.org/acquisition",
+     "href": "https://github.com/zeeyado/quran-ebook/releases/download/practice-build/quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub",
+     "type": "application/epub+zip"
+    }
+   ]
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Warsh · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1,
+      "activeFacet": true
+     }
+    }
+   ]
+  }
+ ]
+}

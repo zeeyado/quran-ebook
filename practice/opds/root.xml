@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:quran-ebook:opds:root</id>
+  <title>Quran EPUBs (quran-ebook)</title>
+  <updated>2026-12-02T02:16:11Z</updated>
+  <link rel="self" href="https://zeeyado.github.io/quran-ebook/practice/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="start" href="https://zeeyado.github.io/quran-ebook/practice/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <author><name>quran-ebook</name></author>
+  <link rel="alternate" href="https://zeeyado.github.io/quran-ebook/practice/opds/root.json" type="application/opds+json"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ayah-by-ayah with translation" opds:facetGroup="Layout" thr:count="2"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Word-by-word" opds:facetGroup="Layout" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · IndoPak (Nastaleeq)" opds:facetGroup="Script" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="1"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/practice/opds/script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Warsh · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="1"/>
+  <entry>
+    <id>urn:quran-ebook:opds:languages</id>
+    <title>By language</title>
+    <updated>2026-12-02T02:16:11Z</updated>
+    <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/practice/opds/languages.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">3 books</content>
+  </entry>
+  <entry>
+    <id>urn:quran-ebook:opds:layouts</id>
+    <title>By layout</title>
+    <updated>2026-12-02T02:16:11Z</updated>
+    <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/practice/opds/layouts.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">3 books</content>
+  </entry>
+  <entry>
+    <id>urn:quran-ebook:opds:scripts</id>
+    <title>By script</title>
+    <updated>2026-12-02T02:16:11Z</updated>
+    <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/practice/opds/scripts.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+    <content type="text">3 books</content>
+  </entry>
+  <entry>
+    <id>urn:quran-ebook:opds:arabic</id>
+    <title>Arabic only</title>
+    <updated>2026-12-02T02:16:11Z</updated>
+    <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/practice/opds/arabic.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+    <content type="text">0 books</content>
+  </entry>
+  <entry>
+    <id>urn:quran-ebook:opds:tafsir</id>
+    <title>With tafsir</title>
+    <updated>2026-12-02T02:16:11Z</updated>
+    <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/practice/opds/tafsir.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+    <content type="text">0 books</content>
+  </entry>
+</feed>
