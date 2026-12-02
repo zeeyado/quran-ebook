@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ml</id>
   <title>Malayalam · മലയാളം</title>
-  <updated>2026-12-02T02:18:00Z</updated>
+  <updated>2026-12-02T15:35:31Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ml.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ml-hameed</id>
     <title>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T02:18:00Z</updated>
+    <updated>2026-12-02T15:35:31Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · മലയാളം — BETA: feedback welcome</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ml-hameed</id>
     <title>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-02T02:18:00Z</updated>
+    <updated>2026-12-02T15:35:31Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · മലയാളം</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ml-hameed</id>
     <title>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · Uthmani · continuous + tap-translation</title>
-    <updated>2026-12-02T02:18:00Z</updated>
+    <updated>2026-12-02T15:35:31Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · മലയാളം</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ml-hameed_gloss-en</id>
     <title>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · Uthmani · word-by-word · English glosses</title>
-    <updated>2026-12-02T02:18:00Z</updated>
+    <updated>2026-12-02T15:35:31Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · മലയാളം · English WBW</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ml-hameed</id>
     <title>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T02:18:00Z</updated>
+    <updated>2026-12-02T15:35:31Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · മലയാളം — BETA: feedback welcome</content>
