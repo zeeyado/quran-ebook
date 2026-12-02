@@ -27,6 +27,10 @@ A published book that cannot be fetched stops the run: to go on would give
 an unchanged book a new version, which is what this step is there to
 prevent. The channel is not touched by this script.
 
+In a practice run (the environment says PUBLISH=practice) the few sample
+books are compared with the test channel and published to scratch pages:
+the channel's other books are counted in one line, and none of them leaves.
+
 --base none: there is no channel to compare with (a version tag before the
 first release that has a catalog, or a pre-release); the script says so and
 keeps nothing.
@@ -168,7 +172,12 @@ def main() -> int:
         for p in new[:20]:
             say(f"  - {p.name}")
     gone = sorted(set(published) - {p.name for p in built})
-    if gone:
+    if gone and os.environ.get("PUBLISH") == "practice":
+        # a practice run builds its few sample books and publishes them to
+        # scratch pages: the channel it compares with is not touched
+        say(f"- the channel's other {len(gone)} books are not part of a practice run: "
+            "nothing leaves the channel")
+    elif gone:
         say(f"- {len(gone)} book(s) of the channel are not in this build and leave it")
         for name in gone[:20]:
             say(f"  - {name}")
