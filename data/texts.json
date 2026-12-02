@@ -214,7 +214,7 @@
    "kind": "package",
    "name": "Quran Word-by-Word (QPC Uthmani Hafs)",
    "language": "",
-   "digest": "0d6c67fdf0f899b0a7fae0d3e36236359e3605bd8fd473afd5cf145db3461095"
+   "digest": "99b07ac6c8ac4d2c5172ea3198b7d25726dd7aa33d0a1e0d2864a877778d07d6"
   },
   "package:quran_qul": {
    "kind": "package",

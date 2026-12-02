@@ -806,6 +806,23 @@ def format_root(root: str) -> str:
 # Dictionary entry building
 # ---------------------------------------------------------------------------
 
+# The look of an entry. What is about THIS word stands in black at full
+# size: its meaning, its transliteration (in italics), its grammar, its
+# lemma and root, and in a lemma's entry the written forms. Grey and
+# smaller is only what tells another kind of thing apart: the "Quran
+# usage" line (the word's family) and the counts or places under it.
+# Links are underlined by the popup itself.
+# Until 2026-12-02 every line under the meaning was grey (#444 at 90%, the
+# transliteration #555, the counts #666 at 80%); the owner chose this look
+# from pictures of the real popup.
+# A line without a style is written without a span. Nothing may ever stand
+# between "root:" and the root: the KOReader plugin reads the root as plain
+# text right after that label, so the label cannot have a colour of its own.
+_STYLE_TRANSLITERATION = "font-style:italic"
+_STYLE_FAMILY = "color:#555;font-size:90%"
+_STYLE_COUNTS = "color:#777;font-size:80%"
+
+
 def _format_morphology_html(morph: dict) -> list[str]:
     """Format morphology data as HTML parts (shared by aggregated and instance modes)."""
     parts = []
@@ -887,7 +904,7 @@ def _format_morphology_html(morph: dict) -> list[str]:
             morph_parts.append(abbrev)
 
     if morph_parts:
-        parts.append(f'<span style="color:#444;font-size:90%">{" · ".join(morph_parts)}</span>')
+        parts.append(" · ".join(morph_parts))
 
     # Morphology line 2: lemma + root (with dashes). The lemma is the
     # form_key witness; a genuinely divergent EQTB lemma stays visible
@@ -900,7 +917,7 @@ def _format_morphology_html(morph: dict) -> list[str]:
     if morph.get("root"):
         lem_root_parts.append(f"root: \u200E{format_root(morph['root'])}")
     if lem_root_parts:
-        parts.append(f'<span style="color:#444;font-size:90%">{" · ".join(lem_root_parts)}</span>')
+        parts.append(" · ".join(lem_root_parts))
 
     return parts
 
@@ -997,7 +1014,7 @@ def _format_root_usage_html(root: str, families: list, total: int,
             seg += f": {gloss}"
         seg += f" (×{n})"
         parts.append(seg)
-    return (f'<span style="color:#444;font-size:90%"><i>Quran usage, '
+    return (f'<span style="{_STYLE_FAMILY}"><i>Quran usage, '
             f'root ‎{format_root(root)}‎ (×{total}):</i> '
             + " · ".join(parts) + "</span>")
 
@@ -1037,7 +1054,7 @@ def build_entry_html(
 
     # Transliteration
     if transliteration:
-        parts.append(ref_prefix + f'<span style="color:#555;font-style:italic">{transliteration}</span>')
+        parts.append(ref_prefix + f'<span style="{_STYLE_TRANSLITERATION}">{transliteration}</span>')
         ref_prefix = ""
 
     # Morphology
@@ -1058,7 +1075,7 @@ def build_entry_html(
         if exact_count is not None:
             occ_parts.append(f"Exact: {exact_count}")
         if occ_parts:
-            parts.append(f'<span style="color:#666;font-size:80%">Occurrences: {", ".join(occ_parts)}</span>')
+            parts.append(f'<span style="{_STYLE_COUNTS}">Occurrences: {", ".join(occ_parts)}</span>')
     elif locations:
         count = len(locations)
         sample = locations[:5]
@@ -1069,7 +1086,7 @@ def build_entry_html(
             loc_str += f" ({count})"
         else:
             loc_str += " (1 occurrence)"
-        parts.append(f'<span style="color:#666;font-size:80%">{loc_str}</span>')
+        parts.append(f'<span style="{_STYLE_COUNTS}">{loc_str}</span>')
 
     return "<br/>".join(parts)
 
@@ -1122,10 +1139,6 @@ def grammar_terms() -> list[tuple[str, str]]:
     for number, wazn in enumerate(VERB_FORM_WAZN, 1):
         pairs.append((wazn, f"verb pattern, Form {VERB_FORM_NAMES[number]}"))
     return pairs
-
-
-def _small(text: str) -> str:
-    return f'<span style="color:#444;font-size:90%">{text}</span>'
 
 
 def top_glosses(votes: dict[str, int], limit: int = 4) -> list[str]:
@@ -1209,7 +1222,7 @@ def build_reference_entries(
         form_list = " · ".join(
             f"{_shown_word(form)} {count_or_place(places, form, n)}"
             for form, n in sorted(forms.items(), key=lambda kv: (-kv[1], kv[0])))
-        parts.append(_small(f"<i>In the Quran (×{total}):</i> {form_list}"))
+        parts.append(f"<i>In the Quran (×{total}):</i> {form_list}")
         if root and root in root_families:
             families, root_total = root_families[root]
             parts.append(_format_root_usage_html(
@@ -1225,7 +1238,7 @@ def build_reference_entries(
         families, root_total = root_families[root]
         html = "<br/>".join([
             "<i>Root</i>",
-            _small(f"root: ‎{format_root(root)}"),
+            f"root: ‎{format_root(root)}",
             _format_root_usage_html(root, families, root_total),
         ])
         add(root_spellings(root), html)
@@ -1313,7 +1326,20 @@ def write_stardict(entries: list[tuple[str, str]], output_dir: Path, dict_name: 
     import shutil
     import subprocess as sp
     if shutil.which("dictzip"):
+        dz_path = output_dir / f"{dict_name}.dict.dz"
+        dz_path.unlink(missing_ok=True)
         sp.run(["dictzip", str(dict_path)], check=True)
+        # dictzip writes the time of packing into the file's header (the
+        # gzip format's four time bytes, 4 to 7). Set to zero, the
+        # format's "no time": the same entries then give the same file on
+        # every build, and a dictionary built anew with unchanged entries
+        # is not a new package for anyone who compares checksums.
+        with open(dz_path, "r+b") as f:
+            head = f.read(4)
+            if head[:2] != b"\x1f\x8b":
+                raise SystemExit(f"{dz_path.name}: not a gzip file after dictzip")
+            f.seek(4)
+            f.write(b"\x00\x00\x00\x00")
         print(f"  Compressed with dictzip → {dict_name}.dict.dz")
 
     print(f"StarDict written: {output_dir / dict_name}.*")
