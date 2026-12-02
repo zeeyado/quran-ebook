@@ -727,9 +727,18 @@ def texts_gate(config_paths: tuple[str, ...], set_file: str | None, release: boo
 @click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
               help="Only the texts of the books listed in this file (release_set.txt).")
 @click.option("--origin", default=None, help="Only faults of this origin (source, ours, ...).")
-def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | None):
-    """Every known fault, one line each: the text, the place, what is wrong,
-    whose fault it is, which check found it, and what was decided.
+@click.option("--severity", "severities", multiple=True,
+              type=click.Choice(["wrong", "missing", "look", "unfiled"]),
+              help="Only faults of this severity (may be given more than once).")
+def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | None,
+                 severities: tuple[str, ...]):
+    """Every known fault, one line each, the heaviest first: the text, the
+    place, what is wrong, whose fault it is, which check found it, and what
+    was decided.
+
+    Three severities, by what a reader meets: wrong (what stands at an ayah
+    is not that ayah's text), missing (something that belongs there is not
+    there), look (the right text, damaged or cluttered).
 
     Reads only the list (data/texts.json): nothing is loaded or fetched.
     """
@@ -747,17 +756,21 @@ def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | No
             raise SystemExit(1) from None
         keys = {key for (key, _form) in T.texts_of_configs(load_config(p) for p in paths)}
     wanted = set(states) if states else {"open", "deferred"}
-    shown = 0
-    texts_with = 0
+    order = [*T.SEVERITIES, "unfiled"]
+    by_severity: dict[str, list[tuple[str, dict, list[str]]]] = {s: [] for s in order}
+    texts_with: set[str] = set()
     for key, e in sorted(entries.items()):
         if keys is not None and key not in keys:
             continue
         open_ids = {id(f) for f in T.open_faults(e)}
-        lines = []
+        lines: dict[str, list[str]] = {}
         for f in e.get("faults", []):
             # a deferred fault without a note is an open one
             state = "open" if id(f) in open_ids else f.get("state", "open")
+            severity = T.severity_of(f)
             if state not in wanted or (origin and f.get("origin") != origin):
+                continue
+            if severities and severity not in severities:
                 continue
             line = (f"    {state:8}  {f.get('where', '?')}: {f.get('what', '')}"
                     f"  [origin: {f.get('origin', '?')}; found by: {f.get('found_by', '?')}]")
@@ -765,15 +778,27 @@ def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | No
                                  ("copies", "other copies"), ("reported", "reported")):
                 if f.get(field):
                     line += f"\n              {label}: {f[field]}"
-            lines.append(line)
-        if lines:
-            texts_with += 1
-            shown += len(lines)
+            lines.setdefault(severity, []).append(line)
+        for severity, its in lines.items():
+            by_severity[severity].append((key, e, its))
+            texts_with.add(key)
+    shown = 0
+    counts = []
+    for severity in order:
+        rows = by_severity[severity]
+        n = sum(len(its) for _key, _e, its in rows)
+        if not n:
+            continue
+        shown += n
+        counts.append(f"{n} {severity}")
+        click.echo(f"== {severity}: {n} fault(s) in {len(rows)} text(s): {T.SEVERITY_WORDS[severity]}")
+        for key, e, its in rows:
             out = "  OUT" if e.get("out") else ""
             click.echo(f"{key}  {e.get('language') or ''}  {e.get('name') or ''}{out}")
-            for line in lines:
+            for line in its:
                 click.echo(line)
-    click.echo(f"{shown} fault(s) in {texts_with} text(s) ({', '.join(sorted(wanted))})")
+    click.echo(f"{shown} fault(s) in {len(texts_with)} text(s) ({', '.join(sorted(wanted))})"
+               + (": " + ", ".join(counts) if counts else ""))
 
 
 @texts.command("list")
@@ -792,6 +817,252 @@ def texts_list():
         click.echo(f"{T.state_of(e):9}  {key:38}  {e.get('checked') or '-':10}  "
                    f"{(e.get('language') or ''):4} {e.get('name') or ''}"
                    + (f"  [{marks}]" if marks else ""))
+
+
+@main.group()
+def sources():
+    """Where everything comes from: the places, what we hold of each and of
+    which day, the points of a report to a source, and a watch on a
+    source's own change notes.
+
+    Joined from the files that hold the facts (data/sources.json, the list
+    of texts, the snapshot's list, the repair files, the font registry).
+    Only `watch` goes to the network.
+    """
+
+
+def _release_keys(set_file: str | None) -> set[str] | None:
+    """The keys of the texts in the books a set file lists, or None."""
+    if set_file is None:
+        return None
+    from . import texts as T
+    from .release_set import load_release_set
+
+    try:
+        paths = load_release_set(set_file, _REPO_ROOT)
+    except ValueError as e:
+        click.secho(str(e), fg="red", err=True)
+        raise SystemExit(1) from None
+    return {key for (key, _form) in T.texts_of_configs(load_config(p) for p in paths)}
+
+
+def _days(first: str, last: str) -> str:
+    if not last:
+        return "-"
+    return last if first == last else f"{first} to {last}"
+
+
+@sources.command("list")
+def sources_list():
+    """The places, and what comes from each."""
+    from . import sources as S
+    from . import texts as T
+
+    data = S.load()
+    entries = T.load_list()
+    rows = S.text_rows(entries)
+    holdings = S.holding_rows()
+    fonts = S.font_rows()
+    watch = S.load_watch()
+    for key, src in data.get("sources", {}).items():
+        mine = [r for r in rows if r["source"] == key]
+        texts_n = sum(1 for r in mine if not r["key"].startswith("package:"))
+        packages_n = sum(1 for r in mine if r["key"].startswith("package:"))
+        held = [h for h in holdings if h.get("source") == key]
+        made = [h for h in holdings if h.get("maker") == key and h.get("source") != key]
+        click.echo(f"{key}: {src.get('name', '')}  [{src.get('role', '')}]")
+        click.echo(f"    {src.get('what', '')}")
+        if src.get("address"):
+            click.echo(f"    address: {src['address']}")
+        if src.get("changes"):
+            line = f"    it says what it changed: {src['changes']}"
+            notes = watch.get(src.get("watch") or "", {}).get("notes", [])
+            if notes:
+                waiting = S.undecided(watch, src["watch"])
+                line += (f" (read on {watch[src['watch']].get('read', '?')}: {len(notes)} notes, "
+                         f"{len(waiting)} wait for work)")
+            click.echo(line)
+        else:
+            click.echo("    it says what it changed: nowhere that we know of")
+        if src.get("sign_in"):
+            click.echo(f"    sign-in: {src['sign_in']}")
+        parts = []
+        if texts_n:
+            with_open = sum(1 for r in mine if r["open"] and not r["key"].startswith("package:"))
+            parts.append(f"{texts_n} texts of the books ({with_open} with faults nobody decided about)")
+        if packages_n:
+            parts.append(f"{packages_n} packages of the plugin")
+        if held:
+            parts.append(f"{len(held)} other things: " + ", ".join(h["id"] for h in held))
+        if made:
+            parts.append("made here, held through another place: " + ", ".join(h["id"] for h in made))
+        font_n = [f for f in fonts if f["source"] == key]
+        if font_n:
+            parts.append(f"{len(font_n)} fonts: " + ", ".join(f["key"] for f in font_n))
+        font_made = [f for f in fonts if f["maker"] == key and f["source"] != key]
+        if font_made:
+            parts.append("fonts made here, held through another place: " + ", ".join(f["key"] for f in font_made))
+        click.echo("    from here: " + ("; ".join(parts) if parts else "nothing a build reads (a witness)"))
+        if src.get("note"):
+            click.echo(f"    note: {src['note']}")
+    unplaced = [r["key"] for r in rows if not r["source"]]
+    if unplaced:
+        click.echo(f"texts and packages with no place named: {', '.join(unplaced)}")
+
+
+@sources.command("texts")
+@click.option("--source", "source", default=None, help="Only the texts from this place (a key of `sources list`).")
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="Only the texts of the books listed in this file (release_set.txt).")
+def sources_texts(source: str | None, set_file: str | None):
+    """Every text and package: where it is from, of which day our copy is,
+    when it was checked, its faults nobody decided about (by severity), and
+    what was repaired or restored here."""
+    from . import sources as S
+    from . import texts as T
+
+    rows = S.text_rows(T.load_list(), _release_keys(set_file))
+    if source:
+        rows = [r for r in rows if r["source"] == source]
+    click.echo("text | language | name | from | our copy of | checked | state | wrong/missing/look | "
+               "ayahs repaired | notes mended")
+    for r in rows:
+        sev = r["by_severity"]
+        if r["key"].startswith("package:"):
+            copy = "inputs not in the snapshot's list" if not str(r["package"].get("pinned", "")).startswith("in part") \
+                else "inputs in part in the snapshot's list"
+        else:
+            copy = _days(r["first"], r["last"])
+            if copy == "-" and r["key"].startswith("local:"):
+                copy = "in the repository"
+        click.echo(" | ".join([
+            r["key"], r["language"] or "-", r["name"], r["source"] or "?", copy, r["checked"] or "-", r["state"],
+            f"{sev['wrong']}/{sev['missing']}/{sev['look']}" + (f" (+{sev['unfiled']} unfiled)" if sev["unfiled"] else ""),
+            str(r["repaired"] or "-"), str(r["restored"] or "-"),
+        ]))
+    with_open = sum(1 for r in rows if r["open"])
+    click.echo(f"{len(rows)} texts and packages; {with_open} with faults nobody decided about; "
+               f"{sum(r['repaired'] for r in rows)} ayahs repaired, {sum(r['restored'] for r in rows)} notes mended "
+               "(restored where the source cut them short, or put back in order)")
+
+
+@sources.command("holdings")
+def sources_holdings():
+    """What the builds hold beside the texts: the Quran text of each
+    script, tables, layouts, word data, and the fonts."""
+    from . import sources as S
+
+    for h in S.holding_rows():
+        click.echo(f"{h['id']}: {h['name']}  [{h['kind']}]")
+        click.echo(f"    from {h.get('source') or '?'}" + (f", made by {h['maker']}" if h.get("maker") and h["maker"] != h.get("source") else "")
+                   + f"; held as {h['where']}" + (f"; our copy of {_days(h['first'], h['last'])}" if h["last"] else ""))
+        for field, label in (("version", "version"), ("feeds", "goes into"), ("ours", "changed or made here"),
+                             ("newer", "newer at the source")):
+            if h.get(field):
+                click.echo(f"    {label}: {h[field]}")
+    click.echo("the fonts a build puts into a book:")
+    for f in S.font_rows():
+        click.echo(f"{f['key']}: {f['credit']}" + ("  [a changed copy]" if f["changed"] else ""))
+        click.echo(f"    from {f['source'] or '?'}" + (f", made by {f['maker']}" if f["maker"] and f["maker"] != f["source"] else "")
+                   + f"; pinned by {f['pinned']}")
+        click.echo(f"    address: {f['address']}")
+        if f["note"]:
+            click.echo(f"    note: {f['note']}")
+
+
+@sources.command("report")
+@click.argument("source")
+def sources_report(source: str):
+    """The points of a report to one place (a key of `sources list`): every
+    fault that is the source's, in a text that comes from it, not yet
+    marked as reported. The heaviest first.
+
+    These are the points, not the letter: a report is written when it is
+    sent, and a point is checked a second time before that.
+    """
+    from . import sources as S
+    from . import texts as T
+
+    data = S.load()
+    if source not in data.get("sources", {}):
+        click.secho(f"no such place: {source} (see `quran-ebook sources list`)", fg="red", err=True)
+        raise SystemExit(1)
+    points = S.report_points(source, T.load_list())
+    click.echo(f"Points for {data['sources'][source].get('name', source)}: "
+               f"{len(points)} in {len({p['key'] for p in points})} texts")
+    last = None
+    for p in points:
+        if p["severity"] != last:
+            last = p["severity"]
+            click.echo(f"== {last}: {T.SEVERITY_WORDS[last]}")
+        f = p["fault"]
+        state = f.get("state", "open")
+        ours = {"repaired": "repaired here" + (f" ({f['repaired_by']})" if f.get("repaired_by") else ""),
+                "accepted": "ships as it is", "deferred": "put off"}.get(state, "not repaired here")
+        click.echo(f"{p['key']}  {p['language']}  {p['name']}")
+        click.echo(f"    {f.get('where', '?')}: {f.get('what', '')}")
+        click.echo(f"        here: {ours}; found by: {f.get('found_by', '?')}; on record since {f.get('since', '?')}")
+        if f.get("copies"):
+            click.echo(f"        other copies: {f['copies']}")
+
+
+@sources.command("watch")
+@click.option("--record", is_flag=True, help="Write the new notes into data/source_watch.json (with nothing decided).")
+@click.option("--page", "pages", multiple=True, type=click.Path(exists=True, dir_okay=False),
+              help="Read saved pages of the change notes instead of the network (may be given more than once).")
+def sources_watch(record: bool, pages: tuple[str, ...]):
+    """QUL's own change notes that are newer than the ones on record, and
+    the recorded ones that still wait for work.
+
+    Reads the public page qul.tarteel.ai/change_logs (no sign-in; nothing
+    of ours is sent). Ends with exit code 1 when a note is new or still
+    waits: a release should not go out over an unread note.
+    """
+    from . import sources as S
+
+    watch = S.load_watch()
+    known = {n["n"] for n in watch.get("qul", {}).get("notes", [])}
+    if pages:
+        found = [n for path in pages for n in S.parse_qul_change_logs(Path(path).read_text(encoding="utf-8"))]
+    else:
+        try:
+            found = S.fetch_qul_notes(known)
+        except Exception as e:  # the network, or a page that changed its form
+            click.secho(f"the change notes could not be read: {type(e).__name__}: {e}", fg="red", err=True)
+            raise SystemExit(2) from None
+    if not found:
+        click.secho("no note could be read from the page: has its form changed?", fg="red", err=True)
+        raise SystemExit(2)
+    fresh = S.new_notes(found, watch)
+    click.echo(f"QUL's change notes: {len(found)} read, the newest of {max(n['date'] for n in found)}; "
+               f"{len(known)} on record; {len(fresh)} new")
+    for n in fresh:
+        click.echo(f"  NEW  {n['n']}  {n['date']}  {n['kind']}  {n['resource']}: {n['title']}")
+        if n["words"]:
+            click.echo(f"         {n['words'][:300]}")
+    if record and fresh:
+        block = watch.setdefault("qul", {"address": S.QUL_CHANGE_LOGS, "notes": []})
+        for n in fresh:
+            block["notes"].append({**{k: n[k] for k in ("n", "date", "kind", "resource", "page", "title")},
+                                   "ours": "", "done": ""})
+        block["notes"].sort(key=lambda n: -n["n"])
+        block["read"] = time.strftime("%Y-%m-%d")
+        S.write_watch(watch)
+        click.echo(f"  recorded {len(fresh)} new note(s) in data/source_watch.json: say for each what it means for us")
+    elif not fresh and not pages:
+        block = watch.get("qul")
+        if block is not None and block.get("read") != time.strftime("%Y-%m-%d") and record:
+            block["read"] = time.strftime("%Y-%m-%d")
+            S.write_watch(watch)
+    waiting = S.undecided(watch)
+    if waiting:
+        click.echo(f"{len(waiting)} recorded note(s) wait for work:")
+        for n in waiting:
+            click.echo(f"  {n['n']}  {n['date']}  {n['resource']}: {n['title']}")
+            click.echo(f"         ours: {n.get('ours') or '?'}; {n.get('done') or 'nothing decided yet'}")
+    if fresh or waiting:
+        raise SystemExit(1)
+    click.secho("  nothing new, nothing waiting", fg="green")
 
 
 @main.group()

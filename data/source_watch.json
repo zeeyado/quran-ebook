@@ -1,0 +1,339 @@
+{
+ "_about": "A source's own change notes, and what each means for us. `quran-ebook sources watch` reads the source's public page, names the notes that are not here yet (--record adds them, with nothing decided), and lists the ones that still wait. 'ours': the text, package or file of ours that the note is about, or nothing. 'done': what was done; a line that starts with 'open' waits for work, an empty one for a decision.",
+ "qul": {
+  "address": "https://qul.tarteel.ai/change_logs",
+  "read": "2026-12-02",
+  "notes": [
+   {
+    "n": 33,
+    "date": "2026-11-16",
+    "kind": "Translation",
+    "resource": "Bayan-ul-Quran",
+    "page": "/resources/translation/183",
+    "title": "Corrected Bayan-ul-Quran translation for 46:15",
+    "ours": "no book; one of the plugin's translation packages, which are not published yet",
+    "done": "not ours now: the translation packages take a fresh copy when they are built again"
+   },
+   {
+    "n": 32,
+    "date": "2026-11-02",
+    "kind": "Tafsir",
+    "resource": "Tafsir al-Tahrir wa al-Tanwir",
+    "page": "/resources/tafsir/25",
+    "title": "Fixed tashkeel in Surah An-Nur (24:9)",
+    "ours": "",
+    "done": "not ours"
+   },
+   {
+    "n": 31,
+    "date": "2026-10-29",
+    "kind": "Translation",
+    "resource": "Turkish Translation(Diyanet)",
+    "page": "/resources/translation/148",
+    "title": "Updated Diyanet Turkish Translation",
+    "ours": "quran_api:77 (7 books)",
+    "done": "open: QUL renewed the whole edition (the note names ayah alignment and grouping, the fault on record for this text); the books hold Quran.com's copy of 2026-07-20. Wanted: QUL's copy, the checks, a choice of copy"
+   },
+   {
+    "n": 30,
+    "date": "2026-10-13",
+    "kind": "Translation",
+    "resource": "Muhammad Taqi-ud-Din al-Hilali & Muhammad Muhsin Khan",
+    "page": "/resources/translation/301",
+    "title": "Updated Taqi-ud-Din al-Hilali and Muhammad Muhsin Khan Translation",
+    "ours": "quran_api:203 (books)",
+    "done": "open: QUL renewed the whole edition; the books hold Quran.com's copy of 2026-07-18 with four notes restored and one ayah repaired here. Wanted: QUL's copy, the checks, a comparison"
+   },
+   {
+    "n": 29,
+    "date": "2026-10-13",
+    "kind": "Fonts",
+    "resource": "QPC V1 Font",
+    "page": "/resources/font/238",
+    "title": "Fix page 244",
+    "ours": "",
+    "done": "not ours: the page fonts are in no book of the release set"
+   },
+   {
+    "n": 28,
+    "date": "2026-10-13",
+    "kind": "Audio Files And Segments",
+    "resource": "Mishari Al-Afasy",
+    "page": "/resources/recitation/411",
+    "title": "Fixed the segments for surah 39",
+    "ours": "",
+    "done": "not ours"
+   },
+   {
+    "n": 27,
+    "date": "2026-10-12",
+    "kind": "Fonts",
+    "resource": "Surah name header SVGs",
+    "page": "/resources/font/592",
+    "title": "Released Header Surah name SVGs",
+    "ours": "",
+    "done": "noted: a new resource (pictures of the surah names for headers); not looked at"
+   },
+   {
+    "n": 26,
+    "date": "2026-10-12",
+    "kind": "Fonts",
+    "resource": "Juz name header font",
+    "page": "/resources/font/593",
+    "title": "Released Juz name header font",
+    "ours": "",
+    "done": "noted: a new resource (a font of the juz names for headers); not looked at"
+   },
+   {
+    "n": 25,
+    "date": "2026-10-12",
+    "kind": "Fonts",
+    "resource": "Surah name header font",
+    "page": "/resources/font/591",
+    "title": "Released Surah name header font",
+    "ours": "",
+    "done": "noted: a new resource (a font of the surah names for headers; the books carry surah-name-v4 from QUL); not looked at"
+   },
+   {
+    "n": 24,
+    "date": "2026-10-06",
+    "kind": "Audio Files And Segments",
+    "resource": "Maher Al-Muaiqly",
+    "page": "/resources/recitation/562",
+    "title": "Fixed audio file for surah 19, 92, 94, 95 and 100",
+    "ours": "",
+    "done": "not ours"
+   },
+   {
+    "n": 23,
+    "date": "2026-10-05",
+    "kind": "Fonts",
+    "resource": "QPC V1 Font",
+    "page": "/resources/font/238",
+    "title": "Fix font for page 98",
+    "ours": "",
+    "done": "not ours: the page fonts are in no book of the release set"
+   },
+   {
+    "n": 22,
+    "date": "2026-09-30",
+    "kind": "Mushaf Layout",
+    "resource": "Indopak 15 lines layout - Qudratullah",
+    "page": "/resources/mushaf-layout/12",
+    "title": "Fixed page 443 and 472",
+    "ours": "data/qudratullah-indopak-15-lines.db (our copy of 2026-07-11) and the page numbers of the IndoPak books made from it",
+    "done": "open: our copy shows the fault the note names (page 472). The corrected file needs a sign-in. The books use only the page on which an ayah starts, which the correction should not move: to prove with the new file"
+   },
+   {
+    "n": 21,
+    "date": "2026-09-30",
+    "kind": "Translation",
+    "resource": "Bengali Translation - Rowwad Translation Center",
+    "page": "/resources/translation/589",
+    "title": "Add new Bengali Translation by Rowwad Translation Center",
+    "ours": "",
+    "done": "not ours: a new translation"
+   },
+   {
+    "n": 20,
+    "date": "2026-09-30",
+    "kind": "Tafsir",
+    "resource": "French Abridged Explanation of the Quran",
+    "page": "/resources/tafsir/259",
+    "title": "Updated the French tafsir \"Abridged Explanation of the Quran\"",
+    "ours": "tafsir:qul_tafsir:173 (the French Al-Mukhtasar in popups)",
+    "done": "open: QUL renewed the text; our copy is of 2026-07. Wanted: a fresh copy and the checks"
+   },
+   {
+    "n": 19,
+    "date": "2026-09-28",
+    "kind": "Tafsir",
+    "resource": "Tafsir Al Wasit",
+    "page": "/resources/tafsir/26",
+    "title": "Update Arabic Tafsir Al Wasit",
+    "ours": "package:quran_tafsir_wasit (made from Quran.com's copy)",
+    "done": "open: QUL renewed its copy; ours has 128 ayahs without an entry. Wanted: QUL's copy and the checks"
+   },
+   {
+    "n": 18,
+    "date": "2026-09-24",
+    "kind": "Tafsir",
+    "resource": "Tafsir Ibn Kathir",
+    "page": "/resources/tafsir/35",
+    "title": "Fix typo in",
+    "ours": "tafsir:qul_tafsir:169 (the English Ibn Kathir in popups; out of the release set)",
+    "done": "open: our kept copy has the typo the note names (2:238). It waits with the mending of that text"
+   },
+   {
+    "n": 17,
+    "date": "2026-09-24",
+    "kind": "Translation",
+    "resource": "Muhammad Hamidullah",
+    "page": "/resources/translation/227",
+    "title": "Corrected translation for ayah 42:3",
+    "ours": "quran_api:31 (books)",
+    "done": "repaired here before the note was read (data/translation_patches.json, 42:3 and 42:4): the books say what QUL says now"
+   },
+   {
+    "n": 16,
+    "date": "2026-09-24",
+    "kind": "Translation",
+    "resource": "Frank Bubenheim and Nadeem",
+    "page": "/resources/translation/191",
+    "title": "Corrected translation for ayah 25:26",
+    "ours": "quran_api:27 (6 books)",
+    "done": "repaired here on 2026-12-02 (data/translation_patches.json, 25:26)"
+   },
+   {
+    "n": 15,
+    "date": "2026-09-03",
+    "kind": "Audio Files And Segments",
+    "resource": "Ahmad Alnufais",
+    "page": "/resources/recitation/461",
+    "title": "Updated audio file for Surah 37",
+    "ours": "",
+    "done": "not ours"
+   },
+   {
+    "n": 14,
+    "date": "2026-08-26",
+    "kind": "Translation",
+    "resource": "Bayan-ul-Quran",
+    "page": "/resources/translation/183",
+    "title": "Fix missing Bayan-ul-Quran translation for 2:102",
+    "ours": "no book; one of the plugin's translation packages, which are not published yet",
+    "done": "not ours now: the translation packages take a fresh copy when they are built again"
+   },
+   {
+    "n": 13,
+    "date": "2026-08-18",
+    "kind": "Translation",
+    "resource": "Saheeh International",
+    "page": "/resources/translation/193",
+    "title": "Updated Sahih International translation for ayah 3:32",
+    "ours": "quran_api:20 (6 books)",
+    "done": "repaired here on 2026-12-02 (data/translation_patches.json, 3:32)"
+   },
+   {
+    "n": 12,
+    "date": "2026-08-11",
+    "kind": "Audio Files And Segments",
+    "resource": "Abdul Basit Abd us-Samad (Mujawwad)",
+    "page": "/resources/recitation/406",
+    "title": "Improved segments accuracy & letter-level segments",
+    "ours": "",
+    "done": "not ours"
+   },
+   {
+    "n": 11,
+    "date": "2026-07-27",
+    "kind": "Translation",
+    "resource": "Dutch Islamic Center",
+    "page": "/resources/translation/437",
+    "title": "Updated Dutch translation by Islamic Center",
+    "ours": "no book; one of the plugin's translation packages, which are not published yet",
+    "done": "not ours now (the books' Dutch text is another edition)"
+   },
+   {
+    "n": 10,
+    "date": "2026-07-27",
+    "kind": "Translation",
+    "resource": "Oromo Translation - Rowwad Translation Center",
+    "page": "/resources/translation/580",
+    "title": "Added Oromo Translation by Rowwad Translation Center",
+    "ours": "",
+    "done": "not ours: a new translation"
+   },
+   {
+    "n": 9,
+    "date": "2026-07-27",
+    "kind": "Translation",
+    "resource": "Persian Translation - Rowwad Translation Center",
+    "page": "/resources/translation/169",
+    "title": "Updated Persian Translation by Rowwad Translation Center",
+    "ours": "no book; one of the plugin's translation packages, which are not published yet",
+    "done": "not ours now (the books' Persian text is another edition)"
+   },
+   {
+    "n": 8,
+    "date": "2026-07-27",
+    "kind": "Translation",
+    "resource": "Shona Translation — Dar Al-Ilm Institute",
+    "page": "/resources/translation/579",
+    "title": "Added Shona Translation by Dar Al-Ilm Institute",
+    "ours": "",
+    "done": "not ours: a new translation"
+   },
+   {
+    "n": 7,
+    "date": "2026-07-27",
+    "kind": "Translation",
+    "resource": "Fadel Soliman, Bridges’ translation",
+    "page": "/resources/translation/179",
+    "title": "Updated Bridges translation to latest version and fixed formatting issues",
+    "ours": "no book; one of the plugin's translation packages, which are not published yet",
+    "done": "not ours now"
+   },
+   {
+    "n": 6,
+    "date": "2026-07-26",
+    "kind": "Translation",
+    "resource": "Zulu Translation - Adel Jaffer",
+    "page": "/resources/translation/578",
+    "title": "Added Zulu Translation",
+    "ours": "",
+    "done": "not ours: a new translation"
+   },
+   {
+    "n": 5,
+    "date": "2026-07-07",
+    "kind": "Translation",
+    "resource": "Kurany Kerim Türkmen Dilinde",
+    "page": "/resources/translation/577",
+    "title": "Added Kurany Kerim Türkmen Dilinde translation",
+    "ours": "",
+    "done": "not ours: a new translation"
+   },
+   {
+    "n": 4,
+    "date": "2026-06-23",
+    "kind": "Translation",
+    "resource": "Indonesian Islamic affairs ministry",
+    "page": "/resources/translation/224",
+    "title": "Fix Indonesian translation for ayah 2:135",
+    "ours": "quran_api:33 (7 books)",
+    "done": "repaired here on 2026-12-02 (data/translation_patches.json, 2:135: the word 'tidak' was missing)"
+   },
+   {
+    "n": 3,
+    "date": "2026-05-12",
+    "kind": "Translation",
+    "resource": "Muhammad Azeez ur Rahman",
+    "page": "/resources/translation/576",
+    "title": "Added Telugu Translation by Muhammad Azeez ur Rahman",
+    "ours": "",
+    "done": "not ours: a new translation"
+   },
+   {
+    "n": 2,
+    "date": "2026-05-05",
+    "kind": "Translation",
+    "resource": "Jaan Trust Foundation",
+    "page": "/resources/translation/140",
+    "title": "Updated translation for Surah Ash-Shu'ara (Ayahs 126–205).",
+    "ours": "no book; one of the plugin's translation packages, which are not published yet",
+    "done": "not ours now (the books' Tamil text is another edition)"
+   },
+   {
+    "n": 1,
+    "date": "2026-04-27",
+    "kind": "Mushaf Layout",
+    "resource": "Indopak 13 lines - Taj company",
+    "page": "/resources/mushaf-layout/313",
+    "title": "Fixed page 808 line 4 and 5",
+    "ours": "",
+    "done": "not ours"
+   }
+  ]
+ }
+}

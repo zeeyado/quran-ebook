@@ -1,0 +1,405 @@
+{
+ "_about": "Where the things come from that the builds of this repository read. Three parts: the places (sources), the rule that says which place a text of data/texts.json comes from, and what the builds hold beside the texts (holdings, packages). Hand-written and kept short: what another file already says is read from there by `quran-ebook sources` and not copied here (the list of texts and their faults, the snapshot's list with the day of every answer, the font registry, the two repair files). A fact here that was not checked on its day says where it is from.",
+ "sources": {
+  "kfgqpc": {
+   "name": "King Fahd Glorious Quran Printing Complex, Madinah",
+   "role": "maker",
+   "what": "prints the Madinah mushaf; makes the digital text and the font of each riwayah, released as a pair with one version number",
+   "address": "https://qurancomplex.gov.sa",
+   "changes": "a list of changes in the read-me of each release",
+   "sign_in": "none",
+   "note": "Its site was rebuilt in 2026 and serves no file since; its releases are kept by the Internet Archive."
+  },
+  "quran_com": {
+   "name": "Quran.com (Quran Foundation), API version 4",
+   "role": "copy",
+   "what": "serves texts, translations, word meanings and commentaries of many origins",
+   "address": "https://api.quran.com/api/v4",
+   "changes": "",
+   "sign_in": "none",
+   "note": "No list of its content changes is known to us. Its Hafs text is the King Fahd Complex's version of 2020-21."
+  },
+  "qul": {
+   "name": "Quranic Universal Library (Tarteel)",
+   "role": "copy, and the home of some things",
+   "what": "serves translations and commentaries with the ayahs each passage covers; the home of the IndoPak text and font, of page layouts and of word data",
+   "address": "https://qul.tarteel.ai",
+   "changes": "https://qul.tarteel.ai/change_logs",
+   "sign_in": "for file downloads (layouts, fonts, bulk data); its API and its change notes need none",
+   "watch": "qul",
+   "note": "The numbers of its translations in the API are Quran.com's; the numbers of its resource pages are its own."
+  },
+  "fawazahmed0": {
+   "name": "The quran-api collection by fawazahmed0",
+   "role": "collection",
+   "what": "re-hosts editions of many origins as files",
+   "address": "https://github.com/fawazahmed0/quran-api",
+   "changes": "the repository's history",
+   "sign_in": "none",
+   "note": "An edition's origin is often not named: a copy from here is a witness only when its origin is known to be another."
+  },
+  "quranenc": {
+   "name": "QuranEnc",
+   "role": "home of many translations",
+   "what": "serves translations with a version number per edition; asks to be told about faults",
+   "address": "https://quranenc.com",
+   "changes": "a version number per edition",
+   "sign_in": "none",
+   "note": "Used as a witness and for restored notes; no book takes its text from here yet."
+  },
+  "tanzil": {
+   "name": "Tanzil",
+   "role": "copy",
+   "what": "serves the Quran text and translations as files",
+   "address": "https://tanzil.net",
+   "changes": "",
+   "sign_in": "none",
+   "note": "Used as a witness. For three translations its copy was the same as Quran.com's and QUL's, fault for fault: one origin."
+  },
+  "archive_org": {
+   "name": "Internet Archive",
+   "role": "keeper",
+   "what": "keeps the King Fahd Complex's release files, and scans of printed editions",
+   "address": "https://archive.org",
+   "changes": "",
+   "sign_in": "none",
+   "note": "Printed editions read there are the witnesses of restored notes."
+  },
+  "quranwbw": {
+   "name": "QuranWBW (Ayman Siddiqui)",
+   "role": "maker",
+   "what": "makes the IndoPak font the books carry (AlQuran IndoPak); asks to be told about use",
+   "address": "https://quranwbw.com",
+   "changes": "",
+   "sign_in": "none",
+   "note": "The books take the font from QUL."
+  },
+  "sil": {
+   "name": "SIL Global",
+   "role": "maker",
+   "what": "makes the font of the surah names and labels (Scheherazade New)",
+   "address": "https://github.com/silnrsi/font-scheherazade",
+   "changes": "release notes",
+   "sign_in": "none",
+   "note": ""
+  },
+  "own": {
+   "name": "This repository",
+   "role": "maker",
+   "what": "texts taken out of a publisher's e-book by a tool here; tables worked out from the texts; changed copies",
+   "address": "",
+   "changes": "the repository's history",
+   "sign_in": "none",
+   "note": ""
+  },
+  "knowledge_base": {
+   "name": "The knowledge base (built outside this repository)",
+   "role": "maker",
+   "what": "compiles the data on words, roots and grammar that five of the plugin's packages and three dictionaries are made from",
+   "address": "",
+   "changes": "",
+   "sign_in": "",
+   "note": "Its own sources (the Quranic Arabic Corpus, the treebank table EQTB, MASAQ, Lane's lexicon and others) are recorded with it, not here: that part of this overview is not written yet."
+  }
+ },
+ "texts": [
+  {
+   "prefix": "quran_api:",
+   "source": "quran_com",
+   "snapshot": "quran_api_trans{id}_ch",
+   "what": "a translation from Quran.com's API"
+  },
+  {
+   "prefix": "qul:",
+   "source": "qul",
+   "snapshot": "qul_trans{id}_ch",
+   "what": "a translation from QUL's API"
+  },
+  {
+   "prefix": "qul_tafsir:",
+   "source": "qul",
+   "snapshot": "qul_tafsir{id}_ch",
+   "what": "a commentary from QUL's API, as a book's second text"
+  },
+  {
+   "prefix": "tafsir:qul_tafsir:",
+   "source": "qul",
+   "snapshot": "qul_tafsir{id}_ch",
+   "what": "a commentary from QUL's API, in a book's popups"
+  },
+  {
+   "prefix": "fawazahmed0:",
+   "source": "fawazahmed0",
+   "snapshot": "fawazahmed0_{id}_ch",
+   "what": "a translation from the fawazahmed0 collection"
+  },
+  {
+   "prefix": "local:",
+   "source": "own",
+   "snapshot": "local_{id}_ch",
+   "what": "a translation with its notes, taken out of the publisher's e-book by a tool of this repository"
+  },
+  {
+   "prefix": "package:",
+   "source": "",
+   "snapshot": "",
+   "what": "a package of the reader's plugin (see packages)"
+  }
+ ],
+ "packages": [
+  {
+   "match": "quran_tafsir_",
+   "made_by": "tools/build_tafseer_dictionary.py",
+   "source": "quran_com",
+   "from": "the commentary answers of Quran.com's API",
+   "pinned": "no: the answers lie in a cache folder that the snapshot does not list"
+  },
+  {
+   "match": "quran_asbab_wahidi",
+   "made_by": "tools/build_tafseer_dictionary.py",
+   "source": "qul",
+   "from": "answers of QUL's API",
+   "pinned": "no: the answers lie in a cache folder that the snapshot does not list"
+  },
+  {
+   "match": "quran_surah_overview_",
+   "made_by": "tools/build_surah_overview.py",
+   "source": "quran_com",
+   "from": "the chapter information of Quran.com's API",
+   "pinned": "no: the answers lie in a cache folder that the snapshot does not list"
+  },
+  {
+   "match": "quran_qpc_en",
+   "made_by": "tools/build_dictionary.py",
+   "source": "knowledge_base",
+   "from": "word meanings from Quran.com's API, the treebank table EQTB, and the knowledge base's morphology file",
+   "pinned": "in part: the two files are on no public host"
+  },
+  {
+   "match": "quran_grammar_",
+   "made_by": "tools/build_grammar_dictionary.py",
+   "source": "knowledge_base",
+   "from": "the treebank table EQTB, an i'rab text copied from the Quranic Arabic Corpus's pages, and the knowledge base's morphology file",
+   "pinned": "no"
+  },
+  {
+   "match": "quran_irab",
+   "made_by": "tools/build_grammar_dictionary.py",
+   "source": "knowledge_base",
+   "from": "an i'rab text copied from the Quranic Arabic Corpus's pages, and the treebank table EQTB for word counts",
+   "pinned": "no"
+  },
+  {
+   "match": "quran_qul",
+   "made_by": "tools/build_qul_data.py",
+   "source": "qul",
+   "from": "four files of QUL's bulk download (its download area needs a sign-in)",
+   "pinned": "no"
+  },
+  {
+   "match": "quran_text",
+   "made_by": "an export of the knowledge base, then tools/build_text_translations.py",
+   "source": "knowledge_base",
+   "from": "the King Fahd Complex's Hafs and Warsh data, one QUL translation, and six editions whose answers the snapshot lists",
+   "pinned": "in part"
+  },
+  {
+   "match": "quran_lane",
+   "made_by": "an export of the knowledge base",
+   "source": "knowledge_base",
+   "from": "the knowledge base",
+   "pinned": "no"
+  },
+  {
+   "match": "quran_morphology",
+   "made_by": "an export of the knowledge base",
+   "source": "knowledge_base",
+   "from": "the knowledge base",
+   "pinned": "no"
+  },
+  {
+   "match": "quran_connections",
+   "made_by": "an export of the knowledge base",
+   "source": "knowledge_base",
+   "from": "the knowledge base",
+   "pinned": "no"
+  },
+  {
+   "match": "quran_masaq",
+   "made_by": "an export of the knowledge base",
+   "source": "knowledge_base",
+   "from": "the knowledge base",
+   "pinned": "no"
+  }
+ ],
+ "holdings": [
+  {
+   "id": "hafs_text",
+   "kind": "Quran text",
+   "name": "The Hafs text in the Madinah script",
+   "source": "quran_com",
+   "maker": "kfgqpc",
+   "held": {
+    "snapshot": "quran_api_ch{n}_qpc_uthmani_hafs"
+   },
+   "version": "the Complex's data version 2.0: Quran.com's copy (the version of 2020-21) through one rule, with a digest of the Complex's own text checked at every build",
+   "feeds": "every Hafs book in the Madinah script; the word dictionary's headwords",
+   "ours": "one rule (src/quran_ebook/data/hafs_v2.py): 33 words lose a stretching character, as in the Complex's version 2.0"
+  },
+  {
+   "id": "warsh_text",
+   "kind": "Quran text",
+   "name": "The Warsh text",
+   "source": "kfgqpc",
+   "maker": "kfgqpc",
+   "held": {
+    "file": "data/warshData_v2-1.json"
+   },
+   "version": "the Complex's data version 2.1, the unchanged file",
+   "feeds": "every Warsh book",
+   "ours": "three sajdah signs of the file are left out by a pinned repair (the Complex's own note, its earlier version and the printed edition have none there); the sixty ahzab are worked out from the file's parts and its signs"
+  },
+  {
+   "id": "indopak_text",
+   "kind": "Quran text",
+   "name": "The IndoPak text",
+   "source": "quran_com",
+   "maker": "",
+   "held": {
+    "snapshot": "quran_api_ch{n}_text_indopak_nastaleeq"
+   },
+   "version": "Quran.com's field; QUL is the text's maintained home",
+   "feeds": "every IndoPak book",
+   "ours": ""
+  },
+  {
+   "id": "alignment",
+   "kind": "table",
+   "name": "Which Hafs ayahs a Warsh ayah covers",
+   "source": "own",
+   "maker": "own",
+   "held": {
+    "file": "data/hafs_warsh_alignment.json"
+   },
+   "version": "made by tools/build_warsh_alignment.py",
+   "feeds": "the translation and the commentary of every Warsh book",
+   "ours": "worked out here from the two texts"
+  },
+  {
+   "id": "word_meanings",
+   "kind": "word data",
+   "name": "Word meanings and transliteration",
+   "source": "quran_com",
+   "maker": "",
+   "held": {
+    "snapshot": "quran_api_words_"
+   },
+   "version": "",
+   "feeds": "the word-by-word books; the word dictionary",
+   "ours": "the source's language tag per word is kept, so a meaning in another language than the book's is marked as such"
+  },
+  {
+   "id": "chapter_names",
+   "kind": "names",
+   "name": "Surah names in the books' languages, and the list of surahs",
+   "source": "quran_com",
+   "maker": "quran_com",
+   "held": {
+    "snapshot": "quran_api_chapter"
+   },
+   "version": "",
+   "feeds": "the contents page and the headers of the bilingual books",
+   "ours": "four Arabic names with a wrong hamza are repaired in the loader (surahs 14, 76, 82, 84)"
+  },
+  {
+   "id": "indopak_pages",
+   "kind": "page layout",
+   "name": "The pages of the IndoPak mushaf in 15 lines (Qudratullah)",
+   "source": "qul",
+   "maker": "qul",
+   "held": {
+    "file": "data/indopak_15_qudratullah_pages.json"
+   },
+   "version": "made by tools/build_indopak_pagemap.py from QUL's layout file (data/qudratullah-indopak-15-lines.db, our copy of 2026-07-11)",
+   "feeds": "the page numbers of the IndoPak books",
+   "ours": "",
+   "newer": "QUL corrected two pages of this layout on 2026-09-30; the corrected file needs a sign-in. The books use only the page on which an ayah starts, which the correction should not move."
+  },
+  {
+   "id": "madinah_layouts",
+   "kind": "page layout",
+   "name": "The lines of the Madinah mushaf, editions of 1421 and 1441 AH",
+   "source": "qul",
+   "maker": "qul",
+   "held": {
+    "file": "data/qpc-v2-15-lines.db"
+   },
+   "version": "QUL's layout files, fetched 2026-11-11 (the second file: data/qpc-v4-tajweed-15-lines.db)",
+   "feeds": "no book of the release set (measured for page-true books)",
+   "ours": ""
+  },
+  {
+   "id": "tajweed",
+   "kind": "word data",
+   "name": "Tajweed marks for the Hafs text",
+   "source": "qul",
+   "maker": "qul",
+   "held": {
+    "file": "data/qpc-hafs-tajweed.json.zip"
+   },
+   "version": "",
+   "feeds": "no book of the release set (the tajweed books are parked)",
+   "ours": ""
+  },
+  {
+   "id": "length_profile",
+   "kind": "table",
+   "name": "How long each ayah is, for the check that finds text on the wrong ayah",
+   "source": "own",
+   "maker": "own",
+   "held": {
+    "file": "data/ayah_length_profile.json"
+   },
+   "version": "",
+   "feeds": "the text checks",
+   "ours": "worked out here"
+  }
+ ],
+ "fonts": {
+  "kfgqpc_uthmanic_hafs": {
+   "source": "qul",
+   "maker": "kfgqpc",
+   "note": "the Complex's font version 22, byte for byte the file of its release of 2024-01-16"
+  },
+  "kfgqpc_uthmanic_warsh": {
+   "source": "archive_org",
+   "maker": "kfgqpc",
+   "note": "the Complex's font version 2.1, from the release that holds the Warsh data version 2.1"
+  },
+  "indopak_nastaleeq": {
+   "source": "qul",
+   "maker": "quranwbw",
+   "note": "a changed copy, made by tools/mend_indopak_font.py from the source font: a pause sign keeps its place in every reading app"
+  },
+  "scheherazade_new": {
+   "source": "sil",
+   "maker": "sil",
+   "note": "surah names, labels, the contents page, plain numbers (a part of the font)"
+  },
+  "surah_name_v4": {
+   "source": "qul",
+   "maker": "qul",
+   "note": "the drawn surah names of the headers"
+  },
+  "quran_common": {
+   "source": "qul",
+   "maker": "qul",
+   "note": "the basmala, and the title on the title page"
+  },
+  "me_quran": {
+   "source": "qul",
+   "maker": "",
+   "note": "the two labels in a surah's header (a few letters of the font)"
+  }
+ }
+}

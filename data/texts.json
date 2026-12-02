@@ -1,5 +1,5 @@
 {
- "_about": "Every text the books carry and every package the reader's plugin downloads: the state it was last checked in, what the checks counted, what is known to be wrong with it and what was decided. Digests, dates and counts are written by scripts/text_checks/record.py; the faults, their states (open, repaired, accepted, deferred) and 'out' are a person's lines. The gate that reads this file: src/quran_ebook/texts.py.",
+ "_about": "Every text the books carry and every package the reader's plugin downloads: the state it was last checked in, what the checks counted, what is known to be wrong with it and what was decided. Digests, dates and counts are written by scripts/text_checks/record.py; the faults, how heavy each is for a reader (severity: wrong, missing, look), their states (open, repaired, accepted, deferred) and 'out' are a person's lines. The gate that reads this file: src/quran_ebook/texts.py.",
  "texts": {
   "fawazahmed0:eng-mustafakhattaba": {
    "kind": "translation",
@@ -55,6 +55,7 @@
     {
      "where": "85:17",
      "what": "Names Musa where the Arabic names the soldiers.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3 (a second copy)",
      "state": "open",
@@ -63,6 +64,7 @@
     {
      "where": "2:279",
      "what": "Ends in damaged letters ('MakkoJJJɓJ').",
+     "severity": "look",
      "origin": "source",
      "found_by": "T3 (a second copy)",
      "state": "open",
@@ -98,6 +100,7 @@
     {
      "where": "39:38",
      "what": "A passage of a note stands inside the ayah ('...or in saints allegedly endowed with semi-divine powers.').",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3 (a second copy)",
      "state": "open",
@@ -148,6 +151,7 @@
     {
      "where": "surahs 30 to 114",
      "what": "No entries: the package stops at surah 29.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F1",
      "state": "open",
@@ -156,6 +160,7 @@
     {
      "where": "4:116",
      "what": "The entry is only a pointer.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -265,6 +270,7 @@
     {
      "where": "29, 114; 13, 43, 44, 49, 66, 67, 91",
      "what": "Two surahs have no overview; seven overviews are only a pointer ('Vedi Appendice 1.').",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F1, F8",
      "state": "open",
@@ -290,6 +296,7 @@
     {
      "where": "surah 85",
      "what": "A control character in the text.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F6",
      "state": "open",
@@ -315,6 +322,7 @@
     {
      "where": "surahs 2 to 114",
      "what": "Every surah shows the overview of surah 3. The source's 114 answers hold one text.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "F4",
      "state": "open",
@@ -405,6 +413,7 @@
     {
      "where": "711 entries",
      "what": "The entry disagrees with its own label: in 653 the ayahs it is shown for are more than the label names, in 14 fewer, 44 name other ayahs.",
+     "severity": "wrong",
      "origin": "ours",
      "found_by": "F7",
      "state": "open",
@@ -431,6 +440,7 @@
     {
      "where": "36 entries; 2:26, 2:142-144, 6:161-163",
      "what": "Characters from a private range after one name; unassigned characters inside Quran quotes.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F6",
      "state": "open",
@@ -457,6 +467,7 @@
     {
      "where": "29 entries (16:75 ...)",
      "what": "A passage is kept at its last ayah while the package shows it from its first: 16:75 shows the passage labelled for 74.",
+     "severity": "wrong",
      "origin": "ours",
      "found_by": "F7",
      "state": "open",
@@ -465,6 +476,7 @@
     {
      "where": "4:25",
      "what": "A control character in the text.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F6",
      "state": "open",
@@ -491,6 +503,7 @@
     {
      "where": "142 runs",
      "what": "A passage for several ayahs is repeated under each of them.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F4",
      "state": "open",
@@ -517,6 +530,7 @@
     {
      "where": "11:92 and two more",
      "what": "The entry shows the commentary of the ayahs before (11:92: 'tafsir of 90-91').",
+     "severity": "wrong",
      "origin": "ours",
      "found_by": "F7",
      "state": "open",
@@ -543,6 +557,7 @@
     {
      "where": "10:57, 12:80, 22:28",
      "what": "The entry starts with the commentary on a later ayah (10:59, 12:83, 22:30).",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "F5",
      "state": "open",
@@ -551,6 +566,7 @@
     {
      "where": "7:185, 9:90, 60:7-8, 68:17-28; 13:18",
      "what": "A fragment where the other copy of the work has the commentary; 13:18 ends with the Arabic of 13:19.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F5, F2, F3",
      "state": "open",
@@ -559,6 +575,7 @@
     {
      "where": "surah 105; 43:81, 60:13",
      "what": "No entry for surah 105; two entries hold another entry's text.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "F1, F4",
      "state": "open",
@@ -584,6 +601,7 @@
     {
      "where": "2,099 of 2,101 entries",
      "what": "The print's page marks are shown as text.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -625,6 +643,7 @@
     {
      "where": "77 entries",
      "what": "The entry holds most of another entry's text (28:55 holds 28:54).",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "F4",
      "state": "open",
@@ -650,6 +669,7 @@
     {
      "where": "2,967 entries",
      "what": "The print's page marks stand inside the text ('[ ص: 263 ]').",
+     "severity": "look",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -658,6 +678,7 @@
     {
      "where": "60 entries",
      "what": "A placeholder in place of a commentary ('there is no tafsir for this ayah').",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -699,6 +720,7 @@
     {
      "where": "151 runs",
      "what": "A passage for several ayahs is repeated under each of them ('tafsir of ayahs 29 to 31' under 20:29, 20:30 and 20:31).",
+     "severity": "look",
      "origin": "source",
      "found_by": "F4",
      "state": "open",
@@ -707,6 +729,7 @@
     {
      "where": "2:103",
      "what": "The entry is only '*'.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -762,6 +785,7 @@
     {
      "where": "surahs 82, 84 to 93, 96, 100, 101",
      "what": "No entry at all: the source has none.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F1",
      "state": "open",
@@ -770,6 +794,7 @@
     {
      "where": "49 entries",
      "what": "Characters from a private range.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F6",
      "state": "open",
@@ -795,6 +820,7 @@
     {
      "where": "3:195, 4:74, 8:12, 9:123",
      "what": "The entry is only a pointer ('See note to 2:191.').",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -803,6 +829,7 @@
     {
      "where": "4:43",
      "what": "A character from a private range inside a word.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F6",
      "state": "open",
@@ -828,6 +855,7 @@
     {
      "where": "64 runs; 128 ayahs",
      "what": "A passage for several ayahs is repeated under each of them; 128 ayahs have no entry (40 of them are quoted in the entry beside them).",
+     "severity": "missing",
      "origin": "source",
      "found_by": "F4, F1",
      "state": "open",
@@ -844,6 +872,7 @@
     {
      "where": "Hilali-Khan 27:1; Asad 18:12",
      "what": "Two faults that the books repair are not repaired in this package (a cut ayah; a note passage inside an ayah).",
+     "severity": "wrong",
      "origin": "ours",
      "found_by": "T3",
      "state": "open",
@@ -852,6 +881,7 @@
     {
      "where": "the English al-Mukhtasar",
      "what": "The package carries the text that the books have suspended: six passages lack the explanation of an ayah.",
+     "severity": "missing",
      "origin": "source and ours",
      "found_by": "the fault record of 2026-11",
      "state": "open",
@@ -887,6 +917,7 @@
     {
      "where": "18:12",
      "what": "A passage of one of the translator's notes stood in the middle of the ayah.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "repaired",
@@ -896,6 +927,7 @@
     {
      "where": "7:1",
      "what": "Reads 'Alif. Lam. Mim.' without 'Sad'.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3 (a second copy)",
      "state": "open",
@@ -904,6 +936,7 @@
     {
      "where": "40:11",
      "what": "Lacks its second sentence ('But now that we have acknowledged our sins...').",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T3 (a second copy)",
      "state": "open",
@@ -984,6 +1017,7 @@
     {
      "where": "2:3, 4:98, 11:54, 14:49, 37:165, 42:49",
      "what": "The publisher's digital text lacks the explanation of the first ayah of a group at six places; the printed edition has it.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "open",
@@ -1033,6 +1067,7 @@
     {
      "where": "21 passages (2:3-4, 3:3-4, 4:66-68, 37:167-170 ...)",
      "what": "A passage that covers several ayahs is printed again under each ayah it covers, each time with a one-ayah label.",
+     "severity": "look",
      "origin": "ours",
      "found_by": "F4",
      "state": "open",
@@ -1069,6 +1104,7 @@
     {
      "where": "2,556 notes",
      "what": "The source serves the notes, but the text has no note marks: no book shows any of them.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T6",
      "state": "open",
@@ -1131,6 +1167,7 @@
     {
      "where": "94 notes",
      "what": "The note ends on a reference that lost its number.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T6",
      "state": "open",
@@ -1139,6 +1176,7 @@
     {
      "where": "6:162, 26:68, 26:104, 39:30, 37:178, 56:18",
      "what": "A Latin letter where the Hindi full stop belongs; letters of another script.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1227,6 +1265,7 @@
     {
      "where": "66 ayahs",
      "what": "A label 'N.' at the start of ayahs that the source groups.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T7",
      "state": "open",
@@ -1235,6 +1274,7 @@
     {
      "where": "34:33",
      "what": "A Latin letter glued to a Tamil word.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1271,6 +1311,7 @@
     {
      "where": "9:28",
      "what": "Stops after 'мушрикон'; its note is only a reference.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T3",
      "state": "open",
@@ -1279,6 +1320,7 @@
     {
      "where": "48:3, 16:72",
      "what": "A letter of another script inside a word ('ёрm').",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1315,6 +1357,7 @@
     {
      "where": "3:189, 6:33, 23:42",
      "what": "An empty pair of ayah brackets.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1351,6 +1394,7 @@
     {
      "where": "28:53",
      "what": "After its own text it carries the sentence that also stands at 28:60.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T4",
      "state": "open",
@@ -1359,6 +1403,7 @@
     {
      "where": "44:37",
      "what": "Arabic vowel marks inside a Dutch word.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1395,6 +1440,7 @@
     {
      "where": "the last ayah of 109 surahs; 21:68",
      "what": "The last ayah of a surah carries the surah's notes as running text after its translation (2:286 has 72,260 letters and 232 note marks).",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T4, T2",
      "state": "open",
@@ -1457,6 +1503,7 @@
     {
      "where": "the note at 17:1",
      "what": "An editor's working remark inside the note ('After Seeing add ftnt:').",
+     "severity": "look",
      "origin": "source",
      "found_by": "a reading (no check reads a note's wording)",
      "state": "open",
@@ -1465,6 +1512,7 @@
     {
      "where": "3:32",
      "what": "\"But if you turn away\" where the edition says \"But if they turn away\".",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "the public change log of QUL (a correction there on 2026-08-18), then a third copy of another origin",
      "state": "repaired",
@@ -1503,6 +1551,7 @@
     {
      "where": "27:1",
      "what": "The ayah stopped after the note on its opening letters.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "repaired",
@@ -1512,6 +1561,7 @@
     {
      "where": "notes at 1:6, 2:3, 2:219, 17:1",
      "what": "The note was cut off.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "repaired",
@@ -1549,6 +1599,7 @@
     {
      "where": "25:20",
      "what": "Holds a variant of 25:19; its own text is missing (QUL's copy has it).",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3",
      "state": "open",
@@ -1585,6 +1636,7 @@
     {
      "where": "89:29",
      "what": "Holds the text of 89:30 too.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3",
      "state": "open",
@@ -1593,6 +1645,7 @@
     {
      "where": "5 words",
      "what": "Latin letters inside Cyrillic words ('Іcі').",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1629,6 +1682,7 @@
     {
      "where": "42:49, 7:155, 43:24, 37:73",
      "what": "42:49 holds the second half of 42:48 and lacks its own text; 7:155 stops in the middle of a sentence; 43:24 lacks its second sentence; 37:73 holds the same text as 37:74.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3, T2",
      "state": "open",
@@ -1637,6 +1691,7 @@
     {
      "where": "3,486 ayahs",
      "what": "Note numbers stand in the text (4,909 of them) and the source has no notes for them.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1673,6 +1728,7 @@
     {
      "where": "16:59, 30:55, 32:25, 33:7, 49:10",
      "what": "Escape codes as plain text ('\\xCD').",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1735,6 +1791,7 @@
     {
      "where": "22 words",
      "what": "Latin letters inside Cyrillic words.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1743,6 +1800,7 @@
     {
      "where": "39:62",
      "what": "May lack its first clause.",
+     "severity": "missing",
      "origin": "not established",
      "found_by": "T4",
      "state": "open",
@@ -1779,6 +1837,7 @@
     {
      "where": "11:108",
      "what": "Repeats the end of 11:107.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T2",
      "state": "open",
@@ -1815,6 +1874,7 @@
     {
      "where": "26:63",
      "what": "The ayah stopped after its first sentence.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "repaired",
@@ -1824,6 +1884,7 @@
     {
      "where": "2:136, 2:140, 12:6, 21:72, 2:133, 6:86, 15:32",
      "what": "A small L for a capital I ('lshaq', 'lsma'il', 'lblis').",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1832,6 +1893,7 @@
     {
      "where": "26:1; 38:14",
      "what": "The basmala is glued to 26:1; a bracket inside a word at 38:14.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T7, T5",
      "state": "open",
@@ -1840,6 +1902,7 @@
     {
      "where": "25:26",
      "what": "A misspelled word: \"Allerbanner\" where the edition means \"Allerbarmer\" (the All-Merciful).",
+     "severity": "look",
      "origin": "source",
      "found_by": "the public change log of QUL (a correction there on 2026-09-24), then the edition's own spelling at 57 other places",
      "state": "repaired",
@@ -1879,6 +1942,7 @@
     {
      "where": "39:47",
      "what": "A character from a private range.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -1915,6 +1979,7 @@
     {
      "where": "42:3, 42:4",
      "what": "The sentence of 42:3 stood there twice, and again at the end of 42:4.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "repaired",
@@ -1953,6 +2018,7 @@
     {
      "where": "27:48-27:55",
      "what": "27:48 holds the translations of 27:48 and 27:49; each of 27:49 to 27:54 holds the next ayah's; 27:55 is only the label '49.'. The same in Tanzil's copy and on the publisher's own site, which has another sentence at 27:55.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T1, then a reading",
      "state": "repaired",
@@ -1964,6 +2030,7 @@
     {
      "where": "59:23",
      "what": "A character that Unicode has not assigned.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2000,6 +2067,7 @@
     {
      "where": "104 note marks",
      "what": "A note mark leads to no note text in the source; some notes end with the start of the next.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T6",
      "state": "open",
@@ -2008,6 +2076,7 @@
     {
      "where": "2:135",
      "what": "The word \"tidak\" (not) was missing: the sentence said that Ibrahim was among those who associate partners with God.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "the public change log of QUL (a correction there on 2026-06-23), then the Arabic and the edition's own wording of the same clause at 3:67, 3:95, 6:161, 16:120 and 16:123",
      "state": "repaired",
@@ -2073,6 +2142,7 @@
     {
      "where": "27:30",
      "what": "Stops at the opening quotation mark of Sulaiman's letter.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T3 (a second copy)",
      "state": "open",
@@ -2135,6 +2205,7 @@
     {
      "where": "17:32-17:81",
      "what": "Each of 17:32 to 17:80 holds the translation of the next ayah, and 17:81 holds that of 17:32. The same in every copy looked at (Quran.com, QUL, Tanzil).",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3b",
      "state": "repaired",
@@ -2146,6 +2217,7 @@
     {
      "where": "3:140, 7:156, 18:94, 56:60, 69:41",
      "what": "Characters decoded twice (shown as pairs of wrong letters).",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2154,6 +2226,7 @@
     {
      "where": "6:136, 6:138, 6:145, 7:135, 7:148, 20:131",
      "what": "A stray 'Â' with a soft hyphen inside the text.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2190,6 +2263,7 @@
     {
      "where": "3 words",
      "what": "Latin letters inside Cyrillic words.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2304,6 +2378,7 @@
     {
      "where": "17:26, 30:36, 39:44, 40:13",
      "what": "17:26 holds '27.' and the text of 17:27; 30:36 holds a commentary with its label; 39:44 and 40:13 hold only the end of the ayah. The same in both copies.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T5, T2, T4",
      "state": "open",
@@ -2366,6 +2441,7 @@
     {
      "where": "9:36, 11:92, 12:96",
      "what": "Garbled characters.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2428,6 +2504,7 @@
     {
      "where": "189 runs; 431 ayahs",
      "what": "A group of ayahs has one joint text, shown under each ayah; 431 ayahs carry the source's group labels in the text ('[160ـ161]').",
+     "severity": "look",
      "origin": "source and ours",
      "found_by": "T2, T7",
      "state": "open",
@@ -2464,6 +2541,7 @@
     {
      "where": "1,413 ayahs in 570 runs",
      "what": "The source gives a group of ayahs one joint text (up to 12 in a row, 26:124-135); a book shows the whole text under each ayah of the group.",
+     "severity": "look",
      "origin": "source and ours",
      "found_by": "T2",
      "state": "open",
@@ -2500,6 +2578,7 @@
     {
      "where": "18:85, 37:83, 16:46, 33:45, 55:40, 37:46",
      "what": "Text on the wrong ayah: 18:85 and 37:83 hold the next ayah's text; 16:46 holds a variant of 16:47; 33:45 and 55:40 hold the next ayah with its number; 37:46 holds 37:47 too. QUL's copy has them in order (another revision of the translation).",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3",
      "state": "open",
@@ -2508,6 +2587,7 @@
     {
      "where": "27 ayahs (7:131, 6:120, 18:27, 2:14 ...)",
      "what": "The ayah loses its end (7:131 stops at 'dijeron:').",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T3",
      "state": "open",
@@ -2569,6 +2649,7 @@
     {
      "where": "19 ayahs; 26:27; 22:13",
      "what": "The ayah loses its end where QUL's copy has it; 26:27 is only the bracketed word for 'Pharaoh'; 22:13 lacks its second exclamation.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T3, T4",
      "state": "open",
@@ -2577,6 +2658,7 @@
     {
      "where": "4:71",
      "what": "A Latin letter inside an Amharic word.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2613,6 +2695,7 @@
     {
      "where": "17:47-17:75",
      "what": "Each of 17:47 to 17:73 holds the translation of the next ayah; 17:74 and 17:75 hold the same sentence; the translation of 17:47 is missing. The same in Quran.com, QUL and Tanzil; a copy of another origin has all of them at their ayahs.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "T3b",
      "state": "repaired",
@@ -2624,6 +2707,7 @@
     {
      "where": "13 places",
      "what": "'0' stands for ')' (as in '(mrekulli0').",
+     "severity": "look",
      "origin": "source",
      "found_by": "T5",
      "state": "open",
@@ -2659,6 +2743,7 @@
     {
      "where": "84 notes",
      "what": "The note ends on a colon or a comma ('This can have two meanings:' at 99:6).",
+     "severity": "missing",
      "origin": "source",
      "found_by": "T6",
      "state": "open",
@@ -2667,6 +2752,7 @@
     {
      "where": "surah 9",
      "what": "Every ayah starts with a label '[9:N]' (129 ayahs).",
+     "severity": "look",
      "origin": "source",
      "found_by": "T7",
      "state": "open",
@@ -2675,6 +2761,7 @@
     {
      "where": "8 pairs of notes",
      "what": "Two notes in a row have the same text.",
+     "severity": "look",
      "origin": "source",
      "found_by": "T6",
      "state": "open",
@@ -2683,6 +2770,7 @@
     {
      "where": "30 ayahs",
      "what": "The source has the replacement character where a dash belongs; the loader writes a long dash there, which is a guess.",
+     "severity": "look",
      "origin": "source and ours",
      "found_by": "T5",
      "state": "open",
@@ -2718,6 +2806,7 @@
     {
      "where": "14 notes",
      "what": "Characters from a private range, which no ordinary font draws (17 of them).",
+     "severity": "look",
      "origin": "source",
      "found_by": "T6",
      "state": "open",
@@ -3020,6 +3109,7 @@
     {
      "where": "surah 1",
      "what": "The commentary was cut at every ayah quote of a hadith, so ayahs 2 to 5 showed one broken sentence each.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "a reading by the maintainer",
      "state": "repaired",
@@ -3029,6 +3119,7 @@
     {
      "where": "30:8, 30:9, 30:10",
      "what": "The popups of 30:8 and 30:9 hold the commentary on 30:4-6, and 30:10 holds the lines of 30:8 and 30:9. Quran.com's copy of the work starts 30:8 with 30:8.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "F3, F5, F7",
      "state": "open",
@@ -3037,6 +3128,7 @@
     {
      "where": "33 entries",
      "what": "The work's translation line runs on into the commentary and ends at the ayah number; in 25 of them a word lost its last letters ('Allah sai (34)' at 4:34).",
+     "severity": "look",
      "origin": "source",
      "found_by": "F8",
      "state": "open",
@@ -3045,6 +3137,7 @@
     {
      "where": "2:124, 2:125-128, 49:4-6, 2:38-39, 9:67-68, 17:60, 20:131-132",
      "what": "Cut at the wrong place: 2:124 holds the line of 2:125 and 2:125-128 opens '(cont.)'; 49:4-6 holds the line of 49:7; four entries end with the Arabic of a later ayah.",
+     "severity": "wrong",
      "origin": "source",
      "found_by": "F7, F3",
      "state": "open",
@@ -3053,6 +3146,7 @@
     {
      "where": "26 entries",
      "what": "The entry ends on a lead-in whose object opens the next entry ('...Allah said,' at 2:7).",
+     "severity": "look",
      "origin": "source",
      "found_by": "F3",
      "state": "open",
@@ -3061,6 +3155,7 @@
     {
      "where": "26:213-220, 37:139-148",
      "what": "Wrong ayah numbers in the text: '(231)' for 213, '(234)' for 224, '(45)' for 145.",
+     "severity": "look",
      "origin": "source",
      "found_by": "F7",
      "state": "open",
@@ -3105,6 +3200,7 @@
     {
      "where": "2:3, 4:98, 11:54, 14:49, 37:165, 42:49",
      "what": "The publisher's digital text lacks the explanation of the first ayah of a group at six places; the printed edition has it.",
+     "severity": "missing",
      "origin": "source",
      "found_by": "the fault record of 2026-11",
      "state": "open",

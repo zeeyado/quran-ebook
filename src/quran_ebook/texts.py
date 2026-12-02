@@ -49,6 +49,24 @@ _mode = "note"
 
 FAULT_STATES = ("open", "accepted", "deferred", "repaired")
 
+# How heavy a fault is for a reader (a fault's line: "severity"). Filed by
+# reading the fault, so that the list can be worked through from the top:
+#   wrong    what stands at an ayah is not that ayah's text: the text of
+#            another ayah, a word that changes the meaning, a commentary
+#            under the wrong ayah
+#   missing  something that belongs there is not there: an ayah cut short,
+#            an empty entry, notes that do not reach the reader
+#   look     the right text is there, but damaged or cluttered: characters
+#            no font draws, leftover labels, page marks, a group's text
+#            under each of its ayahs
+SEVERITIES = ("wrong", "missing", "look")
+SEVERITY_WORDS = {
+    "wrong": "what stands at an ayah is not that ayah's text",
+    "missing": "something that belongs there is not there",
+    "look": "the right text is there, damaged or cluttered",
+    "unfiled": "nobody has filed these yet",
+}
+
 
 class TextGateError(Exception):
     """A text may not ship in this build. The message says which and why."""
@@ -120,6 +138,12 @@ def open_faults(entry: dict) -> list[dict]:
 def deferred_faults(entry: dict) -> list[dict]:
     """The faults a person put off, each with its note."""
     return [f for f in entry.get("faults", []) if _is_deferred(f)]
+
+
+def severity_of(fault: dict) -> str:
+    """A fault's severity as the list files it, or "unfiled"."""
+    severity = fault.get("severity")
+    return severity if severity in SEVERITIES else "unfiled"
 
 
 def state_of(entry: dict) -> str:

@@ -58,13 +58,44 @@ Both suites run offline: the data cache is set to "offline" and every network ca
 ## When a text changes or a new one comes
 
 1. Run the suite for its kind. Read what the reliable checks flag (the tables below say which those are).
-2. For every real fault, write a line into the text's entry in `data/texts.json`: where, what, whose (the source's, ours, not established), which check found it, and `"state": "open"`.
+2. For every real fault, write a line into the text's entry in `data/texts.json`: where, what, how heavy it is for a reader (`"severity"`, below), whose (the source's, ours, not established), which check found it, and `"state": "open"`.
 3. Run `record.py`. It records the new state. Where a count of a reliable check has risen, it refuses until someone has looked: `--reviewed`.
 4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader), accept it (`"state": "accepted"`), put it off with the reason (`"state": "deferred", "note": "..."`), or take the text out (`"out": {"since": ..., "why": ...}`). The day of a decision may be written as `"decided"`.
 
 A fault's line can also say what is known beyond this project: `"copies"` (which other copies of the work have the fault and which do not) and `"reported"` (where and when it was reported to the source). `quran-ebook texts faults` prints both.
 
+**Severity.** Every fault is filed by what a reader meets, so that the list can be worked through from the top:
+
+| `"severity"` | What it means | Examples |
+|---|---|---|
+| `wrong` | What stands at an ayah is not that ayah's text | the text of the next ayah; a missing "not"; a commentary under the wrong ayah |
+| `missing` | Something that belongs there is not there | an ayah cut short; an empty entry; notes that do not reach the reader |
+| `look` | The right text is there, damaged or cluttered | characters no font draws; a leftover label; page marks; a group's text under each of its ayahs |
+
+`quran-ebook texts faults` lists the heaviest first and counts each kind; `--severity wrong` shows one kind. The filing is a reading, not a measurement: change a line when it is filed wrongly.
+
 A fault found by reading a book is a sign that a check is missing: add the check for its kind, run it over every text, and keep it.
+
+## Where everything comes from
+
+One overview of the places a build reads from, of what is held of each and of which day, joined from the files that hold the facts (`data/sources.json`, the list of texts, the snapshot's list, the two repair files, the font registry):
+
+```
+quran-ebook sources list                     the places, and what comes from each
+quran-ebook sources texts [--set release_set.txt] [--source qul]
+                                             every text: from where, our copy of which day, checked when,
+                                             faults by severity, ayahs repaired, notes mended
+quran-ebook sources holdings                 the Quran texts, tables, layouts, word data, fonts
+quran-ebook sources report quran_com         the points of a report to one place: every fault that is the
+                                             source's, heaviest first, with what is known of other copies
+quran-ebook sources watch [--record]         a source's own change notes that are new, and those that wait
+```
+
+`report` prints points, not a letter: a report is written when it is sent, and each point is checked a second time before that. A fault that was repaired here stays a point until its line says `"reported"`: the source still serves the damaged text.
+
+**The watch.** QUL lists its own corrections on a public page. `quran-ebook sources watch` reads it (no sign-in; nothing of ours is sent), names the notes that `data/source_watch.json` does not have yet, and lists the recorded notes that still wait for work. `--record` adds the new ones. Then say for each note what it is about (`"ours"`: a text, a package, a file of ours, or nothing) and what was done (`"done"`: a line that starts with `open` waits for work). For a note that names an ayah, compare that ayah at once; for one that renews a whole edition, fetch the copy anew and run the suite. Run the watch before a release and after any round on the sources: a source's own notes find what no check finds (a missing "not", a misspelled word).
+
+Not in the overview yet: the sources of the data on words, roots and grammar that the knowledge base compiles.
 
 ## The translation checks
 
