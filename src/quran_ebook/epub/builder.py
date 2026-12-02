@@ -1076,7 +1076,10 @@ def _render_package_opf(
     # TOC in spine (visible as readable page, not just nav menu)
     spine_items.append('<itemref idref="toc"/>')
 
-    # Chapters (+ endnotes as non-linear)
+    # Chapters (+ endnotes as non-linear). The mark linear="no" on the notes
+    # file is read from outside: the KOReader plugin looks for an entry of
+    # the reading order with that mark to know that a book has notes (it
+    # then keeps them out of the page count of a new book). Keep its form.
     for item_id, href in chapter_items:
         manifest_items.append(
             f'<item id="{item_id}" href="{href}" '
@@ -1350,6 +1353,7 @@ def build_epub(config: BuildConfig) -> Path:
                 attach_translations_via_alignment(
                     mushaf, translation_id,
                     source=translation_source, edition=translation_edition,
+                    language=translation_language,
                 )
             else:
                 raise ValueError(

@@ -1046,10 +1046,8 @@ def load_quran_qcf(
                 number=ch_num,
                 name_arabic=surah_name_arabic(ch_num, ch["name_arabic"]),
                 name_transliteration=ch["name_simple"],
-                name_translation=_dedup_translated_name(
-                    _sanitize_api_html(translated_names.get(str(ch_num), "")),
-                    ch["name_simple"],
-                ),
+                name_translation=surah_name_meaning(
+                    translated_names, ch_num, ch["name_simple"]),
                 revelation_type=ch["revelation_place"],
                 ayah_count=ch["verses_count"],
                 ayahs=ayahs,
@@ -1157,6 +1155,26 @@ def _dedup_translated_name(translation: str, transliteration: str) -> str:
     if _norm(translation) == _norm(transliteration):
         return ""
     return translation
+
+
+def surah_name_meaning(names: dict[str, str], number: int, transliteration: str) -> str:
+    """The meaning of a surah's name in a book's language, as the header's
+    Latin line shows it after the name; "" where the source has none or it
+    only repeats the name.
+
+    names: what _fetch_translated_names gave for the language. The one way
+    from that list to a book, for every script and riwayah: the source's
+    text made safe for the page, its stray white space taken out (the
+    source ends most Malay names with a space or a line break and two
+    Russian ones with a no-break space; with it a Malay name that only
+    repeats the Latin name was not seen as a repeat).
+    """
+    text = _sanitize_api_html(names.get(str(number), ""))
+    # Inside a name only runs of plain spaces, tabs and line breaks become
+    # one space (a no-break space there would be the language's own
+    # writing); at the ends every kind of white space goes.
+    text = re.sub(r"[ \t\r\n]+", " ", text).strip()
+    return _dedup_translated_name(text, transliteration)
 
 
 def _process_translation_text(
@@ -1465,10 +1483,8 @@ def load_quran(
                 number=ch_num,
                 name_arabic=surah_name_arabic(ch_num, ch["name_arabic"]),
                 name_transliteration=ch["name_simple"],
-                name_translation=_dedup_translated_name(
-                    _sanitize_api_html(translated_names.get(str(ch_num), "")),
-                    ch["name_simple"],
-                ),
+                name_translation=surah_name_meaning(
+                    translated_names, ch_num, ch["name_simple"]),
                 revelation_type=ch["revelation_place"],
                 ayah_count=ch["verses_count"],
                 ayahs=ayahs,

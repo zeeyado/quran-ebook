@@ -29,10 +29,12 @@ from ..models import Mushaf
 from .qul_api import fetch_qul_tafsir
 from .quran_api import (
     _fetch_fawazahmed0_translation,
+    _fetch_translated_names,
     _fetch_translation,
     _load_local_translation,
     _process_translation_text,
     fetch_qul_translation_repaired,
+    surah_name_meaning,
 )
 
 _ALIGNMENT_PATH = (
@@ -52,17 +54,28 @@ def attach_translations_via_alignment(
     resource_id: int | None,
     source: str = "quran_api",
     edition: str = "",
+    language: str | None = None,
 ) -> None:
     """Fetch a Hafs-keyed translation and attach it to a Warsh mushaf in place.
 
     Dispatches on the translation source exactly like the Hafs loader
     (quran_api.py) — every source is Hafs-keyed, so the alignment step
     is identical downstream.
+
+    language: the translation's language. When given, each surah also gets
+    the meaning of its name in that language (what the header's Latin line
+    shows after the name), from the same list and by the same rules as in
+    a Hafs book. A surah's name does not depend on the riwayah.
     """
     alignment = load_alignment()
     click.echo("  Attaching Hafs-keyed translation via alignment table...")
 
     with httpx.Client(timeout=30) as client:
+        if language:
+            names = _fetch_translated_names(client, language)
+            for surah in mushaf.surahs:
+                surah.name_translation = surah_name_meaning(
+                    names, surah.number, surah.name_transliteration)
         for surah in mushaf.surahs:
             s = surah.number
             h2w = alignment[s]
