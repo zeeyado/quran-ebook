@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:quran-ebook:opds:arabic</id>
+  <title>Arabic only</title>
+  <updated>2026-12-02T00:10:43Z</updated>
+  <link rel="self" href="https://zeeyado.github.io/quran-ebook/practice/opds/arabic.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://zeeyado.github.io/quran-ebook/practice/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <author><name>quran-ebook</name></author>
+</feed>
