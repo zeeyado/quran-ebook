@@ -1,5 +1,5 @@
 {
- "_about": "Every text the books carry and every package the reader's plugin downloads: the state it was last checked in, what the checks counted, what is known to be wrong with it and what was decided. Digests, dates and counts are written by scripts/text_checks/record.py; the faults, their states (open, accepted, repaired) and 'out' are a person's lines. The gate that reads this file: src/quran_ebook/texts.py.",
+ "_about": "Every text the books carry and every package the reader's plugin downloads: the state it was last checked in, what the checks counted, what is known to be wrong with it and what was decided. Digests, dates and counts are written by scripts/text_checks/record.py; the faults, their states (open, repaired, accepted, deferred) and 'out' are a person's lines. The gate that reads this file: src/quran_ebook/texts.py.",
  "texts": {
   "fawazahmed0:eng-mustafakhattaba": {
    "kind": "translation",
@@ -1433,8 +1433,8 @@
    "name": "Sahih International",
    "language": "en",
    "digests": {
-    "hafs": "e50770a3266f9dd34e5b404e2bfda162eb8b41a094957b071509a58a6f47891c",
-    "warsh": "22ef48bf923d72ba80658d391b5c9ca72887bfa63b5a97465ecf6d0498995dd4"
+    "hafs": "28d3a22d7c541088b7b54b20070dd1c3734e3a0d629376bd9ea651d9b3e4e1ba",
+    "warsh": "7a072f221191185e09f25d1a28f5236207ae3377cbc1b52aa513ddc0376f98d0"
    },
    "checked": "2026-12-02",
    "found": {
@@ -1461,6 +1461,17 @@
      "found_by": "a reading (no check reads a note's wording)",
      "state": "open",
      "since": "2026-12-01"
+    },
+    {
+     "where": "3:32",
+     "what": "\"But if you turn away\" where the edition says \"But if they turn away\".",
+     "origin": "source",
+     "found_by": "the public change log of QUL (a correction there on 2026-08-18), then a third copy of another origin",
+     "state": "repaired",
+     "since": "2026-12-02",
+     "repaired": "2026-12-02",
+     "repaired_by": "data/translation_patches.json",
+     "copies": "Quran.com (the books' source): has it. QUL: corrected on 2026-08-18. The edition eng-ummmuhammad of the fawazahmed0 collection: \"they\"."
     }
    ]
   },
@@ -1780,8 +1791,8 @@
    "name": "Frank Bubenheim and Dr. Nadeem Elyas",
    "language": "de",
    "digests": {
-    "hafs": "75e9a3c8e005647ffa89c81df59aaeacd45eecf38763189ee9e9a8468f42ddfc",
-    "warsh": "083e82ef90a30036611ff7cb7751b1a41e761ef08cc17be2a02fca59397fb722"
+    "hafs": "ccf643d8ec3ec599505b4a4bd413fbcd79c5aca88d17762a0115e77419bb7934",
+    "warsh": "c8aaf08b23ac7c31ca15bb08e28a3d6391f6618f74c7b5976c8499ad00dc4176"
    },
    "checked": "2026-12-02",
    "found": {
@@ -1825,6 +1836,17 @@
      "found_by": "T7, T5",
      "state": "open",
      "since": "2026-12-01"
+    },
+    {
+     "where": "25:26",
+     "what": "A misspelled word: \"Allerbanner\" where the edition means \"Allerbarmer\" (the All-Merciful).",
+     "origin": "source",
+     "found_by": "the public change log of QUL (a correction there on 2026-09-24), then the edition's own spelling at 57 other places",
+     "state": "repaired",
+     "since": "2026-12-02",
+     "repaired": "2026-12-02",
+     "repaired_by": "data/translation_patches.json",
+     "copies": "Quran.com (the books' source): has it. QUL: corrected on 2026-09-24."
     }
    ]
   },
@@ -1897,7 +1919,8 @@
      "found_by": "the fault record of 2026-11",
      "state": "repaired",
      "since": "2026-12-01",
-     "repaired_by": "data/translation_patches.json"
+     "repaired_by": "data/translation_patches.json",
+     "copies": "Quran.com (the books' source): has it. QUL: 42:3 corrected on 2026-09-24, to the text of our repair."
     }
    ]
   },
@@ -1953,8 +1976,8 @@
    "name": "Indonesian Islamic Affairs Ministry",
    "language": "id",
    "digests": {
-    "hafs": "fc750486954bed210560735e40604c3d79500ec98b94f8b8869189b04759acf3",
-    "warsh": "54ca45586948caf22df5868747f03a3e65b41e56c6c47a7d9e2111fbe2f20679"
+    "hafs": "01308a0d9cc2aac22d489af5005bbc14bab778e1de229674121ecf60cb192d5f",
+    "warsh": "8727a7dc1d7a593abcac48b380b34f8d501b6e99dba81a4ec63a13fe0f7ab6c4"
    },
    "checked": "2026-12-02",
    "found": {
@@ -1981,6 +2004,17 @@
      "found_by": "T6",
      "state": "open",
      "since": "2026-12-01"
+    },
+    {
+     "where": "2:135",
+     "what": "The word \"tidak\" (not) was missing: the sentence said that Ibrahim was among those who associate partners with God.",
+     "origin": "source",
+     "found_by": "the public change log of QUL (a correction there on 2026-06-23), then the Arabic and the edition's own wording of the same clause at 3:67, 3:95, 6:161, 16:120 and 16:123",
+     "state": "repaired",
+     "since": "2026-12-02",
+     "repaired": "2026-12-02",
+     "repaired_by": "data/translation_patches.json",
+     "copies": "Quran.com (the books' source): has it. QUL: corrected on 2026-06-23."
     }
    ]
   },

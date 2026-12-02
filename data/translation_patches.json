@@ -756,5 +756,44 @@
   "defect": "Holds only the label '49.'. Its own translation stands at 27:54.",
   "upstream": "49.",
   "fixed": "&quot;Shin lalle kũ haƙĩƙa kunã je wa maza da sha'awa baicin mãtã? Ã'a, kũ wasu irin mutãne ne kuna aikin jãhilci.&quot;"
+ },
+ "27:25:26": {
+  "resource_id": 27,
+  "edition": "German, Bubenheim and Elyas",
+  "verse_key": "25:26",
+  "defect": "A misspelled word: \"Allerbanner\" where the edition means \"Allerbarmer\" (the All-Merciful).",
+  "upstream": "an jenem Tag gehört die Herrschaft, die wahre (Herrschaft) dem Allerbanner, und es wird für die Ungläubigen ein schwerer Tag sein.",
+  "fixed": "an jenem Tag gehört die Herrschaft, die wahre (Herrschaft) dem Allerbarmer, und es wird für die Ungläubigen ein schwerer Tag sein.",
+  "sources": [
+   "QUL translation 27, ayah 25:26, as corrected there on 2026-09-24 (its public change log: \"Corrected translation for ayah 25:26\"): the same sentence with \"Allerbarmer\".",
+   "The edition itself: it writes \"Allerbarmer\" or \"Allerbarmers\" at 57 places and \"Allerbanner\" only here."
+  ],
+  "patched": "2026-12-02"
+ },
+ "33:2:135": {
+  "resource_id": 33,
+  "edition": "Indonesian, Ministry of Islamic Affairs",
+  "verse_key": "2:135",
+  "defect": "The word \"tidak\" (not) is missing, so the sentence says that Ibrahim was among those who associate partners with God. The Arabic says that he was not (wa-ma kana mina l-mushrikin).",
+  "upstream": "Dan mereka berkata, \"Jadilah kamu (penganut) Yahudi atau Nasrani, niscaya kamu mendapat petunjuk.\" Katakanlah, \"(Tidak!) Tetapi (kami mengikuti) agama Ibrahim yang lurus dan dia termasuk golongan orang yang mempersekutukan Tuhan.\"",
+  "fixed": "Dan mereka berkata, \"Jadilah kamu (penganut) Yahudi atau Nasrani, niscaya kamu mendapat petunjuk.\" Katakanlah, \"(Tidak!) Tetapi (kami mengikuti) agama Ibrahim yang lurus dan dia tidak termasuk golongan orang yang mempersekutukan Tuhan.\"",
+  "sources": [
+   "QUL translation 33, ayah 2:135, as corrected there on 2026-06-23 (its public change log: \"Fix Indonesian translation for ayah 2:135\"): the same sentence with \"tidak\".",
+   "The edition itself: at 3:67, 3:95, 6:161, 16:120 and 16:123, where the Arabic has the same clause, it writes the negation (\"tidaklah termasuk\", \"tidak termasuk\", \"bukanlah termasuk\")."
+  ],
+  "patched": "2026-12-02"
+ },
+ "20:3:32": {
+  "resource_id": 20,
+  "edition": "English, Saheeh International",
+  "verse_key": "3:32",
+  "defect": "\"But if you turn away\" where the edition says \"But if they turn away\".",
+  "upstream": "Say, \"Obey Allāh and the Messenger. But if you turn away - then indeed, Allāh does not like the disbelievers.\"",
+  "fixed": "Say, \"Obey Allāh and the Messenger. But if they turn away - then indeed, Allāh does not like the disbelievers.\"",
+  "sources": [
+   "QUL translation 20, ayah 3:32, as corrected there on 2026-08-18 (its public change log: \"Corrected the translation of ayah 3:32 from 'But if you turn away' to 'But if they turn away'\"): the same sentence with \"they\".",
+   "A third copy of the edition, of another origin (the edition eng-ummmuhammad of the fawazahmed0 collection): \"But if they turn away\"."
+  ],
+  "patched": "2026-12-02"
  }
 }
