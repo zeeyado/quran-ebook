@@ -14,7 +14,7 @@
   <a href="screenshots/ibrahim-wbw.png"><img src="screenshots/ibrahim-wbw.png" width="250" alt="Word by word"></a>
 </p>
 
-Free Quran EPUBs with correct Arabic: the Arabic text alone, and with 50 translations in 42 languages. There are three Arabic texts (Hafs in the Uthmani script, Hafs in the IndoPak script, and Warsh) and several layouts: 263 books in all. Every book is built by the code in this repo.
+Free Quran EPUBs with correct Arabic: the Arabic text alone, and with 50 translations in 42 languages. There are three Arabic texts (Hafs in the Uthmani script, Hafs in the IndoPak script, and Warsh) and several layouts: 262 books in all. Every book is built by the code in this repo.
 
 ## Get a book
 
@@ -23,12 +23,11 @@ Free Quran EPUBs with correct Arabic: the Arabic text alone, and with 50 transla
 - [Arabic with English under each ayah (Sahih International)](../../releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih.epub)
 - [Arabic, flowing text, with the English in a popup (Sahih International)](../../releases/download/test-build/quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-sahih.epub)
 - [Word by word, English](../../releases/download/test-build/quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih.epub)
-- [English under each ayah, with Tafsir Ibn Kathir (abridged) in a popup (beta)](../../releases/download/test-build/quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih_tafsir-ibnkathir.epub)
 - [IndoPak script, Arabic (beta)](../../releases/download/test-build/quran_hafs-indopak_nastaleeq_ayah_ar.epub)
 - [IndoPak script, word by word, English (beta)](../../releases/download/test-build/quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih.epub)
 - [Warsh, Arabic (beta)](../../releases/download/test-build/quran_warsh-uthmani_kfgqpc_ayah_ar.epub)
 
-**All 263 books, by language and layout: [BOOKS.md](BOOKS.md).** Which one is for you: [Choosing a book](wiki/Choosing-a-book.md).
+**All 262 books, by language and layout: [BOOKS.md](BOOKS.md).** Which one is for you: [Choosing a book](wiki/Choosing-a-book.md).
 
 **In KOReader** you can browse and download the books on the device. Add this address to its OPDS catalogs (Search, then OPDS catalog):
 
@@ -73,7 +72,7 @@ pip install -e ".[dev]"
 quran-ebook build configs/bilingual/en_sahih.yaml
 ```
 
-Each file in [`configs/`](configs/) describes one book. There are 679 of them; the 263 that are published are listed in [`release_set.txt`](release_set.txt). Build any other one yourself, or ask for it in an issue. More: [Building](wiki/Building.md).
+Each file in [`configs/`](configs/) describes one book. There are 679 of them; the 262 that are published are listed in [`release_set.txt`](release_set.txt). Build any other one yourself, or ask for it in an issue. More: [Building](wiki/Building.md).
 
 ## Credits
 

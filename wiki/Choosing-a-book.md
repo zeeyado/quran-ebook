@@ -10,7 +10,7 @@ The names are the ones used in [BOOKS.md](../BOOKS.md) and in the OPDS catalog.
 - **Continuous + tap-translation.** The page shows Arabic only, flowing like a page of a mushaf. A tap on an ayah's number opens its translation in a popup.
 - **Word-by-word.** Each Arabic word with its meaning under it, and the full translation after each ayah.
 - **Ayah-by-ayah (Arabic only)** and **Continuous flow.** The Arabic text and nothing else: one ayah per paragraph, or flowing.
-- **With a tafsir.** One book has Al-Mukhtasar in Arabic under each ayah. One has the abridged Tafsir Ibn Kathir in English in the popups, beside the Sahih International translation.
+- **With a tafsir.** One book has Al-Mukhtasar in Arabic under each ayah.
 
 **Word meanings.** Eight languages have their own word meanings: Bengali, English, Hindi, Indonesian, Persian, Tamil, Turkish and Urdu. A word-by-word book in another language uses the English ones. In the Tamil, Hindi, Turkish and Persian lists some words have no meaning in that language. The source gives the English meaning there, and the book sets it in italics.
 

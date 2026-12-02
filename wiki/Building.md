@@ -14,7 +14,7 @@ The book lands in `output/`. Each YAML file in [`configs/`](../configs/) describ
 ## Many books
 
 ```bash
-quran-ebook build --set release_set.txt    # the published set (263 books)
+quran-ebook build --set release_set.txt    # the published set (262 books)
 quran-ebook build --all configs/           # every config (679 books)
 quran-ebook validate                       # run the built books through epubcheck
 ```
