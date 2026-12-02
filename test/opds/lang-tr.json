@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "Turkish · Türkçe",
-  "modified": "2026-12-01T22:08:05Z",
+  "modified": "2026-12-02T00:22:46Z",
   "numberOfItems": 7
  },
  "links": [
@@ -29,7 +29,7 @@
     ],
     "language": "tr",
     "description": "القرآن الکریم بالرسم الهندي · آية بآية · Türkçe — BETA: feedback welcome",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -51,7 +51,7 @@
     ],
     "language": "tr",
     "description": "القرآن الکریم بالرسم الهندي · كلمة بكلمة · Türkçe · English WBW — BETA: feedback welcome",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -73,7 +73,7 @@
     ],
     "language": "tr",
     "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Türkçe",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -95,7 +95,7 @@
     ],
     "language": "tr",
     "description": "القرآن الكريم برواية حفص عن عاصم · نص مستمر · Türkçe",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -117,7 +117,7 @@
     ],
     "language": "tr",
     "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -139,7 +139,7 @@
     ],
     "language": "tr",
     "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe · English WBW",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -161,7 +161,7 @@
     ],
     "language": "tr",
     "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Türkçe — BETA: feedback welcome",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -247,7 +247,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 28
+      "numberOfItems": 27
      }
     },
     {

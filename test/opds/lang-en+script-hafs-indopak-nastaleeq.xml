@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-en+script-hafs-indopak-nastaleeq</id>
   <title>English · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-01T22:08:05Z</updated>
+  <updated>2026-12-02T00:22:46Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -49,12 +49,12 @@
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-vi+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Vietnamese · Tiếng Việt" opds:facetGroup="Language" thr:count="1"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-yo+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Yoruba · Yorùbá" opds:facetGroup="Language" thr:count="1"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · IndoPak (Nastaleeq)" opds:facetGroup="Script" opds:activeFacet="true" thr:count="2"/>
-  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="25"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="24"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Warsh · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="1"/>
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-en-sahih</id>
     <title>Sahih International · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · English — BETA: feedback welcome</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih</id>
     <title>Sahih International · word-by-word · beta</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · English — BETA: feedback welcome</content>

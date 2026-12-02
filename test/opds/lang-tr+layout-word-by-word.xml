@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-tr+layout-word-by-word</id>
   <title>Turkish · Türkçe · Word-by-word</title>
-  <updated>2026-12-01T22:08:05Z</updated>
+  <updated>2026-12-02T00:22:46Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tr+layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-tr-diyanet_gloss-en</id>
     <title>Diyanet İşleri Başkanlığı · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Türkçe · English WBW — BETA: feedback welcome</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet</id>
     <title>Diyanet İşleri Başkanlığı · Hafs · Uthmani</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe</content>
@@ -72,7 +72,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet_gloss-en</id>
     <title>Diyanet İşleri Başkanlığı · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe · English WBW</content>

@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "Tamil · தமிழ் · Hafs · Uthmani (KFGQPC)",
-  "modified": "2026-12-01T22:08:05Z",
+  "modified": "2026-12-02T00:22:46Z",
   "numberOfItems": 4
  },
  "links": [
@@ -29,7 +29,7 @@
     ],
     "language": "ta",
     "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · தமிழ்",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -51,7 +51,7 @@
     ],
     "language": "ta",
     "description": "القرآن الكريم برواية حفص عن عاصم · نص مستمر · தமிழ்",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -73,7 +73,7 @@
     ],
     "language": "ta",
     "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · தமிழ்",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -95,7 +95,7 @@
     ],
     "language": "ta",
     "description": "القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · தமிழ் · English WBW",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -181,7 +181,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en+script-hafs-uthmani-kfgqpc.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 25
+      "numberOfItems": 24
      }
     },
     {

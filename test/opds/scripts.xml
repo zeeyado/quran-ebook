@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:scripts</id>
   <title>By script</title>
-  <updated>2026-12-01T22:08:05Z</updated>
+  <updated>2026-12-02T00:22:46Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/scripts.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -14,7 +14,7 @@
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bs.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Bosnian · Bosanski" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-zh.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Chinese · 中文" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-nl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Dutch · Nederlands" opds:facetGroup="Language" thr:count="5"/>
-  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="English" opds:facetGroup="Language" thr:count="28"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="English" opds:facetGroup="Language" thr:count="27"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Filipino" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="French · Français" opds:facetGroup="Language" thr:count="6"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ff.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Fulfulde" opds:facetGroup="Language" thr:count="5"/>
@@ -50,31 +50,31 @@
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-vi.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Vietnamese · Tiếng Việt" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-yo.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Yoruba · Yorùbá" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ayah-by-ayah (Arabic only)" opds:facetGroup="Layout" thr:count="3"/>
-  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ayah-by-ayah with translation" opds:facetGroup="Layout" thr:count="136"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Ayah-by-ayah with translation" opds:facetGroup="Layout" thr:count="135"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-tap-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Continuous + tap-translation" opds:facetGroup="Layout" thr:count="50"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Continuous flow" opds:facetGroup="Layout" thr:count="3"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Word-by-word" opds:facetGroup="Layout" thr:count="71"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · IndoPak (Nastaleeq)" opds:facetGroup="Script" thr:count="56"/>
-  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="163"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Hafs · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="162"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Warsh · Uthmani (KFGQPC)" opds:facetGroup="Script" thr:count="44"/>
   <entry>
     <id>urn:quran-ebook:opds:script-hafs-indopak-nastaleeq</id>
     <title>Hafs · IndoPak (Nastaleeq)</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">56 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:script-hafs-uthmani-kfgqpc</id>
     <title>Hafs · Uthmani (KFGQPC)</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
-    <content type="text">163 books</content>
+    <content type="text">162 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:script-warsh-uthmani-kfgqpc</id>
     <title>Warsh · Uthmani (KFGQPC)</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/script-warsh-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">44 books</content>
   </entry>

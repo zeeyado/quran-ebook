@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-es</id>
   <title>Spanish · Español</title>
-  <updated>2026-12-01T22:08:05Z</updated>
+  <updated>2026-12-02T00:22:46Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-es.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -14,7 +14,7 @@
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bs.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Bosnian · Bosanski" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-zh.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Chinese · 中文" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-nl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Dutch · Nederlands" opds:facetGroup="Language" thr:count="5"/>
-  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="English" opds:facetGroup="Language" thr:count="28"/>
+  <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="English" opds:facetGroup="Language" thr:count="27"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Filipino" opds:facetGroup="Language" thr:count="5"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="French · Français" opds:facetGroup="Language" thr:count="6"/>
   <link rel="http://opds-spec.org/facet" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ff.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition" title="Fulfulde" opds:facetGroup="Language" thr:count="5"/>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-es-garcia</id>
     <title>Sheikh Isa Garcia · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Español — BETA: feedback welcome</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-es-garcia_gloss-en</id>
     <title>Sheikh Isa Garcia · Hafs · IndoPak · word-by-word · English glosses · beta</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Español · English WBW — BETA: feedback welcome</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-es-garcia</id>
     <title>Sheikh Isa Garcia · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Español</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-es-garcia</id>
     <title>Sheikh Isa Garcia · Hafs · Uthmani · continuous + tap-translation</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Español</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-es-garcia_gloss-en</id>
     <title>Sheikh Isa Garcia · Hafs · Uthmani · word-by-word · English glosses</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Español · English WBW</content>
@@ -103,7 +103,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-es-garcia</id>
     <title>Sheikh Isa Garcia · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-01T22:08:05Z</updated>
+    <updated>2026-12-02T00:22:46Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Español — BETA: feedback welcome</content>

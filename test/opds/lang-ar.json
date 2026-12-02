@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "Arabic · العربية",
-  "modified": "2026-12-01T22:08:05Z",
+  "modified": "2026-12-02T00:22:46Z",
   "numberOfItems": 1
  },
  "links": [
@@ -29,7 +29,7 @@
     ],
     "language": "ar",
     "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · تفسير",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -116,7 +116,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 28
+      "numberOfItems": 27
      }
     },
     {

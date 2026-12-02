@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "Dutch · Nederlands · Ayah-by-ayah with translation",
-  "modified": "2026-12-01T22:08:05Z",
+  "modified": "2026-12-02T00:22:46Z",
   "numberOfItems": 3
  },
  "links": [
@@ -29,7 +29,7 @@
     ],
     "language": "nl",
     "description": "القرآن الکریم بالرسم الهندي · آية بآية · Nederlands — BETA: feedback welcome",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -51,7 +51,7 @@
     ],
     "language": "nl",
     "description": "القرآن الكريم برواية حفص عن عاصم · آية بآية · Nederlands",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -73,7 +73,7 @@
     ],
     "language": "nl",
     "description": "القرآن الكريم برواية ورش عن نافع · آية بآية · Nederlands — BETA: feedback welcome",
-    "modified": "2026-12-01T22:08:05Z"
+    "modified": "2026-12-02T00:22:46Z"
    },
    "links": [
     {
@@ -160,7 +160,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en+layout-ayah-by-ayah-with-translation.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 11
+      "numberOfItems": 10
      }
     },
     {

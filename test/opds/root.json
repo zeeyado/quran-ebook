@@ -1,7 +1,7 @@
 {
  "metadata": {
   "title": "Quran EPUBs (quran-ebook)",
-  "modified": "2026-12-01T22:08:05Z"
+  "modified": "2026-12-02T00:22:46Z"
  },
  "links": [
   {
@@ -90,7 +90,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/lang-en.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 28
+      "numberOfItems": 27
      }
     },
     {
@@ -385,7 +385,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 136
+      "numberOfItems": 135
      }
     },
     {
@@ -432,7 +432,7 @@
      "href": "https://zeeyado.github.io/quran-ebook/test/opds/script-hafs-uthmani-kfgqpc.json",
      "type": "application/opds+json",
      "properties": {
-      "numberOfItems": 163
+      "numberOfItems": 162
      }
     },
     {
@@ -452,7 +452,7 @@
    "href": "https://zeeyado.github.io/quran-ebook/test/opds/languages.json",
    "type": "application/opds+json",
    "properties": {
-    "numberOfItems": 257
+    "numberOfItems": 256
    }
   },
   {
@@ -460,7 +460,7 @@
    "href": "https://zeeyado.github.io/quran-ebook/test/opds/layouts.json",
    "type": "application/opds+json",
    "properties": {
-    "numberOfItems": 263
+    "numberOfItems": 262
    }
   },
   {
@@ -468,7 +468,7 @@
    "href": "https://zeeyado.github.io/quran-ebook/test/opds/scripts.json",
    "type": "application/opds+json",
    "properties": {
-    "numberOfItems": 263
+    "numberOfItems": 262
    }
   },
   {
@@ -484,7 +484,7 @@
    "href": "https://zeeyado.github.io/quran-ebook/test/opds/tafsir.json",
    "type": "application/opds+json",
    "properties": {
-    "numberOfItems": 2
+    "numberOfItems": 1
    }
   }
  ]
