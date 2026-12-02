@@ -18,9 +18,15 @@ A build compares the texts it has just loaded with that list:
 * for a release, a known fault that nobody decided about stops the run.
 
 The list holds decisions; this module never makes one. A fault is "open"
-until a person writes "accepted" (it ships as it is, with the fault on
-record), "repaired" (a repair is in place and the check no longer finds it)
-or takes the text out.
+until a person writes one of four things:
+
+* "repaired": a repair is in place and the check no longer finds it;
+* "accepted": it ships as it is, for good, with the fault on record;
+* "deferred": it ships as it is FOR NOW. The decision is put off, and the
+  fault's "note" says why and what it waits for. A deferred fault without a
+  note counts as open: putting off is a decision only when it is written
+  down. Deferred faults stay on every list of work, and a release names them;
+* or the text goes out.
 """
 
 from __future__ import annotations
@@ -41,7 +47,7 @@ LIST_PATH = Path(__file__).resolve().parent.parent.parent / "data" / "texts.json
 MODES = ("off", "note", "set", "release")
 _mode = "note"
 
-FAULT_STATES = ("open", "accepted", "repaired")
+FAULT_STATES = ("open", "accepted", "deferred", "repaired")
 
 
 class TextGateError(Exception):
@@ -99,8 +105,21 @@ def write_file(data: dict, path: Path | None = None) -> None:
         json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 
+def _is_deferred(fault: dict) -> bool:
+    """Put off by a person, with the reason written down."""
+    return fault.get("state") == "deferred" and bool(str(fault.get("note") or "").strip())
+
+
 def open_faults(entry: dict) -> list[dict]:
-    return [f for f in entry.get("faults", []) if f.get("state", "open") == "open"]
+    """The faults nobody decided about: "open", a state this module does
+    not know, and "deferred" without a note."""
+    return [f for f in entry.get("faults", [])
+            if f.get("state", "open") not in ("accepted", "repaired") and not _is_deferred(f)]
+
+
+def deferred_faults(entry: dict) -> list[dict]:
+    """The faults a person put off, each with its note."""
+    return [f for f in entry.get("faults", []) if _is_deferred(f)]
 
 
 def state_of(entry: dict) -> str:

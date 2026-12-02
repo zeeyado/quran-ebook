@@ -15,7 +15,12 @@ Three parts work together:
 - A text that is **not in the list** was never checked. A build of the release set stops.
 - A text whose **digest differs** has changed since its check: its source, a repair, or the loader. It is checked again before it ships.
 - A text the list marks **out** does not ship: a build of the release set stops, and the publisher takes the package off the channel.
-- A fault is **open** until a person decides: `accepted` (it ships as it is, with the fault on record), `repaired` (a repair is in place and the check no longer finds it), or the text goes out. A test build goes on with open faults and names them. A release does not: `quran-ebook texts gate --set release_set.txt --release` stops on every open fault.
+- A fault is **open** until a person decides. There are four decisions:
+  - `repaired`: a repair is in place and the check no longer finds it.
+  - `accepted`: it ships as it is, for good, with the fault on record.
+  - `deferred`: it ships as it is for now. The decision is put off, and the fault's `note` says why and what it waits for. Without a note a deferred fault counts as open. Deferred faults stay in every listing, and the gate names them each time.
+  - the text goes **out**.
+- A test build goes on with open faults and names them. A release does not: `quran-ebook texts gate --set release_set.txt --release` stops on every open fault.
 
 The tools write digests, dates and counts. They never write a fault's state or `out`: those lines are a person's.
 
@@ -27,6 +32,10 @@ quran-ebook texts gate --set release_set.txt
 
 # The list as a table
 quran-ebook texts list
+
+# Every known fault, one line each (open and deferred ones unless --state says otherwise)
+quran-ebook texts faults --set release_set.txt
+quran-ebook texts faults --state accepted --state repaired
 
 # The translation checks: about 6 minutes. The work folder must be new and outside the repository.
 python -I scripts/text_checks/translations/load_sets.py --work <work folder>
@@ -51,7 +60,9 @@ Both suites run offline: the data cache is set to "offline" and every network ca
 1. Run the suite for its kind. Read what the reliable checks flag (the tables below say which those are).
 2. For every real fault, write a line into the text's entry in `data/texts.json`: where, what, whose (the source's, ours, not established), which check found it, and `"state": "open"`.
 3. Run `record.py`. It records the new state. Where a count of a reliable check has risen, it refuses until someone has looked: `--reviewed`.
-4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader), accept it, or take the text out (`"out": {"since": ..., "why": ...}`).
+4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader), accept it (`"state": "accepted"`), put it off with the reason (`"state": "deferred", "note": "..."`), or take the text out (`"out": {"since": ..., "why": ...}`). The day of a decision may be written as `"decided"`.
+
+A fault's line can also say what is known beyond this project: `"copies"` (which other copies of the work have the fault and which do not) and `"reported"` (where and when it was reported to the source). `quran-ebook texts faults` prints both.
 
 A fault found by reading a book is a sign that a check is missing: add the check for its kind, run it over every text, and keep it.
 

@@ -102,7 +102,7 @@ def main() -> int:
         "Every text the books carry and every package the reader's plugin downloads: the state "
         "it was last checked in, what the checks counted, what is known to be wrong with it and "
         "what was decided. Digests, dates and counts are written by scripts/text_checks/record.py; "
-        "the faults, their states (open, accepted, repaired) and 'out' are a person's lines. "
+        "the faults, their states (open, repaired, accepted, deferred) and 'out' are a person's lines. "
         "The gate that reads this file: src/quran_ebook/texts.py."))
     entries = data.setdefault("texts", {})
     said: list[str] = []

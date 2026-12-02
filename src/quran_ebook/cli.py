@@ -685,31 +685,95 @@ def texts_gate(config_paths: tuple[str, ...], set_file: str | None, release: boo
         if v.stops_a_set and not seen["stop"]:
             seen["stop"] = v.message
     waiting = []
+    put_off = []
     passed = 0
     for key, seen in per_text.items():
         where = f"{seen['books']} book(s); {', '.join(seen['forms'])}"
         if seen["stop"]:
             stops.append(f"{seen['stop']} ({where})")
             continue
+        name = entries[key].get("name") or ""
+        deferred = T.deferred_faults(entries[key])
+        if deferred:
+            places = "; ".join(f.get("where", "?") for f in deferred)
+            put_off.append(f"{key} {name}: {len(deferred)} fault(s) at {places} ({where})")
         open_ = T.open_faults(entries[key])
         if open_:
-            name = entries[key].get("name") or ""
             places = "; ".join(f.get("where", "?") for f in open_)
             waiting.append(f"{key} {name}: {len(open_)} fault(s) at {places} ({where})")
-        else:
+        elif not deferred:
             passed += 1
     click.echo(f"texts of {len(config_paths)} books: {len(per_text)} texts; {passed} as checked, "
-               f"{len(waiting)} with known faults that nobody decided about, {len(stops)} stopped")
+               f"{len(waiting)} with known faults that nobody decided about, "
+               f"{len(put_off)} with faults put off (deferred), {len(stops)} stopped")
     for line in waiting:
         click.echo(f"  known, open: {line}")
+    for line in put_off:
+        click.echo(f"  known, put off: {line}")
     for line in stops:
         click.secho(f"  STOP: {line}", fg="red", err=True)
     if stops or (release and waiting):
         if release and waiting and not stops:
             click.secho("  A release needs a decision on each open fault (data/texts.json): "
-                        "accepted, repaired, or the text out.", fg="red", err=True)
+                        "repaired, accepted, deferred with a note, or the text out.",
+                        fg="red", err=True)
         raise SystemExit(1)
     click.secho("  the gate is passed", fg="green")
+
+
+@texts.command("faults")
+@click.option("--state", "states", multiple=True, type=click.Choice(["open", "accepted", "deferred", "repaired"]),
+              help="Only faults in this state (may be given more than once). Default: open and deferred.")
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="Only the texts of the books listed in this file (release_set.txt).")
+@click.option("--origin", default=None, help="Only faults of this origin (source, ours, ...).")
+def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | None):
+    """Every known fault, one line each: the text, the place, what is wrong,
+    whose fault it is, which check found it, and what was decided.
+
+    Reads only the list (data/texts.json): nothing is loaded or fetched.
+    """
+    from . import texts as T
+
+    entries = T.load_list()
+    keys = None
+    if set_file is not None:
+        from .release_set import load_release_set
+
+        try:
+            paths = load_release_set(set_file, _REPO_ROOT)
+        except ValueError as e:
+            click.secho(str(e), fg="red", err=True)
+            raise SystemExit(1) from None
+        keys = {key for (key, _form) in T.texts_of_configs(load_config(p) for p in paths)}
+    wanted = set(states) if states else {"open", "deferred"}
+    shown = 0
+    texts_with = 0
+    for key, e in sorted(entries.items()):
+        if keys is not None and key not in keys:
+            continue
+        open_ids = {id(f) for f in T.open_faults(e)}
+        lines = []
+        for f in e.get("faults", []):
+            # a deferred fault without a note is an open one
+            state = "open" if id(f) in open_ids else f.get("state", "open")
+            if state not in wanted or (origin and f.get("origin") != origin):
+                continue
+            line = (f"    {state:8}  {f.get('where', '?')}: {f.get('what', '')}"
+                    f"  [origin: {f.get('origin', '?')}; found by: {f.get('found_by', '?')}]")
+            for field, label in (("note", "note"), ("repaired_by", "repaired by"),
+                                 ("copies", "other copies"), ("reported", "reported")):
+                if f.get(field):
+                    line += f"\n              {label}: {f[field]}"
+            lines.append(line)
+        if lines:
+            texts_with += 1
+            shown += len(lines)
+            out = "  OUT" if e.get("out") else ""
+            click.echo(f"{key}  {e.get('language') or ''}  {e.get('name') or ''}{out}")
+            for line in lines:
+                click.echo(line)
+    click.echo(f"{shown} fault(s) in {texts_with} text(s) ({', '.join(sorted(wanted))})")
 
 
 @texts.command("list")
