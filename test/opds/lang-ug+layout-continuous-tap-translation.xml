@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ug+layout-continuous-tap-translation</id>
   <title>Uyghur · ئۇيغۇرچە · Continuous + tap-translation</title>
-  <updated>2026-12-02T15:35:31Z</updated>
+  <updated>2026-12-02T23:22:44Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug+layout-continuous-tap-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ug-saleh</id>
     <title>مۇھەممەد سالىھ · Hafs · Uthmani</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · ئۇيغۇرچە</content>

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-hi</id>
   <title>Hindi · हिन्दी</title>
-  <updated>2026-12-02T15:35:31Z</updated>
+  <updated>2026-12-02T23:22:44Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-hi.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-hi-umari</id>
     <title>अज़ीज़ुल हक़ उमरी · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · हिन्दी — BETA: feedback welcome</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-hi-umari_gloss-en</id>
     <title>अज़ीज़ुल हक़ उमरी · Hafs · IndoPak · word-by-word · English glosses · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · हिन्दी · English WBW — BETA: feedback welcome</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-hi-umari</id>
     <title>अज़ीज़ुल हक़ उमरी · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · हिन्दी</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-hi-umari</id>
     <title>अज़ीज़ुल हक़ उमरी · Hafs · Uthmani · continuous + tap-translation</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · हिन्दी</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari</id>
     <title>अज़ीज़ुल हक़ उमरी · Hafs · Uthmani · word-by-word</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · हिन्दी</content>
@@ -103,7 +103,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari_gloss-en</id>
     <title>अज़ीज़ुल हक़ उमरी · Hafs · Uthmani · word-by-word · English glosses</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · हिन्दी · English WBW</content>
@@ -112,7 +112,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-hi-umari</id>
     <title>अज़ीज़ुल हक़ उमरी · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · हिन्दी — BETA: feedback welcome</content>

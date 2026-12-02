@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-de+script-hafs-indopak-nastaleeq</id>
   <title>German · Deutsch · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-02T15:35:31Z</updated>
+  <updated>2026-12-02T23:22:44Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-de+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Deutsch — BETA: feedback welcome</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · word-by-word · English glosses · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Deutsch · English WBW — BETA: feedback welcome</content>

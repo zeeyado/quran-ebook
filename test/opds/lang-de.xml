@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-de</id>
   <title>German · Deutsch</title>
-  <updated>2026-12-02T15:35:31Z</updated>
+  <updated>2026-12-02T23:22:44Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-de.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Deutsch — BETA: feedback welcome</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · Hafs · IndoPak · word-by-word · English glosses · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Deutsch · English WBW — BETA: feedback welcome</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Deutsch</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · Hafs · Uthmani · continuous + tap-translation</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Deutsch</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · Hafs · Uthmani · word-by-word · English glosses</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Deutsch · English WBW</content>
@@ -103,7 +103,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim</id>
     <title>Frank Bubenheim and Dr. Nadeem Elyas · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-02T15:35:31Z</updated>
+    <updated>2026-12-02T23:22:44Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Deutsch — BETA: feedback welcome</content>
