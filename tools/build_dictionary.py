@@ -807,11 +807,23 @@ def format_root(root: str) -> str:
 # ---------------------------------------------------------------------------
 
 # The look of an entry. What is about THIS word stands in black at full
-# size: its meaning, its transliteration (in italics), its grammar, its
+# size: its meaning, its transliteration (in italics), its grammar with its
 # lemma and root, and in a lemma's entry the written forms. Grey and
-# smaller is only what tells another kind of thing apart: the "Quran
-# usage" line (the word's family) and the counts or places under it.
+# smaller is only what tells another kind of thing apart: the root's line
+# (the word's family) and the count under it.
 # Links are underlined by the popup itself.
+# The lines of a word's entry (the owner's choice from pictures of the real
+# popup, 2026-12-03, for an entry that is less busy):
+#   the meaning
+#   the transliteration
+#   the grammar, the lemma and the root, on ONE line (the root last)
+#   the root with its count, then the root's lemmas: "R (xT): ..." (grey)
+#   how often this written form stands (grey, smaller); the lemma's count
+#     is in the root's line, and is repeated here only when that line does
+#     not name the lemma
+# Until then the lemma and the root had a line of their own, the root's
+# line began "Quran usage, root R (xT):", and the last line read
+# "Occurrences: Lemma (X): N, Exact: M".
 # Until 2026-12-02 every line under the meaning was grey (#444 at 90%, the
 # transliteration #555, the counts #666 at 80%); the owner chose this look
 # from pictures of the real popup.
@@ -1014,8 +1026,13 @@ def _format_root_usage_html(root: str, families: list, total: int,
             seg += f": {gloss}"
         seg += f" (×{n})"
         parts.append(seg)
-    return (f'<span style="{_STYLE_FAMILY}"><i>Quran usage, '
-            f'root ‎{format_root(root)}‎ (×{total}):</i> '
+    # The line starts with the root and its count, with no word before
+    # them. The root stands between two direction marks: without the second
+    # one the count is drawn on the wrong side of the root. The label
+    # "root:" that a reading aid looks for is NOT on this line (it stands
+    # on the grammar line of a word's entry and on the root line of a
+    # lemma's or a root's entry).
+    return (f'<span style="{_STYLE_FAMILY}">\u200E{format_root(root)}\u200E (×{total}): '
             + " · ".join(parts) + "</span>")
 
 
@@ -1057,25 +1074,32 @@ def build_entry_html(
         parts.append(ref_prefix + f'<span style="{_STYLE_TRANSLITERATION}">{transliteration}</span>')
         ref_prefix = ""
 
-    # Morphology
+    # Morphology: the grammar, then the lemma and the root, on one line.
+    # The root is the last thing on it: a reading aid takes the root as the
+    # plain text right after "root:" up to the next tag.
     if morph:
-        parts.extend(_format_morphology_html(morph))
+        morph_lines = _format_morphology_html(morph)
+        if morph_lines:
+            parts.append(" · ".join(morph_lines))
 
     # Quranic root-usage orientation (mechanical, frequency-ranked)
     if root_usage:
         parts.append(ref_prefix + root_usage)
         ref_prefix = ""
 
-    # Footer: occurrence counts (instance mode) or locations (aggregated mode)
+    # Footer: occurrence counts (instance mode) or locations (aggregated mode).
+    # The lemma's count stands in the root's line already when that line
+    # names the lemma (its link); it is written here only when it does not.
     if lemma_count is not None or exact_count is not None:
         lemma = morph.get("lemma", "") if morph else ""
         occ_parts = []
-        if lemma and lemma_count is not None:
-            occ_parts.append(f"Lemma \u200E({lemma}\u200E): {lemma_count}")
+        lemma_in_list = bool(lemma and root_usage and f'{LINK_PREFIX}{LEMMA_HEADWORD}{lemma}"' in root_usage)
+        if lemma and lemma_count is not None and not lemma_in_list:
+            occ_parts.append(f"lemma \u200E{lemma}\u200E ×{lemma_count}")
         if exact_count is not None:
-            occ_parts.append(f"Exact: {exact_count}")
+            occ_parts.append(f"this form ×{exact_count}")
         if occ_parts:
-            parts.append(f'<span style="{_STYLE_COUNTS}">Occurrences: {", ".join(occ_parts)}</span>')
+            parts.append(f'<span style="{_STYLE_COUNTS}">{" · ".join(occ_parts)}</span>')
     elif locations:
         count = len(locations)
         sample = locations[:5]

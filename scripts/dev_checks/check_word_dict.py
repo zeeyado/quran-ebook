@@ -66,8 +66,10 @@ if "lemma: ‎آثَرَ" not in entry_with_ref("87:16:2"):
 _h = entry_with_ref("2:61:57")
 if "lemma: ‎عَصا" not in _h:
     fails.append("2:61:57: lemma عَصا missing (QM wrong-root عَفَا back?)")
-if "Lemma ‎(عَصا‎): 27" not in _h:
-    fails.append("2:61:57: homograph merge back (Lemma count must be 27, per-root)")
+# (the lemma's count stands in the root's line since 2026-12-03, no longer
+# in a line of its own under it)
+if "‎عَصا‎: disobeyed (×27)" not in re.sub(r"<[^>]+>", "", _h):
+    fails.append("2:61:57: homograph merge back (the lemma's count in the root's line must be 27, per-root)")
 _h = entry_with_ref("2:190:1")
 if "lemma: ‎قاتَلَ" not in _h:
     fails.append("2:190:1: Form III lemma قاتَلَ missing (QM I/III collapse back?)")
@@ -149,12 +151,18 @@ if len(_ref_counts) != 77429 or _dupes:
 
 # root-usage line (G1 polish 2026-07-11): pooled/peeled glosses; every
 # family keeps its meaning (owner reverted the x1-folding experiment)
+# The root's line of an entry (grey): the root between two direction marks,
+# its count, then the root's lemmas, each a link (in a lemma's own entry
+# that lemma is bold). Read with the tags taken away. (Until 2026-12-03 the
+# line began "Quran usage, root"; this check had read it only up to its
+# first tag since the lemmas became links, and so found no family.)
 _usage_by_root = {}
+_USAGE_RE = re.compile(
+    r'<span style="color:#555;font-size:90%">\u200e([^\u200e]+)\u200e \(×(\d+)\): .*?</span>', re.S)
 for _hs in entries.values():
     for _h in _hs:
-        for _m in re.finditer(
-                r'<i>Quran usage, root ‎([^‎]+)‎ \(×(\d+)\):</i>[^<]*', _h):
-            _usage_by_root.setdefault(_m.group(1), _m.group(0))
+        for _m in _USAGE_RE.finditer(_h):
+            _usage_by_root.setdefault(_m.group(1), re.sub(r"<[^>]+>", "", _m.group(0)))
 if len(_usage_by_root) < 1600:
     fails.append(f"root usage lines: {len(_usage_by_root)} roots (expected ~1642)")
 _l = _usage_by_root.get("ع-ذ-ب", "")
@@ -169,8 +177,11 @@ if ": Lord (×975)" not in _l or "(×1)" not in _l:
 _l = _usage_by_root.get("ع-ج-م", "")
 if "(×1)" not in _l:
     fails.append("small root lost its x1 families")
-if "in the Quran (×" in "".join(h for hs in entries.values() for h in hs):
+_all_entries = "".join(h for hs in entries.values() for h in hs)
+if "in the Quran (×" in _all_entries or "Quran usage, root" in _all_entries:
     fails.append("old-format usage label still present")
+if "Occurrences:" in _all_entries or "Exact:" in _all_entries:
+    fails.append("old-format count line still present (now: 'this form ×N')")
 if any(re.search(r"\+\d+ more", _l) for _l in _usage_by_root.values()):
     fails.append("usage-line family cap back ('+N more' tail found — "
                  "owner 2026-07-16: show ALL families)")
