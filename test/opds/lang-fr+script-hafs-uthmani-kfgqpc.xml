@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-fr+script-hafs-uthmani-kfgqpc</id>
   <title>French · Français · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-02T23:22:44Z</updated>
+  <updated>2026-12-03T21:11:12Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fr+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah</id>
     <title>Muhammad Hamidullah · ayah-by-ayah</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Français</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-fr-hamidullah</id>
     <title>Muhammad Hamidullah · continuous + tap-translation</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Français</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fr-hamidullah_gloss-en</id>
     <title>Muhammad Hamidullah · word-by-word · English glosses</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Français · English WBW</content>

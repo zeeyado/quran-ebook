@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:layouts</id>
   <title>By layout</title>
-  <updated>2026-12-02T23:22:44Z</updated>
+  <updated>2026-12-03T21:11:12Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/layouts.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -60,35 +60,35 @@
   <entry>
     <id>urn:quran-ebook:opds:layout-ayah-by-ayah-arabic-only</id>
     <title>Ayah-by-ayah (Arabic only)</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-arabic-only.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">3 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:layout-ayah-by-ayah-with-translation</id>
     <title>Ayah-by-ayah with translation</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">135 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:layout-continuous-tap-translation</id>
     <title>Continuous + tap-translation</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-tap-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">50 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:layout-continuous-flow</id>
     <title>Continuous flow</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-continuous-flow.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">3 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:layout-word-by-word</id>
     <title>Word-by-word</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">71 books</content>
   </entry>

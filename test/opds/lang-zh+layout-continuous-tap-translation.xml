@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-zh+layout-continuous-tap-translation</id>
   <title>Chinese · 中文 · Continuous + tap-translation</title>
-  <updated>2026-12-02T23:22:44Z</updated>
+  <updated>2026-12-03T21:11:12Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-zh+layout-continuous-tap-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-zh-majian</id>
     <title>马坚 · Hafs · Uthmani</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · 中文</content>

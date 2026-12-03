@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:layout-ayah-by-ayah-with-translation+script-hafs-indopak-nastaleeq</id>
   <title>Ayah-by-ayah with translation · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-02T23:22:44Z</updated>
+  <updated>2026-12-03T21:11:12Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -16,7 +16,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sq-ahmeti</id>
     <title>Albanian · Sherif Ahmeti · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Shqip — BETA: feedback welcome</content>
@@ -25,7 +25,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-am-sadiq</id>
     <title>Amharic · ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · አማርኛ — BETA: feedback welcome</content>
@@ -34,7 +34,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-az-musayev</id>
     <title>Azerbaijani · Əlixan Musayev · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Əlixan Musayev</name></author>
     <dc:language>az</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Azərbaycanca — BETA: feedback welcome</content>
@@ -43,7 +43,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-bn-taisirul</id>
     <title>Bengali · তাইসীরুল কুরআন · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · বাংলা — BETA: feedback welcome</content>
@@ -52,7 +52,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-bs-korkut</id>
     <title>Bosnian · Besim Korkut · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Besim Korkut</name></author>
     <dc:language>bs</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Bosanski — BETA: feedback welcome</content>
@@ -61,7 +61,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-zh-majian</id>
     <title>Chinese · 马坚 · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · 中文 — BETA: feedback welcome</content>
@@ -70,7 +70,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-nl-siregar</id>
     <title>Dutch · Sofian S. Siregar · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Sofian S. Siregar</name></author>
     <dc:language>nl</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Nederlands — BETA: feedback welcome</content>
@@ -79,7 +79,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-en-sahih</id>
     <title>English · Sahih International · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · English — BETA: feedback welcome</content>
@@ -88,7 +88,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tl-darsalam</id>
     <title>Filipino · Dar Al-Salam Center · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Dar Al-Salam Center</name></author>
     <dc:language>tl</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Filipino — BETA: feedback welcome</content>
@@ -97,7 +97,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-fr-hamidullah</id>
     <title>French · Muhammad Hamidullah · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Français — BETA: feedback welcome</content>
@@ -106,7 +106,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ff-ruwwad</id>
     <title>Fulfulde · Rowad Translation Center · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Rowad Translation Center</name></author>
     <dc:language>ff</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Fulfulde — BETA: feedback welcome</content>
@@ -115,7 +115,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-de-bubenheim</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Deutsch — BETA: feedback welcome</content>
@@ -124,7 +124,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ha-gumi</id>
     <title>Hausa · Abubakar Mahmoud Gumi · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Hausa — BETA: feedback welcome</content>
@@ -133,7 +133,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-hi-umari</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · हिन्दी — BETA: feedback welcome</content>
@@ -142,7 +142,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-id-ministry</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Bahasa Indonesia — BETA: feedback welcome</content>
@@ -151,7 +151,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-it-piccardo</id>
     <title>Italian · Hamza Roberto Piccardo · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Hamza Roberto Piccardo</name></author>
     <dc:language>it</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Italiano — BETA: feedback welcome</content>
@@ -160,7 +160,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ja-sato</id>
     <title>Japanese · サイード佐藤 · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · 日本語 — BETA: feedback welcome</content>
@@ -169,7 +169,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-kk-altay</id>
     <title>Kazakh · Халифа Алтай · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Халифа Алтай</name></author>
     <dc:language>kk</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Қазақша — BETA: feedback welcome</content>
@@ -178,7 +178,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ko-choi</id>
     <title>Korean · 최영길 · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>최영길</name></author>
     <dc:language>ko</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · 한국어 — BETA: feedback welcome</content>
@@ -187,7 +187,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ku-bamoki</id>
     <title>Kurdish · محمد صالح باموکی · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>محمد صالح باموکی</name></author>
     <dc:language>ku</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · کوردی — BETA: feedback welcome</content>
@@ -196,7 +196,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ms-basmeih</id>
     <title>Malay · Abdullah Muhammad Basmeih · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Bahasa Melayu — BETA: feedback welcome</content>
@@ -205,7 +205,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ml-hameed</id>
     <title>Malayalam · അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · മലയാളം — BETA: feedback welcome</content>
@@ -214,7 +214,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-no-berg</id>
     <title>Norwegian · Einar Berg · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Einar Berg</name></author>
     <dc:language>no</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Norsk — BETA: feedback welcome</content>
@@ -223,7 +223,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ps-abulsalam</id>
     <title>Pashto · ابو زکریا عبدالسلام · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>ابو زکریا عبدالسلام</name></author>
     <dc:language>ps</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · پښتو — BETA: feedback welcome</content>
@@ -232,7 +232,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-fa-dari</id>
     <title>Persian · حسین تاجی گله داری · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · فارسی — BETA: feedback welcome</content>
@@ -241,7 +241,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-pl-bielawski</id>
     <title>Polish · Józef Bielawski · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Józef Bielawski</name></author>
     <dc:language>pl</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Polski — BETA: feedback welcome</content>
@@ -250,7 +250,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-pt-nasr</id>
     <title>Portuguese · Helmi Nasr · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Helmi Nasr</name></author>
     <dc:language>pt</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Português — BETA: feedback welcome</content>
@@ -259,7 +259,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ru-kuliev</id>
     <title>Russian · Эльмир Кулиев · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Русский — BETA: feedback welcome</content>
@@ -268,7 +268,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-so-abduh</id>
     <title>Somali · Mahmud Muhammad Abduh · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Mahmud Muhammad Abduh</name></author>
     <dc:language>so</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Soomaali — BETA: feedback welcome</content>
@@ -277,7 +277,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-es-garcia</id>
     <title>Spanish · Sheikh Isa Garcia · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Español — BETA: feedback welcome</content>
@@ -286,7 +286,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sw-barwani</id>
     <title>Swahili · Ali Muhsin Al-Barwani · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Ali Muhsin Al-Barwani</name></author>
     <dc:language>sw</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Kiswahili — BETA: feedback welcome</content>
@@ -295,7 +295,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sv-bernstrom</id>
     <title>Swedish · Knut Bernström · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Knut Bernström</name></author>
     <dc:language>sv</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Svenska — BETA: feedback welcome</content>
@@ -304,7 +304,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tg-mirof</id>
     <title>Tajik · Хоҷа Мироф &amp; Хоҷа Мир · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Тоҷикӣ — BETA: feedback welcome</content>
@@ -313,7 +313,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ta-baqavi</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · தமிழ் — BETA: feedback welcome</content>
@@ -322,7 +322,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-th-fahad</id>
     <title>Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</name></author>
     <dc:language>th</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · ไทย — BETA: feedback welcome</content>
@@ -331,7 +331,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tr-diyanet</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Türkçe — BETA: feedback welcome</content>
@@ -340,7 +340,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uk-yaqubovic</id>
     <title>Ukrainian · Михайло Якубович · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Михайло Якубович</name></author>
     <dc:language>uk</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Українська — BETA: feedback welcome</content>
@@ -349,7 +349,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ur-jalandhari</id>
     <title>Urdu · فتح محمد جالندھری · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · اردو — BETA: feedback welcome</content>
@@ -358,7 +358,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ug-saleh</id>
     <title>Uyghur · مۇھەممەد سالىھ · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · ئۇيغۇرچە — BETA: feedback welcome</content>
@@ -367,7 +367,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uz-yusuf</id>
     <title>Uzbek · Muhammad Sodiq Muhammad Yusuf · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Oʻzbekcha — BETA: feedback welcome</content>
@@ -376,7 +376,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-vi-ruwwad</id>
     <title>Vietnamese · Trung tâm Dịch thuật Rowwad · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Trung tâm Dịch thuật Rowwad</name></author>
     <dc:language>vi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Tiếng Việt — BETA: feedback welcome</content>
@@ -385,7 +385,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-yo-mikael</id>
     <title>Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · beta</title>
-    <updated>2026-12-02T23:22:44Z</updated>
+    <updated>2026-12-03T21:11:12Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Yorùbá — BETA: feedback welcome</content>
