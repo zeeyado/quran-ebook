@@ -198,6 +198,12 @@ class MarkLook:
     # in this font), in the reader's base size: the size at which the name
     # stands as high as a surah's name in the list after it (see below).
     juz_name_size: str = "1.27rem"
+    # The surah list of the contents page: in this font, at the size of a
+    # juz name (True), or in the names' font, which is the same plain naskh
+    # in every book (False). True for a font whose letters differ from that
+    # naskh in kind, so that a list in it would show another letter than
+    # the book's pages and its surah headers do (see below).
+    surah_list_in_text_font: bool = False
 
 
 # Measured in the fonts (the height of the glyph's ink against the font
@@ -229,6 +235,14 @@ class MarkLook:
 # wide two of the thirty names take a second line inside their own box
 # (in a Warsh book's list of ahzab, a name in 6 of 30 rows). Chosen by the
 # owner from pictures of both.
+# The surah list: the publisher's Warsh font draws the Maghribi letters (fa
+# with its dot underneath, qaf with one dot, a final noon without a dot),
+# and a Warsh book's pages, its surah headers and the names of its parts
+# and ahzab show them. In the names' font the same list showed the eastern
+# letters. So a Warsh book sets its surah list in its own font, as its
+# headers write the name (the owner's choice from pictures of both,
+# 2026-12-03). The Hafs font has no letters for the ordinary spelling of a
+# name, and an IndoPak book keeps the plain list (the owner's choice too).
 # A font that is not in the table: the rosette of the symbol font where the
 # script goes with the ornament fonts, else the Quran font's own sign.
 _MARK_LOOK_DEFAULT = MarkLook(number_size="1.2em", hizb_font="symbol", hizb_size="0.8em")
@@ -240,6 +254,7 @@ FONT_MARKS: dict[str, MarkLook] = {
     ),
     "kfgqpc_uthmanic_warsh": MarkLook(
         number_size="1em", hizb_font="text", hizb_size="1em",
+        surah_list_in_text_font=True,
     ),
     # The IndoPak fonts bring their own ayah mark; the books' IndoPak text
     # holds no hizb sign.

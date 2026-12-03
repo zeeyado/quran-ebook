@@ -1710,6 +1710,7 @@ def build_epub(config: BuildConfig) -> Path:
         juz_named=bool(juz_entries) and all(juz["name"] for juz in juz_entries),
         quran_font_family=font_info.family,
         juz_name_size=mark_look.juz_name_size,
+        surah_list_in_text_font=mark_look.surah_list_in_text_font,
         hizb_entries=hizb_entries,
         page_list=page_list,
         chapter_href=chapter_href,

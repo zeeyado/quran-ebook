@@ -58,6 +58,15 @@
         .toc-ar, .toc-en { display: block; }
         .toc-num { font-size: 0.85em; color: #888; }
         .toc-en { font-family: serif; font-size: 0.8em; line-height: 1.4; color: #666; }
+{%- if surah_list_in_text_font %}
+        /* The surah names in the book's own Quran font, as its surah
+           headers write them, at the size of a juz name (as high as the
+           names in the names' font were). The font and the size stand on
+           the name's own block, not on the link: the Latin line under the
+           name keeps its own font. The number keeps its size. */
+        .toc-surahs .toc-ar { font-family: '{{ quran_font_family }}', serif; font-size: {{ juz_name_size }}; }
+        .toc-surahs .toc-ar .toc-num { font-size: 0.98rem; }
+{%- endif %}
         nav ol { list-style-type: none; padding: 0; margin: 0; }
         nav ol li { margin: 0.3em 0; }
         nav ol li a { text-decoration: none; color: #1a1a1a; }
