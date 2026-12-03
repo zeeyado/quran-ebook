@@ -24,6 +24,7 @@ import re
 import unicodedata
 import uuid
 import zipfile
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from html import escape as xml_escape
 from io import BytesIO
@@ -54,6 +55,7 @@ from ..config.registry import (
 )
 from ..config.schema import BuildConfig
 from ..models import Mushaf, Surah
+from .. import made_of
 from .. import texts as text_gate
 from ..data.quran_api import (
     decode_char_refs,
@@ -893,17 +895,48 @@ def _render_stylesheet(values: dict[str, str]) -> str:
     return env.get_template("styles/base.css.j2").render(**values)
 
 
+_COVER_FONT_DIR = Path(__file__).parent.parent.parent.parent / "fonts" / "cover"
+
+
+def cover_font_files(config: BuildConfig) -> dict[str, bytes]:
+    """The font files the cover picture is drawn with, beside the book's
+    own fonts: the full font of the riwayah line, and the font of the
+    translator line for the book's language. {file name: bytes}, from
+    fonts/cover/, which the repository carries (the same files on every
+    machine). A missing file stops the book here, with the reason."""
+    riwayah_font_info = FONTS[COVER_RIWAYAH_FONT_KEY]
+    found = {riwayah_font_info.filename:
+             (_COVER_FONT_DIR / riwayah_font_info.filename).read_bytes()}
+    tr_lang = config.translation.language if config.translation else ""
+    if tr_lang in _COVER_FONTS:
+        tr_filename, _family = _COVER_FONTS[tr_lang]
+        tr_font_path = _COVER_FONT_DIR / tr_filename
+        if not tr_font_path.exists():
+            raise click.ClickException(
+                f"Cover font missing: {tr_font_path} — "
+                f"cover text for '{tr_lang}' would render as tofu in CI"
+            )
+        found[tr_filename] = tr_font_path.read_bytes()
+    elif tr_lang not in _ARABIC_SCRIPT_LANGS:
+        default_filename, _family = _COVER_FONT_DEFAULT
+        default_path = _COVER_FONT_DIR / default_filename
+        if not default_path.exists():
+            raise click.ClickException(
+                f"Default cover font missing: {default_path}"
+            )
+        found[default_filename] = default_path.read_bytes()
+    return found
+
+
 def render_cover_png(
     config: BuildConfig,
     font_bytes: bytes,
     basmala_font_bytes: bytes,
     cover_html: str,
     version: str | None = None,
+    cover_files: dict[str, bytes] | None = None,
 ) -> bytes:
     """Render the PNG cover image for a given config.
-
-    This is the single code path used by both the EPUB builder and the
-    test-cover generator, so they always produce identical PNGs.
 
     Args:
         config: Build configuration.
@@ -911,6 +944,8 @@ def render_cover_png(
         basmala_font_bytes: quran-common font bytes (**already subsetted**).
         cover_html: Rendered cover.xhtml.j2 HTML string.
         version: Optional version string (unused in PNG, kept for parity).
+        cover_files: The cover's own font files as gathered for the book
+            (`cover_font_files`); read here when not given.
 
     Returns:
         PNG image bytes.
@@ -921,50 +956,42 @@ def render_cover_png(
 
     cover_fonts: dict[str, bytes] = {_font_info.filename: font_bytes}
     cover_fonts[FONTS[BASMALA_FONT_KEY].filename] = basmala_font_bytes
-    cover_font_dir = Path(__file__).parent.parent.parent.parent / "fonts" / "cover"
+    # The cover's own font files, as gathered (a file that is missing
+    # stopped the book there, with the reason).
+    if cover_files is None:
+        cover_files = cover_font_files(config)
 
-    # Load full Scheherazade for riwayah line from fonts/cover/ (not the subsetted
-    # symbol version bundled in EPUB).  Committed to repo for CI determinism.
+    # Full Scheherazade for the riwayah line, from fonts/cover/ (not the
+    # subsetted symbol version bundled in the EPUB).
     riwayah_font_info = FONTS[COVER_RIWAYAH_FONT_KEY]
-    riwayah_font_path = cover_font_dir / riwayah_font_info.filename
-    riwayah_font_bytes = riwayah_font_path.read_bytes()
+    riwayah_font_path = _COVER_FONT_DIR / riwayah_font_info.filename
+    riwayah_font_bytes = cover_files[riwayah_font_info.filename]
     cover_fonts[riwayah_font_info.filename] = riwayah_font_bytes
     cover_font_faces: dict[str, str] = {
         riwayah_font_info.family: riwayah_font_info.filename,
     }
 
-    # Load per-language cover font for translator line
+    # The per-language cover font for the translator line
     tr_lang = config.translation.language if config.translation else ""
     tr_font_family = ""
     tr_font_size = _COVER_TR_BASE_SIZE
     if tr_lang in _COVER_FONTS:
         tr_filename, tr_font_family = _COVER_FONTS[tr_lang]
-        tr_font_path = cover_font_dir / tr_filename
-        if tr_font_path.exists():
-            cover_fonts[tr_filename] = tr_font_path.read_bytes()
-            cover_font_faces[tr_font_family] = tr_filename
-            click.echo(f"  Cover font: {tr_font_path} ({tr_font_family})")
-        else:
-            raise click.ClickException(
-                f"Cover font missing: {tr_font_path} — "
-                f"cover text for '{tr_lang}' would render as tofu in CI"
-            )
+        tr_font_path = _COVER_FONT_DIR / tr_filename
+        cover_fonts[tr_filename] = cover_files[tr_filename]
+        cover_font_faces[tr_font_family] = tr_filename
+        click.echo(f"  Cover font: {tr_font_path} ({tr_font_family})")
     elif tr_lang in _ARABIC_SCRIPT_LANGS:
         # Use Scheherazade (already loaded for riwayah)
         tr_font_family = riwayah_font_info.family
         click.echo(f"  Cover font: {riwayah_font_path} ({tr_font_family}, Arabic-script)")
     else:
-        # Latin/Cyrillic — load Noto Sans as default
+        # Latin/Cyrillic: Noto Sans as the default
         default_filename, tr_font_family = _COVER_FONT_DEFAULT
-        default_path = cover_font_dir / default_filename
-        if default_path.exists():
-            cover_fonts[default_filename] = default_path.read_bytes()
-            cover_font_faces[tr_font_family] = default_filename
-            click.echo(f"  Cover font: {default_path} ({tr_font_family}, default)")
-        else:
-            raise click.ClickException(
-                f"Default cover font missing: {default_path}"
-            )
+        default_path = _COVER_FONT_DIR / default_filename
+        cover_fonts[default_filename] = cover_files[default_filename]
+        cover_font_faces[tr_font_family] = default_filename
+        click.echo(f"  Cover font: {default_path} ({tr_font_family}, default)")
 
     # Apply font size bump for languages with smaller apparent size
     if tr_lang and is_bumped_language(tr_lang):
@@ -1308,11 +1335,41 @@ def _secondary_direction(mushaf: Mushaf, kind: str, lang: str | None) -> str | N
     return found
 
 
-def build_epub(config: BuildConfig) -> Path:
-    """Build a complete EPUB from the given configuration.
+@dataclass
+class Gathered:
+    """What a book takes from outside the builder's own code and templates:
+    its data, loaded and repaired the way the book gets it, and its font
+    files as the builder gets them.
 
-    Returns the path to the generated EPUB file.
+    `build_epub` makes the book from this and from the config. The record
+    of what a book is made of (quran_ebook.made_of) is taken from the very
+    same object, so it cannot name another state than the one the book was
+    made from, and it can be taken without making the book.
     """
+    mushaf: Mushaf
+    # role -> the whole font file: primary, symbol, basmala, header_label,
+    # and surah_name where the book carries the calligraphic names
+    fonts: dict[str, bytes] = field(default_factory=dict)
+    # role -> the file name the book carries it under
+    font_names: dict[str, str] = field(default_factory=dict)
+    # QCF only: the per-page fonts (page -> path)
+    qcf_font_paths: dict[int, Path] = field(default_factory=dict)
+    # the cover picture's own font files (file name -> bytes)
+    cover_fonts: dict[str, bytes] = field(default_factory=dict)
+
+
+def _uses_glyph_fonts(config: BuildConfig) -> bool:
+    """Whether the ornament fonts go with this book's Quran text: the drawn
+    basmala and the calligraphic surah names. Not for the scripts without
+    Naskh glyph font compatibility (KFGQPC non-Hafs, IndoPak Nastaleeq),
+    which write both in the Quran font."""
+    return script_uses_glyph_fonts(config.quran.script) and config.quran.source != "kfgqpc"
+
+
+def gather_book(config: BuildConfig) -> Gathered:
+    """Everything a book takes from outside the builder: steps 1 to 4 of a
+    build (the data loaded, checked and gated; the font files read).
+    Makes no book and writes nothing."""
     # Fail fast: an unmapped script/font/structure must die HERE with a clear
     # message, not with a KeyError after the full 114-surah fetch (the OPF
     # stamp at the end evaluates variant_id unconditionally).
@@ -1400,23 +1457,55 @@ def build_epub(config: BuildConfig) -> Path:
     # 3. Compute page markers (before rendering templates)
     _compute_page_markers(mushaf)
 
-    # 4. Resolve fonts (primary + symbol + basmala)
-    is_qcf = config.font.arabic.startswith("qcf_")
+    # 4. The font files (primary + symbol + basmala + the header's labels,
+    # and the calligraphic surah names where the book carries them), each
+    # whole, as the builder gets it
+    assets_fonts = Path(__file__).parent.parent / "assets" / "fonts"
+    fonts: dict[str, bytes] = {}
+    font_names: dict[str, str] = {}
     qcf_font_paths: dict[int, Path] = {}
-    if is_qcf:
+    if config.font.arabic.startswith("qcf_"):
         qcf_font_paths = get_qcf_font_paths(config.font.arabic)
-        # Use Scheherazade as a stand-in "primary font" for non-glyph text (headers, etc.)
-        font_info = FONTS[SYMBOL_FONT_KEY]
-        font_path = get_font_path(SYMBOL_FONT_KEY)
-        font_bytes = font_path.read_bytes()
+        # Scheherazade as a stand-in "primary font" for non-glyph text (headers, etc.)
+        font_names["primary"] = FONTS[SYMBOL_FONT_KEY].filename
+        fonts["primary"] = get_font_path(SYMBOL_FONT_KEY).read_bytes()
     else:
-        font_info = FONTS[config.font.arabic]
+        font_names["primary"] = FONTS[config.font.arabic].filename
         # the file from its source, with the changes the font registry declares
-        font_bytes = get_font_bytes(config.font.arabic)
+        fonts["primary"] = get_font_bytes(config.font.arabic)
+    font_names["symbol"] = FONTS[SYMBOL_FONT_KEY].filename
+    fonts["symbol"] = get_font_path(SYMBOL_FONT_KEY).read_bytes()
+    font_names["basmala"] = FONTS[BASMALA_FONT_KEY].filename
+    fonts["basmala"] = (assets_fonts / font_names["basmala"]).read_bytes()
+    font_names["header_label"] = FONTS[HEADER_LABEL_FONT_KEY].filename
+    fonts["header_label"] = get_font_path(HEADER_LABEL_FONT_KEY).read_bytes()
+    if _uses_glyph_fonts(config):
+        font_names["surah_name"] = FONTS[SURAH_NAME_FONT_KEY].filename
+        fonts["surah_name"] = (assets_fonts / font_names["surah_name"]).read_bytes()
+
+    return Gathered(
+        mushaf=mushaf, fonts=fonts, font_names=font_names,
+        qcf_font_paths=qcf_font_paths, cover_fonts=cover_font_files(config),
+    )
+
+
+def build_epub(config: BuildConfig) -> Path:
+    """Build a complete EPUB from the given configuration.
+
+    Returns the path to the generated EPUB file.
+    """
+    gathered = gather_book(config)
+    mushaf = gathered.mushaf
+
+    # 4. The fonts, as gathered; the three that carry a fixed set of
+    # characters are cut down to it
+    is_qcf = config.font.arabic.startswith("qcf_")
+    qcf_font_paths = gathered.qcf_font_paths
+    font_info = FONTS[SYMBOL_FONT_KEY] if is_qcf else FONTS[config.font.arabic]
+    font_bytes = gathered.fonts["primary"]
 
     symbol_font_info = FONTS[SYMBOL_FONT_KEY]
-    symbol_font_path = get_font_path(SYMBOL_FONT_KEY)
-    symbol_font_bytes = symbol_font_path.read_bytes()
+    symbol_font_bytes = gathered.fonts["symbol"]
     symbol_full_size = len(symbol_font_bytes)
     symbol_font_bytes = _subset_font(symbol_font_bytes, _SYMBOL_FONT_CODEPOINTS)
     click.echo(
@@ -1425,10 +1514,7 @@ def build_epub(config: BuildConfig) -> Path:
     )
 
     basmala_font_info = FONTS[BASMALA_FONT_KEY]
-    basmala_font_path = (
-        Path(__file__).parent.parent / "assets" / "fonts" / basmala_font_info.filename
-    )
-    basmala_font_bytes = basmala_font_path.read_bytes()
+    basmala_font_bytes = gathered.fonts["basmala"]
     basmala_full_size = len(basmala_font_bytes)
     basmala_font_bytes = _subset_font(basmala_font_bytes, _BASMALA_FONT_CODEPOINTS)
     click.echo(
@@ -1437,8 +1523,7 @@ def build_epub(config: BuildConfig) -> Path:
     )
 
     header_label_font_info = FONTS[HEADER_LABEL_FONT_KEY]
-    header_label_font_path = get_font_path(HEADER_LABEL_FONT_KEY)
-    header_label_font_bytes = header_label_font_path.read_bytes()
+    header_label_font_bytes = gathered.fonts["header_label"]
     header_label_full_size = len(header_label_font_bytes)
     header_label_font_bytes = _subset_font(
         header_label_font_bytes, _HEADER_LABEL_CODEPOINTS
@@ -1449,16 +1534,14 @@ def build_epub(config: BuildConfig) -> Path:
     )
 
     surah_name_font_info = FONTS[SURAH_NAME_FONT_KEY]
-    surah_name_font_path = (
-        Path(__file__).parent.parent / "assets" / "fonts" / surah_name_font_info.filename
-    )
-    surah_name_font_bytes = surah_name_font_path.read_bytes()
+    # only where the book carries the calligraphic names (see below)
+    surah_name_font_bytes = gathered.fonts.get("surah_name", b"")
 
     # 5. Render the stylesheet: one template, the values that differ between
     # scripts, fonts and languages passed in.
     # For scripts without Naskh glyph font compatibility (KFGQPC non-Hafs,
     # IndoPak Nastaleeq), render basmala with primary font (no U+FDFD ligature).
-    _use_glyphs = script_uses_glyph_fonts(config.quran.script) and config.quran.source != "kfgqpc"
+    _use_glyphs = _uses_glyph_fonts(config)
     translation_sizes = get_translation_sizes(
         config.translation.language if config.translation else None
     )
@@ -1587,7 +1670,8 @@ def build_epub(config: BuildConfig) -> Path:
 
     # Cover image for library/cover browsers
     click.echo("Rendering cover image...")
-    cover_png = render_cover_png(config, font_bytes, basmala_font_bytes, cover_html)
+    cover_png = render_cover_png(config, font_bytes, basmala_font_bytes, cover_html,
+                                 cover_files=gathered.cover_fonts)
     files["OEBPS/cover.png"] = cover_png
     click.echo(f"  Cover image: {len(cover_png):,} bytes")
 
@@ -1761,6 +1845,10 @@ def build_epub(config: BuildConfig) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     output_path = output_dir / f"{config.output_filename}.epub"
     output_path.write_bytes(epub_bytes)
+
+    # 9. What this book was made of, beside it (a small file per book; the
+    # book itself does not carry it)
+    made_of.write_beside(output_path, made_of.of_book(config, gathered))
 
     click.echo(f"EPUB created: {output_path} ({len(epub_bytes):,} bytes)")
     return output_path

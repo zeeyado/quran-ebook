@@ -1,0 +1,564 @@
+"""What a book is made of, and which books are expected to change.
+
+The rule (2026-12): **a record tells beforehand which books change; a
+build only checks it.**
+
+* Every book has a list of what it is made of: each ingredient by name,
+  with a fingerprint of the ingredient *as the book gets it* (a text with
+  its repairs applied, a font file as the builder reads it). The list is
+  taken from the very object a build makes the book from
+  (``epub.builder.Gathered``), so it cannot name another state, and it can
+  be taken without making the book.
+* A publish keeps these lists with the books (``books-record.json``).
+* Before a publish, the lists of the tree as it is now are set beside the
+  published ones. A book whose list differs is EXPECTED to change, and the
+  ingredient that differs is the reason. Nothing is built for that.
+* The builder's own code and templates are no ingredient of single books:
+  the record cannot know which books a change there reaches. Whoever makes
+  such a change says it in one line (``data/book_changes.json``): which
+  books, which part, what for.
+* Then the books are built and compared with the published ones. A book
+  that changed without being expected to, or was expected to and did not,
+  stops the publish before anything goes out (``check``).
+
+How far this is built: a build keeps each book's list beside the book
+(the folder ``made-of/``), and ``record``, ``expect`` and ``check`` below
+work on such lists. NOT there yet: a command that prints the expectation,
+the published record, the file of lines, and the check inside a publish.
+Until then a publish decides as before, by comparing each built book with
+the published one (scripts/keep_unchanged.py).
+
+Ingredients of a book, by the first word of their name:
+
+  quran            the Quran text of the book's script (ayah text, the
+                   marks that are split from it, the basmala)
+  pages            the printed mushaf's page of every ayah
+  parts            the division into parts and ahzab
+  names            the surahs' names and their meanings
+  translation      the text in the translation place (the same digest as
+                   the list of texts, data/texts.json)
+  tafsir           the text in the tafsir place (likewise)
+  words            the Quran text cut into words (word-by-word books)
+  meanings         the meaning under each word
+  transliteration  the transliteration under each word
+  font             a font file the book carries
+  cover-font       a font file only the cover picture is drawn with
+  loader           what the loader notes about the data it gave (the
+                   source's name, counts of words and of word meanings in
+                   another language)
+  config           the book's own config
+  other            anything else in the loaded data that the lines above
+                   do not name (a new field of the data model lands here
+                   until it is given a name, so nothing is ever left out)
+"""
+
+from __future__ import annotations
+
+import fnmatch
+import hashlib
+import json
+from pathlib import Path
+
+from . import texts
+from .models import Ayah, Mushaf, Surah, Word
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+NOTES_PATH = ROOT / "data" / "book_changes.json"
+RECORD_NAME = "books-record.json"
+SIDE_FOLDER = "made-of"
+SCHEMA = 1
+
+# ---------------------------------------------------------------------------
+# Which field of the loaded data belongs to which ingredient
+# ---------------------------------------------------------------------------
+
+_KEY = "(key)"        # names the place; goes into every stream
+_WALK = "(walk)"      # a list that is walked, not digested as one value
+
+MUSHAF_FIELDS = {
+    "surahs": _WALK,
+    "script": "quran",
+    "bismillah_text": "quran",
+    "metadata": "loader",
+}
+SURAH_FIELDS = {
+    "number": _KEY,
+    "ayahs": _WALK,
+    "name_arabic": "names",
+    "name_transliteration": "names",
+    "name_translation": "names",
+    "revelation_type": "names",
+    "ayah_count": "names",
+    "basmala_is_first_ayah": "quran",
+}
+AYAH_FIELDS = {
+    "surah_number": _KEY,
+    "ayah_number": _KEY,
+    "words": _WALK,
+    "text": "quran",
+    "ayah_marker": "quran",
+    "sajdah": "quran",
+    "page_number": "pages",
+    "page_marker": "pages",
+    "juz_number": "parts",
+    "hizb_quarter": "parts",
+    "hizb_marker": "parts",
+    "hizb_marker_added": "parts",
+    "translation": "translation",
+    "footnotes": "translation",
+    "tafsir": "tafsir",
+    "tafsir_footnotes": "tafsir",
+    "tafsir_group_start": "tafsir",
+    "tafsir_group_end": "tafsir",
+}
+WORD_FIELDS = {
+    "position": _KEY,
+    "text": "words",
+    "code_v2": "words",
+    "char_type": "words",
+    "page_number": "words",
+    "line_number": "words",
+    "translation": "meanings",
+    "translation_lang": "meanings",
+    "translation_dir": "meanings",
+    "transliteration": "transliteration",
+}
+_TABLES = ((Mushaf, MUSHAF_FIELDS), (Surah, SURAH_FIELDS), (Ayah, AYAH_FIELDS), (Word, WORD_FIELDS))
+
+
+def unnamed_fields() -> list[str]:
+    """Fields of the data model that no ingredient names yet (they are
+    digested as "other"), and names in the tables that the model no longer
+    has. Both lists should be empty: a kept check reads this."""
+    found = []
+    for model, table in _TABLES:
+        have = set(model.model_fields)
+        found += [f"{model.__name__}.{name}: in no ingredient" for name in sorted(have - set(table))]
+        found += [f"{model.__name__}.{name}: named here, not in the model" for name in sorted(set(table) - have)]
+    return found
+
+
+def _enc(value) -> bytes:
+    """One value as bytes, each kind told apart."""
+    if value is None:
+        return b"\x00"
+    if isinstance(value, str):
+        return b"s" + value.encode("utf-8")
+    if isinstance(value, bool):
+        return b"T" if value else b"F"
+    if isinstance(value, int):
+        return b"i" + str(value).encode()
+    if isinstance(value, list) and value and hasattr(value[0], "model_dump"):
+        value = [item.model_dump(mode="json") for item in value]
+    elif hasattr(value, "model_dump"):
+        value = value.model_dump(mode="json")
+    return b"j" + json.dumps(value, ensure_ascii=False, sort_keys=True).encode("utf-8")
+
+
+def _empty(value) -> bool:
+    return value is None or value == "" or value == [] or value == {} or value is False
+
+
+class _Streams:
+    """One running digest per ingredient; a stream that only ever got
+    empty values is no ingredient of the book."""
+
+    def __init__(self):
+        self._lines: dict[str, list[bytes]] = {}
+        self._fed: set[str] = set()
+
+    def feed(self, stream: str, place: str, field_name: str, value) -> None:
+        self._lines.setdefault(stream, []).append(
+            place.encode() + b"\x1f" + field_name.encode() + b"\x1f" + _enc(value) + b"\n")
+        if not _empty(value):
+            self._fed.add(stream)
+
+    def digests(self) -> dict[str, str]:
+        return {stream: hashlib.sha256(b"".join(lines)).hexdigest()
+                for stream, lines in self._lines.items() if stream in self._fed}
+
+
+def _walk(mushaf: Mushaf) -> dict[str, str]:
+    """A digest per kind of data of the loaded book: every field of every
+    surah, ayah and word goes into the stream its table names, and into
+    "other" when no table names it."""
+    s = _Streams()
+    surah_fields = [(n, SURAH_FIELDS.get(n, "other")) for n in Surah.model_fields]
+    ayah_fields = [(n, AYAH_FIELDS.get(n, "other")) for n in Ayah.model_fields]
+    word_fields = [(n, WORD_FIELDS.get(n, "other")) for n in Word.model_fields]
+    for name in Mushaf.model_fields:
+        stream = MUSHAF_FIELDS.get(name, "other")
+        if stream not in (_WALK, _KEY):
+            s.feed(stream, "", name, getattr(mushaf, name))
+    for surah in mushaf.surahs:
+        place = str(surah.number)
+        for name, stream in surah_fields:
+            if stream not in (_WALK, _KEY):
+                s.feed(stream, place, name, getattr(surah, name))
+        for ayah in surah.ayahs:
+            place = f"{surah.number}:{ayah.ayah_number}"
+            for name, stream in ayah_fields:
+                if stream not in (_WALK, _KEY):
+                    s.feed(stream, place, name, getattr(ayah, name))
+            for word in ayah.words:
+                word_place = f"{place}:{word.position}"
+                for name, stream in word_fields:
+                    if stream not in (_WALK, _KEY):
+                        s.feed(stream, word_place, name, getattr(word, name))
+    return s.digests()
+
+
+# ---------------------------------------------------------------------------
+# The list of one book
+# ---------------------------------------------------------------------------
+
+def config_digest(config) -> str:
+    """A digest of a book's config: every value but the folder the book is
+    written to (which is no part of the book)."""
+    values = config.model_dump(mode="json")
+    values.get("output", {}).pop("directory", None)
+    return hashlib.sha256(
+        json.dumps(values, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def of_book(config, gathered) -> dict[str, str]:
+    """{ingredient name: digest} of one book, from what was gathered for it."""
+    mushaf = gathered.mushaf
+    text = f"{config.quran.source}:{config.quran.script}"
+    form = texts.form_of(mushaf)
+    streams = _walk(mushaf)
+    made: dict[str, str] = {}
+
+    for kind in ("quran", "pages", "parts", "words", "transliteration", "loader"):
+        if kind in streams:
+            made[f"{kind}:{text}"] = streams[kind]
+    if "names" in streams:
+        language = config.translation.language if config.translation else "-"
+        made[f"names:{text}:{language}"] = streams["names"]
+    if "meanings" in streams:
+        language = config.layout.wbw_gloss_language or (
+            config.translation.language if config.translation else "en")
+        made[f"meanings:{text}:{language}"] = streams["meanings"]
+    # the two listed kinds of text carry the digest of the list of texts,
+    # so that the list and this record say the same about one text
+    if config.translation:
+        made[f"translation:{texts.translation_key(config.translation)}:{form}"] = \
+            texts.translation_digest(mushaf)
+    elif "translation" in streams:
+        made[f"translation:(none configured):{form}"] = streams["translation"]
+    if config.tafsir:
+        made[f"{texts.tafsir_key(config.tafsir)}:{form}"] = texts.tafsir_digest(mushaf)
+    elif "tafsir" in streams:
+        made[f"tafsir:(none configured):{form}"] = streams["tafsir"]
+    if "other" in streams:
+        made[f"other:{text}"] = streams["other"]
+
+    for role, data in gathered.fonts.items():
+        digest = hashlib.sha256(data).hexdigest()
+        name = f"font:{gathered.font_names[role]}"
+        if made.get(name, digest) != digest:
+            # one file name, two states (a role that takes the file with
+            # the registry's declared changes, another that takes it raw)
+            name = f"{name}:{role}"
+        made[name] = digest
+    if gathered.qcf_font_paths:
+        h = hashlib.sha256()
+        for page, path in sorted(gathered.qcf_font_paths.items()):
+            h.update(f"{page}\x1f".encode() + hashlib.sha256(path.read_bytes()).digest())
+        made[f"font:pages:{config.font.arabic}"] = h.hexdigest()
+    for filename, data in sorted(gathered.cover_fonts.items()):
+        made[f"cover-font:{filename}"] = hashlib.sha256(data).hexdigest()
+
+    made["config"] = config_digest(config)
+    return dict(sorted(made.items()))
+
+
+def of_config(config) -> dict[str, str]:
+    """The list of one book without making the book: its data is loaded
+    and its fonts are read, exactly as a build does, and nothing more."""
+    import contextlib
+    import io
+
+    from .epub.builder import gather_book
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        gathered = gather_book(config)
+    return of_book(config, gathered)
+
+
+def write_beside(book_path: Path, made: dict[str, str]) -> Path:
+    """Keep a built book's list in the folder made-of/ beside it."""
+    folder = Path(book_path).parent / SIDE_FOLDER
+    folder.mkdir(parents=True, exist_ok=True)
+    side = folder / f"{Path(book_path).name}.json"
+    side.write_text(json.dumps({"book": Path(book_path).name, "made_of": made},
+                               ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return side
+
+
+def read_beside(book_path: Path) -> dict[str, str] | None:
+    """The list a build kept beside this book, or None."""
+    side = Path(book_path).parent / SIDE_FOLDER / f"{Path(book_path).name}.json"
+    try:
+        data = json.loads(side.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return None
+    return data.get("made_of") if data.get("book") == Path(book_path).name else None
+
+
+def describe(name: str) -> str:
+    """An ingredient's name in plain words."""
+    kind, _, rest = name.partition(":")
+    if kind in ("translation", "tafsir"):
+        key, _, form = rest.rpartition(":")
+        list_key = key if kind == "translation" else f"tafsir:{key}"
+        entry = texts.load_list().get(list_key, {})
+        who = entry.get("name") or key
+        language = f"{entry['language']}, " if entry.get("language") else ""
+        numbering = "Warsh numbering" if form == "warsh" else "Hafs numbering"
+        return f"the {kind} {language}{who} ({list_key}, {numbering})"
+    words = {
+        "quran": "the Quran text",
+        "pages": "the printed mushaf's page numbers",
+        "parts": "the division into parts and ahzab",
+        "names": "the surahs' names",
+        "words": "the Quran text cut into words",
+        "meanings": "the word meanings",
+        "transliteration": "the words' transliteration",
+        "font": "the font file",
+        "cover-font": "the cover picture's font file",
+        "loader": "the loader's own notes on the data of",
+        "other": "other loaded data",
+    }
+    if kind == "config":
+        return "the book's own config"
+    return f"{words.get(kind, kind)} {rest}".strip()
+
+
+# ---------------------------------------------------------------------------
+# The builder itself, and the lines that say what a change to it does
+# ---------------------------------------------------------------------------
+
+_BUILDER_FOLDERS = ("src/quran_ebook",)
+_BUILDER_FILES = ("requirements.lock", "pyproject.toml")
+_NOT_BUILDER = ("__pycache__", "/assets/fonts/")
+
+
+def builder_files(root: Path | None = None) -> dict[str, str]:
+    """{path: digest} of the builder's own code, templates and pinned
+    packages. Font files are ingredients of the books that carry them and
+    are not listed here."""
+    root = root or ROOT
+    found = {}
+    for folder in _BUILDER_FOLDERS:
+        for path in sorted((root / folder).rglob("*")):
+            rel = path.relative_to(root).as_posix()
+            if path.is_file() and not any(part in rel for part in _NOT_BUILDER) \
+                    and not rel.endswith(".pyc"):
+                found[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+    for name in _BUILDER_FILES:
+        path = root / name
+        if path.is_file():
+            found[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return found
+
+
+PARTS = ("package", "title-page", "cover", "contents", "stylesheet", "fonts",
+         "chapters", "chapters-text", "notes", "notes-text", "container", "other")
+
+
+class NotesError(ValueError):
+    """The file of lines is not in the form this module reads."""
+
+
+def load_notes(path: Path | None = None) -> list[dict]:
+    """The lines that say what a change to the builder does to the books.
+
+    Each: "id" (its own, never reused), "date", "books" ("all", or a list
+    of patterns over the books' file names without ".epub"), "line" (what
+    a reader of the release notes is told), and optionally "parts" (the
+    parts of a book the change reaches: the book may then change nowhere
+    else) or "same" (patterns over ingredient names: these ingredients
+    changed, and the books stay the same; "line" then says why).
+    """
+    try:
+        data = json.loads((path or NOTES_PATH).read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return []
+    notes = data.get("notes", [])
+    seen = set()
+    for note in notes:
+        ident = note.get("id")
+        if not ident or ident in seen:
+            raise NotesError(f"a line without an id of its own: {ident!r}")
+        seen.add(ident)
+        if not str(note.get("line") or "").strip():
+            raise NotesError(f"{ident}: no line (what does the change do?)")
+        books = note.get("books")
+        if books != "all" and not (isinstance(books, list) and books
+                                   and all(isinstance(b, str) for b in books)):
+            raise NotesError(f'{ident}: "books" is "all" or a list of patterns')
+        for part in note.get("parts", []):
+            if part not in PARTS:
+                raise NotesError(f"{ident}: unknown part '{part}' (one of {', '.join(PARTS)})")
+        if "same" in note and "parts" in note:
+            raise NotesError(f'{ident}: a line has "parts" or "same", not both')
+    return notes
+
+
+def books_of_note(note: dict, books) -> list[str]:
+    """The books (file names) a line names, among the given ones."""
+    if note["books"] == "all":
+        return sorted(books)
+    return sorted(b for b in books
+                  if any(fnmatch.fnmatchcase(b.removesuffix(".epub"), pattern)
+                         for pattern in note["books"]))
+
+
+# ---------------------------------------------------------------------------
+# The record of a set of books, and what it expects of the next publish
+# ---------------------------------------------------------------------------
+
+def record(books: dict[str, dict], commit: str = "", root: Path | None = None,
+           notes: list[dict] | None = None) -> dict:
+    """The record of a set of books: {file name: {"made_of": ..., and
+    whatever else is known of the built file}}, the builder's files, and
+    the ids of the lines that were in the tree."""
+    if notes is None:
+        notes = load_notes()
+    return {
+        "schema": SCHEMA,
+        "about": "What each book is made of (an ingredient's name and its fingerprint as the "
+                 "book gets it), the builder's own files, and the lines about changes to the "
+                 "builder that these books already carry. The next publish compares with this.",
+        "commit": commit,
+        "books": dict(sorted(books.items())),
+        "builder": builder_files(root),
+        "notes": sorted(note["id"] for note in notes),
+    }
+
+
+def expect(then: dict, now: dict, notes: list[dict] | None = None) -> dict:
+    """What the record expects of a publish, before anything is built.
+
+    ``then`` is the record the channel carries, ``now`` the record of the
+    tree as it is. Returns:
+
+      "change"   {book: [reason, ...]} for every book expected to change
+      "new"      books the channel does not have
+      "gone"     books of the channel that are not in this set
+      "builder"  the builder's files that differ (path: changed/added/removed)
+      "lines"    the new lines, each with the books it names
+      "unsaid"   True when the builder changed and no new line says what
+                 that does: the expectation is then "no book changes"
+
+    A reason is {"why": "ingredient", "name", "how"} or {"why": "line",
+    "id", "line", "parts"}.
+    """
+    if notes is None:
+        notes = load_notes()
+    then_books = then.get("books", {})
+    now_books = now.get("books", {})
+    change: dict[str, list[dict]] = {}
+
+    new_notes = [n for n in notes if n["id"] not in set(then.get("notes", []))]
+    same_notes = [n for n in new_notes if "same" in n]
+    lines = []
+    for note in new_notes:
+        named = books_of_note(note, now_books)
+        lines.append({"id": note["id"], "line": note["line"], "books": named,
+                      "parts": note.get("parts", []), "same": note.get("same")})
+
+    for book, entry in now_books.items():
+        before = then_books.get(book)
+        if before is None:
+            continue
+        reasons = []
+        old, new = before.get("made_of", {}), entry.get("made_of", {})
+        for name in sorted(set(old) | set(new)):
+            if old.get(name) == new.get(name):
+                continue
+            how = "changed" if name in old and name in new else ("added" if name in new else "removed")
+            excused = next((n["id"] for n in same_notes
+                            if book in books_of_note(n, [book])
+                            and any(fnmatch.fnmatchcase(name, p) for p in n["same"])), None)
+            if excused is None:
+                reasons.append({"why": "ingredient", "name": name, "how": how})
+        for note in new_notes:
+            if "same" not in note and book in books_of_note(note, [book]):
+                reasons.append({"why": "line", "id": note["id"], "line": note["line"],
+                                "parts": note.get("parts", [])})
+        if reasons:
+            change[book] = reasons
+
+    old_builder, new_builder = then.get("builder", {}), now.get("builder", {})
+    builder = {}
+    for path in sorted(set(old_builder) | set(new_builder)):
+        if old_builder.get(path) != new_builder.get(path):
+            builder[path] = ("changed" if path in old_builder and path in new_builder
+                             else "added" if path in new_builder else "removed")
+    return {
+        "change": dict(sorted(change.items())),
+        "new": sorted(set(now_books) - set(then_books)),
+        "gone": sorted(set(then_books) - set(now_books)),
+        "builder": builder,
+        "lines": lines,
+        "unsaid": bool(builder) and not any("same" not in n for n in new_notes),
+    }
+
+
+def by_reason(expected: dict) -> list[tuple[str, list[str]]]:
+    """The expected changes grouped for a reader: (reason in plain words,
+    the books), the reason with the most books first."""
+    groups: dict[str, list[str]] = {}
+    for book, reasons in expected["change"].items():
+        for reason in reasons:
+            if reason["why"] == "ingredient":
+                words = f"{describe(reason['name'])} {reason['how']}"
+            else:
+                words = f"line {reason['id']}: {reason['line']}"
+            groups.setdefault(words, []).append(book)
+    return sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))
+
+
+def check(expected: dict, then: dict, built: dict[str, dict]) -> dict:
+    """Set what was built beside what was expected (the second half of the
+    rule). ``built`` is {book: {"content": digest, "parts": {...}}} of the
+    newly built books; ``then`` the channel's record.
+
+    Returns "ok", and four lists that should be empty:
+
+      "unexpected"   books that changed and were not expected to, each
+                     with the parts that differ
+      "unchanged"    books that were expected to change and did not, each
+                     with its reasons
+      "further"      books that changed in a part their lines do not name
+      "unknown"      books the channel's record has no content digest for
+                     (nothing can be said about them)
+    """
+    then_books = then.get("books", {})
+    unexpected, unchanged, further, unknown = [], [], [], []
+    for book, now in sorted(built.items()):
+        before = then_books.get(book)
+        if before is None:
+            continue
+        if not before.get("content"):
+            unknown.append(book)
+            continue
+        changed = before["content"] != now["content"]
+        reasons = expected["change"].get(book, [])
+        old_parts, new_parts = before.get("parts", {}), now.get("parts", {})
+        differ = sorted(p for p in set(old_parts) | set(new_parts)
+                        if old_parts.get(p) != new_parts.get(p)) if old_parts else []
+        if changed and not reasons:
+            unexpected.append({"book": book, "parts": differ})
+        elif not changed and reasons:
+            unchanged.append({"book": book, "reasons": reasons})
+        elif changed and differ and all(r["why"] == "line" and r["parts"] for r in reasons):
+            allowed = {p for r in reasons for p in r["parts"]}
+            beyond = [p for p in differ if p not in allowed]
+            if beyond:
+                further.append({"book": book, "parts": beyond, "allowed": sorted(allowed)})
+    return {"ok": not (unexpected or unchanged or further),
+            "unexpected": unexpected, "unchanged": unchanged,
+            "further": further, "unknown": unknown}
