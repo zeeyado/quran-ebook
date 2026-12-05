@@ -1341,10 +1341,13 @@ class Gathered:
     its data, loaded and repaired the way the book gets it, and its font
     files as the builder gets them.
 
-    `build_epub` makes the book from this and from the config. The record
-    of what a book is made of (quran_ebook.made_of) is taken from the very
-    same object, so it cannot name another state than the one the book was
-    made from, and it can be taken without making the book.
+    `build_epub` makes the book from this and from the config (the pages
+    of a QCF book's per-page fonts are named here and read where they are
+    embedded; the cover picture is drawn with the machine's own text
+    libraries). The record of what a book is made of (quran_ebook.made_of)
+    is taken from the very same object, so it cannot name another state
+    than the one the book was made from, and it can be taken without
+    making the book.
     """
     mushaf: Mushaf
     # role -> the whole font file: primary, symbol, basmala, header_label,
@@ -1356,6 +1359,10 @@ class Gathered:
     qcf_font_paths: dict[int, Path] = field(default_factory=dict)
     # the cover picture's own font files (file name -> bytes)
     cover_fonts: dict[str, bytes] = field(default_factory=dict)
+    # the direction of the book's second texts, each decided from the text
+    # itself with the source's list of languages as the fallback:
+    # "translation", "tafsir", "gloss" -> "ltr" or "rtl"
+    directions: dict[str, str | None] = field(default_factory=dict)
 
 
 def _uses_glyph_fonts(config: BuildConfig) -> bool:
@@ -1368,8 +1375,10 @@ def _uses_glyph_fonts(config: BuildConfig) -> bool:
 
 def gather_book(config: BuildConfig) -> Gathered:
     """Everything a book takes from outside the builder: steps 1 to 4 of a
-    build (the data loaded, checked and gated; the font files read).
-    Makes no book and writes nothing."""
+    build (the data loaded, checked and gated; the font files read; the
+    direction of the second texts decided). Makes no book. In a build that
+    may fetch, a text that is not in the cache is fetched and kept there,
+    as before; an offline build writes nothing here."""
     # Fail fast: an unmapped script/font/structure must die HERE with a clear
     # message, not with a KeyError after the full 114-surah fetch (the OPF
     # stamp at the end evaluates variant_id unconditionally).
@@ -1483,9 +1492,25 @@ def gather_book(config: BuildConfig) -> Gathered:
         font_names["surah_name"] = FONTS[SURAH_NAME_FONT_KEY].filename
         fonts["surah_name"] = (assets_fonts / font_names["surah_name"]).read_bytes()
 
+    # 4b. The direction of the translation, the tafsir and the word
+    # meanings (it asks the source's list of languages: a read of data, so
+    # it is done here and not while the pages are rendered)
+    directions: dict[str, str | None] = {}
+    if config.translation:
+        directions["translation"] = _secondary_direction(
+            mushaf, "translation", config.translation.language)
+    if config.tafsir:
+        directions["tafsir"] = _secondary_direction(mushaf, "tafsir", config.tafsir.language)
+    if layout in ("wbw", "wbw_popup"):
+        gloss_language = config.layout.wbw_gloss_language or (
+            config.translation.language if config.translation else None)
+        if gloss_language:
+            directions["gloss"] = _secondary_direction(mushaf, "gloss", gloss_language)
+
     return Gathered(
         mushaf=mushaf, fonts=fonts, font_names=font_names,
         qcf_font_paths=qcf_font_paths, cover_fonts=cover_font_files(config),
+        directions=directions,
     )
 
 
@@ -1686,14 +1711,14 @@ def build_epub(config: BuildConfig) -> Path:
     if layout == "qcf_interactive":
         if not config.translation:
             raise ValueError("qcf_interactive layout requires a translation config")
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_qcf_interactive(
             env, mushaf, files, bismillah, config.translation.language, translation_dir
         )
     elif layout == "qcf_by_surah":
         if not config.translation:
             raise ValueError("qcf_by_surah layout requires a translation config")
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_qcf_bilingual(
             env, mushaf, files, bismillah, config.translation.language, translation_dir
         )
@@ -1704,7 +1729,7 @@ def build_epub(config: BuildConfig) -> Path:
     elif layout == "qcf_fixed_interactive":
         if not config.translation:
             raise ValueError("qcf_fixed_interactive layout requires a translation config")
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_qcf_fixed_interactive(
             env, mushaf, files, bismillah, config.translation.language, translation_dir
         )
@@ -1726,26 +1751,27 @@ def build_epub(config: BuildConfig) -> Path:
                 "wbw_gloss_language (glosses-only wbw)"
             )
         wbw_gloss_lang = config.layout.wbw_gloss_language or config.translation.language
-        wbw_gloss_dir = _secondary_direction(mushaf, "gloss", wbw_gloss_lang)
+        wbw_gloss_dir = gathered.directions.get("gloss")
         translation_lang = config.translation.language if config.translation else None
-        translation_dir = _secondary_direction(mushaf, "translation", translation_lang)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_wbw(
             env, mushaf, files, bismillah, config,
             wbw_gloss_lang, wbw_gloss_dir,
             translation_lang, translation_dir,
             translation_popup=(layout == "wbw_popup"),
+            tafsir_dir=gathered.directions.get("tafsir"),
         )
     elif layout == "ayah_popup":
         if not config.translation:
             raise ValueError("ayah_popup layout requires a translation config")
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_ayah_interactive(
             env, mushaf, files, bismillah, config.translation.language, translation_dir
         )
     elif layout == "interactive_inline":
         if not config.translation:
             raise ValueError("interactive_inline layout requires a translation config")
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_interactive(
             env, mushaf, files, bismillah, config.translation.language, translation_dir
         )
@@ -1754,15 +1780,15 @@ def build_epub(config: BuildConfig) -> Path:
             raise ValueError("bilingual_interactive layout requires a translation config")
         if not config.tafsir:
             raise ValueError("bilingual_interactive layout requires a tafsir config")
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
-        tafsir_dir = _secondary_direction(mushaf, "tafsir", config.tafsir.language)
+        translation_dir = gathered.directions.get("translation")
+        tafsir_dir = gathered.directions.get("tafsir")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_bilingual_interactive(
             env, mushaf, files, bismillah,
             config.translation.language, translation_dir,
             config.tafsir.language, tafsir_dir,
         )
     elif config.translation:
-        translation_dir = _secondary_direction(mushaf, "translation", config.translation.language)
+        translation_dir = gathered.directions.get("translation")
         chapter_items, href_fn, page_href_fn, chapter_href = _build_bilingual(
             env, mushaf, files, bismillah, config.translation.language, translation_dir
         )
@@ -2432,6 +2458,7 @@ def _build_wbw(
     wbw_gloss_lang, wbw_gloss_dir,
     translation_lang, translation_dir,
     translation_popup=False,
+    tafsir_dir=None,
 ):
     """Build word-by-word interlinear chapter files (one XHTML per surah).
 
@@ -2507,7 +2534,7 @@ def _build_wbw(
             translation_notes=translation_notes,
             endnotes_lang=translation_lang,
             endnotes_dir=translation_dir,
-            tafsir_dir=_secondary_direction(mushaf, "tafsir", config.tafsir.language) if has_tafsir else None,
+            tafsir_dir=tafsir_dir if has_tafsir else None,
         )
         files["OEBPS/endnotes.xhtml"] = endnotes_html.encode("utf-8")
         chapter_items.append(("endnotes", "endnotes.xhtml"))

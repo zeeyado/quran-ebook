@@ -1,0 +1,16 @@
+{
+ "_about": "Lines about changes to the builder (its code, its templates, its pinned packages) that change books. The record of what each book is made of names a book's data and fonts; it cannot know which books a change to the builder reaches. So whoever makes such a change writes one line here, with the change: which books, which parts, and what a reader of the release notes is told. A publish expects exactly the books of the new lines to change (beside the books whose data changed) and stops when the built books say otherwise. A line: id (its own, never reused), date, books (\"all\", or patterns over a book's file name without .epub), line; and either parts (the parts of a book the change reaches, and the book may then change nowhere else: package, title-page, cover, contents, stylesheet, fonts, chapters, notes, container, and chapters-text or notes-text when words change) or same (patterns over ingredient names: these changed and the books stay the same, and the line says why). Read by src/quran_ebook/made_of.py.",
+ "notes": [
+  {
+   "id": "2026-12-03-warsh-surah-list",
+   "date": "2026-12-03",
+   "books": [
+    "quran_warsh-*"
+   ],
+   "parts": [
+    "contents"
+   ],
+   "line": "The Warsh books: the surah list of the contents page is set in the Warsh font, as the headers write the names."
+  }
+ ]
+}

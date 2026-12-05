@@ -21,12 +21,14 @@ build only checks it.**
   that changed without being expected to, or was expected to and did not,
   stops the publish before anything goes out (``check``).
 
-How far this is built: a build keeps each book's list beside the book
-(the folder ``made-of/``), and ``record``, ``expect`` and ``check`` below
-work on such lists. NOT there yet: a command that prints the expectation,
-the published record, the file of lines, and the check inside a publish.
-Until then a publish decides as before, by comparing each built book with
-the published one (scripts/keep_unchanged.py).
+How it runs: a build keeps each book's list beside the book (the folder
+``made-of/``). ``quran-ebook books expect`` prints the expectation against
+what is published, with nothing built. The keep step of a publish
+(scripts/keep_unchanged.py) takes the expectation, checks the built books
+against it, stops on a disagreement, and writes the record that the publish
+carries to the channel. A channel that was published before books had a
+record has none: that one publish cannot be checked by it, and writes the
+first record.
 
 Ingredients of a book, by the first word of their name:
 
@@ -41,6 +43,9 @@ Ingredients of a book, by the first word of their name:
   words            the Quran text cut into words (word-by-word books)
   meanings         the meaning under each word
   transliteration  the transliteration under each word
+  directions       the direction (left to right, right to left) of the
+                   book's translation, tafsir and word meanings, as decided
+                   from the text with the source's list of languages
   font             a font file the book carries
   cover-font       a font file only the cover picture is drawn with
   loader           what the loader notes about the data it gave (the
@@ -60,6 +65,7 @@ import json
 from pathlib import Path
 
 from . import texts
+from .book_version import PART_WORDS, PARTS
 from .models import Ayah, Mushaf, Surah, Word
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -213,10 +219,17 @@ def _walk(mushaf: Mushaf) -> dict[str, str]:
 # ---------------------------------------------------------------------------
 
 def config_digest(config) -> str:
-    """A digest of a book's config: every value but the folder the book is
-    written to (which is no part of the book)."""
-    values = config.model_dump(mode="json")
-    values.get("output", {}).pop("directory", None)
+    """A digest of what a book's config sets: every value that is not the
+    schema's default, but the folder the book is written to (no part of
+    the book; the digest is the same wherever a book is written). A field
+    the schema gains, or a default it changes, is a change to the builder
+    and not to the configs: it gets its line."""
+    values = config.model_dump(mode="json", exclude_defaults=True)
+    output = values.get("output")
+    if output is not None:
+        output.pop("directory", None)
+        if not output:
+            del values["output"]
     return hashlib.sha256(
         json.dumps(values, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
@@ -268,6 +281,9 @@ def of_book(config, gathered) -> dict[str, str]:
         made[f"font:pages:{config.font.arabic}"] = h.hexdigest()
     for filename, data in sorted(gathered.cover_fonts.items()):
         made[f"cover-font:{filename}"] = hashlib.sha256(data).hexdigest()
+    if gathered.directions:
+        made["directions"] = hashlib.sha256(json.dumps(
+            gathered.directions, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
     made["config"] = config_digest(config)
     return dict(sorted(made.items()))
@@ -281,7 +297,9 @@ def of_config(config) -> dict[str, str]:
 
     from .epub.builder import gather_book
 
-    with contextlib.redirect_stdout(io.StringIO()):
+    # what a build prints while it loads (both streams) is not wanted here;
+    # a fault comes out as its exception
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         gathered = gather_book(config)
     return of_book(config, gathered)
 
@@ -306,15 +324,23 @@ def read_beside(book_path: Path) -> dict[str, str] | None:
     return data.get("made_of") if data.get("book") == Path(book_path).name else None
 
 
+def _language(code: str) -> str:
+    """A language's English name for its code (the code itself when unknown)."""
+    from .config.registry import ENGLISH_LANGUAGE_NAMES
+
+    return ENGLISH_LANGUAGE_NAMES.get(code, code)
+
+
 def describe(name: str) -> str:
-    """An ingredient's name in plain words."""
+    """An ingredient's name in plain words, with its key (for our own
+    reading; a release's text names it by `in_short`)."""
     kind, _, rest = name.partition(":")
     if kind in ("translation", "tafsir"):
         key, _, form = rest.rpartition(":")
         list_key = key if kind == "translation" else f"tafsir:{key}"
         entry = texts.load_list().get(list_key, {})
         who = entry.get("name") or key
-        language = f"{entry['language']}, " if entry.get("language") else ""
+        language = f"{_language(entry['language'])}, " if entry.get("language") else ""
         numbering = "Warsh numbering" if form == "warsh" else "Hafs numbering"
         return f"the {kind} {language}{who} ({list_key}, {numbering})"
     words = {
@@ -332,6 +358,8 @@ def describe(name: str) -> str:
     }
     if kind == "config":
         return "the book's own config"
+    if kind == "directions":
+        return "the direction of the book's second texts"
     return f"{words.get(kind, kind)} {rest}".strip()
 
 
@@ -354,17 +382,14 @@ def builder_files(root: Path | None = None) -> dict[str, str]:
         for path in sorted((root / folder).rglob("*")):
             rel = path.relative_to(root).as_posix()
             if path.is_file() and not any(part in rel for part in _NOT_BUILDER) \
-                    and not rel.endswith(".pyc"):
+                    and not rel.endswith(".pyc") \
+                    and not any(piece.startswith(".") for piece in rel.split("/")):
                 found[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
     for name in _BUILDER_FILES:
         path = root / name
         if path.is_file():
             found[name] = hashlib.sha256(path.read_bytes()).hexdigest()
     return found
-
-
-PARTS = ("package", "title-page", "cover", "contents", "stylesheet", "fonts",
-         "chapters", "chapters-text", "notes", "notes-text", "container", "other")
 
 
 class NotesError(ValueError):
@@ -376,20 +401,35 @@ def load_notes(path: Path | None = None) -> list[dict]:
 
     Each: "id" (its own, never reused), "date", "books" ("all", or a list
     of patterns over the books' file names without ".epub"), "line" (what
-    a reader of the release notes is told), and optionally "parts" (the
-    parts of a book the change reaches: the book may then change nowhere
-    else) or "same" (patterns over ingredient names: these ingredients
-    changed, and the books stay the same; "line" then says why).
+    a reader of the release notes is told), and optionally one of:
+
+      "parts"   the parts of a book the change reaches; the book may then
+                change nowhere else (a part named with "-text" also means
+                the part itself: the words cannot change without the page)
+      "same"    patterns over ingredient names: these ingredients changed,
+                and the books stay the same; "line" then says why
+      "undoes"  ids of earlier lines that this one takes back. Where the
+                lines it takes back were never published, they and this
+                line expect nothing. Where some were published, this line
+                stands for THEIR books (among the ones its own "books"
+                names): those change back, in the parts this line names,
+                or else in the parts those lines named. A line that takes
+                another back cannot be taken back itself: the change it
+                took away comes again as a line of its own
     """
     try:
         data = json.loads((path or NOTES_PATH).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return []
-    notes = data.get("notes", [])
+    except ValueError as e:
+        raise NotesError(f"the file of lines is not JSON: {e}") from None
+    notes = data.get("notes", []) if isinstance(data, dict) else None
+    if not isinstance(notes, list) or not all(isinstance(note, dict) for note in notes):
+        raise NotesError('the file of lines holds no list "notes" of lines')
     seen = set()
     for note in notes:
         ident = note.get("id")
-        if not ident or ident in seen:
+        if not ident or not isinstance(ident, str) or ident in seen:
             raise NotesError(f"a line without an id of its own: {ident!r}")
         seen.add(ident)
         if not str(note.get("line") or "").strip():
@@ -398,11 +438,26 @@ def load_notes(path: Path | None = None) -> list[dict]:
         if books != "all" and not (isinstance(books, list) and books
                                    and all(isinstance(b, str) for b in books)):
             raise NotesError(f'{ident}: "books" is "all" or a list of patterns')
+        for key in ("parts", "same", "undoes"):
+            value = note.get(key)
+            if value is not None and not (isinstance(value, list) and value
+                                          and all(isinstance(v, str) for v in value)):
+                raise NotesError(f'{ident}: "{key}" is a list of names, not {value!r}')
         for part in note.get("parts", []):
             if part not in PARTS:
                 raise NotesError(f"{ident}: unknown part '{part}' (one of {', '.join(PARTS)})")
-        if "same" in note and "parts" in note:
-            raise NotesError(f'{ident}: a line has "parts" or "same", not both')
+        if sum(key in note for key in ("parts", "same", "undoes")) > 1 and "same" in note:
+            raise NotesError(f'{ident}: a line with "same" has neither "parts" nor "undoes"')
+    by_id = {note["id"]: note for note in notes}
+    for note in notes:
+        for other in note.get("undoes", []):
+            if other not in seen or other == note["id"]:
+                raise NotesError(f'{note["id"]}: "undoes" names no other line of the file: {other}')
+            if "undoes" in by_id[other]:
+                raise NotesError(f'{note["id"]}: "undoes" names {other}, which itself takes a line back. '
+                                 "Write the change that comes again as a line of its own")
+            if "same" in by_id[other]:
+                raise NotesError(f'{note["id"]}: "undoes" names {other}, a line with "same" (it changed no book)')
     return notes
 
 
@@ -419,11 +474,13 @@ def books_of_note(note: dict, books) -> list[str]:
 # The record of a set of books, and what it expects of the next publish
 # ---------------------------------------------------------------------------
 
-def record(books: dict[str, dict], commit: str = "", root: Path | None = None,
+def record(books: dict[str, dict], root: Path | None = None,
            notes: list[dict] | None = None) -> dict:
     """The record of a set of books: {file name: {"made_of": ..., and
     whatever else is known of the built file}}, the builder's files, and
-    the ids of the lines that were in the tree."""
+    the ids of the lines that were in the tree. Nothing in it names the
+    commit or the day: two publishes of the same books by the same builder
+    write the same file, so a publish that changes nothing is seen as that."""
     if notes is None:
         notes = load_notes()
     return {
@@ -431,11 +488,30 @@ def record(books: dict[str, dict], commit: str = "", root: Path | None = None,
         "about": "What each book is made of (an ingredient's name and its fingerprint as the "
                  "book gets it), the builder's own files, and the lines about changes to the "
                  "builder that these books already carry. The next publish compares with this.",
-        "commit": commit,
         "books": dict(sorted(books.items())),
         "builder": builder_files(root),
         "notes": sorted(note["id"] for note in notes),
     }
+
+
+def record_fault(record) -> str | None:
+    """Why something that was read as a record cannot be used, or None.
+    (An OLDER form is no fault: see `record_is_older`.)"""
+    if not isinstance(record, dict) or not isinstance(record.get("books"), dict):
+        return "it is not a record of books"
+    if record.get("schema") != SCHEMA:
+        return f"it is of another form (schema {record.get('schema')!r}; this builder reads {SCHEMA})"
+    return None
+
+
+def record_is_older(record) -> bool:
+    """A record of an older form than this builder writes. Whoever raises
+    SCHEMA keeps this true for the forms before it: a publish then treats
+    the channel as one without a record, once, and writes the new form.
+    (Without that, the first publish after a change of form could never
+    pass: the channel would carry a record nobody can read.)"""
+    return (isinstance(record, dict) and isinstance(record.get("books"), dict)
+            and isinstance(record.get("schema"), int) and record["schema"] < SCHEMA)
 
 
 def expect(then: dict, now: dict, notes: list[dict] | None = None) -> dict:
@@ -448,9 +524,12 @@ def expect(then: dict, now: dict, notes: list[dict] | None = None) -> dict:
       "new"      books the channel does not have
       "gone"     books of the channel that are not in this set
       "builder"  the builder's files that differ (path: changed/added/removed)
-      "lines"    the new lines, each with the books it names
-      "unsaid"   True when the builder changed and no new line says what
-                 that does: the expectation is then "no book changes"
+      "lines"    the new lines, each with the books it names among these,
+                 and "undone" for a line that another new line takes back
+      "unsaid"   True when the builder's files differ and no new line says
+                 what that does to the books: no book is then expected to
+                 change BECAUSE OF THE BUILDER (a book whose ingredients
+                 differ still is)
 
     A reason is {"why": "ingredient", "name", "how"} or {"why": "line",
     "id", "line", "parts"}.
@@ -461,13 +540,45 @@ def expect(then: dict, now: dict, notes: list[dict] | None = None) -> dict:
     now_books = now.get("books", {})
     change: dict[str, list[dict]] = {}
 
-    new_notes = [n for n in notes if n["id"] not in set(then.get("notes", []))]
-    same_notes = [n for n in new_notes if "same" in n]
+    carried = set(then.get("notes", []))
+    new_notes = [n for n in notes if n["id"] not in carried]
+    new_ids = {n["id"] for n in new_notes}
+    # A new line that takes back lines which are new as well: none of them
+    # was ever published, so they expect nothing; and the line that takes
+    # them back expects nothing either, unless it also takes back a line
+    # the published books do carry.
+    undone = set()
+    for note in new_notes:
+        back = note.get("undoes", [])
+        never_out = [i for i in back if i in new_ids]
+        undone.update(never_out)
+        if back and len(never_out) == len(back):
+            undone.add(note["id"])
+    active = [n for n in new_notes if n["id"] not in undone]
+    same_notes = [n for n in active if "same" in n]
+    by_id = {n["id"]: n for n in notes}
+
+    def reach(note: dict, books) -> tuple[list[str], list[str]]:
+        """The books (among the given) and the parts a line stands for. A
+        line that takes back published lines stands for THEIR books, among
+        the ones its own patterns name, and for their parts when it names
+        none itself."""
+        named = books_of_note(note, books)
+        parts = note.get("parts", [])
+        back = [by_id[i] for i in note.get("undoes", []) if i in carried and i in by_id]
+        if back:
+            theirs = {b for line in back for b in books_of_note(line, books)}
+            named = [b for b in named if b in theirs]
+            if not parts and all(line.get("parts") for line in back):
+                parts = sorted({p for line in back for p in line["parts"]})
+        return named, parts
+
     lines = []
     for note in new_notes:
-        named = books_of_note(note, now_books)
+        named, parts = reach(note, now_books)
         lines.append({"id": note["id"], "line": note["line"], "books": named,
-                      "parts": note.get("parts", []), "same": note.get("same")})
+                      "parts": parts, "same": note.get("same"),
+                      "undoes": note.get("undoes"), "undone": note["id"] in undone})
 
     for book, entry in now_books.items():
         before = then_books.get(book)
@@ -484,10 +595,12 @@ def expect(then: dict, now: dict, notes: list[dict] | None = None) -> dict:
                             and any(fnmatch.fnmatchcase(name, p) for p in n["same"])), None)
             if excused is None:
                 reasons.append({"why": "ingredient", "name": name, "how": how})
-        for note in new_notes:
-            if "same" not in note and book in books_of_note(note, [book]):
-                reasons.append({"why": "line", "id": note["id"], "line": note["line"],
-                                "parts": note.get("parts", [])})
+        for note in active:
+            if "same" in note:
+                continue
+            named, parts = reach(note, [book])
+            if named:
+                reasons.append({"why": "line", "id": note["id"], "line": note["line"], "parts": parts})
         if reasons:
             change[book] = reasons
 
@@ -503,41 +616,158 @@ def expect(then: dict, now: dict, notes: list[dict] | None = None) -> dict:
         "gone": sorted(set(then_books) - set(now_books)),
         "builder": builder,
         "lines": lines,
-        "unsaid": bool(builder) and not any("same" not in n for n in new_notes),
+        "unsaid": bool(builder) and not any("same" not in n for n in active),
     }
 
 
-def by_reason(expected: dict) -> list[tuple[str, list[str]]]:
+def by_reason(expected: dict, short: bool = False) -> list[tuple[str, list[str]]]:
     """The expected changes grouped for a reader: (reason in plain words,
-    the books), the reason with the most books first."""
+    the books), the reason with the most books first. ``short``: as a
+    release's text says it (a line as it is written; a text once, whatever
+    the numbering it is laid on)."""
     groups: dict[str, list[str]] = {}
     for book, reasons in expected["change"].items():
         for reason in reasons:
-            if reason["why"] == "ingredient":
-                words = f"{describe(reason['name'])} {reason['how']}"
+            if reason["why"] == "line":
+                words = reason["line"] if short else f"line {reason['id']}: {reason['line']}"
+            elif short:
+                words = f"{in_short(reason['name'])} {reason['how']}"
             else:
-                words = f"line {reason['id']}: {reason['line']}"
-            groups.setdefault(words, []).append(book)
+                words = f"{describe(reason['name'])} {reason['how']}"
+            if book not in groups.setdefault(words, []):
+                groups[words].append(book)
     return sorted(groups.items(), key=lambda item: (-len(item[1]), item[0]))
 
 
-def check(expected: dict, then: dict, built: dict[str, dict]) -> dict:
+def in_short(name: str) -> str:
+    """An ingredient as a release's text names it: no key, no numbering."""
+    from .config.registry import ENGLISH_LANGUAGE_NAMES
+
+    def language(code: str) -> str:
+        return ENGLISH_LANGUAGE_NAMES.get(code, code)
+
+    def whose(rest: str) -> str:
+        return ("the Warsh books" if "warsh" in rest else
+                "the IndoPak books" if "indopak" in rest else "the Hafs books")
+
+    kind, _, rest = name.partition(":")
+    if kind in ("translation", "tafsir"):
+        key = rest.rpartition(":")[0]
+        entry = texts.load_list().get(key if kind == "translation" else f"tafsir:{key}", {})
+        who = entry.get("name") or key
+        return f"the {kind} {language(entry['language'])}, {who}" if entry.get("language") else f"the {kind} {who}"
+    if kind in ("quran", "pages", "parts", "words", "transliteration"):
+        what = {"quran": "the Quran text", "pages": "the printed mushaf's page numbers",
+                "parts": "the division into parts and ahzab", "words": "the Quran text cut into words",
+                "transliteration": "the words' transliteration"}[kind]
+        return f"{what} of {whose(rest)}"
+    if kind == "names":
+        code = rest.rpartition(":")[2]
+        return f"the surahs' names of {whose(rest)}" + ("" if code == "-" else f" ({language(code)})")
+    if kind == "meanings":
+        return f"the word meanings ({language(rest.rpartition(':')[2])})"
+    if kind == "font":
+        return f"the font file {rest.partition(':')[0]}"
+    if kind == "cover-font":
+        return f"the cover picture's font file {rest}"
+    if kind == "config":
+        return "the book's own settings"
+    if kind == "directions":
+        return "the direction of the book's second texts"
+    return "other data of the book"
+
+
+def for_readers(expected: dict | None, total: int, changed: int, new: int) -> list[str]:
+    """What a publish changed, as the lines of a release's text: how many
+    books changed, each reason with its number of books, and that the other
+    books are the very files that were published before. ``total`` counts
+    every book of the publish, the new ones too."""
+    kept = total - changed - new
+    lines = ["### What changed in the books", ""]
+    if not changed and not new:
+        lines.append(f"No book changed: all {total} are the same files as were published before, "
+                     "and keep their version.")
+        return lines
+    said = []
+    if changed:
+        said.append(f"{changed} of {total} books changed")
+    if new:
+        said.append(f"{new} of {total} books are new" if not changed else f"{new} are new")
+    lines.append(", ".join(said) + (f". The other {kept} are the same files as were published "
+                                    "before, and keep their version." if kept else "."))
+    if expected and expected["change"]:
+        lines.append("")
+        for words, books in by_reason(expected, short=True):
+            lines.append(f"- {len(books)} book(s): {words}")
+    return lines
+
+
+# The parts of a book that a change of an ingredient is known to reach.
+# Only for the kinds where a trial has shown it (one ingredient changed,
+# every book built, the parts that differ read off), with what follows from
+# the builder's code beside it (a translation that gains its first note
+# gives the book a notes page, an entry on the contents page and a line in
+# the package file); every other kind may reach any part. A book that
+# changes in a part none of its reasons is known to reach either changed
+# for another cause as well, which has no line, or shows that a kind
+# reaches further than this table knows: then a line that names the books
+# and the parts says so.
+MAY_REACH = {
+    "translation": ("chapters", "chapters-text", "notes", "notes-text", "contents", "package"),
+    "quran": ("chapters", "chapters-text", "contents", "notes", "notes-text"),
+    "pages": ("chapters", "chapters-text", "contents"),
+    "names": ("chapters", "chapters-text", "contents", "notes", "notes-text", "package"),
+    "meanings": ("chapters", "chapters-text", "stylesheet", "package"),
+    "font": ("fonts", "cover"),
+    "cover-font": ("cover",),
+}
+
+
+def _may_reach(reasons: list[dict]) -> set[str] | None:
+    """The parts a book with these reasons may change in; None = any."""
+    allowed: set[str] = set()
+    for reason in reasons:
+        if reason["why"] == "line":
+            parts = reason["parts"] or None
+        else:
+            parts = MAY_REACH.get(reason["name"].partition(":")[0])
+        if parts is None:
+            return None
+        allowed.update(parts)
+        # the words of a page cannot change without the page
+        allowed.update(part[:-len("-text")] for part in parts if part.endswith("-text"))
+    return allowed
+
+
+def check(expected: dict, then: dict, built: dict[str, dict],
+          ignore_parts: tuple[str, ...] = ()) -> dict:
     """Set what was built beside what was expected (the second half of the
     rule). ``built`` is {book: {"content": digest, "parts": {...}}} of the
     newly built books; ``then`` the channel's record.
 
-    Returns "ok", and four lists that should be empty:
+    ``ignore_parts``: parts left out of the comparison, for books built on
+    another kind of machine than the published ones (the cover picture is
+    drawn by the machine's own libraries). A book then counts as changed
+    when a part outside those differs, and its content digest is not asked.
+
+    Returns "ok", three lists that must be empty for it:
 
       "unexpected"   books that changed and were not expected to, each
                      with the parts that differ
       "unchanged"    books that were expected to change and did not, each
                      with its reasons
-      "further"      books that changed in a part their lines do not name
-      "unknown"      books the channel's record has no content digest for
-                     (nothing can be said about them)
+      "further"      books that changed in a part that none of their
+                     reasons is known to reach (a line's "parts";
+                     `MAY_REACH`)
+
+    and two lists of what could not be judged:
+
+      "unknown"      books the record has no content digest for
+      "no_parts"     changed books whose parts could not be compared (the
+                     record names none for them)
     """
     then_books = then.get("books", {})
-    unexpected, unchanged, further, unknown = [], [], [], []
+    unexpected, unchanged, further, unknown, no_parts = [], [], [], [], []
     for book, now in sorted(built.items()):
         before = then_books.get(book)
         if before is None:
@@ -545,20 +775,216 @@ def check(expected: dict, then: dict, built: dict[str, dict]) -> dict:
         if not before.get("content"):
             unknown.append(book)
             continue
-        changed = before["content"] != now["content"]
         reasons = expected["change"].get(book, [])
-        old_parts, new_parts = before.get("parts", {}), now.get("parts", {})
-        differ = sorted(p for p in set(old_parts) | set(new_parts)
-                        if old_parts.get(p) != new_parts.get(p)) if old_parts else []
+        old_parts, new_parts = before.get("parts") or {}, now.get("parts") or {}
+        differ = [p for p in PARTS if old_parts.get(p) != new_parts.get(p)
+                  and p not in ignore_parts] if old_parts else []
+        if ignore_parts:
+            if not old_parts:
+                unknown.append(book)
+                continue
+            changed = bool(differ)
+        else:
+            changed = before["content"] != now["content"]
         if changed and not reasons:
             unexpected.append({"book": book, "parts": differ})
         elif not changed and reasons:
             unchanged.append({"book": book, "reasons": reasons})
-        elif changed and differ and all(r["why"] == "line" and r["parts"] for r in reasons):
-            allowed = {p for r in reasons for p in r["parts"]}
-            beyond = [p for p in differ if p not in allowed]
-            if beyond:
-                further.append({"book": book, "parts": beyond, "allowed": sorted(allowed)})
+        elif changed:
+            allowed = _may_reach(reasons)
+            if allowed is not None and not old_parts:
+                no_parts.append(book)
+            elif allowed is not None:
+                beyond = [p for p in differ if p not in allowed]
+                if beyond:
+                    further.append({"book": book, "parts": beyond, "allowed": sorted(allowed)})
     return {"ok": not (unexpected or unchanged or further),
-            "unexpected": unexpected, "unchanged": unchanged,
-            "further": further, "unknown": unknown}
+            "unexpected": unexpected, "unchanged": unchanged, "further": further,
+            "unknown": unknown, "no_parts": no_parts}
+
+
+# ---------------------------------------------------------------------------
+# For the commands and the publish step: records from the tree, from a
+# build, from a channel; and the answers in a reader's words
+# ---------------------------------------------------------------------------
+
+def _offline() -> None:
+    from .data.cache import set_stale_policy
+
+    set_stale_policy("offline")
+
+
+def _list_of_path(config_path: str) -> tuple[str, dict[str, str]]:
+    from .config.schema import load_config
+
+    config = load_config(config_path)
+    return f"{config.output_filename}.epub", of_config(config)
+
+
+def lists_of_configs(config_paths, jobs: int = 1) -> dict[str, dict]:
+    """{book file name: {"made_of": ...}} for these configs, without making
+    a book: only the data is loaded and the fonts are read. Offline (a
+    text that is not in the cache is an error, as in a build of the set)."""
+    paths = [str(p) for p in config_paths]
+    if jobs > 1 and len(paths) > 1:
+        import multiprocessing
+        from concurrent.futures import ProcessPoolExecutor
+
+        with ProcessPoolExecutor(max_workers=jobs, initializer=_offline,
+                                 mp_context=multiprocessing.get_context("spawn")) as pool:
+            pairs = list(pool.map(_list_of_path, paths, chunksize=4))
+    else:
+        _offline()
+        pairs = [_list_of_path(path) for path in paths]
+    return {name: {"made_of": made} for name, made in pairs}
+
+
+def of_built(directory: Path | str) -> tuple[dict[str, dict], list[str]]:
+    """What is known of the built books in a folder: for each its list (as
+    the build kept it beside the book), the digest of its content, its
+    parts and the version it carries. Also the books without a list."""
+    from .book_version import content_digest, parts_of, version_of
+
+    books, without = {}, []
+    for path in sorted(Path(directory).glob("*.epub")):
+        made = read_beside(path)
+        if made is None:
+            without.append(path.name)
+            continue
+        books[path.name] = {"made_of": made, "content": content_digest(path),
+                            "parts": parts_of(path), "version": version_of(path)}
+    return books, without
+
+
+def record_address(where: str) -> str:
+    """Where a record is read from: "test" (the test channel), "release"
+    (the latest release), or an address or a file as given."""
+    from .epub.builder import PROJECT_URL
+
+    if where == "test":
+        return f"{PROJECT_URL}/releases/download/test-build/{RECORD_NAME}"
+    if where == "release":
+        return f"{PROJECT_URL}/releases/latest/download/{RECORD_NAME}"
+    return where
+
+
+def read_record(where: str, timeout: int = 60) -> dict | None:
+    """The record at a place (see `record_address`), or None when the
+    place has none (a channel from before books had a record)."""
+    import urllib.error
+    import urllib.request
+
+    address = record_address(where)
+    if not address.startswith(("http://", "https://")):
+        path = Path(address)
+        return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
+    try:
+        with urllib.request.urlopen(address, timeout=timeout) as answer:
+            return json.loads(answer.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return None
+        raise
+
+
+def parts_in_words(parts) -> str:
+    """Parts of a book as a reader is told them."""
+    parts = list(parts)
+    said = []
+    for part in parts:
+        if part.endswith("-text"):
+            continue
+        words = PART_WORDS.get(part, part)
+        if part in ("chapters", "notes"):
+            words += (" (the words too)" if f"{part}-text" in parts
+                      else " (the markup only: the words are the same)")
+        said.append(words)
+    return ", ".join(said) or "no part that is told apart"
+
+
+def say_expected(expected: dict, then: dict, now: dict) -> list[str]:
+    """The expectation in plain lines."""
+    lines = []
+    lines.append("- compared with the record of the published books")
+    total = len(now.get("books", {}))
+    count = len(expected["change"])
+    lines.append(f"- expected to change: {count} of {total} books" if count
+                 else f"- expected to change: none of {total} books")
+    for words, books in by_reason(expected):
+        lines.append(f"  - {len(books)} book(s): {words}")
+    for line in expected["lines"]:
+        if line["undone"] and line["undoes"]:
+            lines.append(f"  - line {line['id']}: takes back only lines that were never published "
+                         f"({', '.join(line['undoes'])}); it expects nothing")
+        elif line["undone"]:
+            lines.append(f"  - line {line['id']}: taken back by another new line before it was "
+                         "ever published; it expects nothing")
+        elif line["same"]:
+            lines.append(f"  - line {line['id']}: says that {', '.join(line['same'])} changed and "
+                         f"the books stay the same ({len(line['books'])} book(s) named)")
+        elif not line["books"]:
+            lines.append(f"  - line {line['id']}: names none of these books")
+    if expected["new"]:
+        lines.append(f"- new (not published yet): {len(expected['new'])}")
+    builder = expected["builder"]
+    if builder:
+        names = ", ".join(sorted(builder)[:5]) + (f" and {len(builder) - 5} more" if len(builder) > 5 else "")
+        if expected["unsaid"]:
+            lines.append(f"- the builder's own files: {len(builder)} differ from the published state "
+                         f"({names}). No new line says what that does to the books, so no book is "
+                         "expected to change because of the builder")
+        else:
+            lines.append(f"- the builder's own files: {len(builder)} differ from the published state "
+                         f"({names}); the new lines say what that does to the books")
+    return lines
+
+
+def say_verdict(verdict: dict) -> list[str]:
+    """The three lists of `check` that stop a publish, in plain lines;
+    empty when all is as expected."""
+    lines = []
+    if verdict["unexpected"]:
+        lines.append(f"- {len(verdict['unexpected'])} book(s) changed and nothing in the record says why:")
+        for item in verdict["unexpected"][:30]:
+            where = f": differs in {parts_in_words(item['parts'])}" if item["parts"] else ""
+            lines.append(f"  - {item['book']}{where}")
+        if len(verdict["unexpected"]) > 30:
+            lines.append(f"  - and {len(verdict['unexpected']) - 30} more")
+        lines.append("  - what to do: find the cause. A change that is meant gets its line in "
+                     "data/book_changes.json (which books, which parts, what for); then run again")
+    if verdict["unchanged"]:
+        lines.append(f"- {len(verdict['unchanged'])} book(s) were expected to change and came out the same:")
+        for item in verdict["unchanged"][:30]:
+            why = "; ".join(sorted({describe(r["name"]) + " " + r["how"] if r["why"] == "ingredient"
+                                    else "line " + r["id"] for r in item["reasons"]}))
+            lines.append(f"  - {item['book']}: expected because {why}")
+        if len(verdict["unchanged"]) > 30:
+            lines.append(f"  - and {len(verdict['unchanged']) - 30} more")
+        lines.append("  - what to do: find out why the change does not reach the book. Where that is "
+                     'right, a line in data/book_changes.json says so ("same" for an ingredient, '
+                     '"undoes" for a line that was taken back); then run again')
+    if verdict["further"]:
+        lines.append(f"- {len(verdict['further'])} book(s) changed in a part that none of their "
+                     "reasons is known to reach:")
+        for item in verdict["further"][:30]:
+            lines.append(f"  - {item['book']}: also {parts_in_words(item['parts'])} "
+                         f"(its reasons are known to reach: {', '.join(item['allowed'])})")
+        if len(verdict["further"]) > 30:
+            lines.append(f"  - and {len(verdict['further']) - 30} more")
+        lines.append("  - what to do: look at what changed there. Either something else changed these "
+                     "books as well (find it; a change that is meant gets its line), or the change "
+                     "that is known reaches further than this builder knows: then a line that names "
+                     "these books and the parts says so")
+    return lines
+
+
+def say_gaps(verdict: dict) -> list[str]:
+    """What `check` could not judge, in plain lines (said in every case)."""
+    lines = []
+    if verdict["unknown"]:
+        lines.append(f"- {len(verdict['unknown'])} book(s) could not be compared: the published "
+                     "record has no digest for them")
+    if verdict["no_parts"]:
+        lines.append(f"- {len(verdict['no_parts'])} changed book(s): the published record names no "
+                     "parts for them, so which parts changed could not be checked")
+    return lines

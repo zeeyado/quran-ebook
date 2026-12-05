@@ -1,6 +1,7 @@
 """Command-line interface for quran-ebook."""
 
 import functools
+import json
 import os
 import re
 import shutil
@@ -1065,6 +1066,191 @@ def sources_watch(record: bool, pages: tuple[str, ...]):
     if fresh or waiting:
         raise SystemExit(1)
     click.secho("  nothing new, nothing waiting", fg="green")
+
+
+def _configs_for(config_paths: tuple[str, ...], set_file: str | None) -> tuple[str, ...]:
+    """The configs a command covers: the given ones, or those of a set file."""
+    if set_file is not None:
+        from .release_set import load_release_set
+
+        try:
+            config_paths = tuple(os.path.relpath(p) for p in load_release_set(set_file, _REPO_ROOT))
+        except ValueError as e:
+            click.secho(str(e), fg="red", err=True)
+            raise SystemExit(1) from None
+    if not config_paths:
+        click.secho("Provide config paths, or use --set.", fg="red", err=True)
+        raise SystemExit(1)
+    return config_paths
+
+
+@main.group()
+def books():
+    """What each book is made of, and which books a publish is expected to change.
+
+    A record tells beforehand which books change; a build only checks it.
+    `made-of` prints one book's list, `record` writes the lists of a set,
+    `expect` names the books expected to change against what is published,
+    `check` sets built books beside that expectation.
+    """
+
+
+@books.command("made-of")
+@click.argument("config_paths", nargs=-1, type=click.Path(exists=True))
+def books_made_of(config_paths: tuple[str, ...]):
+    """Print what the book of each config is made of. Nothing is built."""
+    from . import made_of as M
+
+    if not config_paths:
+        click.secho("Provide config paths.", fg="red", err=True)
+        raise SystemExit(1)
+    for name, entry in M.lists_of_configs(config_paths).items():
+        click.echo(name)
+        for ingredient, digest in entry["made_of"].items():
+            click.echo(f"  {digest[:12]}  {ingredient:<52} {M.describe(ingredient)}")
+
+
+@books.command("record")
+@click.argument("config_paths", nargs=-1, type=click.Path(exists=True))
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="The configs listed in this file (the release set).")
+@click.option("--built", "built_dir", type=click.Path(exists=True, file_okay=False), default=None,
+              help="Take the record from the books of this folder instead: the lists their "
+                   "build kept beside them, and each book's parts and version.")
+@click.option("-o", "--out", "out_path", required=True, type=click.Path(dir_okay=False),
+              help="Where the record is written.")
+@click.option("--jobs", default=4, show_default=True, help="Books loaded side by side.")
+def books_record(config_paths: tuple[str, ...], set_file: str | None, built_dir: str | None,
+                 out_path: str, jobs: int):
+    """Write the record of a set of books: what each is made of, the
+    builder's own files, the lines the tree has. Nothing is built."""
+    from . import made_of as M
+
+    if built_dir:
+        found, without = M.of_built(built_dir)
+        if without:
+            click.secho(f"{len(without)} book(s) in {built_dir} have no list beside them "
+                        f"(built by an older builder): {', '.join(without[:3])}", fg="red", err=True)
+            raise SystemExit(1)
+    else:
+        found = M.lists_of_configs(_configs_for(config_paths, set_file), jobs)
+    record = M.record(found)
+    Path(out_path).write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    click.echo(f"the record of {len(found)} books -> {out_path}")
+
+
+def _then_or_stop(against: str) -> dict:
+    from . import made_of as M
+
+    try:
+        then = M.read_record(against)
+    except Exception as e:
+        click.secho(f"The record at {M.record_address(against)} could not be read: {e}", fg="red", err=True)
+        raise SystemExit(1) from None
+    if then is not None and M.record_is_older(then):
+        click.secho(f"The record at {M.record_address(against)} is of an older form than this builder "
+                    "writes: nothing can be expected or checked against it; the next publish writes "
+                    "the new form.", fg="yellow", err=True)
+        raise SystemExit(2)
+    fault = M.record_fault(then) if then is not None else None
+    if fault:
+        click.secho(f"The record at {M.record_address(against)} cannot be used: {fault}", fg="red", err=True)
+        raise SystemExit(1)
+    if then is None:
+        click.secho(f"There is no record at {M.record_address(against)}: these books were published "
+                    "before books had a record. Nothing can be expected or checked against them; "
+                    "the first publish from this builder writes the first record.", fg="yellow", err=True)
+        raise SystemExit(2)
+    return then
+
+
+@books.command("expect")
+@click.argument("config_paths", nargs=-1, type=click.Path(exists=True))
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="The configs listed in this file (the release set).")
+@click.option("--against", required=True,
+              help="What is published: test (the test channel), release (the latest release), "
+                   "or a record file or its address.")
+@click.option("--names", is_flag=True, help="Name every book under its reason.")
+@click.option("--json", "json_out", type=click.Path(dir_okay=False), default=None,
+              help="Also write the expectation as JSON here.")
+@click.option("--jobs", default=4, show_default=True, help="Books loaded side by side.")
+def books_expect(config_paths: tuple[str, ...], set_file: str | None, against: str, names: bool,
+                 json_out: str | None, jobs: int):
+    """Which books is a publish expected to change, and why? Nothing is built.
+
+    The lists of the tree as it is now are set beside the published record.
+    A book whose data, fonts or config differ is expected to change; so is
+    a book that a new line of data/book_changes.json names (a change to the
+    builder itself). Every other book is expected to stay as it is.
+    """
+    from . import made_of as M
+
+    then = _then_or_stop(against)
+    try:
+        now = M.record(M.lists_of_configs(_configs_for(config_paths, set_file), jobs))
+        expected = M.expect(then, now)
+    except M.NotesError as e:
+        click.secho(f"The lines about changes to the builder (data/book_changes.json) cannot be read: {e}",
+                    fg="red", err=True)
+        raise SystemExit(1) from None
+    click.echo(f"What the record expects of a publish ({len(now['books'])} books, nothing built):")
+    for line in M.say_expected(expected, then, now):
+        click.echo(line)
+    if names:
+        for words, named in M.by_reason(expected):
+            click.echo(f"\n{words}:")
+            for name in named:
+                click.echo(f"  {name}")
+    if json_out:
+        Path(json_out).write_text(json.dumps(expected, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+@books.command("check")
+@click.option("--built", "built_dir", required=True, type=click.Path(exists=True, file_okay=False),
+              help="The folder of newly built books (with the lists their build kept).")
+@click.option("--against", required=True,
+              help="What is published: test, release, or a record file or its address.")
+@click.option("--local", is_flag=True,
+              help="The books were built on another kind of machine than the published ones: "
+                   "the cover picture, which the machine's own libraries draw, is left out.")
+def books_check(built_dir: str, against: str, local: bool):
+    """Did the built books come out as the record expected? Both ways:
+    a book that changed without a reason, and a book that had a reason and
+    did not change, each stop (exit code 1). Changes nothing."""
+    from . import made_of as M
+
+    then = _then_or_stop(against)
+    built, without = M.of_built(built_dir)
+    if without:
+        click.secho(f"{len(without)} book(s) in {built_dir} have no list beside them "
+                    f"(built by an older builder): {', '.join(without[:3])}", fg="red", err=True)
+        raise SystemExit(1)
+    try:
+        now = M.record(built)
+        expected = M.expect(then, now)
+    except M.NotesError as e:
+        click.secho(f"The lines about changes to the builder (data/book_changes.json) cannot be read: {e}",
+                    fg="red", err=True)
+        raise SystemExit(1) from None
+    click.echo(f"What the record expects ({len(built)} built books):")
+    for line in M.say_expected(expected, then, now):
+        click.echo(line)
+    verdict = M.check(expected, then, built, ignore_parts=("cover",) if local else ())
+    click.echo("What was built:")
+    for line in M.say_gaps(verdict):
+        click.echo(line)
+    if verdict["ok"]:
+        changed = sum(1 for name in built if name in expected["change"])
+        same = sum(1 for name in built if name in then.get("books", {})
+                   and name not in expected["change"] and name not in verdict["unknown"])
+        click.secho(f"- as expected: {changed} changed, {same} the same"
+                    + (" (the cover picture left out)" if local else ""), fg="green")
+        return
+    for line in M.say_verdict(verdict):
+        click.echo(line)
+    click.secho("NOT as expected.", fg="red", err=True)
+    raise SystemExit(1)
 
 
 @main.group()
