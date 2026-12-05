@@ -305,6 +305,44 @@ def main() -> None:
     except Exception as e:  # noqa: BLE001
         faults.append(f"renamed-files.csv does not answer ({e})")
 
+    # --- the record of what the books are made of ---------------------------
+    # The next publish compares with it (scripts/keep_unchanged.py). A
+    # channel published before books had a record has none: that is said,
+    # and it is a fault only where this run built one.
+    # The catalog names its record (file and sha256): then the record must
+    # answer (asked again on a failure, like every file here), be that
+    # file, and say of every book what the catalog says.
+    built_record = Path(args.catalog).parent / "books-record.json" if args.catalog else None
+    built_record = built_record if built_record and built_record.is_file() else None
+    named = catalog.get("record") or {}
+    try:
+        if named.get("sha256"):
+            raw_record = ask.get(f"{books_base}/books-record.json")
+            record = json.loads(raw_record)
+            found = hashlib.sha256(raw_record).hexdigest()
+            if found != named["sha256"]:
+                faults.append("books-record.json on the channel is not the file the catalog names")
+            same = built_record is not None and found == hashlib.sha256(built_record.read_bytes()).hexdigest()
+            if built_record is not None and not same:
+                faults.append("books-record.json on the channel is not the built one")
+            books_on_record = record.get("books", {}) if isinstance(record, dict) else {}
+            apart = [v["filename"] for v in variants
+                     if books_on_record.get(v["filename"], {}).get("content") != v.get("content")
+                     or books_on_record.get(v["filename"], {}).get("version") != v.get("version")]
+            if apart:
+                faults.append(f"books-record.json and the catalog say different things about "
+                              f"{len(apart)} book(s): {apart[0]}")
+            say(f"- books-record.json answers: what {len(books_on_record)} books are made of"
+                + (", the same file as the built one" if same else "")
+                + ("" if apart else "; it says of every book what the catalog says"))
+        elif built_record is not None:
+            faults.append("the catalog on the channel names no record of what the books are made "
+                          "of (this run built one)")
+        else:
+            say("- no record yet of what the books are made of (the next publish of the books writes the first)")
+    except Exception as e:  # noqa: BLE001
+        faults.append(f"books-record.json could not be read ({e})")
+
     # --- the feeds ---------------------------------------------------------
     if feeds_base:
         names = {v["filename"] for v in variants}

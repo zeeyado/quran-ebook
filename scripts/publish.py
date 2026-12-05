@@ -100,7 +100,7 @@ PROBE = "publish-probe.txt"  # the small file of `ready`
 # What this script puts on a channel page. Everything else there belongs
 # to someone else and is carried over.
 OUR_SUFFIXES = (".epub", ".xml")
-OUR_NAMES = ("catalog.json", "renamed-files.csv", PROBE)
+OUR_NAMES = ("catalog.json", "renamed-files.csv", "books-record.json", PROBE)
 
 
 def say(line: str = "") -> None:
@@ -300,7 +300,7 @@ def cmd_feeds(args) -> None:
 # channel: fill a waiting page, check it, swap it in
 # ---------------------------------------------------------------------
 
-def channel_body(ch: dict, sha: str, books: int, epubcheck: str) -> str:
+def channel_body(ch: dict, sha: str, books: int, epubcheck: str, changes: str = "") -> str:
     stamp = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
     check = {"passed": "passed, every book",
              "skipped": "not run in this build (the books are not validated)"
@@ -310,8 +310,18 @@ def channel_body(ch: dict, sha: str, books: int, epubcheck: str) -> str:
         f"- built: {stamp}\n- source: `{sha}`\n- books: {books}\n"
         f"- epubcheck: {check}\n"
         f"- OPDS for KOReader: `{SITE}/{ch['site']}/opds/root.xml`\n\n"
-        f"Official releases: see the [latest release](../../releases/latest)."
+        + (changes.rstrip("\n") + "\n\n" if changes else "")
+        + "Official releases: see the [latest release](../../releases/latest)."
     )
+
+
+def changes_in(body: str) -> str:
+    """The lines about what changed, as they stand in a channel page's text."""
+    start = body.find("### What changed in the books")
+    if start < 0:
+        return ""
+    end = body.find("Official releases:", start)
+    return body[start:end if end >= 0 else len(body)].strip()
 
 
 def cmd_channel(args) -> None:
@@ -320,11 +330,18 @@ def cmd_channel(args) -> None:
     out = Path(args.books)
     books = sorted(out.glob("*.epub"))
     catalog, renamed = out / "catalog.json", out / "renamed-files.csv"
+    # what each book is made of (scripts/keep_unchanged.py writes it): the
+    # next publish compares with it
+    record = out / "books-record.json"
+    # what this publish changed, for the page's text (the same step writes it)
+    told = out / "books-changes.md"
+    changes = told.read_text(encoding="utf-8") if told.is_file() else ""
     if not books:
         stop(f"no books in {out}/. Build first.")
     if not catalog.exists():
         stop(f"no {catalog}. Run gen_catalog.py first.")
-    ours = books + ([renamed] if renamed.exists() else []) + [catalog]
+    ours = (books + ([renamed] if renamed.exists() else [])
+            + ([record] if record.exists() else []) + [catalog])
 
     say(f"### Publishing {len(books)} books to the {args.channel} channel")
     live = public_release(live_tag)
@@ -334,7 +351,10 @@ def cmd_channel(args) -> None:
         # the page's text should say so.
         if args.epubcheck == "passed" and "epubcheck: passed" not in (live.get("body") or ""):
             change(live, live_tag, None, {
-                "body": channel_body(ch, args.sha, len(books), "passed"),
+                # (what changed stays as the publish that put these files
+                # there said it: this run kept every one of them)
+                "body": channel_body(ch, args.sha, len(books), "passed",
+                                     changes_in(live.get("body") or "")),
                 "draft": False, "prerelease": True, "make_latest": "false"})
             say("- its text now says that epubcheck passed: these very files went through it in this run")
         return
@@ -395,7 +415,7 @@ def cmd_channel(args) -> None:
         delete_release(live, live_tag)
     change(draft, live_tag, args.sha, {
         "name": f"{ch['title']} ({time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())})",
-        "body": channel_body(ch, args.sha, len(books), args.epubcheck),
+        "body": channel_body(ch, args.sha, len(books), args.epubcheck, changes),
         "draft": False, "prerelease": True, "make_latest": "false"})
     now = went_public(draft["id"], live_tag)
     wrong = checked(now, ours)

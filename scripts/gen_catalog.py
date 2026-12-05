@@ -34,6 +34,12 @@ Fields per variant:
                 and the build's date: the same for two builds of an
                 unchanged book (src/quran_ebook/book_version.py)
 
+Beside the variants, "record" names the record of what these books are
+made of (books-record.json in the same folder, with its sha256) when the
+build's keep step wrote one: the next publish asks for exactly that file,
+so a record that does not answer, or another one, is not taken for "this
+channel has none".
+
 Usage:
     python scripts/gen_catalog.py [-o output/catalog.json] [--output-dir output]
                                   [--set release_set.txt]
@@ -304,6 +310,11 @@ def main() -> None:
         if args.require_artifacts:
             sys.exit(f"ERROR: {msg}: {extra[:5]}")
         print(f"  note: {msg}")
+
+    record = out_dir / "books-record.json"
+    if record.is_file():
+        catalog["record"] = {"file": record.name,
+                             "sha256": hashlib.sha256(record.read_bytes()).hexdigest()}
 
     out = ROOT / args.out
     out.parent.mkdir(parents=True, exist_ok=True)

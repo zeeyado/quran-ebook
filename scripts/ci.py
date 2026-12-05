@@ -9,7 +9,9 @@ words how it ended.
                                              channel (about 12 minutes)
     python scripts/ci.py test --epubcheck    the same, with epubcheck on every
                                              book (about 20 minutes)
-    python scripts/ci.py build               build only; nothing is published
+    python scripts/ci.py build               build only; nothing is published. The books are
+                                             compared with the test channel as a test publish
+                                             would compare them
     python scripts/ci.py status              the last runs, and the test
                                              channel as a reader sees it
     python scripts/ci.py watch [RUN]         follow a run that is going (the
@@ -288,7 +290,9 @@ def main() -> None:
                          "A test publish: the books of the release set to the test channel"
                          + (", with epubcheck on every book." if args.epubcheck else "."))
     elif args.command == "build":
-        code = cmd_start(args, {}, "A build only: nothing is published; the books are kept on the run's page.")
+        code = cmd_start(args, {}, "A build only: nothing is published. The books are compared with the "
+                         "test channel as a test publish would compare them, and kept on the "
+                         "run's page (also when the comparison stops the run).")
     elif args.command == "status":
         code = cmd_status(args)
     elif args.command == "watch":

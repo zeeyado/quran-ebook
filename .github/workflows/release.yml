@@ -246,6 +246,12 @@ jobs:
           quran-ebook build --offline --set canary_set.txt
           quran-ebook validate
 
+      # The record of what a book is made of, checked on itself: its rules
+      # on made-up cases, and on the three sample books that the list a
+      # build keeps is the list taken without building.
+      - name: Check the record of what a book is made of
+        run: python scripts/check_book_record.py --built output --set canary_set.txt
+
       # The word dictionary (the zip in release/) is attached to the
       # release. It must answer every Quran word of the books, cut the way
       # KOReader cuts a word. Here on the three sample books, so that an
@@ -458,13 +464,20 @@ jobs:
       # freshly built books; a kept file was checked by the run that
       # first published it.
       #   the test channel, a practice run   against the test channel
+      #   a run that publishes nothing       against the test channel too: it
+      #   (the release set)                  says what a test publish would do
       #   a release                          against the last release
-      #   a pre-release, a run that
-      #   publishes nothing, every config    against nothing: all are new
+      #   a pre-release, every config        against nothing: all are new
+      # Before a file is kept, the channel's record of what its books are
+      # made of says which books are EXPECTED to change, and the built
+      # books are checked against that, both ways; a disagreement stops the
+      # job here, before the publish job. The step writes the record of
+      # this build (output/books-record.json), which is published with the
+      # books.
       - name: Keep the published file of a book that did not change
         run: |
           case "$MODE/$PUBLISH/$ROSTER" in
-            test/test/release|test/practice/practice)
+            test/test/release|test/practice/practice|test/none/release)
               base="https://github.com/${{ github.repository }}/releases/download/test-build" ;;
             release/*)
               base="https://github.com/${{ github.repository }}/releases/latest/download" ;;
@@ -524,7 +537,12 @@ jobs:
       # Everything the publish job needs, and what a person may want to
       # download from the run's page. All of it lies in output/, so that
       # the artifact's layout is always the same.
+      # Also when a step before it stopped the job (the keep step, on books
+      # that are not what the record expects): the built books are what is
+      # needed to find the cause. The publish job runs only after a build
+      # job that passed.
       - name: Keep the built files (for the publish job, and for download)
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
           name: books-${{ github.run_number }}
@@ -534,6 +552,8 @@ jobs:
             output/*.epub
             output/catalog.json
             output/renamed-files.csv
+            output/books-record.json
+            output/books-changes.md
             output/version.txt
             output/previous_tag.txt
             output/release_body.md
@@ -601,7 +621,7 @@ jobs:
             --notes output/release_body.md --generate-notes ${previous:+--previous-tag "$previous"} \
             ${{ env.MODE == 'pre' && '--prerelease' || '--latest' }} \
             output/*.epub release/quran_qpc_en_stardict_v*.zip \
-            output/catalog.json output/renamed-files.csv
+            output/catalog.json output/renamed-files.csv output/books-record.json
 
       # The stable feeds and the catalog on the site: RELEASES ONLY (a
       # pre-release or a test run never touches them). Each step replaces
@@ -654,7 +674,7 @@ jobs:
           python3 scripts/publish.py ready --tag practice-release --target "${{ github.sha }}"
           python3 scripts/publish.py version --tag practice-release --target "${{ github.sha }}" \
             --notes "$RUNNER_TEMP/notes.md" --prerelease --generate-notes --previous-tag v0.10.0 \
-            output/*.epub output/catalog.json output/renamed-files.csv
+            output/*.epub output/catalog.json output/renamed-files.csv output/books-record.json
           python3 scripts/check_channel.py \
             --books-base "https://github.com/${{ github.repository }}/releases/download/practice-release" \
             --no-feeds --catalog output/catalog.json --version "$(cat output/version.txt)"

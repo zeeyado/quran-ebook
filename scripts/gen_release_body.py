@@ -157,7 +157,15 @@ def render(tag: str, notes: str) -> str:
     n_books = len(read_release_set(ROOT / DEFAULT_NAME))
     dictionary = dictionary_name()
     lines = [pre_release_line(tag), ""] if PRE_RELEASE.match(tag) else []
-    lines += [notes, "", "## Pick a book", ""]
+    lines += [notes, ""]
+    # What changed in the books since the release before, by the record
+    # (the build's keep step writes it; not there in the first seconds of
+    # a run, when this text is only checked, nor for a pre-release, which
+    # is compared with nothing)
+    changes = ROOT / "output" / "books-changes.md"
+    if changes.is_file():
+        lines += [changes.read_text(encoding="utf-8").rstrip("\n"), ""]
+    lines += ["## Pick a book", ""]
     lines += [f"- [{label}]({assets}/{file})" for _config, file, label in PICKS]
     lines += [
         "",
