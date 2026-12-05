@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-en+layout-continuous-tap-translation</id>
   <title>English · Continuous + tap-translation</title>
-  <updated>2026-12-03T21:11:12Z</updated>
+  <updated>2026-12-05T13:42:44Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en+layout-continuous-tap-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-hilali-khan</id>
     <title>Al-Hilali &amp; Khan · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Al-Hilali &amp; Khan</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-khattab</id>
     <title>Dr. Mustafa Khattab (The Clear Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -72,7 +72,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-khattab-fn</id>
     <title>Dr. Mustafa Khattab (The Clear Quran, Annotated) · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -81,7 +81,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-haleem</id>
     <title>M.A.S. Abdel Haleem · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>M.A.S. Abdel Haleem</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -90,7 +90,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-asad</id>
     <title>Muhammad Asad (The Message of the Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -99,7 +99,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-asad-fn</id>
     <title>Muhammad Asad (The Message of the Quran, Annotated) · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -108,7 +108,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-sahih</id>
     <title>Sahih International · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
@@ -117,7 +117,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-maududi</id>
     <title>Sayyid Abul Ala Maududi (Tafhim ul-Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-03T21:11:12Z</updated>
+    <updated>2026-12-05T13:42:44Z</updated>
     <author><name>Sayyid Abul Ala Maududi (Tafhim ul-Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · English</content>
