@@ -83,8 +83,8 @@ One way for every fault, so that a repair is never one reader's view of one copy
 | # | Step | What it leaves behind |
 |---|---|---|
 | 1 | **Name the fault.** Its line in `data/texts.json` says where, what, how heavy, whose | the line, `"state": "open"` |
-| 2 | **Find a witness that is not the same copy.** In this order: the source's own change notes (`quran-ebook sources watch`); a copy of another origin (the publisher's own edition, or another place's copy that does not have the fault); the Arabic of the ayah, where a name or a number stands at one ayah only | what the witness is and where it came from |
-| 3 | **Write the repair** where its kind belongs: `data/translation_patches.json` for an ayah's text, `data/footnote_patches.json` for a note, the loader only for a fault of a whole kind. The entry names its witness | the entry |
+| 2 | **Find a witness that is not the same copy.** In this order: the source's own change notes (`quran-ebook sources watch`); a copy of another origin (the publisher's own edition, or another place's copy that does not have the fault); the Arabic of the ayah, where a name or a number stands at one ayah only, or where the text itself shows the fault (an ayah's words twice, the next ayah's words after its own) | what the witness is and where it came from |
+| 3 | **Write the repair** where its kind belongs: `data/translation_patches.json` for an ayah's text (every source's texts pass through it: the key is `<id>:<surah>:<ayah>` for Quran.com, `qul:<id>:...`, `local:<edition>:...` for a text bundled here, `fawazahmed0:<edition>:...`), `data/footnote_patches.json` for a note, the loader only for a fault of a whole kind. The entry names its witness | the entry |
 | 4 | **A second reading.** A reader who has not seen the first one's reasoning reads the repair against the raw sources: is the fault real, does the witness say what the repair says, is anything else touched | "holds", or the point where it does not |
 | 5 | **Apply only what both hold.** What they do not agree on stays open | |
 | 6 | **Check and record.** The suite for the text's kind: the fault is gone and no count of a reliable check has risen. Then `record.py`, and the fault's line says `"state": "repaired"` | the new digest and counts in the list |
@@ -96,6 +96,9 @@ Three rules of thumb, each learned from a repair that went wrong first:
 - **Copies that agree letter for letter are one copy.** Three places can serve the same faulty text. A witness counts only when its origin is another.
 - **A repair moves or restores the source's own words.** It never writes new ones. Where a whole newer revision of a text is the cure, that revision goes through the whole suite as a new text before it replaces the old one.
 - **Nothing is said beyond what the check can see.** A comparison that reads short entries proves nothing about long ones; a count comes from the output, not from memory.
+- **Know what the other copy is before it is a witness.** Count the ayahs that are the same in both copies, spaces and punctuation aside (marks count as letters: in Thai and the Indic scripts the vowels are marks, and a count of letters alone calls different ayahs the same). All of them: one copy, no witness. Nearly all: the same edition, a witness where the two differ. About half: another revision of the translation; its words are a later state of the text, and an entry that takes them says so.
+- **Read the next ayah before an end is restored.** An ayah that stops early may have its end at the start of the next ayah of the same copy. Then the repair is a move of the source's own words; an end taken from another copy would stand twice.
+- **A fault's line is a pointer, not a measure.** Read the place anew against the other copy before the repair is written: the line may name one ayah of a stretch, or half of the ayahs.
 
 ## Where everything comes from
 

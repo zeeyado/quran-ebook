@@ -91,7 +91,8 @@ def _apply_translation_patches(
     """Return ``verses`` with the verified repairs for this chapter applied.
 
     ``resource_id``: the Quran.com translation id, or "<source>:<id>" for a
-    translation from another source (see fetch_qul_translation_repaired).
+    translation from another source ("qul:<id>", "local:<edition>",
+    "fawazahmed0:<edition>": the three functions after this one).
     The list from the cache is never changed; a repaired ayah is a new dict.
     """
     prefix = f"{resource_id}:{chapter_number}:"
@@ -125,6 +126,27 @@ def fetch_qul_translation_repaired(
         client, chapter_number, resource_id, total_verses)
     return _apply_translation_patches(
         f"qul:{resource_id}", chapter_number, verses), from_cache
+
+
+def load_local_translation_repaired(
+    chapter_number: int, edition: str,
+) -> tuple[list[dict], bool]:
+    """A translation bundled with the repository, with the verified repairs
+    for it applied (keys "local:<edition>:<surah>:<ayah>")."""
+    verses, from_cache = _load_local_translation(chapter_number, edition)
+    return _apply_translation_patches(
+        f"local:{edition}", chapter_number, verses), from_cache
+
+
+def fetch_fawazahmed0_translation_repaired(
+    client: httpx.Client, chapter_number: int, edition: str,
+) -> tuple[list[dict], bool]:
+    """A translation from the fawazahmed0 collection, with the verified
+    repairs for it applied (keys "fawazahmed0:<edition>:<surah>:<ayah>")."""
+    verses, from_cache = _fetch_fawazahmed0_translation(
+        client, chapter_number, edition)
+    return _apply_translation_patches(
+        f"fawazahmed0:{edition}", chapter_number, verses), from_cache
 
 
 # A character reference with its closing semicolon: &quot; &#39; &#x27;
@@ -969,9 +991,10 @@ def load_quran_qcf(
             trans_data = None
             trans_from_cache = True
             if translation_source == "local" and translation_edition:
-                trans_data, trans_from_cache = _load_local_translation(ch_num, translation_edition)
+                trans_data, trans_from_cache = load_local_translation_repaired(
+                    ch_num, translation_edition)
             elif translation_source == "fawazahmed0" and translation_edition:
-                trans_data, trans_from_cache = _fetch_fawazahmed0_translation(
+                trans_data, trans_from_cache = fetch_fawazahmed0_translation_repaired(
                     client, ch_num, translation_edition
                 )
             elif translation_source == "qul" and translation_id is not None:
@@ -1339,9 +1362,10 @@ def load_quran(
             trans_data = None
             trans_from_cache = True
             if translation_source == "local" and translation_edition:
-                trans_data, trans_from_cache = _load_local_translation(ch_num, translation_edition)
+                trans_data, trans_from_cache = load_local_translation_repaired(
+                    ch_num, translation_edition)
             elif translation_source == "fawazahmed0" and translation_edition:
-                trans_data, trans_from_cache = _fetch_fawazahmed0_translation(
+                trans_data, trans_from_cache = fetch_fawazahmed0_translation_repaired(
                     client, ch_num, translation_edition
                 )
             elif translation_source == "qul" and translation_id is not None:

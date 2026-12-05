@@ -28,12 +28,12 @@ import httpx
 from ..models import Mushaf
 from .qul_api import fetch_qul_tafsir
 from .quran_api import (
-    _fetch_fawazahmed0_translation,
     _fetch_translated_names,
     _fetch_translation,
-    _load_local_translation,
     _process_translation_text,
+    fetch_fawazahmed0_translation_repaired,
     fetch_qul_translation_repaired,
+    load_local_translation_repaired,
     surah_name_meaning,
 )
 
@@ -80,9 +80,9 @@ def attach_translations_via_alignment(
             s = surah.number
             h2w = alignment[s]
             if source == "local":
-                trans, _ = _load_local_translation(s, edition)
+                trans, _ = load_local_translation_repaired(s, edition)
             elif source == "fawazahmed0":
-                trans, _ = _fetch_fawazahmed0_translation(client, s, edition)
+                trans, _ = fetch_fawazahmed0_translation_repaired(client, s, edition)
             elif source == "qul":
                 trans, _ = fetch_qul_translation_repaired(client, s, resource_id, len(h2w))
             elif source == "qul_tafsir":

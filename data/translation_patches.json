@@ -1,5 +1,5 @@
 {
- "_about": "Verified repairs of translation ayahs that a source serves damaged. Key: <translation id>:<surah>:<ayah> for the Quran.com API, and <source>:<translation id>:<surah>:<ayah> for another source (qul). 'upstream' pins the exact damaged text: the repair applies only while the source still serves it, so a fix at the source wins by itself. 'fixed' is the text the books use instead.",
+ "_about": "Verified repairs of translation ayahs that a source serves damaged. Key: <translation id>:<surah>:<ayah> for the Quran.com API, and <source>:<id>:<surah>:<ayah> for another source: qul:<translation id>, local:<edition> (a text bundled here), fawazahmed0:<edition>. 'upstream' pins the exact damaged text: the repair applies only while the source still serves it, so a fix at the source wins by itself. 'fixed' is the text the books use instead.",
  "27:26:63": {
   "resource_id": 27,
   "edition": "German, Bubenheim and Elyas",
@@ -795,5 +795,173 @@
    "A third copy of the edition, of another origin (the edition eng-ummmuhammad of the fawazahmed0 collection): \"But if they turn away\"."
   ],
   "patched": "2026-12-02"
+ },
+ "qul:919:7:1": {
+  "resource_id": 919,
+  "source": "qul",
+  "edition": "English, Muhammad Asad",
+  "verse_key": "7:1",
+  "defect": "Three letters where the ayah has four: 'Sad.' is missing after 'Alif. Lam. Mim.'.",
+  "upstream": "Alif. Lam. Mim.",
+  "fixed": "Alif. Lam. Mim. Sad.",
+  "sources": [
+   "The annotated Asad text bundled in data/asad, 7:1 (without its note mark): 'Alif. Lam. Mim. Sad.'",
+   "The Arabic of the ayah is four letters: alif, lam, mim, sad."
+  ],
+  "patched": "2026-12-05"
+ },
+ "qul:919:40:11": {
+  "resource_id": 919,
+  "source": "qul",
+  "edition": "English, Muhammad Asad",
+  "verse_key": "40:11",
+  "defect": "Stops after the first sentence: 'But now that we have acknowledged our sins, is there any way out [of this second death]?' and the closing quotation mark are missing.",
+  "upstream": "[Whereupon] they will exclaim: “O our Sus­tainer! Twice hast Thou caused us to die, just as twice Thou hast brought us to life!",
+  "fixed": "[Whereupon] they will exclaim: “O our Sus­tainer! Twice hast Thou caused us to die, just as twice Thou hast brought us to life! But now that we have acknowledged our sins, is there any way out [of this second death]?”",
+  "sources": [
+   "The annotated Asad text bundled in data/asad, 40:11 (without its note mark): the same first sentence, then 'But now that we have acknowledged our sins, is there any way out [of this second death]?' and a closing quotation mark. The mark is written here in the form this copy closes speech with (as at 40:10 and 40:12), where the witness has the plain one.",
+   "The Arabic of the ayah goes on after the two deaths and the two lives: 'so we have confessed our sins: is there any way out?'"
+  ],
+  "patched": "2026-12-05"
+ },
+ "local:asad:39:38": {
+  "resource_id": "asad",
+  "source": "local",
+  "edition": "English, Muhammad Asad (annotated)",
+  "verse_key": "39:38",
+  "defect": "After the ayah's end stands a copy of note 37 of this surah, with its label ('39:37 In this instance ... semi-divine powers.'). In the ayah itself the digitisation has '[with most people):' for '[with most people]: if' (the word 'if' lost, the wrong bracket) and 'they Will' for 'they will'.",
+  "upstream": "And thus it is [with most people):<sup foot_note=39040>40</sup> thou ask them, \"Who is it that has created the heavens and the earth?\"—they Will surely answer, \"God.\"<sup foot_note=39041>41</sup> Say: \"Have you, then, ever considered what it is that you invoke instead of God? If God wills that harm should befall me, could those [imaginary powers] remove the harm inflicted by Him? Or, if He wills that grace should alight on me, could they withhold His grace [from me]?\" Say: \"God is enough for me! In Him [alone] place their trust all who have trust [in His existence].\" 39:37 In this instance, the \"inventing of lies about God\" alludes to the attribution of a share in His divinity to anyone or anything beside Him, whether it be a belief in a plurality of deities, or in an imaginary \"incarnation\" of God in human form, or in saints allegedly endowed with semi-divine powers.",
+  "fixed": "And thus it is [with most people]: if<sup foot_note=39040>40</sup> thou ask them, \"Who is it that has created the heavens and the earth?\"—they will surely answer, \"God.\"<sup foot_note=39041>41</sup> Say: \"Have you, then, ever considered what it is that you invoke instead of God? If God wills that harm should befall me, could those [imaginary powers] remove the harm inflicted by Him? Or, if He wills that grace should alight on me, could they withhold His grace [from me]?\" Say: \"God is enough for me! In Him [alone] place their trust all who have trust [in His existence].\"",
+  "sources": [
+   "QUL translation 919 (the same translation, without notes), 39:38: '[with most people]: if thou ask them', 'they will surely answer', and the ayah ends at '[in His existence].'",
+   "The same phrase at 29:61, 31:25 and 43:9 of this text: '[with most people]: if', with the note mark after 'if'.",
+   "The passage cut from the end is, letter for letter, the text of note 37, which stands at 39:32 where its mark is: nothing is lost."
+  ],
+  "patched": "2026-12-05"
+ },
+ "39:27:30": {
+  "resource_id": 39,
+  "edition": "Malay, Abdullah Muhammad Basmeih",
+  "verse_key": "27:30",
+  "defect": "Stops at the opening quotation mark of Sulaiman's letter: the words of the letter ('In the name of Allah, the Most Gracious, the Most Merciful') are missing.",
+  "upstream": "\"Sesungguhnya surat itu dari Nabi Sulaiman, dan kandungannya (seperti berikut): `",
+  "fixed": "\"Sesungguhnya surat itu dari Nabi Sulaiman, dan kandungannya (seperti berikut): `Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani.",
+  "sources": [
+   "QUL translation 784 (the same translation in another typography), 27:30: after '(seperti berikut):' and the opening mark it has 'Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani.'",
+   "The same words are this translation's own 1:1.",
+   "The Arabic of the ayah ends with the basmala."
+  ],
+  "patched": "2026-12-05"
+ },
+ "211:25:20": {
+  "resource_id": 211,
+  "edition": "Filipino, Dar Al-Salam Center",
+  "verse_key": "25:20",
+  "defect": "Holds this translation's 25:19 once more (in the wording of its later revision, without that revision's words in brackets); the text of 25:20 itself is missing.",
+  "upstream": "Magpapasinungaling nga sila sa inyo sa sinasabi ninyo saka hindi kayo makakakaya ng isang paglilihis ni isang pag-aadya. Ang sinumang lalabag sa katarungan kabilang sa inyo ay magpapatikim Kami sa kanya ng isang pagdurusang malaki.",
+  "fixed": "Hindi Kami nagsugo bago mo ng mga isinugo malibang tunay na sila ay talagang kumakain ng pagkain at lumalakad sa mga palengke. Gumawa Kami sa ilan sa inyo para sa iba pa bilang pagsubok. Makatitiis ba kayo? Laging ang Panginoon mo ay Nakakikita.",
+  "sources": [
+   "The Arabic of 25:20 speaks of the messengers before, who ate food and walked in the markets; what stood here is the sense of 25:19.",
+   "The later revision of this translation, 25:20, as two places serve it letter for letter (they count as one copy): QUL translation 211, and QuranEnc (tagalog_rwwad, version 1.1.4, named there 'Filipino Translation (Tagalog) - Rowwad Translation Center'), read on 2026-12-05.",
+   "The copy the books use has no text of its own for this ayah, so the ayah's text is the later revision's."
+  ],
+  "patched": "2026-12-05"
+ },
+ "234:11:108": {
+  "resource_id": 234,
+  "edition": "Urdu, Fateh Muhammad Jalandhari",
+  "verse_key": "11:108",
+  "defect": "The ayah stands twice: first a run of it that ends with the last sentence of 11:107 ('your Lord does what He wills'), then the ayah's text with its own end ('a gift that is never cut off').",
+  "upstream": "اور جو نیک بخت ہوں گے، وہ بہشت میں داخل کیے جائیں گے اور جب تک آسمان اور زمین ہیں ہمیشہ اسی میں رہیں گے مگر جتنا تمہارا پروردگار چاہے۔ بےشک تمہارا پروردگار جو چاہتا ہے کردیتا ہے۔ اور جو نیک بخت ہوں گے وہ بہشت میں داخل کئے جائیں گے (اور) جب تک آسمان اور زمین ہیں ہمیشہ اسی میں رہیں گے۔ مگر جتنا تمہارا پروردگار چاہے۔ یہ (خدا کی) بخشش ہے جو کبھی منقطع نہیں ہوگی",
+  "fixed": "اور جو نیک بخت ہوں گے وہ بہشت میں داخل کئے جائیں گے (اور) جب تک آسمان اور زمین ہیں ہمیشہ اسی میں رہیں گے۔ مگر جتنا تمہارا پروردگار چاہے۔ یہ (خدا کی) بخشش ہے جو کبھی منقطع نہیں ہوگی",
+  "sources": [
+   "The text itself: what is cut opens with the ayah's own opening words and ends with the last sentence of 11:107, which stands at 11:107 in this translation.",
+   "The Arabic of 11:108 ends with 'a gift never cut off', as the kept text does; 'your Lord does what He wills' is the end of 11:107.",
+   "No copy of another origin was found: Tanzil's copy (ur.jalandhry) and QUL's (234) hold the same doubled text."
+  ],
+  "patched": "2026-12-05"
+ },
+ "144:28:53": {
+  "resource_id": 144,
+  "edition": "Dutch, Sofian S. Siregar",
+  "verse_key": "28:53",
+  "defect": "After its own text the ayah carries the sentence that belongs to 28:60 ('En welke dingen jullie ook gegeven werden: ...'), in a slightly different wording.",
+  "upstream": "En wanneer hij (de Koran) aan hen voorgedragen wordt, zeggen zij: \"Wij geloven erin. Voorwaar, het is de Waarheid van onze Heer. Voorwaar, wij hadden ons ervóór al overgegeven (aan Allah).\" En welke dingen jullie ook gegeven werden: zij zijn de genietingen van het wereldse leven en haar versiering. Maar wat van de Zijde van Allah komt is beter en blijvender. Begrijpen jullie dan niet?",
+  "fixed": "En wanneer hij (de Koran) aan hen voorgedragen wordt, zeggen zij: \"Wij geloven erin. Voorwaar, het is de Waarheid van onze Heer. Voorwaar, wij hadden ons ervóór al overgegeven (aan Allah).\"",
+  "sources": [
+   "The Arabic of 28:53 ends with 'we had surrendered already before it'.",
+   "The sentence cut from the end stands at 28:60 of this translation, where it belongs.",
+   "No copy of another origin was found: Tanzil's copy (nl.siregar) and QUL's (144) hold the same."
+  ],
+  "patched": "2026-12-05"
+ },
+ "217:89:29": {
+  "resource_id": 217,
+  "edition": "Ukrainian, Mykhaylo Yakubovych",
+  "verse_key": "89:29",
+  "defect": "After its own text ('enter among My servants') the ayah carries the words of 89:30 ('enter My garden').",
+  "upstream": "І ввійди до рабів Моїх! Увійди до раю Мого",
+  "fixed": "І ввійди до рабів Моїх!",
+  "sources": [
+   "The Arabic of 89:29 is 'So enter among My servants'; 'and enter My garden' is 89:30.",
+   "The words cut from the end are those of 89:30 of this translation, without its opening 'and'.",
+   "No copy without the fault was found: QUL's copy (217) holds the same doubled text (with a closing mark)."
+  ],
+  "patched": "2026-12-05"
+ },
+ "39:3:180": {
+  "resource_id": 39,
+  "edition": "Malay, Abdullah Muhammad Basmeih",
+  "verse_key": "3:180",
+  "defect": "After the ayah's end stands a damaged piece of the end of 3:183 ('(mukjizat) yang nyata dan dengan (korban) ... dakwakan itu)?\"').",
+  "upstream": "Dan jangan sekali-kali orang-orang yang bakhil dengan harta benda yang telah dikurniakan Allah kepada mereka dari kemurahanNya - menyangka bahawa keadaan bakhilnya itu baik bagi mereka. Bahkan ia adalah buruk bagi mereka. Mereka akan dikalongkan (diseksa) dengan apa yang mereka bakhilkan itu pada hari kiamat kelak. Dan bagi Allah jualah hak milik segala warisan (isi) langit dan bumi. Dan (ingatlah), Allah Maha Mengetahui dengan mendalam akan segala yang kamu kerjakan. (mukjizat) yang nyata dan dengan (korban) yang katakan, maka membunuh mereka, jika kamu orang-orang yang benar (dalam apa yang kamu dakwakan itu)?\"",
+  "fixed": "Dan jangan sekali-kali orang-orang yang bakhil dengan harta benda yang telah dikurniakan Allah kepada mereka dari kemurahanNya - menyangka bahawa keadaan bakhilnya itu baik bagi mereka. Bahkan ia adalah buruk bagi mereka. Mereka akan dikalongkan (diseksa) dengan apa yang mereka bakhilkan itu pada hari kiamat kelak. Dan bagi Allah jualah hak milik segala warisan (isi) langit dan bumi. Dan (ingatlah), Allah Maha Mengetahui dengan mendalam akan segala yang kamu kerjakan.",
+  "sources": [
+   "QUL translation 784 (the same translation in another typography), 3:180: letter for letter the kept text, and it ends there.",
+   "The Arabic of 3:180 ends with 'Allah is aware of what you do', as the kept text does; the piece cut belongs to the end of 3:183, where its words stand."
+  ],
+  "patched": "2026-12-05"
+ },
+ "local:asad:36:1": {
+  "resource_id": "asad",
+  "source": "local",
+  "edition": "English, Muhammad Asad (annotated)",
+  "verse_key": "36:1",
+  "defect": "After the ayah and its note mark stands a reference in brackets, '(26:2)', that is no part of the translation.",
+  "upstream": "O THOU human being!<sup foot_note=36001>1</sup> (26:2)",
+  "fixed": "O THOU human being!<sup foot_note=36001>1</sup>",
+  "sources": [
+   "QUL translation 919 (the same translation, without notes), 36:1: 'O THOU human being!', and nothing after it.",
+   "No other ayah of this text ends with a reference in brackets after its last note mark (searched over all 6,236)."
+  ],
+  "patched": "2026-12-05"
+ },
+ "local:asad:41:1": {
+  "resource_id": "asad",
+  "source": "local",
+  "edition": "English, Muhammad Asad (annotated)",
+  "verse_key": "41:1",
+  "defect": "The second letter's name reads 'Min' for 'Mim'.",
+  "upstream": "Ha. Min.<sup foot_note=41001>1</sup>",
+  "fixed": "Ha. Mim.<sup foot_note=41001>1</sup>",
+  "sources": [
+   "QUL translation 919 (the same translation, without notes), 41:1: 'Ha. Mim.'",
+   "The same two letters open surahs 42, 43, 44 and 45 of this text as 'Ha. Mim.'; the Arabic is ha, mim."
+  ],
+  "patched": "2026-12-05"
+ },
+ "local:asad:46:1": {
+  "resource_id": "asad",
+  "source": "local",
+  "edition": "English, Muhammad Asad (annotated)",
+  "verse_key": "46:1",
+  "defect": "The second letter's name reads 'Min' for 'Mim'.",
+  "upstream": "Ha. Min.<sup foot_note=46001>1</sup>",
+  "fixed": "Ha. Mim.<sup foot_note=46001>1</sup>",
+  "sources": [
+   "QUL translation 919 (the same translation, without notes), 46:1: 'Ha. Mim.'",
+   "The same two letters open surahs 42, 43, 44 and 45 of this text as 'Ha. Mim.'; the Arabic is ha, mim."
+  ],
+  "patched": "2026-12-05"
  }
 }
