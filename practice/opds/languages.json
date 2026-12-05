@@ -1,0 +1,84 @@
+{
+ "metadata": {
+  "title": "By language",
+  "modified": "2026-12-05T19:41:35Z"
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/languages.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/languages.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=navigation"
+  }
+ ],
+ "navigation": [
+  {
+   "title": "English",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/lang-en.json",
+   "type": "application/opds+json",
+   "properties": {
+    "numberOfItems": 3
+   }
+  }
+ ],
+ "facets": [
+  {
+   "metadata": {
+    "title": "Layout"
+   },
+   "links": [
+    {
+     "title": "Ayah-by-ayah with translation",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/layout-ayah-by-ayah-with-translation.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 2
+     }
+    },
+    {
+     "title": "Word-by-word",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/layout-word-by-word.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  },
+  {
+   "metadata": {
+    "title": "Script"
+   },
+   "links": [
+    {
+     "title": "Hafs · IndoPak (Nastaleeq)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-indopak-nastaleeq.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Hafs · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-hafs-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    },
+    {
+     "title": "Warsh · Uthmani (KFGQPC)",
+     "href": "https://zeeyado.github.io/quran-ebook/practice/opds/script-warsh-uthmani-kfgqpc.json",
+     "type": "application/opds+json",
+     "properties": {
+      "numberOfItems": 1
+     }
+    }
+   ]
+  }
+ ]
+}

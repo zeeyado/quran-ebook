@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
+  <id>urn:quran-ebook:opds:layout-word-by-word+script-hafs-indopak-nastaleeq</id>
+  <title>Word-by-word · Hafs · IndoPak (Nastaleeq)</title>
+  <updated>2026-12-05T19:41:35Z</updated>
+  <link rel="self" href="https://zeeyado.github.io/quran-ebook/practice/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="https://zeeyado.github.io/quran-ebook/practice/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <author><name>quran-ebook</name></author>
+  <entry>
+    <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih</id>
+    <title>English · Sahih International · beta</title>
+    <updated>2026-12-05T19:41:35Z</updated>
+    <author><name>Sahih International</name></author>
+    <dc:language>en</dc:language>
+    <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · English — BETA: feedback welcome</content>
+    <link rel="http://opds-spec.org/acquisition" href="https://github.com/zeeyado/quran-ebook/releases/download/practice-build/quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih.epub" type="application/epub+zip"/>
+  </entry>
+</feed>
