@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:layout-word-by-word</id>
   <title>Word-by-word</title>
-  <updated>2026-12-05T13:42:44Z</updated>
+  <updated>2026-12-05T13:55:41Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sq-ahmeti_gloss-en</id>
     <title>Albanian · Sherif Ahmeti · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Shqip · English WBW</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-am-sadiq_gloss-en</id>
     <title>Amharic · ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · አማርኛ · English WBW</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-az-musayev_gloss-en</id>
     <title>Azerbaijani · Əlixan Musayev · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Əlixan Musayev</name></author>
     <dc:language>az</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Azərbaycanca · English WBW</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-bn-taisirul_gloss-en</id>
     <title>Bengali · তাইসীরুল কুরআন · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · বাংলা · English WBW — BETA: feedback welcome</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul</id>
     <title>Bengali · তাইসীরুল কুরআন · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · বাংলা</content>
@@ -103,7 +103,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bn-taisirul_gloss-en</id>
     <title>Bengali · তাইসীরুল কুরআন · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · বাংলা · English WBW</content>
@@ -112,7 +112,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-bs-korkut_gloss-en</id>
     <title>Bosnian · Besim Korkut · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Besim Korkut</name></author>
     <dc:language>bs</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bosanski · English WBW</content>
@@ -121,7 +121,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-zh-majian_gloss-en</id>
     <title>Chinese · 马坚 · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 中文 · English WBW</content>
@@ -130,7 +130,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-nl-siregar_gloss-en</id>
     <title>Dutch · Sofian S. Siregar · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sofian S. Siregar</name></author>
     <dc:language>nl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Nederlands · English WBW</content>
@@ -139,7 +139,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-hilali-khan</id>
     <title>English · Al-Hilali &amp; Khan · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Al-Hilali &amp; Khan</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -148,7 +148,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-khattab</id>
     <title>English · Dr. Mustafa Khattab (The Clear Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -157,7 +157,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-khattab-fn</id>
     <title>English · Dr. Mustafa Khattab (The Clear Quran, Annotated) · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -166,7 +166,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-haleem</id>
     <title>English · M.A.S. Abdel Haleem · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>M.A.S. Abdel Haleem</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -175,7 +175,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-asad</id>
     <title>English · Muhammad Asad (The Message of the Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -184,7 +184,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-asad-fn</id>
     <title>English · Muhammad Asad (The Message of the Quran, Annotated) · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -193,7 +193,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih</id>
     <title>English · Sahih International · Hafs · IndoPak · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · English — BETA: feedback welcome</content>
@@ -202,7 +202,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih</id>
     <title>English · Sahih International · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -211,7 +211,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-en-maududi</id>
     <title>English · Sayyid Abul Ala Maududi (Tafhim ul-Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sayyid Abul Ala Maududi (Tafhim ul-Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · English</content>
@@ -220,7 +220,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tl-darsalam_gloss-en</id>
     <title>Filipino · Dar Al-Salam Center · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Dar Al-Salam Center</name></author>
     <dc:language>tl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Filipino · English WBW</content>
@@ -229,7 +229,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fr-hamidullah_gloss-en</id>
     <title>French · Muhammad Hamidullah · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Français · English WBW — BETA: feedback welcome</content>
@@ -238,7 +238,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fr-hamidullah_gloss-en</id>
     <title>French · Muhammad Hamidullah · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Français · English WBW</content>
@@ -247,7 +247,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ff-ruwwad_gloss-en</id>
     <title>Fulfulde · Rowad Translation Center · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Rowad Translation Center</name></author>
     <dc:language>ff</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Fulfulde · English WBW</content>
@@ -256,7 +256,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Deutsch · English WBW — BETA: feedback welcome</content>
@@ -265,7 +265,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Deutsch · English WBW</content>
@@ -274,7 +274,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ha-gumi_gloss-en</id>
     <title>Hausa · Abubakar Mahmoud Gumi · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Hausa · English WBW</content>
@@ -283,7 +283,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-hi-umari_gloss-en</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · हिन्दी · English WBW — BETA: feedback welcome</content>
@@ -292,7 +292,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · हिन्दी</content>
@@ -301,7 +301,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-hi-umari_gloss-en</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · हिन्दी · English WBW</content>
@@ -310,7 +310,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-id-ministry_gloss-en</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Indonesia · English WBW — BETA: feedback welcome</content>
@@ -319,7 +319,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Indonesia</content>
@@ -328,7 +328,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry_gloss-en</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Indonesia · English WBW</content>
@@ -337,7 +337,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-it-piccardo_gloss-en</id>
     <title>Italian · Hamza Roberto Piccardo · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Hamza Roberto Piccardo</name></author>
     <dc:language>it</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Italiano · English WBW</content>
@@ -346,7 +346,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ja-sato_gloss-en</id>
     <title>Japanese · サイード佐藤 · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 日本語 · English WBW</content>
@@ -355,7 +355,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-kk-altay_gloss-en</id>
     <title>Kazakh · Халифа Алтай · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Халифа Алтай</name></author>
     <dc:language>kk</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Қазақша · English WBW</content>
@@ -364,7 +364,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ko-choi_gloss-en</id>
     <title>Korean · 최영길 · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>최영길</name></author>
     <dc:language>ko</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · 한국어 · English WBW</content>
@@ -373,7 +373,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ku-bamoki_gloss-en</id>
     <title>Kurdish · محمد صالح باموکی · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>محمد صالح باموکی</name></author>
     <dc:language>ku</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · کوردی · English WBW</content>
@@ -382,7 +382,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ms-basmeih_gloss-en</id>
     <title>Malay · Abdullah Muhammad Basmeih · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Melayu · English WBW — BETA: feedback welcome</content>
@@ -391,7 +391,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-en</id>
     <title>Malay · Abdullah Muhammad Basmeih · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Melayu · English WBW</content>
@@ -400,7 +400,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ms-basmeih_gloss-id</id>
     <title>Malay · Abdullah Muhammad Basmeih · Hafs · Uthmani · Indonesian glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Melayu · Bahasa Indonesia WBW</content>
@@ -409,7 +409,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ml-hameed_gloss-en</id>
     <title>Malayalam · അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · മലയാളം · English WBW</content>
@@ -418,7 +418,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-no-berg_gloss-en</id>
     <title>Norwegian · Einar Berg · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Einar Berg</name></author>
     <dc:language>no</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Norsk · English WBW</content>
@@ -427,7 +427,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ps-abulsalam_gloss-en</id>
     <title>Pashto · ابو زکریا عبدالسلام · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>ابو زکریا عبدالسلام</name></author>
     <dc:language>ps</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · پښتو · English WBW</content>
@@ -436,7 +436,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fa-dari_gloss-en</id>
     <title>Persian · حسین تاجی گله داری · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · فارسی · English WBW — BETA: feedback welcome</content>
@@ -445,7 +445,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fa-dari</id>
     <title>Persian · حسین تاجی گله داری · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · فارسی</content>
@@ -454,7 +454,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fa-dari_gloss-en</id>
     <title>Persian · حسین تاجی گله داری · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · فارسی · English WBW</content>
@@ -463,7 +463,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-pl-bielawski_gloss-en</id>
     <title>Polish · Józef Bielawski · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Józef Bielawski</name></author>
     <dc:language>pl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Polski · English WBW</content>
@@ -472,7 +472,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-pt-nasr_gloss-en</id>
     <title>Portuguese · Helmi Nasr · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Helmi Nasr</name></author>
     <dc:language>pt</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Português · English WBW</content>
@@ -481,7 +481,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ru-kuliev_gloss-en</id>
     <title>Russian · Эльмир Кулиев · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Русский · English WBW — BETA: feedback welcome</content>
@@ -490,7 +490,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ru-kuliev_gloss-en</id>
     <title>Russian · Эльмир Кулиев · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Русский · English WBW</content>
@@ -499,7 +499,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-so-abduh_gloss-en</id>
     <title>Somali · Mahmud Muhammad Abduh · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Mahmud Muhammad Abduh</name></author>
     <dc:language>so</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Soomaali · English WBW</content>
@@ -508,7 +508,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-es-garcia_gloss-en</id>
     <title>Spanish · Sheikh Isa Garcia · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Español · English WBW — BETA: feedback welcome</content>
@@ -517,7 +517,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-es-garcia_gloss-en</id>
     <title>Spanish · Sheikh Isa Garcia · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Español · English WBW</content>
@@ -526,7 +526,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sw-barwani_gloss-en</id>
     <title>Swahili · Ali Muhsin Al-Barwani · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Ali Muhsin Al-Barwani</name></author>
     <dc:language>sw</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Kiswahili · English WBW</content>
@@ -535,7 +535,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-sv-bernstrom_gloss-en</id>
     <title>Swedish · Knut Bernström · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Knut Bernström</name></author>
     <dc:language>sv</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Svenska · English WBW</content>
@@ -544,7 +544,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tg-mirof_gloss-en</id>
     <title>Tajik · Хоҷа Мироф &amp; Хоҷа Мир · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Тоҷикӣ · English WBW</content>
@@ -553,7 +553,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ta-baqavi</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · தமிழ்</content>
@@ -562,7 +562,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ta-baqavi_gloss-en</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · தமிழ் · English WBW</content>
@@ -571,7 +571,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-th-fahad_gloss-en</id>
     <title>Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</name></author>
     <dc:language>th</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · ไทย · English WBW</content>
@@ -580,7 +580,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-tr-diyanet_gloss-en</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Türkçe · English WBW — BETA: feedback welcome</content>
@@ -589,7 +589,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe</content>
@@ -598,7 +598,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-tr-diyanet_gloss-en</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Türkçe · English WBW</content>
@@ -607,7 +607,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-uk-yaqubovic_gloss-en</id>
     <title>Ukrainian · Михайло Якубович · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Михайло Якубович</name></author>
     <dc:language>uk</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Українська · English WBW</content>
@@ -616,7 +616,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-maududi_gloss-en</id>
     <title>Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>تفہیم القرآن - سید ابو الاعلیٰ مودودی</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو · English WBW</content>
@@ -625,7 +625,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-maududi</id>
     <title>Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>تفہیم القرآن - سید ابو الاعلیٰ مودودی</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو</content>
@@ -634,7 +634,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ur-jalandhari_gloss-en</id>
     <title>Urdu · فتح محمد جالندھری · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · اردو · English WBW — BETA: feedback welcome</content>
@@ -643,7 +643,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-jalandhari</id>
     <title>Urdu · فتح محمد جالندھری · Hafs · Uthmani</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو</content>
@@ -652,7 +652,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ur-jalandhari_gloss-en</id>
     <title>Urdu · فتح محمد جالندھری · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · اردو · English WBW</content>
@@ -661,7 +661,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ug-saleh_gloss-en</id>
     <title>Uyghur · مۇھەممەد سالىھ · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · ئۇيغۇرچە · English WBW</content>
@@ -670,7 +670,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-uz-yusuf_gloss-en</id>
     <title>Uzbek · Muhammad Sodiq Muhammad Yusuf · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Oʻzbekcha · English WBW</content>
@@ -679,7 +679,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-vi-ruwwad_gloss-en</id>
     <title>Vietnamese · Trung tâm Dịch thuật Rowwad · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Trung tâm Dịch thuật Rowwad</name></author>
     <dc:language>vi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Tiếng Việt · English WBW</content>
@@ -688,7 +688,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-yo-mikael_gloss-en</id>
     <title>Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Yorùbá · English WBW</content>

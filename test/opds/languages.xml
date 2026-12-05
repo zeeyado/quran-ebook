@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:languages</id>
   <title>By language</title>
-  <updated>2026-12-05T13:42:44Z</updated>
+  <updated>2026-12-05T13:55:41Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/languages.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -60,301 +60,301 @@
   <entry>
     <id>urn:quran-ebook:opds:lang-sq</id>
     <title>Albanian · Shqip</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-am</id>
     <title>Amharic · አማርኛ</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-am.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ar</id>
     <title>Arabic · العربية</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ar.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">1 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-az</id>
     <title>Azerbaijani · Azərbaycanca</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-az.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-bn</id>
     <title>Bengali · বাংলা</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bn.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">7 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-bs</id>
     <title>Bosnian · Bosanski</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-bs.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-zh</id>
     <title>Chinese · 中文</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-zh.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-nl</id>
     <title>Dutch · Nederlands</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-nl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-en</id>
     <title>English</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-en.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">27 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-tl</id>
     <title>Filipino</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-fr</id>
     <title>French · Français</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">6 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ff</id>
     <title>Fulfulde</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ff.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-de</id>
     <title>German · Deutsch</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-de.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">6 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ha</id>
     <title>Hausa</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ha.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-hi</id>
     <title>Hindi · हिन्दी</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-hi.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">7 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-id</id>
     <title>Indonesian · Bahasa Indonesia</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-id.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">7 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-it</id>
     <title>Italian · Italiano</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-it.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ja</id>
     <title>Japanese · 日本語</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ja.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-kk</id>
     <title>Kazakh · Қазақша</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-kk.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ko</id>
     <title>Korean · 한국어</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ko.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ku</id>
     <title>Kurdish · کوردی</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ku.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ms</id>
     <title>Malay · Bahasa Melayu</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ms.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">7 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ml</id>
     <title>Malayalam · മലയാളം</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ml.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-no</id>
     <title>Norwegian · Norsk</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-no.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ps</id>
     <title>Pashto · پښتو</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ps.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-fa</id>
     <title>Persian · فارسی</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fa.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">7 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-pl</id>
     <title>Polish · Polski</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-pl.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-pt</id>
     <title>Portuguese · Português</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-pt.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ru</id>
     <title>Russian · Русский</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ru.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">6 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-so</id>
     <title>Somali · Soomaali</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-so.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-es</id>
     <title>Spanish · Español</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-es.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">6 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-sw</id>
     <title>Swahili · Kiswahili</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sw.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-sv</id>
     <title>Swedish · Svenska</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-sv.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-tg</id>
     <title>Tajik · Тоҷикӣ</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tg.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ta</id>
     <title>Tamil · தமிழ்</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ta.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">6 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-th</id>
     <title>Thai · ไทย</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-th.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-tr</id>
     <title>Turkish · Türkçe</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-tr.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">7 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-uk</id>
     <title>Ukrainian · Українська</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-uk.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ur</id>
     <title>Urdu · اردو</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ur.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">11 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-ug</id>
     <title>Uyghur · ئۇيغۇرچە</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ug.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-uz</id>
     <title>Uzbek · Oʻzbekcha</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-uz.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-vi</id>
     <title>Vietnamese · Tiếng Việt</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-vi.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:lang-yo</id>
     <title>Yoruba · Yorùbá</title>
-    <updated>2026-12-05T13:42:44Z</updated>
+    <updated>2026-12-05T13:55:41Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-yo.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">5 books</content>
   </entry>
