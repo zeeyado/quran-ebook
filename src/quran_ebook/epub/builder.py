@@ -56,6 +56,7 @@ from ..config.registry import (
 from ..config.schema import BuildConfig
 from ..models import Mushaf, Surah
 from .. import made_of
+from . import cover_picture
 from .. import texts as text_gate
 from ..data.quran_api import (
     decode_char_refs,
@@ -98,7 +99,8 @@ SURAH_NAME_FONT_KEY = "surah_name_v4"
 COVER_RIWAYAH_FONT_KEY = "scheherazade_new"
 
 # Cover fonts for translator line (PNG only).
-# Maps language code → (filename in fonts/cover/, CSS family name).
+# Maps language code → (filename in fonts/cover/, the font's family name:
+# for a reader of this table, the drawing asks for the file).
 # Arabic-script non-Urdu langs use Scheherazade (same as riwayah, already loaded).
 # Latin/Cyrillic langs use NotoSans as default.
 _COVER_FONTS: dict[str, tuple[str, str]] = {
@@ -115,9 +117,14 @@ _COVER_FONTS: dict[str, tuple[str, str]] = {
     "ko": ("NotoSansCJKsc-Regular.otf", "Noto Sans CJK SC"),
 }
 # Arabic-script languages (non-Urdu) that should use Scheherazade for translator line
-_ARABIC_SCRIPT_LANGS = {"fa", "ps", "ku", "ug", "sd"}
+_ARABIC_SCRIPT_LANGS = {"ar", "fa", "ps", "ku", "ug", "sd"}
 # Default cover font for Latin/Cyrillic scripts
 _COVER_FONT_DEFAULT = ("NotoSans-Regular.ttf", "Noto Sans")
+# Where a letter is looked for when a line's own font does not have it (the
+# middle dot or a Latin name on a Bengali line, an Arabic name on a Latin
+# line), in this order. Never a font of the machine: a letter that none of
+# these has stops the build.
+_COVER_FONT_CHAIN = (_COVER_FONT_DEFAULT[0], "ScheherazadeNew-Regular.ttf")
 # Base size for translator line; bumped langs get ~17% increase
 _COVER_TR_BASE_SIZE = 72
 _COVER_TR_BUMPED_SIZE = 84
@@ -244,11 +251,12 @@ def _subset_font(font_bytes: bytes, codepoints: set[int]) -> bytes:
     # byte-reproducible builds.
     font = TTFont(BytesIO(font_bytes), recalcTimestamp=False)
     # The font tool writes the layout tables (GSUB, GPOS) with HarfBuzz's
-    # repacker when the optional package uharfbuzz happens to be installed,
-    # and with its own writer when it is not: two valid fonts, not the same
-    # bytes. Always its own writer, so that a book's fonts are the same on a
-    # machine that has that package and on one that does not (the machines
-    # that build the published books do not have it).
+    # repacker when the package uharfbuzz is installed, and with its own
+    # writer when it is not: two valid fonts, not the same bytes. Always
+    # its own writer: every published book's fonts were written that way.
+    # Since 2026-12 uharfbuzz is one of the pinned packages (the cover's
+    # text is shaped with it), so WITHOUT this line every book's fonts
+    # would change.
     font.cfg[USE_HARFBUZZ_REPACKER] = False
     options = Options()
     options.layout_features = ["*"]
@@ -592,156 +600,6 @@ def _compute_hizb_entries(mushaf: Mushaf, href_fn) -> list[dict]:
     ]
 
 
-def _render_cover_image(
-    cover_html: str,
-    cover_fonts: dict[str, bytes],
-    cover_lines: list[str] | None = None,
-    cover_style: str = "bilingual",
-    arabic_font_family: str = "Scheherazade New",
-    tr_font_family: str = "",
-    tr_font_size: int = _COVER_TR_BASE_SIZE,
-    cover_font_faces: dict[str, str] | None = None,
-) -> bytes:
-    """Render the cover XHTML to a PNG image via WeasyPrint (PDF) + PyMuPDF.
-
-    WeasyPrint v68+ only outputs PDF.  We render to an in-memory PDF, then
-    rasterise the single page to 1200×1600 PNG with PyMuPDF (fitz).
-
-    Args:
-        cover_html: Rendered cover XHTML string.
-        cover_fonts: Mapping of font filenames to font bytes used by the cover.
-        cover_lines: Optional lines of text shown below the glyph.
-        arabic_font_family: CSS font-family for Arabic riwayah label.
-        tr_font_family: CSS font-family for translator line (empty = sans-serif).
-        tr_font_size: Font size in px for translator line (default 72, bumped 78).
-        cover_font_faces: Mapping of CSS family name → filename for @font-face injection.
-        cover_style: "arabic" (black/gold, centered glyph),
-                     "interactive" (black/gold, glyph up),
-                     "bilingual" (cream, glyph up).
-    """
-    import tempfile
-
-    import fitz  # PyMuPDF — lazy import
-    from weasyprint import HTML
-
-    # Style presets: (background, glyph_color, text_color, glyph_top)
-    # glyph_top: flex centering offset — higher padding = glyph pushed up
-    if cover_style == "arabic":
-        bg, glyph_color, text_color = "#1A1A1A", "#C5A55A", "#C5A55A"
-        glyph_top = True  # centered (no extra top push)
-    elif cover_style == "interactive":
-        bg, glyph_color, text_color = "#1A1A1A", "#C5A55A", "#C5A55A"
-        glyph_top = False  # pushed up for text room
-    elif cover_style == "wbw":
-        bg, glyph_color, text_color = "#F5F0E8", "#333", "#444"
-        glyph_top = False  # pushed up for text room
-    else:  # bilingual
-        bg, glyph_color, text_color = "#B0B0B0", "#1A1A1A", "#222"
-        glyph_top = False  # pushed up for text room
-
-    # Glyph vertical position: centered uses align-items:center,
-    # pushed-up uses padding-top to shift glyph into upper portion
-    if glyph_top:
-        body_align = "align-items: center;"
-    else:
-        body_align = "align-items: flex-start; padding-top: 200px;"
-
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp_path = Path(tmp)
-        for filename, data in cover_fonts.items():
-            (tmp_path / filename).write_bytes(data)
-
-        # Rewrite relative font URLs to absolute paths for WeasyPrint.
-        html_for_image = cover_html.replace(
-            "url('fonts/", f"url('file://{tmp_path}/"
-        )
-        # Build label HTML (injected as a positioned div)
-        label_block = ""
-        if cover_lines:
-            from xml.sax.saxutils import escape as xml_esc
-
-            label_block = '<div class="cover-label">'
-            label_block += (
-                '<div class="cover-label-ar">'
-                + xml_esc(cover_lines[0])
-                + "</div>"
-            )
-            if len(cover_lines) > 1:
-                label_block += (
-                    '<div class="cover-label-tr">'
-                    + xml_esc(cover_lines[1])
-                    + "</div>"
-                )
-            label_block += "</div>"
-
-        # Use a wrapper div for reliable absolute positioning within the page
-        wrapper_html = (
-            f'<div class="img-cover">'
-            f'<div class="img-glyph">&#xE076;</div>'
-            f'{label_block}'
-            f'</div>'
-        )
-
-        # Build @font-face rules for cover-specific fonts (riwayah + translator).
-        # cover_font_faces maps CSS family name → filename in cover_fonts dict.
-        extra_faces = ""
-        for family, filename in (cover_font_faces or {}).items():
-            extra_faces += (
-                f"\n        @font-face {{"
-                f" font-family: '{family}';"
-                f" src: url('file://{tmp_path}/{filename}') format('truetype');"
-                f" }}"
-            )
-
-        image_css = (
-            f"{extra_faces}\n" if extra_faces else ""
-        ) + (
-            "@page { size: 1200px 1600px; margin: 0; }\n"
-            "        .cover-wrap { display: none; }\n"
-            f"        body {{ margin: 0; padding: 0; background: {bg};"
-            f" direction: ltr; }}\n"
-            "        body::before { content: none; }\n"
-            f"        .img-cover {{ width: 1200px; height: 1600px;"
-            f" position: relative; }}\n"
-            f"        .img-glyph {{ position: absolute;"
-            f" top: 0; left: 0; right: 0;"
-            f" {'height: 1200px;' if not glyph_top else 'height: 1600px;'}"
-            f" display: flex; align-items: center; justify-content: center;"
-            f" font-family: 'quran-common', serif;"
-            f" font-size: 600px; color: {glyph_color}; }}\n"
-            f"        .cover-label {{ position: absolute;"
-            f" {'bottom: 140px;' if glyph_top else 'top: 980px;'}"
-            f" left: 60px; right: 60px; text-align: center;"
-            f" color: {text_color}; }}\n"
-            f"        .cover-label-ar {{ font-family: '{arabic_font_family}', sans-serif;"
-            f" font-size: 120px; margin-bottom: 20px; }}\n"
-            f"        .cover-label-tr {{ font-family:"
-            f" {chr(39) + tr_font_family + chr(39) + ', ' if tr_font_family else ''}"
-            f"sans-serif; font-size: {tr_font_size}px; line-height: 1.35;"
-            f" overflow-wrap: break-word; word-wrap: break-word; }}"
-        )
-        # Inject wrapper before </body>
-        html_for_image = html_for_image.replace(
-            "</body>", f"{wrapper_html}\n</body>"
-        )
-        html_for_image = html_for_image.replace(
-            "</style>", f"  {image_css}\n    </style>"
-        )
-
-        pdf_bytes = HTML(string=html_for_image).write_pdf()
-
-    # Rasterise the single-page PDF to PNG.
-    doc = fitz.open(stream=pdf_bytes, filetype="pdf")
-    page = doc[0]
-    # Scale so the longer dimension is 1600px.
-    scale = 1600 / max(page.rect.width, page.rect.height)
-    mat = fitz.Matrix(scale, scale)
-    pix = page.get_pixmap(matrix=mat, alpha=False)
-    png_bytes = pix.tobytes("png")
-    doc.close()
-    return png_bytes
-
-
 def _build_cover_subtitle(config: BuildConfig) -> str | None:
     """Build the Arabic riwayah subtitle for the cover page."""
     script_info = SCRIPT_LABELS.get(
@@ -898,115 +756,38 @@ def _render_stylesheet(values: dict[str, str]) -> str:
 _COVER_FONT_DIR = Path(__file__).parent.parent.parent.parent / "fonts" / "cover"
 
 
-def cover_font_files(config: BuildConfig) -> dict[str, bytes]:
-    """The font files the cover picture is drawn with, beside the book's
-    own fonts: the full font of the riwayah line, and the font of the
-    translator line for the book's language. {file name: bytes}, from
-    fonts/cover/, which the repository carries (the same files on every
-    machine). A missing file stops the book here, with the reason."""
-    riwayah_font_info = FONTS[COVER_RIWAYAH_FONT_KEY]
-    found = {riwayah_font_info.filename:
-             (_COVER_FONT_DIR / riwayah_font_info.filename).read_bytes()}
-    tr_lang = config.translation.language if config.translation else ""
-    if tr_lang in _COVER_FONTS:
-        tr_filename, _family = _COVER_FONTS[tr_lang]
-        tr_font_path = _COVER_FONT_DIR / tr_filename
-        if not tr_font_path.exists():
-            raise click.ClickException(
-                f"Cover font missing: {tr_font_path} — "
-                f"cover text for '{tr_lang}' would render as tofu in CI"
-            )
-        found[tr_filename] = tr_font_path.read_bytes()
-    elif tr_lang not in _ARABIC_SCRIPT_LANGS:
-        default_filename, _family = _COVER_FONT_DEFAULT
-        default_path = _COVER_FONT_DIR / default_filename
-        if not default_path.exists():
-            raise click.ClickException(
-                f"Default cover font missing: {default_path}"
-            )
-        found[default_filename] = default_path.read_bytes()
-    return found
-
-
-def render_cover_png(
-    config: BuildConfig,
-    font_bytes: bytes,
-    basmala_font_bytes: bytes,
-    cover_html: str,
-    version: str | None = None,
-    cover_files: dict[str, bytes] | None = None,
-) -> bytes:
-    """Render the PNG cover image for a given config.
-
-    Args:
-        config: Build configuration.
-        font_bytes: Primary Arabic font bytes (already loaded).
-        basmala_font_bytes: quran-common font bytes (**already subsetted**).
-        cover_html: Rendered cover.xhtml.j2 HTML string.
-        version: Optional version string (unused in PNG, kept for parity).
-        cover_files: The cover's own font files as gathered for the book
-            (`cover_font_files`); read here when not given.
-
-    Returns:
-        PNG image bytes.
-    """
-    _font_info = FONTS.get(config.font.arabic) or FONTS[SYMBOL_FONT_KEY]
+def cover_plan(config: BuildConfig) -> tuple[str, list[cover_picture.TextLine]]:
+    """What a book's cover picture shows under the title glyph: the style
+    (colours, and where the glyph stands) and the one or two lines, each
+    with its font (a file name in fonts/cover/) and its size. From the
+    config alone."""
     layout = config.layout.structure
-    is_bilingual = config.translation is not None
-
-    cover_fonts: dict[str, bytes] = {_font_info.filename: font_bytes}
-    cover_fonts[FONTS[BASMALA_FONT_KEY].filename] = basmala_font_bytes
-    # The cover's own font files, as gathered (a file that is missing
-    # stopped the book there, with the reason).
-    if cover_files is None:
-        cover_files = cover_font_files(config)
-
-    # Full Scheherazade for the riwayah line, from fonts/cover/ (not the
-    # subsetted symbol version bundled in the EPUB).
-    riwayah_font_info = FONTS[COVER_RIWAYAH_FONT_KEY]
-    riwayah_font_path = _COVER_FONT_DIR / riwayah_font_info.filename
-    riwayah_font_bytes = cover_files[riwayah_font_info.filename]
-    cover_fonts[riwayah_font_info.filename] = riwayah_font_bytes
-    cover_font_faces: dict[str, str] = {
-        riwayah_font_info.family: riwayah_font_info.filename,
-    }
-
-    # The per-language cover font for the translator line
-    tr_lang = config.translation.language if config.translation else ""
-    tr_font_family = ""
-    tr_font_size = _COVER_TR_BASE_SIZE
-    if tr_lang in _COVER_FONTS:
-        tr_filename, tr_font_family = _COVER_FONTS[tr_lang]
-        tr_font_path = _COVER_FONT_DIR / tr_filename
-        cover_fonts[tr_filename] = cover_files[tr_filename]
-        cover_font_faces[tr_font_family] = tr_filename
-        click.echo(f"  Cover font: {tr_font_path} ({tr_font_family})")
-    elif tr_lang in _ARABIC_SCRIPT_LANGS:
-        # Use Scheherazade (already loaded for riwayah)
-        tr_font_family = riwayah_font_info.family
-        click.echo(f"  Cover font: {riwayah_font_path} ({tr_font_family}, Arabic-script)")
-    else:
-        # Latin/Cyrillic: Noto Sans as the default
-        default_filename, tr_font_family = _COVER_FONT_DEFAULT
-        default_path = _COVER_FONT_DIR / default_filename
-        cover_fonts[default_filename] = cover_files[default_filename]
-        cover_font_faces[tr_font_family] = default_filename
-        click.echo(f"  Cover font: {default_path} ({tr_font_family}, default)")
-
-    # Apply font size bump for languages with smaller apparent size
-    if tr_lang and is_bumped_language(tr_lang):
-        tr_font_size = _COVER_TR_BUMPED_SIZE
-
-    # Build cover lines and style for PNG
+    riwayah_font = FONTS[COVER_RIWAYAH_FONT_KEY].filename
     subtitle = _build_cover_subtitle(config)
     riwayah = get_riwayah(config.quran.script)
-    riwayah_ar = RIWAYAH_ARABIC.get(riwayah, riwayah)
-    full_riwayah = subtitle or riwayah_ar
-    if is_bilingual:
+    full_riwayah = subtitle or RIWAYAH_ARABIC.get(riwayah, riwayah)
+    lines = [cover_picture.TextLine(full_riwayah, riwayah_font,
+                                    cover_picture.FIRST_LINE_SIZE)]
+    if config.translation is not None:
+        tr_lang = config.translation.language
+        if tr_lang in _COVER_FONTS:
+            tr_font = _COVER_FONTS[tr_lang][0]
+        elif tr_lang in _ARABIC_SCRIPT_LANGS:
+            tr_font = riwayah_font
+        else:
+            tr_font = _COVER_FONT_DEFAULT[0]
+        # The larger size for the languages whose text is set larger inside
+        # the book, and for a translation's line set in the riwayah line's
+        # font (it draws small): Arabic too, whose line a font of the
+        # machine drew until 2026-12. (The second line of a book without a
+        # translation keeps the smaller size, as it always had.)
+        tr_size = (_COVER_TR_BUMPED_SIZE
+                   if is_bumped_language(tr_lang) or tr_font == riwayah_font
+                   else _COVER_TR_BASE_SIZE)
         lang_name = (
             config.translation.language_name
-            or NATIVE_LANGUAGE_NAMES.get(config.translation.language)
-            or config.translation.language.upper()
+            or NATIVE_LANGUAGE_NAMES.get(tr_lang)
+            or tr_lang.upper()
         )
         trans_label = config.translation.display_name
         if config.translation.is_tafsir_style:
@@ -1014,46 +795,95 @@ def render_cover_png(
         label_parts = [lang_name, trans_label]
         if config.tafsir:
             label_parts.append(config.tafsir.display_name)
-        translator_line = " · ".join(label_parts)
-        cover_lines: list[str] = [full_riwayah, translator_line]
+        lines.append(cover_picture.TextLine(" · ".join(label_parts), tr_font,
+                                            tr_size))
         if layout in ("wbw", "wbw_popup"):
-            cover_style = "wbw"
+            style = "wbw"
         elif layout in ("interactive_inline", "ayah_popup"):
-            cover_style = "interactive"
+            style = "interactive"
         else:
-            cover_style = "bilingual"
+            style = "bilingual"
     else:
-        cover_lines = [full_riwayah]
-        cover_style = "arabic"
-        # Arabic-only ayah-per-block: label the layout on the cover — the
+        style = "arabic"
+        # Arabic-only ayah-per-block: label the layout on the cover. The
         # black Arabic cover otherwise shows the riwayah only and the flowing
-        # and ayah-by-ayah books become indistinguishable. The second label
-        # line renders in tr_font_family (Noto Sans here — no Arabic glyphs),
-        # so point it at the Scheherazade already loaded for the riwayah line.
-        # Two label lines crowd the centered glyph, so the glyph is pushed up
-        # like every translated edition ("interactive" = the same black/gold
+        # and ayah-by-ayah books become indistinguishable. The second line is
+        # Arabic, so it is set in the font of the riwayah line. Two label
+        # lines crowd the centered glyph, so the glyph is pushed up like
+        # every translated edition ("interactive" = the same black/gold
         # preset, raised glyph); the centered glyph stays the flowing
         # Arabic-only signature (owner call 2026-07-19).
         if layout == "by_surah":
-            cover_lines.append("آية بآية")
-            tr_font_family = riwayah_font_info.family
-            cover_style = "interactive"
+            lines.append(cover_picture.TextLine(
+                "آية بآية", riwayah_font, _COVER_TR_BASE_SIZE))
+            style = "interactive"
         elif layout == "wbw":
             # Glosses-only wbw stays in the cream wbw cover family; the
             # gloss language is disclosed on the label line (title parity).
             gloss = config.layout.wbw_gloss_language or ""
             gloss_name = NATIVE_LANGUAGE_NAMES.get(gloss) or gloss.upper()
-            cover_lines.append(f"كلمة بكلمة · {gloss_name} WBW")
-            tr_font_family = riwayah_font_info.family
-            cover_style = "wbw"
+            lines.append(cover_picture.TextLine(
+                f"كلمة بكلمة · {gloss_name} WBW", riwayah_font,
+                _COVER_TR_BASE_SIZE))
+            style = "wbw"
+    return style, lines
 
-    return _render_cover_image(
-        cover_html, cover_fonts, cover_lines=cover_lines, cover_style=cover_style,
-        arabic_font_family=riwayah_font_info.family,
-        tr_font_family=tr_font_family,
-        tr_font_size=tr_font_size,
-        cover_font_faces=cover_font_faces,
-    )
+
+def cover_font_files(config: BuildConfig) -> dict[str, bytes]:
+    """The font files the cover picture is drawn with, beside the title
+    glyph's font: the font of each line, and a font of the chain where a
+    line has a letter its own font lacks (the middle dot of a Bengali
+    line, say). {file name: bytes}, from fonts/cover/, which the repository
+    carries (the same files on every machine): no font of the machine is
+    ever asked. Only the files that are used are named, so that a book's
+    record does not expect a change from a font its cover does not show.
+    A missing file, a letter no cover font has, or lines the drawing
+    would refuse (too wide to break, too many rows) stop the book here,
+    with the reason."""
+    _style, lines = cover_plan(config)
+    wanted = [line.font for line in lines] + list(_COVER_FONT_CHAIN)
+    read: dict[str, bytes] = {}
+    for filename in dict.fromkeys(wanted):
+        path = _COVER_FONT_DIR / filename
+        if not path.exists():
+            raise click.ClickException(
+                f"Cover font missing: {path} (the cover of "
+                f"{config.output_filename} is drawn with it)"
+            )
+        read[filename] = path.read_bytes()
+    try:
+        used = cover_picture.fonts_used(_style, lines, _COVER_FONT_CHAIN, read)
+    except cover_picture.CoverError as exc:
+        raise click.ClickException(f"Cover of {config.output_filename}: {exc}")
+    return {name: data for name, data in read.items() if name in used}
+
+
+def render_cover_png(
+    config: BuildConfig,
+    title_font: bytes,
+    cover_files: dict[str, bytes] | None = None,
+) -> bytes:
+    """The PNG cover picture of a book.
+
+    Args:
+        config: Build configuration.
+        title_font: the common Quran font, which holds the title glyph
+            (the book's own subset of it is enough).
+        cover_files: The cover's own font files as gathered for the book
+            (`cover_font_files`); read here when not given.
+
+    Drawn by `cover_picture.draw_cover`, with the pinned packages alone:
+    the same book has the same picture on every machine.
+    """
+    if cover_files is None:
+        cover_files = cover_font_files(config)
+    style, lines = cover_plan(config)
+    click.echo(f"  Cover fonts: {', '.join(sorted(cover_files))}")
+    try:
+        return cover_picture.draw_cover(style, title_font, lines, cover_files,
+                                        _COVER_FONT_CHAIN)
+    except cover_picture.CoverError as exc:
+        raise click.ClickException(f"Cover of {config.output_filename}: {exc}")
 
 
 def _render_package_opf(
@@ -1695,7 +1525,7 @@ def build_epub(config: BuildConfig) -> Path:
 
     # Cover image for library/cover browsers
     click.echo("Rendering cover image...")
-    cover_png = render_cover_png(config, font_bytes, basmala_font_bytes, cover_html,
+    cover_png = render_cover_png(config, basmala_font_bytes,
                                  cover_files=gathered.cover_fonts)
     files["OEBPS/cover.png"] = cover_png
     click.echo(f"  Cover image: {len(cover_png):,} bytes")

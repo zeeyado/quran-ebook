@@ -1212,8 +1212,10 @@ def books_expect(config_paths: tuple[str, ...], set_file: str | None, against: s
 @click.option("--against", required=True,
               help="What is published: test, release, or a record file or its address.")
 @click.option("--local", is_flag=True,
-              help="The books were built on another kind of machine than the published ones: "
-                   "the cover picture, which the machine's own libraries draw, is left out.")
+              help="Leave the cover picture out of the comparison. Only for a comparison with "
+                   "books from before 2026-12: the build machine's own libraries drew their "
+                   "cover, another on each kind of machine. Since then a book is the same "
+                   "on every machine.")
 def books_check(built_dir: str, against: str, local: bool):
     """Did the built books come out as the record expected? Both ways:
     a book that changed without a reason, and a book that had a reason and

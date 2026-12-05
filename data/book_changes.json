@@ -11,6 +11,15 @@
     "contents"
    ],
    "line": "The Warsh books: the surah list of the contents page is set in the Warsh font, as the headers write the names."
+  },
+  {
+   "id": "2026-12-05-cover-drawn-by-the-builder",
+   "date": "2026-12-05",
+   "books": "all",
+   "parts": [
+    "cover"
+   ],
+   "line": "Every book: the cover picture is drawn by the builder itself and is the same on every machine. To the eye it is as it was. On 35 covers a dot or an \"&\" in the second line now comes from the cover's own fonts, and the second line of the Arabic Al-Mukhtasar book is set in the font and at the size of the other Arabic-script covers (a font of the build machine drew these before)."
   }
  ]
 }

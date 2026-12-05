@@ -745,10 +745,11 @@ def check(expected: dict, then: dict, built: dict[str, dict],
     rule). ``built`` is {book: {"content": digest, "parts": {...}}} of the
     newly built books; ``then`` the channel's record.
 
-    ``ignore_parts``: parts left out of the comparison, for books built on
-    another kind of machine than the published ones (the cover picture is
-    drawn by the machine's own libraries). A book then counts as changed
-    when a part outside those differs, and its content digest is not asked.
+    ``ignore_parts``: parts left out of the comparison (the cover picture
+    of books from before 2026-12: the build machine's own libraries drew
+    it, another on each kind of machine; since then the builder draws it
+    itself, the same everywhere). A book then counts as changed when a part
+    outside those differs, and its content digest is not asked.
 
     Returns "ok", three lists that must be empty for it:
 

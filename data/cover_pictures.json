@@ -1,0 +1,26 @@
+{
+  "_about": "The cover pictures of a fixed set of books, by checksum: scripts/check_cover_picture.py draws them anew on every machine and compares. Written by its --record.",
+  "covers": {
+    "quran_hafs-indopak_nastaleeq_ayah_ar": "399b2af7d36111510d9728a0ee6babec86b891b85ea9866e11641208c506c602",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-am-sadiq": "d6e2c11233298bce06be8f6bbcc9657821a2261e0b62ad5b05fe861de8baf482",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul": "a43381188321547c54db93692bc7330c7c8f1a0ee3a7d3eabc1e5a8fde14426f",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad-fn": "24565d41bb96615dfd4e15974015b9476186ead35c560eebdc9328fe1b9026bb",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih": "ba03ed20c73431dc9f65da28d2bdd178c382e70bad85621391d1d05cc389a33f",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fa-dari": "3ad17a475a30e3a070e98042de82e74064f31c99b5c773acd233920f2956b91c",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-hi-umari": "810fd9da964ce1f590551967f997bf02214977ef07274660fb4f0d7325781816",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ja-sato": "858457dc42e6fe3db08031c531f986ece70d1f84c38ef8c0a4e372db6e590e71",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ko-choi": "6ba76cabedfb5794e5ad003d62946a78266a5b99e9d76b8ec7818dc8f9a83eda",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ml-hameed": "2eac01d2519ad490378aae41be472e43bf8996bcb6591bce113ba32593631cb5",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev": "7ba499586266696ae0611d576c98de192b3334809d92185a4b5e6f6f2361cb39",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sw-barwani": "46d783a3ea7f31844a4ebf47d9b66b9b919a0acd58dce89a6cb481741d5668fa",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi": "7c0b09752d477403ad47bcad45e5c7fe4d25f08cf284f1d48e184be131388f81",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-th-fahad": "5b5e0c5395d887bb5dfd3f6efe1c515d0fc71f20c7e63dc4282bc62730943e6a",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-maududi": "3646ac686be1dc22d8b8c9160dda6d72ad7ec899492c892bdfbc03506d8c5f52",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-zh-majian": "306d74260c1af7d3cf77b1804cc41f60195243e1c7de33fd3d862d72f740b0db",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar_tafsir-mukhtasar-ar": "39c55e10844e5a736acdd98097512b5d39fda8c38da374b20f3549b0b20b9dd6",
+    "quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-sahih": "3861339133712f5b77899ec248241cb7230ec5a64541daf741180e34feec057b",
+    "quran_hafs-uthmani_kfgqpc_flow_ar": "4abd3e720a3ffe7e2f99a2d9fcfb6fc59f6eb62af3ee7926c952d93f9709f28c",
+    "quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih": "c8298e98c9fa2b56a385ad452674246e002d92a807fd824bef7d9d5e1e3371c2",
+    "quran_warsh-uthmani_kfgqpc_ayah_ar": "645732881d58e58aec2dfa64e91e419f9ac2c93324e26caecbbd758a13fa182a"
+  }
+}

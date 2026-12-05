@@ -226,12 +226,12 @@ jobs:
         continue-on-error: true
         run: quran-ebook preflight configs/
 
-      # What the build needs from the system: Pango and HarfBuzz's subsetter
-      # (the cover picture) and Java (epubcheck). The script looks first and
-      # installs only what the machine lacks; until 2026-12-01 this step
-      # installed 69 packages on every machine, 55 of them developer headers
-      # that nothing here uses. epubcheck is pinned: the version every run
-      # of 2026-12-01 used.
+      # What the build needs from the system: Java (epubcheck), and nothing
+      # else: the cover picture is drawn with the pinned packages alone
+      # since 2026-12 (before, through Pango and HarfBuzz's subsetter of the
+      # machine). The script looks first and installs only what the machine
+      # lacks. epubcheck is pinned: the version every run of 2026-12-01
+      # used.
       - name: System libraries and epubcheck
         run: |
           sh scripts/ci_system_setup.sh
@@ -251,6 +251,14 @@ jobs:
       # build keeps is the list taken without building.
       - name: Check the record of what a book is made of
         run: python scripts/check_book_record.py --built output --set canary_set.txt
+
+      # The cover picture is drawn with the pinned packages alone, so it
+      # is the same on every machine. Here that is held to its word: a
+      # fixed set of covers is drawn and compared with the pictures on
+      # record. A machine that draws another picture stops here, in the
+      # first job, before a publish finds every book changed.
+      - name: Check the cover picture
+        run: python scripts/check_cover_picture.py
 
       # The word dictionary (the zip in release/) is attached to the
       # release. It must answer every Quran word of the books, cut the way

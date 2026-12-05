@@ -42,8 +42,9 @@ jobs:
         continue-on-error: true
         run: quran-ebook preflight configs/ 2>&1 | tee preflight.log
 
-      # Only what the machine lacks (the cover picture needs Pango and
-      # HarfBuzz's subsetter); the same script as the release workflow.
+      # The same script as the release workflow. Without Java it installs
+      # nothing since 2026-12 (the cover picture is drawn with the pinned
+      # packages alone); it says which packages those are.
       - name: System libraries (canary builds)
         run: sh scripts/ci_system_setup.sh --no-java
 
