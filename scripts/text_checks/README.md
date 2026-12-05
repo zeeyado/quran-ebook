@@ -60,7 +60,7 @@ Both suites run offline: the data cache is set to "offline" and every network ca
 1. Run the suite for its kind. Read what the reliable checks flag (the tables below say which those are).
 2. For every real fault, write a line into the text's entry in `data/texts.json`: where, what, how heavy it is for a reader (`"severity"`, below), whose (the source's, ours, not established), which check found it, and `"state": "open"`.
 3. Run `record.py`. It records the new state. Where a count of a reliable check has risen, it refuses until someone has looked: `--reviewed`.
-4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader), accept it (`"state": "accepted"`), put it off with the reason (`"state": "deferred", "note": "..."`), or take the text out (`"out": {"since": ..., "why": ...}`). The day of a decision may be written as `"decided"`.
+4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader; the next section says how, step by step), accept it (`"state": "accepted"`), put it off with the reason (`"state": "deferred", "note": "..."`), or take the text out (`"out": {"since": ..., "why": ...}`). The day of a decision may be written as `"decided"`.
 
 A fault's line can also say what is known beyond this project: `"copies"` (which other copies of the work have the fault and which do not) and `"reported"` (where and when it was reported to the source). `quran-ebook texts faults` prints both.
 
@@ -75,6 +75,27 @@ A fault's line can also say what is known beyond this project: `"copies"` (which
 `quran-ebook texts faults` lists the heaviest first and counts each kind; `--severity wrong` shows one kind. The filing is a reading, not a measurement: change a line when it is filed wrongly.
 
 A fault found by reading a book is a sign that a check is missing: add the check for its kind, run it over every text, and keep it.
+
+## How a fault is repaired
+
+One way for every fault, so that a repair is never one reader's view of one copy. Work through `quran-ebook texts faults --set release_set.txt` from the top: the heaviest kind first.
+
+| # | Step | What it leaves behind |
+|---|---|---|
+| 1 | **Name the fault.** Its line in `data/texts.json` says where, what, how heavy, whose | the line, `"state": "open"` |
+| 2 | **Find a witness that is not the same copy.** In this order: the source's own change notes (`quran-ebook sources watch`); a copy of another origin (the publisher's own edition, or another place's copy that does not have the fault); the Arabic of the ayah, where a name or a number stands at one ayah only | what the witness is and where it came from |
+| 3 | **Write the repair** where its kind belongs: `data/translation_patches.json` for an ayah's text, `data/footnote_patches.json` for a note, the loader only for a fault of a whole kind. The entry names its witness | the entry |
+| 4 | **A second reading.** A reader who has not seen the first one's reasoning reads the repair against the raw sources: is the fault real, does the witness say what the repair says, is anything else touched | "holds", or the point where it does not |
+| 5 | **Apply only what both hold.** What they do not agree on stays open | |
+| 6 | **Check and record.** The suite for the text's kind: the fault is gone and no count of a reliable check has risen. Then `record.py`, and the fault's line says `"state": "repaired"` | the new digest and counts in the list |
+| 7 | **Know which books change.** `quran-ebook books expect --set release_set.txt --against test` names them from the record of what each book is made of, before anything is built; the build then checks it | the books of the next publish |
+| 8 | **What cannot be repaired goes to a person as one line**: accept, defer with a note, or the text out | the decision in the fault's line |
+
+Three rules of thumb, each learned from a repair that went wrong first:
+
+- **Copies that agree letter for letter are one copy.** Three places can serve the same faulty text. A witness counts only when its origin is another.
+- **A repair moves or restores the source's own words.** It never writes new ones. Where a whole newer revision of a text is the cure, that revision goes through the whole suite as a new text before it replaces the old one.
+- **Nothing is said beyond what the check can see.** A comparison that reads short entries proves nothing about long ones; a count comes from the output, not from memory.
 
 ## Where everything comes from
 
