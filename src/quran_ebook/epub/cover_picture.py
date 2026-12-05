@@ -27,7 +27,9 @@ the ones that engine was given.
 What this module does NOT know, it refuses (CoverError), so that a cover
 is never drawn wrong without a word: a letter that no cover font has, a
 piece of a line that is wider than the picture and has no place to break,
-more rows than the picture holds, and, on a line with right-to-left
+more rows than the picture holds, a glyph whose outline has a point off
+its font's half-unit grid (a glyph put together from scaled parts: the
+whole-number drawing does not cover it), and, on a line with right-to-left
 letters, digits and brackets around right-to-left text (their rules are
 not written here).
 """
@@ -506,10 +508,12 @@ def fonts_used(style: str, lines: list[TextLine], chain: tuple[str, ...],
                fonts: dict[str, bytes]) -> set[str]:
     """The names of the fonts the lines are drawn with (the line's own font,
     and a font of the chain only where a letter needs it). The lines are
-    laid out as for the picture, so that whatever the drawing would refuse
-    is refused here already."""
+    laid out as for the picture and every glyph's outline is taken, so that
+    whatever the drawing would refuse is refused here already."""
     faces = {name: _face(data) for name, data in fonts.items()}
-    _arrange(style, lines, chain, faces)
+    for glyphs, x, baseline in _arrange(style, lines, chain, faces):
+        for glyph in glyphs:
+            _outline(glyph, x, baseline)
     used: set[str] = set()
     for line in lines:
         used.update(_fonts_of(_clean(line.text), line.font, chain, faces))
@@ -674,6 +678,20 @@ class _Raster:
                 previous = ex
 
 
+def _keeps_fault(method):
+    """HarfBuzz calls a pen's methods from C, and an exception cannot travel
+    back through C: it would be printed and dropped, and the glyph drawn
+    without that piece of its outline. So a method of the pen keeps the
+    first fault, and `_outline` raises it once HarfBuzz has returned."""
+    def kept(self, *args):
+        if self.fault is None:
+            try:
+                method(self, *args)
+            except Exception as exc:  # whatever it is, the cover must stop
+                self.fault = exc
+    return kept
+
+
 class _Pen:
     """Takes a glyph's outline in font units and keeps it as straight
     pieces in parts of a dot. Curves are cut into pieces short enough that
@@ -682,6 +700,7 @@ class _Pen:
 
     def __init__(self, size: int, upem: int,
                  x_units2: int, x_parts: int, baseline: int) -> None:
+        self.fault: Exception | None = None
         self.pieces: list[tuple[int, int, int, int]] = []
         self.size, self.upem = size, upem
         self.x_units2 = x_units2      # the glyph's place in its run, doubled
@@ -699,23 +718,26 @@ class _Pen:
         if ix != x2 or iy != y2:
             raise CoverError(
                 "a glyph's outline has a point that is not on the half-unit "
-                "grid of its font: the cover's whole-number drawing does not "
-                "cover it"
+                "grid of its font (a glyph put together from scaled parts): "
+                "the cover's whole-number drawing does not cover it"
             )
         den = 4 * self.upem
         x = (2 * (ix + self.x_units2) * self.size * _ONE + den // 2) // den
         y = (2 * (iy + self.y_units2) * self.size * _ONE + den // 2) // den
         return self.x_parts + x, self.baseline - y
 
+    @_keeps_fault
     def moveTo(self, p) -> None:
         self.closePath()
         self.start = self.at = self._point(p)
 
+    @_keeps_fault
     def lineTo(self, p) -> None:
         q = self._point(p)
         self.pieces.append((self.at[0], self.at[1], q[0], q[1]))
         self.at = q
 
+    @_keeps_fault
     def qCurveTo(self, *points) -> None:
         # HarfBuzz hands every quadratic piece over with one control point.
         if len(points) != 2:
@@ -734,6 +756,7 @@ class _Pen:
         self.pieces.append((last[0], last[1], p2[0], p2[1]))
         self.at = p2
 
+    @_keeps_fault
     def curveTo(self, *points) -> None:
         if len(points) != 3:
             raise CoverError("a cubic curve with other than two control points")
@@ -755,11 +778,13 @@ class _Pen:
         self.pieces.append((last[0], last[1], p3[0], p3[1]))
         self.at = p3
 
+    @_keeps_fault
     def closePath(self) -> None:
         if self.start is not None and self.at != self.start:
             self.pieces.append((self.at[0], self.at[1], self.start[0], self.start[1]))
         self.start = self.at = None
 
+    @_keeps_fault
     def endPath(self) -> None:
         self.closePath()
 
@@ -778,14 +803,22 @@ def _feed(raster: _Raster, pieces: list[tuple[int, int, int, int]]) -> None:
             raster.line(x1, y1, x2, y2)
 
 
+def _outline(g: _Glyph, x_parts: int, baseline: int) -> list[tuple[int, int, int, int]]:
+    """One glyph's outline as straight pieces, at its place on the picture.
+    Refused (CoverError) when the pen cannot take it."""
+    pen = _Pen(g.size, g.face.upem, 2 * g.x, x_parts + g.run_x, baseline)
+    pen.y_units2 = 2 * g.y
+    g.face.font.draw_glyph_with_pen(g.gid, pen)
+    pen.closePath()
+    if pen.fault is not None:
+        raise pen.fault
+    return pen.pieces
+
+
 def _draw_glyphs(raster: _Raster, glyphs: list[_Glyph], x_parts: int,
                  baseline: int) -> None:
     for g in glyphs:
-        pen = _Pen(g.size, g.face.upem, 2 * g.x, x_parts + g.run_x, baseline)
-        pen.y_units2 = 2 * g.y
-        g.face.font.draw_glyph_with_pen(g.gid, pen)
-        pen.closePath()
-        _feed(raster, pen.pieces)
+        _feed(raster, _outline(g, x_parts, baseline))
 
 
 # ---------------------------------------------------------------------------

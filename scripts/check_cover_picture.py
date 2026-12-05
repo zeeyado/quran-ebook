@@ -7,8 +7,8 @@ that to its word, in three parts:
 
 1. Made-up cases for the drawing's own rules: what it refuses (a letter no
    cover font has, a piece too wide to break, too many rows, digits beside
-   right-to-left text), the order of text of two directions, where a long
-   line breaks, how outlines are filled.
+   right-to-left text, an outline off the grid), the order of text of two
+   directions, where a long line breaks, how outlines are filled.
 2. The covers of a fixed set of books are drawn and compared with the
    pictures on record (data/cover_pictures.json: a checksum per book). The
    set holds every kind: each style, each cover font, a line of two
@@ -96,6 +96,22 @@ def draw(config_path: str, title: bytes) -> tuple[str, bytes]:
     return Path(config.output_filename).name.removesuffix(".epub"), png
 
 
+def _font_with_scaled_part(font: bytes, letter: str) -> bytes:
+    """A copy of the font in which the letter's glyph is put together from
+    a scaled part, so that its outline has points off the half-unit grid."""
+    from fontTools.ttLib import TTFont
+
+    tt = TTFont(io.BytesIO(font))
+    glyph = tt["glyf"][tt.getBestCmap()[ord(letter)]]
+    if not glyph.isComposite():
+        raise SystemExit(f"the made-up case needs a letter whose glyph is put "
+                         f"together from parts; {letter!r} is not one in this font")
+    glyph.components[-1].transform = [[0.7, 0.0], [0.0, 0.7]]
+    out = io.BytesIO()
+    tt.save(out)
+    return out.getvalue()
+
+
 def made_up_cases() -> list[tuple[bool, str]]:
     """The drawing's own rules on cases made up here."""
     from quran_ebook.epub import cover_picture as cp
@@ -149,6 +165,23 @@ def made_up_cases() -> list[tuple[bool, str]]:
           "brackets around right-to-left text are refused")
     check(refused("English · Saheeh International (tafsir)") == "",
           "brackets around left-to-right text are drawn")
+    # An outline the whole-number drawing does not cover. The refusal is
+    # raised while HarfBuzz hands the outline over, and must come out of
+    # that call: once it was printed and dropped there, and the glyph drawn
+    # without that piece.
+    scaled = {"sans": _font_with_scaled_part(sans, "é"), "arabic": arabic}
+    check(refused("é") == "" and "half-unit grid" in refused("é", fonts_=scaled),
+          "a glyph put together from scaled parts is refused when a book's fonts are gathered")
+    scaled_faces = {n: cp._face(d) for n, d in scaled.items()}
+    glyphs, _width = cp._shape_line(
+        "é", [0], cp._fonts_of("é", "sans", chain, scaled_faces),
+        cp._scripts_of("é"), scaled_faces, 72, 0, 1)
+    try:
+        cp._draw_glyphs(cp._Raster(), glyphs, 0, 100 * cp._ONE)
+        stopped = False
+    except cp.CoverError:
+        stopped = True
+    check(stopped, "... and by the drawing itself")
 
     # Text of two directions.
     check(cp._levels("abc · def") == [0] * 9, "a Latin line runs left to right")
