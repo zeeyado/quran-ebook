@@ -802,6 +802,78 @@ def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | No
                + (": " + ", ".join(counts) if counts else ""))
 
 
+@texts.command("repairs")
+@click.option("--day", default=None, help="Only the repairs of this day (YYYY-MM-DD).")
+@click.option("--since", default=None, help="Only the repairs of this day and later (YYYY-MM-DD).")
+@click.option("--text", "text_key", default=None,
+              help="Only the repairs of one text: the start of the key, such as 39, qul:919 or local:asad.")
+@click.option("--full", is_flag=True, help="Also print each ayah whole, before and after.")
+@click.option("--notes", is_flag=True, help="List the repaired notes (data/footnote_patches.json) instead.")
+def texts_repairs(day: str | None, since: str | None, text_key: str | None, full: bool, notes: bool):
+    """Every repair of an ayah's text, to read through: the text and the
+    ayah, the day, what was wrong, the words taken out and the words put in,
+    and how we know.
+
+    A repair is an entry of data/translation_patches.json. It holds the
+    ayah as the source serves it and as the books print it, so the two can
+    be compared at any later day. Reads only that file: nothing is loaded
+    or fetched.
+    """
+    import difflib
+    import json
+
+    if notes:
+        entries = json.loads((_REPO_ROOT / "data" / "footnote_patches.json").read_text(encoding="utf-8"))
+        shown = 0
+        for key, e in entries.items():
+            if key.startswith("_") or (text_key and str(e.get("resource_id")) != text_key):
+                continue
+            shown += 1
+            click.echo(f"note {key}   text {e.get('resource_id')}   at {e.get('locus', '?')}")
+            click.echo(f"    as the source serves it: {e.get('truncated', '')}")
+            click.echo(f"    as the books print it:   {e.get('full', '')}")
+            for source in e.get("sources", []) if isinstance(e.get("sources"), list) else [e.get("sources")]:
+                if source:
+                    click.echo(f"    how we know: {source}")
+        click.echo(f"{shown} repaired note(s) shown")
+        return
+
+    entries = json.loads((_REPO_ROOT / "data" / "translation_patches.json").read_text(encoding="utf-8"))
+    on_file = shown = 0
+    for key, e in entries.items():
+        if key.startswith("_"):
+            continue
+        on_file += 1
+        patched = e.get("patched")
+        if day and patched != day:
+            continue
+        if since and not (patched and patched >= since):
+            continue
+        if text_key and not key.startswith(text_key + ":"):
+            continue
+        shown += 1
+        old, new = e["upstream"].split(), e["fixed"].split()
+        cut, added = [], []
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+            if tag in ("replace", "delete"):
+                cut.append(" ".join(old[i1:i2]))
+            if tag in ("replace", "insert"):
+                added.append(" ".join(new[j1:j2]))
+        click.echo(f"{key}   {e.get('edition', '?')}   ayah {e.get('verse_key', '?')}   "
+                   f"repaired {patched or '(day not recorded)'}")
+        click.echo(f"    what was wrong: {e.get('defect', '')}")
+        for piece in cut:
+            click.echo(f"    taken out: {piece}")
+        for piece in added:
+            click.echo(f"    put in:    {piece}")
+        if full:
+            click.echo(f"    before: {e['upstream']}")
+            click.echo(f"    after:  {e['fixed']}")
+        for source in e.get("sources", []):
+            click.echo(f"    how we know: {source}")
+    click.echo(f"{shown} repair(s) shown, {on_file} on file (the repaired notes: --notes)")
+
+
 @texts.command("list")
 def texts_list():
     """The list as a table: every text, its state, when it was checked."""

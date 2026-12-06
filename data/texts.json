@@ -58,9 +58,11 @@
      "severity": "wrong",
      "origin": "source",
      "found_by": "T3 (a second copy)",
-     "state": "open",
+     "state": "deferred",
      "since": "2026-12-01",
-     "copies": "The publisher's own site (QuranEnc, fulani_rwwad 1.0.3) and QUL's copy (800) have the same sentence: no copy without the fault is known, so there is no text to repair it from."
+     "copies": "The publisher's own site (QuranEnc, fulani_rwwad 1.0.3) and QUL's copy (800) have the same sentence: no copy without the fault is known, so there is no text to repair it from.",
+     "decided": "2026-12-06",
+     "note": "The fault is in the publisher's own text: no copy without it is known, and a repair writes no new words. It waits for a report to the publisher (the Rowwad Translation Center, whose text the publishers' site serves)."
     },
     {
      "where": "2:279",
@@ -2251,7 +2253,7 @@
      "found_by": "a second reading of a repair (2026-12-05)",
      "state": "open",
      "since": "2026-12-05",
-     "copies": "QUL's copy (784) and Tanzil's (ms.basmeih) lack the same words: no copy with them is known."
+     "copies": "QUL's copy (784) and Tanzil's (ms.basmeih) lack the same words, and the publishers' site has no Malay edition. A damaged copy of this ayah's end stood after 3:180 until that ayah's repair of 2026-12-05 (it is kept in the repair's entry): it reads 'yang katakan, maka membunuh mereka' and '(dalam apa yang kamu dakwakan itu)?', so it has 'katakan, maka' and 'apa', which this ayah lacks, and lacks words itself. No copy with the whole sentence is known."
     }
    ]
   },
