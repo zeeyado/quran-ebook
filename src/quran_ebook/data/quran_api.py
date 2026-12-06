@@ -118,14 +118,54 @@ def _apply_translation_patches(
     return out
 
 
+_NOTE_MARK = re.compile(r"<sup\b[^>]*\bfoot_note=[^>]*>.*?</sup>", re.S)
+
+#: Note marks taken out of a QUL translation because their notes were not
+#: in hand: {translation id: {chapter: how many}}. For the list of texts
+#: (the fault line "N notes of the source do not reach the reader").
+qul_marks_without_notes: dict[int, dict[int, int]] = {}
+
+
+def _without_marks_that_have_no_note(
+    resource_id: int, chapter_number: int, verses: list[dict],
+) -> list[dict]:
+    """QUL's API serves a translation's text with its note marks and never
+    the notes. A mark whose note is not in hand would become an empty note
+    in a book, so it is taken out here and counted. The list from the cache
+    is never changed; a changed ayah is a new dict."""
+    out, taken = None, 0
+    for i, verse in enumerate(verses):
+        text = verse.get("text", "")
+        if verse.get("foot_notes") or "<sup" not in text:
+            continue
+        cleaned, n = _NOTE_MARK.subn("", text)
+        if n:
+            if out is None:
+                out = list(verses)
+            out[i] = {**verse, "text": cleaned}
+            taken += n
+    counts = qul_marks_without_notes.setdefault(resource_id, {})
+    counts.pop(chapter_number, None)
+    if taken:
+        counts[chapter_number] = taken
+    if chapter_number == 114 and counts:
+        click.echo(f"  QUL translation {resource_id}: {sum(counts.values())} note marks taken out "
+                   "(QUL serves the marks, not the notes)")
+    return verses if out is None else out
+
+
 def fetch_qul_translation_repaired(
     client: httpx.Client, chapter_number: int, resource_id: int, total_verses: int,
 ) -> tuple[list[dict], bool]:
-    """A translation from QUL, with the verified repairs for it applied."""
+    """A translation from QUL, with the verified repairs for it applied.
+
+    The repairs come first, on the text as QUL serves it (an entry pins that
+    text, marks included); then the note marks whose notes are not in hand
+    are taken out."""
     verses, from_cache = fetch_qul_translation(
         client, chapter_number, resource_id, total_verses)
-    return _apply_translation_patches(
-        f"qul:{resource_id}", chapter_number, verses), from_cache
+    verses = _apply_translation_patches(f"qul:{resource_id}", chapter_number, verses)
+    return _without_marks_that_have_no_note(resource_id, chapter_number, verses), from_cache
 
 
 def load_local_translation_repaired(

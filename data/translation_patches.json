@@ -1435,5 +1435,437 @@
    "The publisher's later revision of this translation, 42:45 and 42:46: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 42:45 with this sentence and begins 42:46 after it, in another wording of the sentence (the books' own words are kept). The Arabic of 42:45 ends with 'Truly, the wrongdoers are in a lasting punishment'."
   ],
   "patched": "2026-12-06"
+ },
+ "qul:230:2:102": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "2:102",
+  "defect": "A clause is missing: 'and does not benefit them', after 'what harms them'.",
+  "upstream": "และพวกเขาได้ปฏิบัติตามสิ่งที่บรรดาชัยฏอน ในสมัยสุลัยมานอ่านให้ฟัง และสุลัยมานหาได้ปฏิเสธการศรัทธาไม่ แต่ทว่าชัยฏอนเหล่านั้นต่างหากที่ปฏิเสธการศรัทธาโดยสอนประชาชนซึ่งวิชาไสยศาสตร์และสิ่งที่ถูกประทานลงมา แก่มาลาอิกะฮฺทั้งสอง คือ ฮารูต และมารูต ณ เมืองบาบิล และเขาทั้งสองจะไม่สอนให้แก่ผู้ใดจนกว่าจะกล่าวว่า แท้จริงเราเพียงเป็นผู้ทดสอบเท่านั้นท่านจงอย่าปฏิเสธการศรัทธาเลย แล้วเขาเหล่านั้นก็ศึกษาจากเขาทั้งสอง สิ่งที่พวกเขาจะใช้มันยังความแตกแยกระหว่างบุคคลกับภรรยาของเขาและพวกเขาไม่อาจทำให้สิ่งนั้นเป็นอันตรายแก่ผู้ใดได้นอกจากด้วยการอนุมัติของอัลลอฮฺเท่านั้นและพวกเขาก็เรียนสิ่งที่เป็นโทษแก่พวกเขา และแท้จริงนั้นพวกเขารู้แล้วว่า แน่นอนผู้ที่ซื้อมันไว้นั้น ในวันปรโลกก็ย่อมไม่มีส่วนได้ใด ๆ และแน่นอนเป็นสิ่งที่ชั่วช้าจริง ๆ ที่พวกเขาขายตัวของพวกเขาด้วยสิ่งนั้น หากพวกเขารู้",
+  "fixed": "และพวกเขาได้ปฏิบัติตามสิ่งที่บรรดาชัยฏอน ในสมัยสุลัยมานอ่านให้ฟัง และสุลัยมานหาได้ปฏิเสธการศรัทธาไม่ แต่ทว่าชัยฏอนเหล่านั้นต่างหากที่ปฏิเสธการศรัทธาโดยสอนประชาชนซึ่งวิชาไสยศาสตร์และสิ่งที่ถูกประทานลงมา แก่มาลาอิกะฮฺทั้งสอง คือ ฮารูต และมารูต ณ เมืองบาบิล และเขาทั้งสองจะไม่สอนให้แก่ผู้ใดจนกว่าจะกล่าวว่า แท้จริงเราเพียงเป็นผู้ทดสอบเท่านั้นท่านจงอย่าปฏิเสธการศรัทธาเลย แล้วเขาเหล่านั้นก็ศึกษาจากเขาทั้งสอง สิ่งที่พวกเขาจะใช้มันยังความแตกแยกระหว่างบุคคลกับภรรยาของเขาและพวกเขาไม่อาจทำให้สิ่งนั้นเป็นอันตรายแก่ผู้ใดได้นอกจากด้วยการอนุมัติของอัลลอฮฺเท่านั้นและพวกเขาก็เรียนสิ่งที่เป็นโทษแก่พวกเขา และมิใช่เป็นคุณแก่พวกเขา และแท้จริงนั้นพวกเขารู้แล้วว่า แน่นอนผู้ที่ซื้อมันไว้นั้น ในวันปรโลกก็ย่อมไม่มีส่วนได้ใด ๆ และแน่นอนเป็นสิ่งที่ชั่วช้าจริง ๆ ที่พวกเขาขายตัวของพวกเขาด้วยสิ่งนั้น หากพวกเขารู้",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 2:102: it has the clause, 'และมิใช่เป็นคุณแก่พวกเขา', at this place. These words are put in; nothing else of the ayah is changed.",
+   "The Arabic has both: 'what harms them and does not benefit them'.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:10:104": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "10:104",
+  "defect": "A clause is missing: 'those whom you worship'. As it stood the ayah said 'I do not worship other than Allah'.",
+  "upstream": "จงกล่าวเถิด (มุฮัมมัด) โอ้มนุษย์เอ๋ย หากพวกท่านสงสัยในศาสนาของฉัน ดังนั้นฉันจะไม่เคารพภักดีอื่นจากอัลลอฮฺ แต่ฉันจะเคารพภักดีอัลลอฮฺผู้ทรงทำให้พวกท่านตาย และฉันได้รับบัญชาให้เป็นคนหนึ่งในหมู่ผู้ศรัทธา",
+  "fixed": "จงกล่าวเถิด (มุฮัมมัด) โอ้มนุษย์เอ๋ย หากพวกท่านสงสัยในศาสนาของฉัน ดังนั้นฉันจะไม่เคารพภักดีต่อบรรดาที่พวกท่านเคารพภักดีอื่นจากอัลลอฮฺ แต่ฉันจะเคารพภักดีอัลลอฮฺผู้ทรงทำให้พวกท่านตาย และฉันได้รับบัญชาให้เป็นคนหนึ่งในหมู่ผู้ศรัทธา",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 10:104: it has the clause, 'ต่อบรรดาที่พวกท่านเคารพภักดี', at this place. These words are put in; nothing else of the ayah is changed.",
+   "The Arabic says: 'I do not worship those whom you worship besides Allah'.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:9:99": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "9:99",
+  "defect": "A sentence stands twice, the first time with other words at its end: 'Know that it is the Messenger's prayers. Know that it is a means of nearness for them.'",
+  "upstream": "และในหมู่อาหรับชนบทนั้น มีผู้ศรัทธาต่ออัลลอฮฺและวันอาคิเราะฮฺ และถือเอาสิ่งที่ตนบริจาคไปนั้น เป็นการใกล้ชิดกับอัลลอฮฺ และเป็นการขอพรของรอซูล พึงรู้เถิดว่า แท้จริงมันเป็นการขอพรจากรอซูล พึงรู้เถิดว่า แท้จริงมันเป็นการทำให้ใกล้ชิดแก่พวกเขา อัลลอฮฺจะทรงให้พวกเขาอยู่ในความเอ็นดูเมตตาของพระองค์ แท้จริงอัลลอฮฺนั้นเป็นผู้ทรงอภัยโทษ ทรงเอ็นดูเมตตาเสมอ",
+  "fixed": "และในหมู่อาหรับชนบทนั้น มีผู้ศรัทธาต่ออัลลอฮฺและวันอาคิเราะฮฺ และถือเอาสิ่งที่ตนบริจาคไปนั้น เป็นการใกล้ชิดกับอัลลอฮฺ และเป็นการขอพรของรอซูล พึงรู้เถิดว่า แท้จริงมันเป็นการทำให้ใกล้ชิดแก่พวกเขา อัลลอฮฺจะทรงให้พวกเขาอยู่ในความเอ็นดูเมตตาของพระองค์ แท้จริงอัลลอฮฺนั้นเป็นผู้ทรงอภัยโทษ ทรงเอ็นดูเมตตาเสมอ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 9:99: it has the words once. Cut: 'พึงรู้เถิดว่า แท้จริงมันเป็นการขอพรจากรอซูล'. No word is put in.",
+   "The Arabic has the sentence once: 'Truly, it is a means of nearness for them'.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:41:43": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "41:43",
+  "defect": "Three words stand twice: 'He is forgiving and is forgiving and is one who punishes'.",
+  "upstream": "ไม่มีสิ่งใดที่ถูกกล่าวแก่เจ้า เว้นแต่ได้มีการกล่าวขึ้นแล้ว แก่บรรดารอซูล ก่อนหน้าเจ้า แท้จริงพระเจ้าของเจ้านั้นแน่นอน พระองค์ทรงเป็นผู้อภัย และทรงเป็นผู้อภัย และทรงเป็นผู้ลงโทษอย่างเจ็บปวด",
+  "fixed": "ไม่มีสิ่งใดที่ถูกกล่าวแก่เจ้า เว้นแต่ได้มีการกล่าวขึ้นแล้ว แก่บรรดารอซูล ก่อนหน้าเจ้า แท้จริงพระเจ้าของเจ้านั้นแน่นอน พระองค์ทรงเป็นผู้อภัย และทรงเป็นผู้ลงโทษอย่างเจ็บปวด",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 41:43: it has the words once. Cut: 'และทรงเป็นผู้อภัย'. No word is put in.",
+   "The Arabic names forgiveness once.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:217:89:29": {
+  "resource_id": 217,
+  "edition": "Ukrainian, Mykhaylo Yakubovych",
+  "verse_key": "89:29",
+  "defect": "After its own text ('enter among My servants') the ayah carries the words of 89:30 ('enter My garden').",
+  "upstream": "І ввійди до рабів Моїх! Увійди до раю Мого!",
+  "fixed": "І ввійди до рабів Моїх!",
+  "sources": [
+   "The Arabic of 89:29 is 'So enter among My servants'; 'and enter My garden' is 89:30.",
+   "The words cut from the end are those of 89:30 of this translation, without its opening 'and'.",
+   "QUL's copy (217), which the books take from 2026-12-06 on, holds the same doubled text as the copy they took before (Quran.com 217), with a closing mark: the repair of 2026-12-05, under this copy's key."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:2:152": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "2:152",
+  "defect": "'So we remember Me' for 'so you remember Me' (one letter).",
+  "upstream": "ดังนั้นพวกเราจงรำลึกถึงข้าเถิด ข้าก็จะรำลึกถึงพวกเจ้า และจงขอบคุณข้าเถิด และจงอย่าเนรคุณต่อข้าเลย",
+  "fixed": "ดังนั้นพวกเจ้าจงรำลึกถึงข้าเถิด ข้าก็จะรำลึกถึงพวกเจ้า และจงขอบคุณข้าเถิด และจงอย่าเนรคุณต่อข้าเลย",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 2:152: it has the right reading at this place: 'ร' becomes 'จ้'. Nothing else of the ayah is changed.",
+   "The Arabic: so remember Me (you, plural), I will remember you.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:2:168": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "2:168",
+  "defect": "'Their clear enemy' for 'your clear enemy'.",
+  "upstream": "มนุษย์เอ๋ย! จงบริโภคสิ่งอนุมัติที่ดี ๆ จากสิ่งที่อยู่ในแผ่นดิน และจงอย่าตามบรรดาก้าวเดินของชัยฏอน แท้จริงมันคือศัตรูที่ชัดแจ้งของพวกเขา",
+  "fixed": "มนุษย์เอ๋ย! จงบริโภคสิ่งอนุมัติที่ดี ๆ จากสิ่งที่อยู่ในแผ่นดิน และจงอย่าตามบรรดาก้าวเดินของชัยฏอน แท้จริงมันคือศัตรูที่ชัดแจ้งของพวกเจ้า",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 2:168: it has the right reading at this place: 'ข' becomes 'จ้'. Nothing else of the ayah is changed.",
+   "The Arabic: he is to you a clear enemy.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:3:80": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "3:80",
+  "defect": "'And they would not order you' for 'and he would not order you'.",
+  "upstream": "และพวกเขาจะไม่ใช้พวกเจ้าให้ยึดเอามลาอิกะฮฺ และบรรดานะบีเป็นพระเจ้า เขาจะใช้พวกเจ้าให้ปฏิเสธศรัทธา หลังจากที่พวกเจ้าเป็นผู้นอบน้อมแล้วกระนั้นหรือ",
+  "fixed": "และเขาจะไม่ใช้พวกเจ้าให้ยึดเอามลาอิกะฮฺ และบรรดานะบีเป็นพระเจ้า เขาจะใช้พวกเจ้าให้ปฏิเสธศรัทธา หลังจากที่พวกเจ้าเป็นผู้นอบน้อมแล้วกระนั้นหรือ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 3:80: it has the right reading at this place: 'พวก' is cut. Nothing else of the ayah is changed.",
+   "The Arabic verb is singular: nor would he order you.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:4:102": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "4:102",
+  "defect": "'And when you (people) are among them' for 'and when you (one person) are among them'.",
+  "upstream": "และเมื่อพวกเจ้าอยู่ในหมู่พวกเขา แล้วเจ้าได้ให้มีการปฏิบัติละหมาดขึ้นแก่พวกเขา ดังนั้น กลุ่มหนึ่งจากพวกเขาก็จงยืนละหมาดร่วมกับเจ้า และก็จงเอาอาวุธของพวกเขาถือไว้ด้วย ครั้นเมื่อพวกเขาสุยูดแล้ว พวกเขาก็จงอยู่เบื้องหลังของพวกเจ้า และอีกกลุ่มหนึ่งที่ยังมิได้ละหมาดก็จงมา และจงละหมาดร่วมกับเจ้า และจงยึดถือไว้ซึ่งการระมัดระวัง ของพวกเขา และอาวุธของพวกเขา บรรดาผู้ที่ปฏิเสธศรัทธานั้น หากว่าพวกเจ้าละเลยอาวุธของพวกเจ้า และสัมภาระของพวกเจ้าแล้ว พวกเขาก็จะจู่โจมพวกเจ้าอย่างรวดเดียว และไม่มีบาปใดๆ แก่พวกเจ้า หากว่าที่พวกเจ้ามีความเดือดร้อน เนื่องจากฝนตกหรือพวกเจ้าป่วย ในการที่พวกเจ้าจะวางอาวุธ ของพวกเจ้า และพวกเจ้าจงยึดถือไว้ซึ่งการระมัดระวังของพวกเจ้า แท้จริงอัลลอฮฺทรงเตรียมไว้แล้ว ซึ่งการลงโทษที่ยังความอัปยศแก่ผู้ปฏิเสธศรัทธาทั้งหลาย",
+  "fixed": "และเมื่อเจ้าอยู่ในหมู่พวกเขา แล้วเจ้าได้ให้มีการปฏิบัติละหมาดขึ้นแก่พวกเขา ดังนั้น กลุ่มหนึ่งจากพวกเขาก็จงยืนละหมาดร่วมกับเจ้า และก็จงเอาอาวุธของพวกเขาถือไว้ด้วย ครั้นเมื่อพวกเขาสุยูดแล้ว พวกเขาก็จงอยู่เบื้องหลังของพวกเจ้า และอีกกลุ่มหนึ่งที่ยังมิได้ละหมาดก็จงมา และจงละหมาดร่วมกับเจ้า และจงยึดถือไว้ซึ่งการระมัดระวัง ของพวกเขา และอาวุธของพวกเขา บรรดาผู้ที่ปฏิเสธศรัทธานั้น หากว่าพวกเจ้าละเลยอาวุธของพวกเจ้า และสัมภาระของพวกเจ้าแล้ว พวกเขาก็จะจู่โจมพวกเจ้าอย่างรวดเดียว และไม่มีบาปใดๆ แก่พวกเจ้า หากว่าที่พวกเจ้ามีความเดือดร้อน เนื่องจากฝนตกหรือพวกเจ้าป่วย ในการที่พวกเจ้าจะวางอาวุธ ของพวกเจ้า และพวกเจ้าจงยึดถือไว้ซึ่งการระมัดระวังของพวกเจ้า แท้จริงอัลลอฮฺทรงเตรียมไว้แล้ว ซึ่งการลงโทษที่ยังความอัปยศแก่ผู้ปฏิเสธศรัทธาทั้งหลาย",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 4:102: it has the right reading at this place: 'พวก' is cut. Nothing else of the ayah is changed.",
+   "The Arabic speaks to the Prophet: and when you (singular) are among them.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:4:144": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "4:144",
+  "defect": "'A clear case against them' for 'a clear case against you'.",
+  "upstream": "ผู้ศรัทธาทั้งหลาย จงอย่าได้ยึดเอาบรรดาผู้ปฏิเสธศรัทธาเป็นมิตรอื่นจากผู้ศรัทธาทั้งหลาย พวกเจ้าต้องการที่จะให้อัลลอฮฺมีหลักฐานอันชัดเจนจัดการแก่พวกเขากระนั้นหรือ",
+  "fixed": "ผู้ศรัทธาทั้งหลาย จงอย่าได้ยึดเอาบรรดาผู้ปฏิเสธศรัทธาเป็นมิตรอื่นจากผู้ศรัทธาทั้งหลาย พวกเจ้าต้องการที่จะให้อัลลอฮฺมีหลักฐานอันชัดเจนจัดการแก่พวกเจ้ากระนั้นหรือ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 4:144: it has the right reading at this place: 'ข' becomes 'จ้'. Nothing else of the ayah is changed.",
+   "The Arabic: against yourselves.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:6:66": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "6:66",
+  "defect": "'I am no longer your guardian' for 'I am not your guardian'.",
+  "upstream": "และกลุ่มชนของเจ้านั้นได้ปฏิเสธอัลกุรอาน ทั้ง ๆที่อัลกุรอานนั้นเป็นสัจธรรม จงกล่าวเถิด (มุฮัมมัด) ว่า ฉันมิใช่ผู้พิทักษ์พวกท่านอีก",
+  "fixed": "และกลุ่มชนของเจ้านั้นได้ปฏิเสธอัลกุรอาน ทั้ง ๆที่อัลกุรอานนั้นเป็นสัจธรรม จงกล่าวเถิด (มุฮัมมัด) ว่า ฉันมิใช่ผู้พิทักษ์พวกท่านดอก",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 6:66: it has the right reading at this place: 'ด' is put in; 'ี' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: I am not over you a guardian.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:8:7": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "8:7",
+  "defect": "'Allah promised them' for 'Allah promised you'.",
+  "upstream": "และจงรำลึกขณะที่อัลลอฮฺได้ทรงสัญญาไว้แก่พวกเขา ซึ่งหนึ่งในสองกลุ่มว่า มันเป็นของพวกเจ้า และพวกเจ้าชอบที่จะให้กลุ่มที่ไม่มีกำลังอาวุธนั้นเป็นของพวกเจ้า แต่อัลลอฮฺทรงต้องการให้ความจริง ประจักษ์เป็นจริงขึ้นด้วยพจนารถของพระองค์ และจะทรงตัดขาดซึ่งคนสุดท้ายของผู้ปฏิเสธศรัทธาทั้งหลาย",
+  "fixed": "และจงรำลึกขณะที่อัลลอฮฺได้ทรงสัญญาไว้แก่พวกเจ้า ซึ่งหนึ่งในสองกลุ่มว่า มันเป็นของพวกเจ้า และพวกเจ้าชอบที่จะให้กลุ่มที่ไม่มีกำลังอาวุธนั้นเป็นของพวกเจ้า แต่อัลลอฮฺทรงต้องการให้ความจริง ประจักษ์เป็นจริงขึ้นด้วยพจนารถของพระองค์ และจะทรงตัดขาดซึ่งคนสุดท้ายของผู้ปฏิเสธศรัทธาทั้งหลาย",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 8:7: it has the right reading at this place: 'ข' becomes 'จ้'. Nothing else of the ayah is changed.",
+   "The Arabic: when Allah promised you one of the two groups.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:8:42": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "8:42",
+  "defect": "'The wider side of the valley' for 'the nearer side of the valley'.",
+  "upstream": "จงรำลึกขณะที่พวกเจ้าอยู่ในด้านหุบเขาที่กว้างกว่า และพวกเขาอยู่ด้านหุบเขาที่ไกลกว่า และกองคาราวานนั้นอยู่ต่ำกว่าพวกเจ้า และถ้าหากพวกเจ้าต่างได้สัญญากัน แน่นอนพวกเจ้าก็ย่อมขัดแย้งกันแล้วในสัญญานั้น แต่ทว่าเพื่อที่อัลลอฮฺจะได้ทรงให้งานหนึ่ง เสร็จสิ้นไป ซึ่งงานนั้นได้ถูกกระทำไว้แล้ว เพื่อว่าผู้พินาศจะได้พินาศลงโดยหลักฐานอันชัดแจ้ง และผู้มีชีวิตอยู่ จะได้มีชีวิตอยู่โดยหลักฐานอันชัดแจ้งและแท้จริงอัลลอฮฺนั้นเป็นผู้ทรงได้ยินผู้ทรงรอบรู้",
+  "fixed": "จงรำลึกขณะที่พวกเจ้าอยู่ในด้านหุบเขาที่ใกล้กว่า และพวกเขาอยู่ด้านหุบเขาที่ไกลกว่า และกองคาราวานนั้นอยู่ต่ำกว่าพวกเจ้า และถ้าหากพวกเจ้าต่างได้สัญญากัน แน่นอนพวกเจ้าก็ย่อมขัดแย้งกันแล้วในสัญญานั้น แต่ทว่าเพื่อที่อัลลอฮฺจะได้ทรงให้งานหนึ่ง เสร็จสิ้นไป ซึ่งงานนั้นได้ถูกกระทำไว้แล้ว เพื่อว่าผู้พินาศจะได้พินาศลงโดยหลักฐานอันชัดแจ้ง และผู้มีชีวิตอยู่ จะได้มีชีวิตอยู่โดยหลักฐานอันชัดแจ้งและแท้จริงอัลลอฮฺนั้นเป็นผู้ทรงได้ยินผู้ทรงรอบรู้",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 8:42: it has the right reading at this place: 'ใ' is put in; 'ว' becomes 'ล'; 'าง' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: when you were on the nearer side.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:8:61": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "8:61",
+  "defect": "'And if you incline to peace' for 'and if they incline to peace'.",
+  "upstream": "และหากพวกเจ้าโอนอ่อนมาเพื่อการประนีประนอมแล้ว เจ้าก็จงโอนอ่อนตามเพื่อการนั้นด้วย และจงมอบหมายแต่อัลลอฮฺเถิดแท้จริงนั้นพระองค์คือผู้ทรงได้ยินทรงรอบรู้",
+  "fixed": "และหากพวกเขาโอนอ่อนมาเพื่อการประนีประนอมแล้ว เจ้าก็จงโอนอ่อนตามเพื่อการนั้นด้วย และจงมอบหมายแต่อัลลอฮฺเถิดแท้จริงนั้นพระองค์คือผู้ทรงได้ยินทรงรอบรู้",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 8:61: it has the right reading at this place: 'จ้' becomes 'ข'. Nothing else of the ayah is changed.",
+   "The Arabic: and if they incline to peace, then incline to it.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:8:66": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "8:66",
+  "defect": "'If there are two thousand of you they will overcome two thousand' for 'a thousand'.",
+  "upstream": "บัดนี้อัลลอฮฺได้ทรงผ่อนผันแก่พวกเจ้าแล้ว และทรงรู้ว่า แท้จริงในหมู่พวกเจ้านั้นมีความอ่อนแอ ดังนั้นหากในหมู่พวกเจ้ามีร้อยคนที่อดทนก็จะชนะสองร้อยคน และหากในหมู่พวกเจ้ามีสองพันคนก็จะชนะสองพันคน ด้วยอนุมัติของอัลลอฮฺ และอัลลอฮฺนั้นทรงอยู่ร่วมกับผู้อดทนทั้งหลาย",
+  "fixed": "บัดนี้อัลลอฮฺได้ทรงผ่อนผันแก่พวกเจ้าแล้ว และทรงรู้ว่า แท้จริงในหมู่พวกเจ้านั้นมีความอ่อนแอ ดังนั้นหากในหมู่พวกเจ้ามีร้อยคนที่อดทนก็จะชนะสองร้อยคน และหากในหมู่พวกเจ้ามีพันคนก็จะชนะสองพันคน ด้วยอนุมัติของอัลลอฮฺ และอัลลอฮฺนั้นทรงอยู่ร่วมกับผู้อดทนทั้งหลาย",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 8:66: it has the right reading at this place: 'สอง' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: if there are a thousand of you, they will overcome two thousand.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:8:73": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "8:73",
+  "defect": "'If they do not do so' for 'if you do not do so'.",
+  "upstream": "และบรรดาผู้ที่ปฏิเสธศรัทธานั้น บางส่วนของพวกเขาย่อมเป็นผู้ช่วยเหลืออีกบางส่วน หากพวกเขาไม่ปฏิบัติในสิ่งนั้นแล้ว ความวุ่นวายและความเสียหายอันใหญ่หลวง ก็จะเกิดขึ้นในแผ่นดิน",
+  "fixed": "และบรรดาผู้ที่ปฏิเสธศรัทธานั้น บางส่วนของพวกเขาย่อมเป็นผู้ช่วยเหลืออีกบางส่วน หากพวกเจ้าไม่ปฏิบัติในสิ่งนั้นแล้ว ความวุ่นวายและความเสียหายอันใหญ่หลวง ก็จะเกิดขึ้นในแผ่นดิน",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 8:73: it has the right reading at this place: 'ข' becomes 'จ้'. Nothing else of the ayah is changed.",
+   "The Arabic: if you do not do so.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:10:46": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "10:46",
+  "defect": "'And some whom We show you' for 'and perhaps We show you'.",
+  "upstream": "และบางคนที่เราจะให้เจ้าได้เห็นบางส่วน (ของการลงโทษ) ซึ่งเราสัญญาแก่พวกเขา หรือเราจะให้เจ้าตายเสียก่อน ดังนั้น ทางกลับของพวกเขาย่อมไปหาเรา แล้วอัลลอฮฺทรงเป็นพยานต่อสิ่งที่พวกเขากระทำ",
+  "fixed": "และบางทีเราจะให้เจ้าได้เห็นบางส่วน (ของการลงโทษ) ซึ่งเราสัญญาแก่พวกเขา หรือเราจะให้เจ้าตายเสียก่อน ดังนั้น ทางกลับของพวกเขาย่อมไปหาเรา แล้วอัลลอฮฺทรงเป็นพยานต่อสิ่งที่พวกเขากระทำ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 10:46: it has the right reading at this place: 'คน' is cut; '่' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: and whether We show you some of what We promise them.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:24:39": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "24:39",
+  "defect": "'When they come to it' for 'when he comes to it'.",
+  "upstream": "และบรรดาผู้ปฏิเสธศรัทธานั้น การงานของพวกเขาเปรียบเสมือนภาพลวงตาในที่ราบโล่งเตียน คนกระหายน้ำคิดว่ามันเป็นแอ่งน้ำ เมื่อพวกเขามาถึงมันเขาจะไม่พบสิ่งใดเลย แต่เขาได้พบอัลลอฮฺทรงอยู่ประจันหน้าเขา แล้วพระองค์ทรงตอบแทนบัญชีการงานของเขาอย่างครบครัน และอัลลอฮฺนั้นทรงเป็นผู้รีบเร่งในการตอบแทน",
+  "fixed": "และบรรดาผู้ปฏิเสธศรัทธานั้น การงานของพวกเขาเปรียบเสมือนภาพลวงตาในที่ราบโล่งเตียน คนกระหายน้ำคิดว่ามันเป็นแอ่งน้ำ เมื่อเขามาถึงมันเขาจะไม่พบสิ่งใดเลย แต่เขาได้พบอัลลอฮฺทรงอยู่ประจันหน้าเขา แล้วพระองค์ทรงตอบแทนบัญชีการงานของเขาอย่างครบครัน และอัลลอฮฺนั้นทรงเป็นผู้รีบเร่งในการตอบแทน",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 24:39: it has the right reading at this place: 'พวก' is cut. Nothing else of the ayah is changed.",
+   "The Arabic is singular: until, when he comes to it.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:31:27": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "31:27",
+  "defect": "The word for 'the words' is missing: it read 'the oceans of Allah would not run out'.",
+  "upstream": "และหากว่าต้นไม้ทั้งหมดที่มีอยู่ในแผ่นดินเป็นปากกาหลาย ๆ ด้าม และมหาสมุทร (เป็นน้ำหมึก) มีสำรองไว้อีกเจ็ดมหาสมุทรของอัลลอฮฺก็จะยังไม่หมดสิ้นไป แท้จริงอัลลอฮฺเป็นผู้ทรงอำนาจ ผู้ทรงปรีชาญาณ",
+  "fixed": "และหากว่าต้นไม้ทั้งหมดที่มีอยู่ในแผ่นดินเป็นปากกาหลาย ๆ ด้าม และมหาสมุทร (เป็นน้ำหมึก) มีสำรองไว้อีกเจ็ดมหาสมุทรพจนารถของอัลลอฮฺก็จะยังไม่หมดสิ้นไป แท้จริงอัลลอฮฺเป็นผู้ทรงอำนาจ ผู้ทรงปรีชาญาณ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 31:27: it has the right reading at this place: 'พจนารถ' is put in. Nothing else of the ayah is changed.",
+   "The Arabic: the words of Allah would not run out.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:34:52": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "34:52",
+  "defect": "'From a place so near' for 'from a place so far'.",
+  "upstream": "และพวกเขาก็จะกล่าวว่า พวกเราได้ศรัทธาต่อมัน (ความจริง) แล้ว จะเป็นไปได้อย่างไรที่พวกเขาเรียกร้องจากสถานที่อันใกล้เช่นนี้",
+  "fixed": "และพวกเขาก็จะกล่าวว่า พวกเราได้ศรัทธาต่อมัน (ความจริง) แล้ว จะเป็นไปได้อย่างไรที่พวกเขาเรียกร้องจากสถานที่อันไกลเช่นนี้",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 34:52: it has the right reading at this place: 'ใ' becomes 'ไ'; '้' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: from a far place.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:50:6": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "50:6",
+  "defect": "A word is cut short: 'it has no marks' for 'it has no cracks'.",
+  "upstream": "พวกเขามิได้มองไปยังฟากฟ้าเหนือพวกเขาดอกหรือ ว่าเราได้สร้างมันและประดับมันไว้อย่างไร และมันไม่มีรอยหรือช่องโหว่เลย",
+  "fixed": "พวกเขามิได้มองไปยังฟากฟ้าเหนือพวกเขาดอกหรือ ว่าเราได้สร้างมันและประดับมันไว้อย่างไร และมันไม่มีรอยร้าวหรือช่องโหว่เลย",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 50:6: it has the right reading at this place: 'ร้าว' is put in. Nothing else of the ayah is changed.",
+   "The Arabic: it has no rifts.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:54:22": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "54:22",
+  "defect": "The word 'easy' is missing: 'We made the Quran understandable' for 'easy to understand'.",
+  "upstream": "และโดยแน่นอน เราได้ทำให้อัลกุรอานนี้เป็นที่เข้าใจแก่การรำลึก แล้วมีผู้ใดบ้างที่รับข้อตักเตือนนั้น",
+  "fixed": "และโดยแน่นอน เราได้ทำให้อัลกุรอานนี้เป็นที่เข้าใจง่ายแก่การรำลึก แล้วมีผู้ใดบ้างที่รับข้อตักเตือนนั้น",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 54:22: it has the right reading at this place: 'ง่าย' is put in. Nothing else of the ayah is changed.",
+   "The Arabic: We have made the Quran easy for remembrance.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:71:21": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "71:21",
+  "defect": "'To them' for 'to him'.",
+  "upstream": "นูหฺได้กล่าวว่าข้าแต่พระเจ้าของข้าพระองค์ แท้จริงพวกเขาได้ฝ่าฝืนข้าพระองค์ และเชื่อฟังผู้ที่ทรัพย์สินของเขา และลูกหลานของเขามิได้เพิ่มพูนอันใดแก่พวกเขา นอกจากการขาดทุน",
+  "fixed": "นูหฺได้กล่าวว่าข้าแต่พระเจ้าของข้าพระองค์ แท้จริงพวกเขาได้ฝ่าฝืนข้าพระองค์ และเชื่อฟังผู้ที่ทรัพย์สินของเขา และลูกหลานของเขามิได้เพิ่มพูนอันใดแก่เขา นอกจากการขาดทุน",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 71:21: it has the right reading at this place: 'พวก' is cut. Nothing else of the ayah is changed.",
+   "The Arabic is singular: one whose wealth and children give him only loss.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:34:25": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "34:25",
+  "defect": "A word stands at the wrong place: 'about those that you do' for 'about what you do'.",
+  "upstream": "จงกล่าวเถิด (มุฮัมมัด) พวกท่านจะไม่ถูกสอบถามเกี่ยวกับที่เราทำผิด และเราก็จะไม่ถูกสอบถามเกี่ยวกับพวกที่ท่านกระทำ",
+  "fixed": "จงกล่าวเถิด (มุฮัมมัด) พวกท่านจะไม่ถูกสอบถามเกี่ยวกับที่เราทำผิด และเราก็จะไม่ถูกสอบถามเกี่ยวกับที่พวกท่านกระทำ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 34:25: it has the right reading at this place: 'พวก' is cut; 'พวก' is put in. Nothing else of the ayah is changed.",
+   "The Arabic: nor are we asked about what you do.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:34:51": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "34:51",
+  "defect": "'If you could see him that they are terrified' for 'if you could see when they are terrified'.",
+  "upstream": "และหากเจ้าได้เห็นเขาที่พวกเขาตื่นตระหนกตกใจ แล้วไม่มีทางหนีรอด และพวกเขาจะถูกจับเอาไปจากสถานที่อันใกล้",
+  "fixed": "และหากเจ้าได้เห็นขณะที่พวกเขาตื่นตระหนกตกใจ แล้วไม่มีทางหนีรอด และพวกเขาจะถูกจับเอาไปจากสถานที่อันใกล้",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 34:51: it has the right reading at this place: 'เ' is cut; 'า' becomes 'ณะ'. Nothing else of the ayah is changed.",
+   "The Arabic: if you could see when they are terrified.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:56:65": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "56:65",
+  "defect": "An order, 'be amazed', where the sentence needs 'you would be amazed' (one letter).",
+  "upstream": "หากเราประสงค์ทำให้มันหักเป็นชิ้น ๆ แล้ว แน่นอนเราก็ย่อมทำมันได้ แล้วพวกเจ้าจงประหลาดใจ",
+  "fixed": "หากเราประสงค์ทำให้มันหักเป็นชิ้น ๆ แล้ว แน่นอนเราก็ย่อมทำมันได้ แล้วพวกเจ้าคงประหลาดใจ",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 56:65: it has the right reading at this place: 'จ' becomes 'ค'. Nothing else of the ayah is changed.",
+   "The Arabic: if We willed We could make it debris, and you would remain wondering.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:71:12": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "71:12",
+  "defect": "'Shares' for 'gardens' (one mark too many).",
+  "upstream": "และพระองค์จะทรงเพิ่มพูนทรัพย์สินและลูกหลานแก่พวกท่าน และจะทรงทำให้มีส่วนมากหลายแก่พวกท่าน และจะทรงทำให้มีลำน้ำมากหลายแก่พวกท่าน",
+  "fixed": "และพระองค์จะทรงเพิ่มพูนทรัพย์สินและลูกหลานแก่พวกท่าน และจะทรงทำให้มีสวนมากหลายแก่พวกท่าน และจะทรงทำให้มีลำน้ำมากหลายแก่พวกท่าน",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 71:12: it has the right reading at this place: '่' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: and He gives you gardens.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:71:28": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "71:28",
+  "defect": "'O you people of mine' for 'O my Lord' (two letters).",
+  "upstream": "ข้าแต่พวกเจ้าของข้าพระองค์ ขอทรงอภัยโทษให้แก่ข้าพระองค์ และพ่อแม่ของข้าพระองค์ และผู้ที่เข้ามาในบ้านของข้าพระองค์เป็นผู้ศรัทธา และบรรดาผู้ศรัทธาชาย และบรรดาผู้ศรัทธาหญิง และพระองค์ท่านอย่าได้เพิ่มอันใดแก่พวกอธรรมเหล่านั้น นอกจากความพินาศหายนะเท่านั้น",
+  "fixed": "ข้าแต่พระเจ้าของข้าพระองค์ ขอทรงอภัยโทษให้แก่ข้าพระองค์ และพ่อแม่ของข้าพระองค์ และผู้ที่เข้ามาในบ้านของข้าพระองค์เป็นผู้ศรัทธา และบรรดาผู้ศรัทธาชาย และบรรดาผู้ศรัทธาหญิง และพระองค์ท่านอย่าได้เพิ่มอันใดแก่พวกอธรรมเหล่านั้น นอกจากความพินาศหายนะเท่านั้น",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 71:28: it has the right reading at this place: 'วก' becomes 'ระ'. Nothing else of the ayah is changed.",
+   "The Arabic: my Lord, forgive me.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:94:8": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "94:8",
+  "defect": "Two stray words stand in the sentence: 'and to your Lord alone, that you, turn your longing'.",
+  "upstream": "และยังพระเจ้าของเจ้าเท่านั้นก็ที่เจ้าจงมุ่งปรารถนาเถิด",
+  "fixed": "และยังพระเจ้าของเจ้าเท่านั้นก็จงมุ่งปรารถนาเถิด",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 94:8: it has the right reading at this place: 'ที่เจ้า' is cut. Nothing else of the ayah is changed.",
+   "The Arabic: and to your Lord turn your longing.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:20:66": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "20:66",
+  "defect": "The word 'rather' is missing: 'he said: you throw' for 'he said: rather, you throw'.",
+  "upstream": "มูซากล่าวว่า พวกท่านจงโยนก่อนเถิด ณ บัดนั้น เชือกและไม้เท้าของพวกเขาดูประหนึ่งว่ามันเลื้อยคลานไปมาเพราะเล่ห์กลของพวกเขา",
+  "fixed": "มูซากล่าวว่า แต่ว่าพวกท่านจงโยนก่อนเถิด ณ บัดนั้น เชือกและไม้เท้าของพวกเขาดูประหนึ่งว่ามันเลื้อยคลานไปมาเพราะเล่ห์กลของพวกเขา",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 20:66: it has the word, 'แต่ว่า', at this place. It is put in; nothing else of the ayah is changed. The Arabic: he said: rather, you throw.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "qul:230:24:56": {
+  "resource_id": 230,
+  "edition": "Thai, King Fahad Quran Complex",
+  "verse_key": "24:56",
+  "defect": "'And obey' stands without 'the Messenger'.",
+  "upstream": "และพวกเจ้าจงดำรงการละหมาด และจงบริจาคซะกาต และจงเชื่อฟังปฏิบัติตามเพื่อพวกเจ้าจะได้รับความเมตตา",
+  "fixed": "และพวกเจ้าจงดำรงการละหมาด และจงบริจาคซะกาต และจงเชื่อฟังปฏิบัติตามอัรรอซูล เพื่อพวกเจ้าจะได้รับความเมตตา",
+  "sources": [
+   "The books' former copy of this translation (Quran.com 51, 'King Fahad Quran Complex': the same translation in another typing; 4,455 of 6,236 ayahs are the same letters), 24:56: it has 'the Messenger' at this place ('อัลร่อซูล'). The word is put in as this copy itself writes it in the same phrase two ayahs before, at 24:54 ('อัรรอซูล'); nothing else of the ayah is changed. The Arabic: and obey the Messenger.",
+   "Read against the Arabic by a reader who had both copies and not the other's verdicts (2026-12-06)."
+  ],
+  "patched": "2026-12-06"
  }
 }

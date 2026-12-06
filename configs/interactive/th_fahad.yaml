@@ -10,7 +10,8 @@ font:
   arabic: "kfgqpc_uthmanic_hafs"
 
 translation:
-  resource_id: 51
+  resource_id: 230
+  source: "qul"
   language: "th"
   name: "King Fahad Quran Complex"
   native_name: "ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน"

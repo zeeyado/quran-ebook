@@ -927,6 +927,170 @@
     }
    ]
   },
+  "qul:217": {
+   "kind": "translation",
+   "name": "Dr. Mikhailo Yaqubovic",
+   "language": "uk",
+   "digests": {
+    "hafs": "1421d8348d9b128620cf3a03a9a35897da7aaef350c4f58324eea8ed08847be1",
+    "warsh": "07d4bd3580a0bdb36851cab8fccd7477385ee98a0b5f2e8630bcbf278f1a8f8a"
+   },
+   "checked": "2026-12-06",
+   "found": {
+    "hafs": {
+     "T1": 0,
+     "T2": 1,
+     "T3b": 0,
+     "T4": 6,
+     "T5_damage": 0,
+     "T5_markup": 0,
+     "T5_script": 11,
+     "T5_note_numbers": 0,
+     "T5_typo_like": 1,
+     "T6": 0,
+     "T7": 0,
+     "T3": 1
+    }
+   },
+   "faults": [
+    {
+     "where": "89:29",
+     "what": "Holds the text of 89:30 too.",
+     "severity": "wrong",
+     "origin": "source",
+     "found_by": "T3",
+     "state": "repaired",
+     "since": "2026-12-06",
+     "repaired_by": "data/translation_patches.json",
+     "decided": "2026-12-06",
+     "copies": "Quran.com's copy (217) has the same doubled text."
+    },
+    {
+     "where": "472 ayahs",
+     "severity": "missing",
+     "origin": "source",
+     "found_by": "the loader's count",
+     "state": "open",
+     "since": "2026-12-06",
+     "what": "The translation's 472 notes do not reach the reader. QUL's API serves the note marks and not the notes, and QUL's page offers this text only without notes (read on 2026-12-06). The marks are taken out of the text.",
+     "copies": "Quran.com's copy has neither the marks nor the notes. No place that serves the notes is known."
+    },
+    {
+     "where": "5 words",
+     "what": "Latin letters inside Cyrillic words ('Іcі').",
+     "severity": "look",
+     "origin": "source",
+     "found_by": "T5",
+     "state": "open",
+     "since": "2026-12-06",
+     "copies": "Quran.com's copy has the same letters (the fault line of that copy, since 2026-12-01)."
+    }
+   ]
+  },
+  "qul:230": {
+   "kind": "translation",
+   "name": "King Fahad Quran Complex",
+   "language": "th",
+   "digests": {
+    "hafs": "2e2d1da9e1490c9815f9490b7b1b554675fbcaa5e17f71d4d4ec9f224c0be906",
+    "warsh": "14f079ac0a2be532358a3fdbd463270d0cc3df18789b1731369c4a33252785f0"
+   },
+   "checked": "2026-12-06",
+   "found": {
+    "hafs": {
+     "T1": 0,
+     "T2": 1,
+     "T3b": 0,
+     "T4": 1,
+     "T5_damage": 0,
+     "T5_markup": 0,
+     "T5_script": 0,
+     "T5_note_numbers": 0,
+     "T5_typo_like": 0,
+     "T6": 0,
+     "T7": 0,
+     "T3": 0
+    }
+   },
+   "faults": [
+    {
+     "where": "2:102, 10:104",
+     "severity": "missing",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "repaired",
+     "since": "2026-12-06",
+     "repaired_by": "data/translation_patches.json",
+     "decided": "2026-12-06",
+     "copies": "The books' former copy (Quran.com 51, the same translation in another typing) has the right text at each place.",
+     "what": "A clause is missing in each: 'and does not benefit them' (2:102), 'those whom you worship' (10:104)."
+    },
+    {
+     "where": "26 ayahs (2:152, 2:168, 3:80, 4:102, 4:144, 6:66, 8:7, 8:42, 8:61, 8:66, 8:73, 10:46, 20:66, 24:39, 24:56, 31:27, 34:25, 34:51, 34:52, 50:6, 54:22, 56:65, 71:12, 71:21, 71:28, 94:8)",
+     "severity": "wrong",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "repaired",
+     "since": "2026-12-06",
+     "repaired_by": "data/translation_patches.json",
+     "decided": "2026-12-06",
+     "copies": "The books' former copy (Quran.com 51, the same translation in another typing) has the right text at each place.",
+     "what": "A word that changes the sense, or a word missing or misplaced: 'two thousand' for 'a thousand' (8:66), 'near' for 'far' (34:52), 'you people' for 'Lord' (71:28), 'they' for 'you' or 'he' and the like."
+    },
+    {
+     "where": "9:99, 41:43",
+     "severity": "look",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "repaired",
+     "since": "2026-12-06",
+     "repaired_by": "data/translation_patches.json",
+     "decided": "2026-12-06",
+     "copies": "The books' former copy (Quran.com 51, the same translation in another typing) has the right text at each place.",
+     "what": "Words stand twice: a sentence at 9:99 (the first time with other words at its end), three words at 41:43."
+    },
+    {
+     "where": "28:70, 47:19",
+     "severity": "missing",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "open",
+     "since": "2026-12-06",
+     "what": "A part of the ayah is missing: 28:70 says 'praise in the next world' where the Arabic has 'in the first and the last'; 47:19 has 'and for the believing women' without 'the believing men'.",
+     "copies": "The books' former copy has the same two gaps (both typings go back to one document). No copy with the words is known."
+    },
+    {
+     "where": "2:49",
+     "severity": "look",
+     "origin": "source",
+     "found_by": "the second reading of a repair (2026-12-06)",
+     "state": "open",
+     "since": "2026-12-06",
+     "what": "A clause stands twice: 'and let your daughters live and let your daughters live'.",
+     "copies": "The books' former copy has 'let your sons live' as the first of the two, which contradicts the Arabic (the sons were killed): no copy with the clause once is known. A repair that took the former copy's word was stopped by its second reader."
+    },
+    {
+     "where": "6:122, 21:7, 23:67, 36:20",
+     "severity": "look",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "open",
+     "since": "2026-12-06",
+     "what": "Read as possibly damaged, not certain: 6:122 'ออกมามันเลย' seems to lack 'จาก' (from); 21:7 'มนุษย์เพศ' may have lost 'ชาย' (male); 23:67 says 'they' where the Arabic verb says 'you' (the former copy has 'you' in the second clause only); 36:20 has no word for 'he said' before the speech.",
+     "copies": "The books' former copy words 6:122 otherwise, holds another ayah's text at 21:7 and is cut at 36:20."
+    },
+    {
+     "where": "89 ayahs (2:34, 2:126, 2:158, 2:165, 2:174, 2:176, 2:177, 2:178, 2:182, 2:187, 2:196, 2:211, 2:213, 3:6, 3:9, 3:13, 3:34, 3:41, 3:42, 3:44, 3:50, 3:52, 3:53, 3:59, 3:73, 3:79, 3:81, 3:87, 3:152, 4:116, 4:120, 4:157, 4:171, 5:6, 5:12, 5:39, 5:48, 5:56, 6:4, 6:6, 6:34, 6:54, 6:91, 6:99, 6:100, 6:143, 8:11, 8:20, 8:29, 8:32, 8:56, 9:20, 9:37, 9:51, 9:118, 9:121, 10:1, 10:5, 12:5, 12:100, 14:22, 19:4, 23:46, 25:25, 25:44, 27:10, 34:19, 34:38, 38:70, 40:26, 40:31, 42:10, 49:3, 50:27, 53:23, 53:28, 53:36, 55:31, 56:47, 57:25, 58:13, 59:1, 60:1, 62:1, 64:1, 66:11, 71:3, 71:25, 107:7)",
+     "severity": "look",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "open",
+     "since": "2026-12-06",
+     "what": "Small slips of typing, 103 places: a missing, doubled or wrong letter or tone mark (some make another word: 5:6 'in order that' for 'when', 8:20 'bury' for 'listen', 9:51 'but' for 'upon').",
+     "copies": "The books' former copy (Quran.com 51, the same translation in another typing) has the right text at each place."
+    }
+   ]
+  },
   "qul:919": {
    "kind": "translation",
    "name": "Muhammad Asad (The Message of the Quran)",
@@ -2511,6 +2675,16 @@
      "state": "open",
      "since": "2026-12-05",
      "copies": "QUL's copy 230 has them whole."
+    },
+    {
+     "where": "105 ayahs, and about 1,170 small places",
+     "severity": "wrong",
+     "origin": "source",
+     "found_by": "a reading of both typings against the Arabic (2026-12-06)",
+     "state": "open",
+     "since": "2026-12-06",
+     "what": "Read whole against QUL's copy 230 and the Arabic: 105 ayahs are damaged (a gap inside 49, cut at the end 22, cut at the start 14, text that does not belong 17, another ayah's text 2, a wrong word 1); in the small differences this copy has about 1,090 slips of typing and about 75 words that change the sense. The books no longer carry this copy: they take QUL's copy 230 since 2026-12-06.",
+     "copies": "QUL's copy 230 is whole at 102 of the 105 ayahs and right at most of the small places; where it is wrong and this copy right (about 130 places), this copy is its witness."
     }
    ]
   },

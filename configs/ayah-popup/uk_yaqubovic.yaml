@@ -13,6 +13,7 @@ font:
 
 translation:
   resource_id: 217
+  source: "qul"
   language: "uk"
   name: "Dr. Mikhailo Yaqubovic"
   native_name: "Михайло Якубович"
