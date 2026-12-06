@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ru+layout-ayah-by-ayah-with-translation</id>
   <title>Russian · Русский · Ayah-by-ayah with translation</title>
-  <updated>2026-12-05T21:53:37Z</updated>
+  <updated>2026-12-06T18:48:54Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ru+layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ru-kuliev</id>
     <title>Эльмир Кулиев · Hafs · IndoPak · beta</title>
-    <updated>2026-12-05T21:53:37Z</updated>
+    <updated>2026-12-06T18:48:54Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Русский — BETA: feedback welcome</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev</id>
     <title>Эльмир Кулиев · Hafs · Uthmani</title>
-    <updated>2026-12-05T21:53:37Z</updated>
+    <updated>2026-12-06T18:48:54Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Русский</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev</id>
     <title>Эльмир Кулиев · Warsh · Uthmani · beta</title>
-    <updated>2026-12-05T21:53:37Z</updated>
+    <updated>2026-12-06T18:48:54Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Русский — BETA: feedback welcome</content>

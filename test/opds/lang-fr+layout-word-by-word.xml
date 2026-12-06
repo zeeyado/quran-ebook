@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-fr+layout-word-by-word</id>
   <title>French · Français · Word-by-word</title>
-  <updated>2026-12-05T21:53:37Z</updated>
+  <updated>2026-12-06T18:48:54Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-fr+layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fr-hamidullah_gloss-en</id>
     <title>Muhammad Hamidullah · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-05T21:53:37Z</updated>
+    <updated>2026-12-06T18:48:54Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Français · English WBW — BETA: feedback welcome</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-fr-hamidullah_gloss-en</id>
     <title>Muhammad Hamidullah · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-05T21:53:37Z</updated>
+    <updated>2026-12-06T18:48:54Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Français · English WBW</content>
