@@ -17,10 +17,12 @@
     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-th-fahad": "5b5e0c5395d887bb5dfd3f6efe1c515d0fc71f20c7e63dc4282bc62730943e6a",
     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-maududi": "3646ac686be1dc22d8b8c9160dda6d72ad7ec899492c892bdfbc03506d8c5f52",
     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-zh-majian": "306d74260c1af7d3cf77b1804cc41f60195243e1c7de33fd3d862d72f740b0db",
-    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar_tafsir-mukhtasar-ar": "39c55e10844e5a736acdd98097512b5d39fda8c38da374b20f3549b0b20b9dd6",
+    "quran_hafs-uthmani_kfgqpc_ayah-inline_ar_tafsir-mukhtasar-ar": "eefdcda5508a453493042fad1bd00a639950c192c5d0dd22a9ef20035303c971",
     "quran_hafs-uthmani_kfgqpc_flow-popup_ar-en-sahih": "3861339133712f5b77899ec248241cb7230ec5a64541daf741180e34feec057b",
     "quran_hafs-uthmani_kfgqpc_flow_ar": "4abd3e720a3ffe7e2f99a2d9fcfb6fc59f6eb62af3ee7926c952d93f9709f28c",
     "quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih": "c8298e98c9fa2b56a385ad452674246e002d92a807fd824bef7d9d5e1e3371c2",
-    "quran_warsh-uthmani_kfgqpc_ayah_ar": "645732881d58e58aec2dfa64e91e419f9ac2c93324e26caecbbd758a13fa182a"
+    "quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih": "82c59adbf47edbbad84243078287ddef3fa66cf99557d0d1d66566008fbc6ee1",
+    "quran_warsh-uthmani_kfgqpc_ayah_ar": "d5ad1f1141866c7f2ef22caeb2b83538795734474cb53479fe881bb5b846538e",
+    "quran_warsh-uthmani_kfgqpc_flow_ar": "89831b103c1e9d088445c2c67dfd11b7a2b0485fe40df07ee046d14948656699"
   }
 }

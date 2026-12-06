@@ -20,6 +20,30 @@
     "cover"
    ],
    "line": "Every book: the cover picture is drawn by the builder itself and is the same on every machine. To the eye it is as it was. On 35 covers a dot or an \"&\" in the second line now comes from the cover's own fonts, and the second line of the Arabic Al-Mukhtasar book is set in the font and at the size of the other Arabic-script covers (a font of the build machine drew these before)."
+  },
+  {
+   "id": "2026-12-06-arabic-tafsir-named-alone",
+   "date": "2026-12-06",
+   "books": [
+    "*_ar_tafsir-*-ar"
+   ],
+   "parts": [
+    "cover",
+    "title-page"
+   ],
+   "line": "A book whose second text is an Arabic tafsir: the cover and the title page name the work alone (\"المختصر في التفسير\"), without the language's name and the English word \"(tafsir)\"."
+  },
+  {
+   "id": "2026-12-06-warsh-line-in-the-warsh-font",
+   "date": "2026-12-06",
+   "books": [
+    "quran_warsh-*"
+   ],
+   "parts": [
+    "cover",
+    "title-page"
+   ],
+   "line": "The Warsh books: the line under the title, \"برواية ورش عن نافع\", is written in the Warsh font on the cover and on the title page, with the fa and the final noon as the Warsh print writes them."
   }
  ]
 }

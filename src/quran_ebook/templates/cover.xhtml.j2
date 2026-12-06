@@ -55,15 +55,15 @@
             padding: 0;
         }
         .cover-subtitle {
-{%- if symbol_font_family %}
-            font-family: '{{ symbol_font_family }}', serif;
+{%- if subtitle_font_family %}
+            font-family: '{{ subtitle_font_family }}', serif;
 {%- endif %}
-            font-size: 1.12em;
+            font-size: {{ subtitle_size }};
             color: #444;
             text-align: center;
             text-indent: 0;
             margin: 0;
-            padding: 2em 0 0 0;
+            padding: {{ subtitle_room_above }} 0 {{ subtitle_room_below }} 0;
         }
         .cover-layout-desc {
 {%- if symbol_font_family %}

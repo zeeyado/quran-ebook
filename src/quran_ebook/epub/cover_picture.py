@@ -115,10 +115,17 @@ _SCRIPT_LANGUAGE = {"Arab": "ar", "Hang": "ko", "Hira": "ja", "Kana": "ja"}
 @dataclass(frozen=True)
 class TextLine:
     """One line of the cover's label as asked for: its text, the name of
-    its font among the cover's fonts, and its size in dots."""
+    its font among the cover's fonts, and its size in dots.
+
+    row: a font among the cover's fonts and a size whose rise and fall the
+    line's row takes in place of its own font's. For a first line in
+    another font than the covers' common one: it then stands on the line
+    the common font's would stand on, and nothing under it moves. That
+    font's measures are part of the picture, so it counts as used."""
     text: str
     font: str
     size: int
+    row: tuple[str, int] | None = None
 
 
 class _Face:
@@ -465,15 +472,18 @@ def _arrange(style: str, lines: list[TextLine], chain: tuple[str, ...],
         raise CoverError("a cover without a line")
     centred = STYLES[style][3]
     for line in lines:
-        if line.font not in faces:
-            raise CoverError(f"the cover's line names the font {line.font!r}, "
-                             f"which is not among the cover's fonts")
+        for name in (line.font, *((line.row[0],) if line.row else ())):
+            if name not in faces:
+                raise CoverError(f"the cover's line names the font {name!r}, "
+                                 f"which is not among the cover's fonts")
     laid: list[tuple[int, int, int, list[tuple[list[_Glyph], int]]]] = []
     height = 0
     for n, line in enumerate(lines):
         # A row's height and the line it stands on come from the line's own
-        # font alone, also where a sign comes from a font of the chain.
-        rise, fall = _metrics(faces[line.font], line.size)
+        # font alone, also where a sign comes from a font of the chain; or
+        # from the font and size the line names for its row.
+        row_font, row_size = line.row or (line.font, line.size)
+        rise, fall = _metrics(faces[row_font], row_size)
         visual = _lay_out(line, chain, faces)
         if n == 0:
             step = rise + fall
@@ -517,6 +527,8 @@ def fonts_used(style: str, lines: list[TextLine], chain: tuple[str, ...],
     used: set[str] = set()
     for line in lines:
         used.update(_fonts_of(_clean(line.text), line.font, chain, faces))
+        if line.row:
+            used.add(line.row[0])
     return used
 
 

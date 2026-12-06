@@ -174,6 +174,27 @@ FONTS: dict[str, FontInfo] = {
 
 
 @dataclass(frozen=True)
+class RiwayahLine:
+    """The riwayah line under the title in a book's own Quran font, made to
+    stand as the plain naskh line stands in every other book (FONT_MARKS).
+
+    cover_size: its size on the cover picture, in dots: the size at which
+        this font's alef is as high as the naskh's alef at the first line's
+        size (the kept check of the cover picture holds the number to that
+        rule).
+    page_size, page_room_above, page_room_below: the title page inside the
+        book, in CSS: the size by the same rule, and the room above and
+        below the line at which its letters stand on the line the naskh's
+        stand on and what follows keeps its place.
+    """
+
+    cover_size: int
+    page_size: str
+    page_room_above: str
+    page_room_below: str
+
+
+@dataclass(frozen=True)
 class MarkLook:
     """How the ayah number and the hizb sign are drawn with a Quran font.
 
@@ -204,6 +225,11 @@ class MarkLook:
     # naskh in kind, so that a list in it would show another letter than
     # the book's pages and its surah headers do (see below).
     surah_list_in_text_font: bool = False
+    # The riwayah line under the title, on the cover picture and on the
+    # title page inside, in this font (None: in the plain naskh that writes
+    # it in every other book). For a font whose letters differ from that
+    # naskh in kind (see below).
+    riwayah_line: RiwayahLine | None = None
 
 
 # Measured in the fonts (the height of the glyph's ink against the font
@@ -243,6 +269,19 @@ class MarkLook:
 # headers write the name (the owner's choice from pictures of both,
 # 2026-12-03). The Hafs font has no letters for the ordinary spelling of a
 # name, and an IndoPak book keeps the plain list (the owner's choice too).
+# The riwayah line ("in the reading of Warsh from Nafi"): its second and its
+# last word hold a fa and a final noon, which the plain naskh writes the
+# eastern way. So a Warsh book writes the line in its own font, on the cover
+# picture and on the title page (the owner's choice from pictures of both,
+# 2026-12-06); an IndoPak book's letters are the naskh's own in another
+# style, and its line stays. The numbers, from the two fonts' own measures
+# (both have 2048 units to the em): the alef is 1443 units high in the naskh
+# and 1301 in the Warsh font, so 120 dots become 133 on the cover picture
+# and 1.12em becomes 1.243em on the title page. There the naskh line is
+# 2750 units above and 1427 below its line, the Warsh font's 2375 and 1175;
+# with 2em of room above, the naskh's letters stand 3.744 of the base size
+# under the block's top and the block is 4.524 high. The Warsh line reaches
+# the same two numbers with 1.852em above and 0.054em below.
 # A font that is not in the table: the rosette of the symbol font where the
 # script goes with the ornament fonts, else the Quran font's own sign.
 _MARK_LOOK_DEFAULT = MarkLook(number_size="1.2em", hizb_font="symbol", hizb_size="0.8em")
@@ -255,6 +294,8 @@ FONT_MARKS: dict[str, MarkLook] = {
     "kfgqpc_uthmanic_warsh": MarkLook(
         number_size="1em", hizb_font="text", hizb_size="1em",
         surah_list_in_text_font=True,
+        riwayah_line=RiwayahLine(cover_size=133, page_size="1.243em",
+                                 page_room_above="1.852em", page_room_below="0.054em"),
     ),
     # The IndoPak fonts bring their own ayah mark; the books' IndoPak text
     # holds no hizb sign.

@@ -756,6 +756,33 @@ def _render_stylesheet(values: dict[str, str]) -> str:
 _COVER_FONT_DIR = Path(__file__).parent.parent.parent.parent / "fonts" / "cover"
 
 
+def second_text_label(config: BuildConfig) -> str:
+    """The line that names a book's second text, on the cover picture and
+    on the title page inside: the language's own name, the work's name, and
+    the name of a commentary in the popups where there is one. A text of
+    the tafsir kind in the translation's place says so in a word, since the
+    language's name alone would pass it off as a translation. In an
+    all-Arabic book the line is the work's name alone: an Arabic work's
+    name says what it is, and the language's name tells nothing there (the
+    owner's choice, 2026-12-06)."""
+    translation = config.translation
+    if translation.is_tafsir_style and translation.language == "ar":
+        label_parts = [translation.display_name]
+    else:
+        lang_name = (
+            translation.language_name
+            or NATIVE_LANGUAGE_NAMES.get(translation.language)
+            or translation.language.upper()
+        )
+        trans_label = translation.display_name
+        if translation.is_tafsir_style:
+            trans_label += " (tafsir)"
+        label_parts = [lang_name, trans_label]
+    if config.tafsir:
+        label_parts.append(config.tafsir.display_name)
+    return " · ".join(label_parts)
+
+
 def cover_plan(config: BuildConfig) -> tuple[str, list[cover_picture.TextLine]]:
     """What a book's cover picture shows under the title glyph: the style
     (colours, and where the glyph stands) and the one or two lines, each
@@ -766,8 +793,17 @@ def cover_plan(config: BuildConfig) -> tuple[str, list[cover_picture.TextLine]]:
     subtitle = _build_cover_subtitle(config)
     riwayah = get_riwayah(config.quran.script)
     full_riwayah = subtitle or RIWAYAH_ARABIC.get(riwayah, riwayah)
-    lines = [cover_picture.TextLine(full_riwayah, riwayah_font,
-                                    cover_picture.FIRST_LINE_SIZE)]
+    own_line = get_mark_look(config.font.arabic).riwayah_line
+    if own_line is None:
+        lines = [cover_picture.TextLine(full_riwayah, riwayah_font,
+                                        cover_picture.FIRST_LINE_SIZE)]
+    else:
+        # In the book's own Quran font (a Warsh book: the Maghribi fa and
+        # final noon), as high as the naskh line and on the naskh line's
+        # row, so that every cover has its lines in the same places.
+        lines = [cover_picture.TextLine(
+            full_riwayah, FONTS[config.font.arabic].filename, own_line.cover_size,
+            row=(riwayah_font, cover_picture.FIRST_LINE_SIZE))]
     if config.translation is not None:
         tr_lang = config.translation.language
         if tr_lang in _COVER_FONTS:
@@ -784,18 +820,7 @@ def cover_plan(config: BuildConfig) -> tuple[str, list[cover_picture.TextLine]]:
         tr_size = (_COVER_TR_BUMPED_SIZE
                    if is_bumped_language(tr_lang) or tr_font == riwayah_font
                    else _COVER_TR_BASE_SIZE)
-        lang_name = (
-            config.translation.language_name
-            or NATIVE_LANGUAGE_NAMES.get(tr_lang)
-            or tr_lang.upper()
-        )
-        trans_label = config.translation.display_name
-        if config.translation.is_tafsir_style:
-            trans_label += " (tafsir)"
-        label_parts = [lang_name, trans_label]
-        if config.tafsir:
-            label_parts.append(config.tafsir.display_name)
-        lines.append(cover_picture.TextLine(" · ".join(label_parts), tr_font,
+        lines.append(cover_picture.TextLine(second_text_label(config), tr_font,
                                             tr_size))
         if layout in ("wbw", "wbw_popup"):
             style = "wbw"
@@ -841,16 +866,24 @@ def cover_font_files(config: BuildConfig) -> dict[str, bytes]:
     would refuse (too wide to break, too many rows) stop the book here,
     with the reason."""
     _style, lines = cover_plan(config)
-    wanted = [line.font for line in lines] + list(_COVER_FONT_CHAIN)
+    wanted = ([line.font for line in lines]
+              + [line.row[0] for line in lines if line.row]
+              + list(_COVER_FONT_CHAIN))
+    # A line in the book's own Quran font names that font's file: it is one
+    # of the pinned fonts of the registry, not a file of fonts/cover/.
+    pinned = {info.filename: key for key, info in FONTS.items()}
     read: dict[str, bytes] = {}
     for filename in dict.fromkeys(wanted):
         path = _COVER_FONT_DIR / filename
-        if not path.exists():
+        if path.exists():
+            read[filename] = path.read_bytes()
+        elif filename in pinned:
+            read[filename] = get_font_bytes(pinned[filename])
+        else:
             raise click.ClickException(
                 f"Cover font missing: {path} (the cover of "
                 f"{config.output_filename} is drawn with it)"
             )
-        read[filename] = path.read_bytes()
     try:
         used = cover_picture.fonts_used(_style, lines, _COVER_FONT_CHAIN, read)
     except cover_picture.CoverError as exc:
@@ -1484,18 +1517,10 @@ def build_epub(config: BuildConfig) -> Path:
     subtitle = _build_cover_subtitle(config)
     translation_label = None
     if is_bilingual:
-        lang_name = (
-            config.translation.language_name
-            or NATIVE_LANGUAGE_NAMES.get(config.translation.language)
-            or config.translation.language.upper()
-        )
-        trans_label = config.translation.display_name
-        if config.translation.is_tafsir_style:
-            trans_label += " (tafsir)"
-        label_parts = [lang_name, trans_label]
-        if config.tafsir:
-            label_parts.append(config.tafsir.display_name)
-        translation_label = xml_escape(" · ".join(label_parts))
+        translation_label = xml_escape(second_text_label(config))
+    # The riwayah line: in the plain naskh, or in the book's own Quran font
+    # at the size and with the room at which it stands as the naskh line does.
+    own_line = get_mark_look(config.font.arabic).riwayah_line
     # Layout descriptor for cover — only when translation exists
     # (distinguishes bilingual آية بآية from interactive نص مستمر)
     layout_descriptor = None
@@ -1517,6 +1542,10 @@ def build_epub(config: BuildConfig) -> Path:
         cover_font_filename=basmala_font_info.filename,
         symbol_font_family=symbol_font_info.family,
         symbol_font_filename=symbol_font_info.filename,
+        subtitle_font_family=font_info.family if own_line else symbol_font_info.family,
+        subtitle_size=own_line.page_size if own_line else "1.12em",
+        subtitle_room_above=own_line.page_room_above if own_line else "2em",
+        subtitle_room_below=own_line.page_room_below if own_line else "0",
         translation_label=translation_label,
         layout_descriptor=layout_descriptor,
         version=_get_version(),

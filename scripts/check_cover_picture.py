@@ -8,12 +8,13 @@ that to its word, in three parts:
 1. Made-up cases for the drawing's own rules: what it refuses (a letter no
    cover font has, a piece too wide to break, too many rows, digits beside
    right-to-left text, an outline off the grid), the order of text of two
-   directions, where a long line breaks, how outlines are filled.
+   directions, where a long line breaks, how outlines are filled, a first
+   line in a book's own font on the common font's row and at its height.
 2. The covers of a fixed set of books are drawn and compared with the
    pictures on record (data/cover_pictures.json: a checksum per book). The
    set holds every kind: each style, each cover font, a line of two
    directions, lines of two and three rows, a letter from the chain of
-   fonts, a text broken by a hint.
+   fonts, a text broken by a hint, a first line in the book's own font.
 3. None of the libraries the old drawing went through is loaded.
 
 A difference in part 2 means one of two things. The drawing was changed on
@@ -54,7 +55,9 @@ RECORD = ROOT / "data" / "cover_pictures.json"
 # One book of every kind of cover (see the docstring).
 BOOKS = [
     "configs/arabic/hafs_inline.yaml",                 # the glyph centred, one line
+    "configs/arabic/warsh_inline.yaml",                # ... its line in the book's own font
     "configs/arabic/warsh_ayah.yaml",                  # two Arabic lines, black and gold
+    "configs/bilingual/en_sahih_warsh.yaml",           # the book's own font, then a Latin line
     "configs/arabic/indopak_ayah.yaml",
     "configs/bilingual/en_sahih.yaml",                 # grey; a short Latin line
     "configs/bilingual/en_asad_fn.yaml",               # a line of three rows
@@ -217,6 +220,39 @@ def made_up_cases() -> list[tuple[bool, str]]:
     check(used == {"bengali"}, "a font of the chain that no letter needs is not named")
     used = cp.fonts_used("bilingual", [cp.TextLine("abc · ابت", "sans", 72)], chain, fonts)
     check(used == {"sans", "arabic"}, "an Arabic word on a Latin line comes from the chain")
+
+    # A first line in another font, on the common font's row.
+    own = cp.TextLine("ابت", "bengali", 90, row=("arabic", cp.FIRST_LINE_SIZE))
+    second = cp.TextLine("abc", "sans", 72)
+    plain_rows = cp._arrange("bilingual", [first, second], chain, faces)
+    own_rows = cp._arrange("bilingual", [own, second], chain, faces)
+    check([row[2] for row in own_rows] == [row[2] for row in plain_rows],
+          "a line that names another font's row stands on that row, and the line under it keeps its place")
+    used = cp.fonts_used("bilingual", [cp.TextLine("বাংলা", "bengali", 90, row=("arabic", 120))], chain, fonts)
+    check(used == {"bengali", "arabic"}, "the font a line takes its row from counts as used")
+    try:
+        cp.fonts_used("bilingual", [cp.TextLine("abc", "sans", 72, row=("no such font", 120))], chain, fonts)
+        why = ""
+    except cp.CoverError as exc:
+        why = str(exc)
+    check("not among the cover's fonts" in why, "a row from a font the cover does not have is refused")
+
+    # The riwayah line in a book's own font: as high as the common font's.
+    from quran_ebook.config.registry import FONT_MARKS
+    from quran_ebook.fonts.manager import get_font_bytes
+
+    def alef(face) -> tuple[int, int]:
+        extents = face.font.get_glyph_extents(face.font.get_nominal_glyph(0x0627))
+        return abs(extents.height), face.upem
+
+    common_height, common_upem = alef(faces["arabic"])
+    for key, look in FONT_MARKS.items():
+        if look.riwayah_line is None:
+            continue
+        height, upem = alef(cp._face(get_font_bytes(key)))
+        by_rule = round(cp.FIRST_LINE_SIZE * common_height * upem / (common_upem * height))
+        check(look.riwayah_line.cover_size == by_rule,
+              f"the riwayah line of {key} is as high as the common font's ({by_rule} dots by the rule)")
 
     # Breaking.
     def rows(text_: str, font: str = "sans", size: int = 72) -> int:
