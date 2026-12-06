@@ -809,7 +809,15 @@ def texts_faults(states: tuple[str, ...], set_file: str | None, origin: str | No
               help="Only the repairs of one text: the start of the key, such as 39, qul:919 or local:asad.")
 @click.option("--full", is_flag=True, help="Also print each ayah whole, before and after.")
 @click.option("--notes", is_flag=True, help="List the repaired notes (data/footnote_patches.json) instead.")
-def texts_repairs(day: str | None, since: str | None, text_key: str | None, full: bool, notes: bool):
+@click.option("--json", "as_json", is_flag=True,
+              help="One JSON document with every field of every repair shown (for a program or an "
+                   "assistant): the words taken out and put in, the ayah whole before and after, how we "
+                   "know, and where the ayah stands in a book.")
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="With --json: also name, for each repair, the books of this list (release_set.txt) "
+                   "that print the repaired text.")
+def texts_repairs(day: str | None, since: str | None, text_key: str | None, full: bool, notes: bool,
+                  as_json: bool, set_file: str | None):
     """Every repair of an ayah's text, to read through: the text and the
     ayah, the day, what was wrong, the words taken out and the words put in,
     and how we know.
@@ -818,28 +826,125 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
     ayah as the source serves it and as the books print it, so the two can
     be compared at any later day. Reads only that file: nothing is loaded
     or fetched.
+
+    With --json the same comes as one document for a program or an
+    assistant that walks a person through the repairs: per repair the
+    text's key in the list of texts, its language, the ayah, the book's
+    element that holds it (in both numberings), and with --set the books
+    to open. It reads the list of texts and the configs of the set too.
     """
     import difflib
     import json
 
+    if set_file is not None and not as_json:
+        raise click.UsageError("--set names the books in the JSON document: give --json with it.")
+
+    def words_changed(before: str, after: str) -> tuple[list[str], list[str]]:
+        old, new = before.split(), after.split()
+        cut, added = [], []
+        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
+            if tag in ("replace", "delete"):
+                cut.append(" ".join(old[i1:i2]))
+            if tag in ("replace", "insert"):
+                added.append(" ".join(new[j1:j2]))
+        return cut, added
+
+    def as_list(sources) -> list[str]:
+        return [s for s in (sources if isinstance(sources, list) else [sources]) if s]
+
+    listed = books_of = warsh_of = None
+    if as_json:
+        from . import texts as T
+        from .data.alignment import load_alignment
+
+        listed = T.load_list()
+        warsh_of = load_alignment()
+        if set_file is not None:
+            from .release_set import load_release_set
+
+            try:
+                paths = load_release_set(set_file, _REPO_ROOT)
+            except ValueError as e:
+                click.secho(str(e), fg="red", err=True)
+                raise SystemExit(1) from None
+            books_of = {}
+            for path in paths:
+                config = load_config(path)
+                if config.translation is None:
+                    continue
+                numbering = "warsh" if config.quran.script.endswith("warsh") else "hafs"
+                books_of.setdefault(T.translation_key(config.translation), []).append(
+                    {"file": Path(config.output_filename).name + ".epub", "numbering": numbering,
+                     "layout": config.layout.structure})
+
+    def list_key(repair_key: str) -> str:
+        """The key of a repair's text in the list of texts."""
+        parts = repair_key.split(":")[:-2]
+        return ":".join(parts) if len(parts) == 2 else f"quran_api:{parts[0]}"
+
+    def place(surah: int, ayah: int) -> dict:
+        """Where an ayah of the usual (Hafs) count stands in a book: the
+        element's id, and the same for a book that counts as Warsh does."""
+        where = {"hafs": {"ayah": f"{surah}:{ayah}", "id": f"ayah-{surah}-{ayah}"}}
+        ranges = warsh_of.get(surah) or []
+        if 1 <= ayah <= len(ranges):
+            first, last = ranges[ayah - 1]
+            where["warsh"] = {"ayah": f"{surah}:{first}" if first == last else f"{surah}:{first}-{last}",
+                              "id": f"ayah-{surah}-{first}"}
+        return where
+
     if notes:
         entries = json.loads((_REPO_ROOT / "data" / "footnote_patches.json").read_text(encoding="utf-8"))
-        shown = 0
+        shown = on_file = 0
+        rows = []
         for key, e in entries.items():
-            if key.startswith("_") or (text_key and str(e.get("resource_id")) != text_key):
+            if key.startswith("_"):
+                continue
+            on_file += 1
+            restored = e.get("restored")
+            if text_key and str(e.get("resource_id")) != text_key:
+                continue
+            if day and restored != day:
+                continue
+            if since and not (restored and restored >= since):
                 continue
             shown += 1
+            if as_json:
+                text = f"quran_api:{e.get('resource_id')}"
+                surah, _, ayah = str(e.get("locus", "")).partition(":")
+                row = {"note": key, "text": text if text in listed else None,
+                       "resource_id": e.get("resource_id"),
+                       "edition": (listed.get(text) or {}).get("name"),
+                       "language": (listed.get(text) or {}).get("language"),
+                       "at": e.get("locus"), "day": restored,
+                       "before": e.get("truncated", ""), "after": e.get("full", ""),
+                       "how_we_know": as_list(e.get("sources"))}
+                if surah.isdigit() and ayah.isdigit():
+                    row["in_a_book"] = place(int(surah), int(ayah))
+                if books_of is not None:
+                    row["books"] = books_of.get(text, [])
+                rows.append(row)
+                continue
             click.echo(f"note {key}   text {e.get('resource_id')}   at {e.get('locus', '?')}")
             click.echo(f"    as the source serves it: {e.get('truncated', '')}")
             click.echo(f"    as the books print it:   {e.get('full', '')}")
-            for source in e.get("sources", []) if isinstance(e.get("sources"), list) else [e.get("sources")]:
-                if source:
-                    click.echo(f"    how we know: {source}")
+            for source in as_list(e.get("sources")):
+                click.echo(f"    how we know: {source}")
+        if as_json:
+            click.echo(json.dumps({
+                "about": "Repaired notes of translations (data/footnote_patches.json): 'before' is the note "
+                         "as the source serves it, 'after' as the books print it. 'at' is the ayah the note "
+                         "belongs to; 'in_a_book' names the element that holds that ayah (id), in a book of "
+                         "the usual count ('hafs') and in one that counts as Warsh does. 'books' (with "
+                         "--set) are the books that print the text.",
+                "on_file": on_file, "shown": shown, "notes": rows}, ensure_ascii=False, indent=1))
+            return
         click.echo(f"{shown} repaired note(s) shown")
         return
 
     entries = json.loads((_REPO_ROOT / "data" / "translation_patches.json").read_text(encoding="utf-8"))
     on_file = shown = 0
+    rows = []
     for key, e in entries.items():
         if key.startswith("_"):
             continue
@@ -852,13 +957,23 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
         if text_key and not key.startswith(text_key + ":"):
             continue
         shown += 1
-        old, new = e["upstream"].split(), e["fixed"].split()
-        cut, added = [], []
-        for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes():
-            if tag in ("replace", "delete"):
-                cut.append(" ".join(old[i1:i2]))
-            if tag in ("replace", "insert"):
-                added.append(" ".join(new[j1:j2]))
+        cut, added = words_changed(e["upstream"], e["fixed"])
+        if as_json:
+            text = list_key(key)
+            surah, ayah = (int(n) for n in key.split(":")[-2:])
+            row = {"key": key, "text": text if text in listed else None,
+                   "edition": e.get("edition") or (listed.get(text) or {}).get("name"),
+                   "language": (listed.get(text) or {}).get("language"),
+                   "surah": surah, "ayah": ayah, "day": patched,
+                   "what_was_wrong": e.get("defect", ""),
+                   "taken_out": cut, "put_in": added,
+                   "before": e["upstream"], "after": e["fixed"],
+                   "how_we_know": as_list(e.get("sources")),
+                   "in_a_book": place(surah, ayah)}
+            if books_of is not None:
+                row["books"] = books_of.get(text, [])
+            rows.append(row)
+            continue
         click.echo(f"{key}   {e.get('edition', '?')}   ayah {e.get('verse_key', '?')}   "
                    f"repaired {patched or '(day not recorded)'}")
         click.echo(f"    what was wrong: {e.get('defect', '')}")
@@ -871,6 +986,18 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
             click.echo(f"    after:  {e['fixed']}")
         for source in e.get("sources", []):
             click.echo(f"    how we know: {source}")
+    if as_json:
+        click.echo(json.dumps({
+            "about": "Repairs of ayahs in translations (data/translation_patches.json). 'before' is the "
+                     "ayah as the source serves it, 'after' as the books print it; 'taken_out' and "
+                     "'put_in' are the stretches of words that differ. 'text' is the text's key in the "
+                     "list of texts (data/texts.json), null for a text the list does not hold. 'day' is "
+                     "null where no day was recorded. 'in_a_book' names the element that holds the ayah "
+                     "(id): 'hafs' in a book of the usual count, 'warsh' in a book that counts as Warsh "
+                     "does (there one ayah may hold the text of two, or two the text of one). 'books' "
+                     "(with --set) are the books that print the text, each with its numbering and layout.",
+            "on_file": on_file, "shown": shown, "repairs": rows}, ensure_ascii=False, indent=1))
+        return
     click.echo(f"{shown} repair(s) shown, {on_file} on file (the repaired notes: --notes)")
 
 

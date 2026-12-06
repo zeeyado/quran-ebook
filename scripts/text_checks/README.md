@@ -41,6 +41,8 @@ quran-ebook texts faults --state accepted --state repaired
 quran-ebook texts repairs
 quran-ebook texts repairs --day 2026-12-05 --full      # one day's repairs, each ayah whole before and after
 quran-ebook texts repairs --notes                      # the repaired notes
+quran-ebook texts repairs --day 2026-12-05 --json --set release_set.txt
+                                                       # the same as one JSON document (see "Showing the repairs to a person")
 
 # Every repair read against the ayahs beside it (a second; run it after any change to the repair file)
 python -I scripts/text_checks/translations/repairs_check.py
@@ -100,6 +102,17 @@ One way for every fault, so that a repair is never one reader's view of one copy
 | 7 | **Check and record.** The suite for the text's kind: the fault is gone and no count of a reliable check has risen. Then `record.py`, and the fault's line says `"state": "repaired"` | the new digest and counts in the list |
 | 8 | **Know which books change.** `quran-ebook books expect --set release_set.txt --against test` names them from the record of what each book is made of, before anything is built; the build then checks it | the books of the next publish |
 | 9 | **What cannot be repaired goes to a person as one line**: accept, defer with a note, or the text out | the decision in the fault's line |
+
+### Showing the repairs to a person
+
+`quran-ebook texts repairs --json --set release_set.txt` (with `--day`, `--since`, `--text` or `--notes`) prints one JSON document, made for a program or an assistant that walks a person through the repairs. Per repair it holds: the text's key in the list, its language and name, the surah and ayah, the day, what was wrong, the stretches of words taken out and put in, the ayah whole before and after, how we know, the element that holds the ayah in a book (`ayah-<surah>-<ayah>`, in the usual count and in the Warsh count, where one ayah may hold the text of two), and the books of the set that print the text, each with its numbering and layout.
+
+A walk through the repairs that a person can check by eye:
+
+1. Group the repairs by text and by day. One table per text: the ayah, what was wrong in plain words, the words taken out, the words put in.
+2. Name one book per text to open (a file name from `books`) and the ayah to go to. In a Warsh book go to the ayah the `warsh` entry names.
+3. Say for each repair where its words come from (`how_we_know`): the source's own words moved, another copy's, or a later revision's as it stands.
+4. A repair of the same day that changes two ayahs next to each other (an end moved back) is shown as one row.
 
 Rules of thumb, each learned from a repair that went wrong first:
 
