@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:layout-word-by-word+script-hafs-indopak-nastaleeq</id>
   <title>Word-by-word · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-06T18:48:54Z</updated>
+  <updated>2026-12-06T20:55:14Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-word-by-word+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -15,7 +15,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-bn-taisirul_gloss-en</id>
     <title>Bengali · তাইসীরুল কুরআন · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · বাংলা · English WBW — BETA: feedback welcome</content>
@@ -24,7 +24,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-en-sahih</id>
     <title>English · Sahih International · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · English — BETA: feedback welcome</content>
@@ -33,7 +33,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fr-hamidullah_gloss-en</id>
     <title>French · Muhammad Hamidullah · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Français · English WBW — BETA: feedback welcome</content>
@@ -42,7 +42,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-de-bubenheim_gloss-en</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Deutsch · English WBW — BETA: feedback welcome</content>
@@ -51,7 +51,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-hi-umari_gloss-en</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · हिन्दी · English WBW — BETA: feedback welcome</content>
@@ -60,7 +60,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-id-ministry_gloss-en</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Indonesia · English WBW — BETA: feedback welcome</content>
@@ -69,7 +69,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ms-basmeih_gloss-en</id>
     <title>Malay · Abdullah Muhammad Basmeih · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Melayu · English WBW — BETA: feedback welcome</content>
@@ -78,7 +78,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-fa-dari_gloss-en</id>
     <title>Persian · حسین تاجی گله داری · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · فارسی · English WBW — BETA: feedback welcome</content>
@@ -87,7 +87,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ru-kuliev_gloss-en</id>
     <title>Russian · Эльмир Кулиев · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Русский · English WBW — BETA: feedback welcome</content>
@@ -96,7 +96,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-es-garcia_gloss-en</id>
     <title>Spanish · Sheikh Isa Garcia · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Español · English WBW — BETA: feedback welcome</content>
@@ -105,7 +105,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-tr-diyanet_gloss-en</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Türkçe · English WBW — BETA: feedback welcome</content>
@@ -114,7 +114,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-ur-jalandhari_gloss-en</id>
     <title>Urdu · فتح محمد جالندھری · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · اردو · English WBW — BETA: feedback welcome</content>

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-id+layout-word-by-word</id>
   <title>Indonesian · Bahasa Indonesia · Word-by-word</title>
-  <updated>2026-12-06T18:48:54Z</updated>
+  <updated>2026-12-06T20:55:14Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-id+layout-word-by-word.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_word-inline_ar-id-ministry_gloss-en</id>
     <title>Kementerian Agama Republik Indonesia · Hafs · IndoPak · English glosses · beta</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · كلمة بكلمة · Bahasa Indonesia · English WBW — BETA: feedback welcome</content>
@@ -63,7 +63,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry</id>
     <title>Kementerian Agama Republik Indonesia · Hafs · Uthmani</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Indonesia</content>
@@ -72,7 +72,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-id-ministry_gloss-en</id>
     <title>Kementerian Agama Republik Indonesia · Hafs · Uthmani · English glosses</title>
-    <updated>2026-12-06T18:48:54Z</updated>
+    <updated>2026-12-06T20:55:14Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Bahasa Indonesia · English WBW</content>
