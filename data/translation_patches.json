@@ -963,5 +963,477 @@
    "The same two letters open surahs 42, 43, 44 and 45 of this text as 'Ha. Mim.'; the Arabic is ha, mim."
   ],
   "patched": "2026-12-05"
+ },
+ "87:4:25": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "4:25",
+  "defect": "The ayah loses its end: the text stops after 258 of its 285 letters.",
+  "upstream": "ከናንተም ውስጥ ጥብቆች ምእምናት የኾኑትን ለማግባት ሀብትን ያልቻለ ሰው እጆቻችሁ ንብረት ካደረጓቸው ከምእምናት ወጣቶቻችሁ (ባሪያን ያግባ)፡፡ አላህም እምነታችሁን ዐዋቂ ነው፡፡ ከፊላችሁ ከከፊሉ (የተራባ) ነው፡፡ (ባሮችን) በጌቶቻቸውም ፈቃድ አግቡዋቸው፡፡ መህሮቻቸውንም በመልካም መንገድ ስጧቸው፡፡ ጥብቆች ኾነው ዝሙተኞች ያልኾኑ የስርቆሽ ወዳጆችንም ያልያዙ ሲኾኑ (አግቧቸው)፡፡ በማግባት በተጠበቁም ጊዜ መጥፎን ሥራ ቢሠሩ በእነርሱ ላይ ከቅጣት በነጻዎቹ ላይ ያለው ግማሽ አለባቸው፡፡ ይኸ (ባሪያን ማግባት) ከናንተ ዝሙትን ለፈራ ሰው ነው፡፡",
+  "fixed": "ከናንተም ውስጥ ጥብቆች ምእምናት የኾኑትን ለማግባት ሀብትን ያልቻለ ሰው እጆቻችሁ ንብረት ካደረጓቸው ከምእምናት ወጣቶቻችሁ (ባሪያን ያግባ)፡፡ አላህም እምነታችሁን ዐዋቂ ነው፡፡ ከፊላችሁ ከከፊሉ (የተራባ) ነው፡፡ (ባሮችን) በጌቶቻቸውም ፈቃድ አግቡዋቸው፡፡ መህሮቻቸውንም በመልካም መንገድ ስጧቸው፡፡ ጥብቆች ኾነው ዝሙተኞች ያልኾኑ የስርቆሽ ወዳጆችንም ያልያዙ ሲኾኑ (አግቧቸው)፡፡ በማግባት በተጠበቁም ጊዜ መጥፎን ሥራ ቢሠሩ በእነርሱ ላይ ከቅጣት በነጻዎቹ ላይ ያለው ግማሽ አለባቸው፡፡ ይኸ (ባሪያን ማግባት) ከናንተ ዝሙትን ለፈራ ሰው ነው፡፡ መታገሳችሁ ለናንተ በላጭ ነው። አላህም መሓሪ አዛኝ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 4:25: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:22:13": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "22:13",
+  "defect": "The ayah loses its end: the text stops after 32 of its 41 letters.",
+  "upstream": "ያንን ከጥቅሙ ይልቅ ጉዳቱ የሚቀርብን ይግገዛል፡፡ ረዳቱ ምንኛ ከፋ!",
+  "fixed": "ያንን ከጥቅሙ ይልቅ ጉዳቱ የሚቀርብን ይግገዛል፡፡ ረዳቱ ምንኛ ከፋ! ወዳጁም ምንኛ ከፋ!",
+  "sources": [
+   "The publisher's later revision of this translation, 22:13: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:24:23": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "24:23",
+  "defect": "The ayah loses its end: the text stops after 43 of its 66 letters.",
+  "upstream": "እነዚያ ጥብቆቹን ከዝሙት ዘንጊዎቹን ምእምናት የሚሰድቡ፤ በቅርቢቱም በመጨረሻይቱም",
+  "fixed": "እነዚያ ጥብቆቹን ከዝሙት ዘንጊዎቹን ምእምናት የሚሰድቡ፤ በቅርቢቱም በመጨረሻይቱም ዓለም ተረገሙ። ለእነርሱም ታላቅ ቅጣት አላቸው።",
+  "sources": [
+   "The publisher's later revision of this translation, 24:23: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:24:53": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "24:53",
+  "defect": "The ayah loses its end: the text stops after 81 of its 83 letters.",
+  "upstream": "(ለዘመቻ) ብታዛቸውም በእርግጥ ሊወጡ የጠነከሩ መሓሎቻቸውን በአላህ ስም ይምላሉ፡፡ «አትማሉ፤ የታወቀች (የንፍቅና) መታዘዝ ናትና፡፡ አላህ በምትሠሩት ነገር ሁሉ ውስጥ ዐዋቂ",
+  "fixed": "(ለዘመቻ) ብታዛቸውም በእርግጥ ሊወጡ የጠነከሩ መሓሎቻቸውን በአላህ ስም ይምላሉ፡፡ «አትማሉ፤ የታወቀች (የንፍቅና) መታዘዝ ናትና፡፡ አላህ በምትሠሩት ነገር ሁሉ ውስጥ ዐዋቂ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 24:53: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The whole text, like the cut one, lacks the Arabic's word for 'say' and the closing quotation mark: the later revision lacks them too, and the repair does not supply them. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:24:54": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "24:54",
+  "defect": "The ayah loses its end: the text stops after 81 of its 137 letters.",
+  "upstream": "«አላህን ተገዙ፡፡ መልክተኛውንም ታዘዙ፤ ብትሸሹም (አትጎዱትም)፡፡ በእርሱ ላይ ያለበት የተገደደውን ማድረስ ብቻ ነው፡፡ በእናንተም ላይ ያለባችሁ የተገደዳችሁት (መታዘዝ) ብቻ",
+  "fixed": "«አላህን ተገዙ፡፡ መልክተኛውንም ታዘዙ፤ ብትሸሹም (አትጎዱትም)፡፡ በእርሱ ላይ ያለበት የተገደደውን ማድረስ ብቻ ነው፡፡ በእናንተም ላይ ያለባችሁ የተገደዳችሁት (መታዘዝ) ብቻ ነው። ብትታዘዙትም ወደ ቀናው መንገድ ትመራላችሁ። በመል እክተኛው ላር ግልጽ መድረስ እንጅ ሌላ የለበትምና።\" በላቸው።",
+  "sources": [
+   "The publisher's later revision of this translation, 24:54: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end one word is split by a space ('በመል እክተኛው'), 'ላር' looks like a slip for 'ላይ', and a quotation opened with « is closed with a straight mark. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:25:2": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "25:2",
+  "defect": "The ayah loses its end: the text stops after 42 of its 83 letters.",
+  "upstream": "(እርሱ) ያ የሰማያትና የምድር ንግሥና የእርሱ ብቻ የኾነ፣ ልጅንም ያልያዘ፣ በንግሥናውም",
+  "fixed": "(እርሱ) ያ የሰማያትና የምድር ንግሥና የእርሱ ብቻ የኾነ፣ ልጅንም ያልያዘ፣ በንግሥናውም ተጋሪ የሌለው፤ ሁሉንም ነገር የፈጠረና በትክክልም (በስራአት) የመጠነው አምላክ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 25:2: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:26:27": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "26:27",
+  "defect": "The ayah loses its end: the text stops after 4 of its 35 letters.",
+  "upstream": "(ፈርዖን)",
+  "fixed": "(ፈርዖን) \"ያ ወደናንተ የተላከው መልእክተኛችሁ በእርግጥ እብድ ነው\" አለ።",
+  "sources": [
+   "The publisher's later revision of this translation, 26:27: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:27:18": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "27:18",
+  "defect": "The ayah loses its end: the text stops after 43 of its 79 letters.",
+  "upstream": "በጉንዳንም ሸለቆ በመጡ ጊዜ አንዲት ጉንዳን «እናንተ ጉንዳኖች ሆይ! ወደ መኖሪያዎቻችሁ",
+  "fixed": "በጉንዳንም ሸለቆ በመጡ ጊዜ አንዲት ጉንዳን «እናንተ ጉንዳኖች ሆይ! ወደ መኖሪያዎቻችሁ ግቡ ሱሌይማንና ሰራዊቱ እነሱ የማያውቁ ስሆኑ እንዳይሰባብሯችሁ\" አለች።",
+  "sources": [
+   "The publisher's later revision of this translation, 27:18: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'ስሆኑ' looks like a slip of spelling. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:28:19": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "28:19",
+  "defect": "The ayah loses its end: the text stops after 40 of its 119 letters.",
+  "upstream": "(ሙሳ) ያንን እርሱ ለሁለቱም ጠላት የሆነውን ሰው በኃይል ሊይዘው በፈለገም ጊዜ «ሙሳ",
+  "fixed": "(ሙሳ) ያንን እርሱ ለሁለቱም ጠላት የሆነውን ሰው በኃይል ሊይዘው በፈለገም ጊዜ «ሙሳ ሆይ በትላንትናው ቀን ነፍስን እንደ ገደልክ ልትገድለኝ ትፈልጋለህን? በምድር ላይ ጨካኝ መሆን እንጅ ሌላ አትፈልግም ከመልካም ሰሪዎች መሆን አትፈልግም\" አለው።",
+  "sources": [
+   "The publisher's later revision of this translation, 28:19: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:28:48": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "28:48",
+  "defect": "The ayah loses its end: the text stops after 79 of its 97 letters.",
+  "upstream": "እውነቱም ከእኛ ዘንድ በመጣላቸው ጊዜ «ለሙሳ የተሰጠው ብጤ አይስሰጠውም ኖሯልን» አሉ፡፡ «ከዚህ በፊት ሙሳ በተሰጠው አልካዱምን የተረዳዱ ሁለት ድግምቶች ናቸው» አሉ፡፡",
+  "fixed": "እውነቱም ከእኛ ዘንድ በመጣላቸው ጊዜ «ለሙሳ የተሰጠው ብጤ አይስሰጠውም ኖሯልን?» አሉ፡፡ «ከዚህ በፊት ሙሳ በተሰጠው አልካዱምን? የተረዳዱ ሁለት ድግምቶች ናቸው» አሉ፡፡ \"እኛ በሁሉም ከሃዲያን ነን አላሉምን?\"።",
+  "sources": [
+   "The publisher's later revision of this translation, 28:48: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end puts the statement 'we disbelieve in all' as a question. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:30:43": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "30:43",
+  "defect": "The ayah loses its end: the text stops after 42 of its 79 letters.",
+  "upstream": "ለርሱ መመለስ የሌለው ቀን (የትንሣኤ ቀን) ከአላህ ሳይመጣ በፊት ፊትህን ወደ ቀጥተኛው",
+  "fixed": "ለርሱ መመለስ የሌለው ቀን (የትንሣኤ ቀን) ከአላህ ሳይመጣ በፊት ፊትህን ወደ ቀጥተኛው ሃይማኖት (እስልምና) ቀጥ አድርግ። በዚያ ቀን (ወደ ገነትና ወደ እሳት) ይለያያሉ።",
+  "sources": [
+   "The publisher's later revision of this translation, 30:43: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:31:14": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "31:14",
+  "defect": "The ayah loses its end: the text stops after 43 of its 105 letters.",
+  "upstream": "ሰውንም በወላጆቹ (በጎ እንዲያደርግ) በጥብቅ አዘዝነው፡፡ እናቱ ከድካም በላይ በሆነ ድካም",
+  "fixed": "ሰውንም በወላጆቹ (በጎ እንዲያደርግ) በጥብቅ አዘዝነው፡፡ እናቱ ከድካም በላይ በሆነ ድካም አረገዘችው። ጡት መጣያው በሁለት አመት ውስጥነው። \"ለእኔም ለወላጆችህም አመስግን\" በማለት አዘዝነው። መመለሸው ወደ እኔ ብቻ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 31:14: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'ውስጥነው' (two words run together) and 'መመለሸው' look like slips. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:32:26": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "32:26",
+  "defect": "The ayah loses its end: the text stops after 41 of its 80 letters.",
+  "upstream": "ከክፍለ ዘመናት ሰዎች ብዙዎችን ያጠፋን መሆናችን በመኖሪያዎቻቸው የሚሄዱ ሲሆኑ",
+  "fixed": "ከክፍለ ዘመናት ሰዎች ብዙዎችን ያጠፋን መሆናችን በመኖሪያዎቻቸው የሚሄዱ ሲሆኑ እነርሱ አልተገለጻላቸውምን? በዚህ ውስጥ አያሌ ምልክቶች አሉበት። አይሰሙምን?",
+  "sources": [
+   "The publisher's later revision of this translation, 32:26: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:33:25": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "33:25",
+  "defect": "The ayah loses its end: the text stops after 39 of its 79 letters.",
+  "upstream": "እነዚያንም የካዱትን በቁጭታቸው የተመሉ መልካምን ነገር ያላገኙ ሆነው አላህ",
+  "fixed": "እነዚያንም የካዱትን በቁጭታቸው የተመሉ መልካምን ነገር ያላገኙ ሆነው አላህ መለሳቸው። አማኞችንም አላህ መጋደልን በቃቸው። አላህ ብርቱና ሁሉን አሸናፊ ነውና።",
+  "sources": [
+   "The publisher's later revision of this translation, 33:25: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:34:31": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "34:31",
+  "defect": "The ayah loses its end: the text stops after 42 of its 154 letters.",
+  "upstream": "እነዚያ የካዱትም በዚህ ቁርኣን በዚያ ከበፊቱ ባለውም (መጽሐፍ) በጭራሽ አናምንም አሉ፡፡",
+  "fixed": "እነዚያ የካዱትም በዚህ ቁርኣን በዚያ ከበፊቱ ባለውም (መጽሐፍ) በጭራሽ አናምንም አሉ፡፡ በዳዮች ከፊላቸው ወደ ከፊሉ ንግግርን የሚመላለሱ ሆነው በጌታቸው ዘንድ በምቆሙ ግዜ ብታይ ኖሮ (አስደናቂን ነገር ታይ ነበር)። እነዚያ የተዋረዱት ለእነዚያ ለኮሩት\"እናንተ ባልነበራችሁ ኖሮትክክለኛ አማኞች በሆንን ነበር።\" ይላሉ።",
+  "sources": [
+   "The publisher's later revision of this translation, 34:31: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'በምቆሙ' and 'ኖሮትክክለኛ' (two words run together) look like slips. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:35:9": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "35:9",
+  "defect": "The ayah loses its end: the text stops after 79 of its 93 letters.",
+  "upstream": "አላህም ያ ነፋሶችን የላከ ነው፡፡ ደመናዎችንም ትቀሰቅሳለች፤ ወደ ሙት (ድርቅ) አገርም እንነዳዋለን፡፡ በእርሱም ምድርን ከሞተች በኋላ ሕያው እናደርጋታለን፡፡ ሙታንንም",
+  "fixed": "አላህም ያ ነፋሶችን የላከ ነው፡፡ ደመናዎችንም ትቀሰቅሳለች፤ ወደ ሙት (ድርቅ) አገርም እንነዳዋለን፡፡ በእርሱም ምድርን ከሞተች በኋላ ሕያው እናደርጋታለን፡፡ ሙታንንም መቀስቀስ ልክ እንደዚህ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 35:9: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:35:25": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "35:25",
+  "defect": "The ayah loses its end: the text stops after 45 of its 80 letters.",
+  "upstream": "ቢያስተባብሉህም እነዚያ ከበፊታቸው የነበሩት በእርግጥ አስተባብለዋል፡፡ መልክተኞቻቸው",
+  "fixed": "ቢያስተባብሉህም እነዚያ ከበፊታቸው የነበሩት በእርግጥ አስተባብለዋል፡፡ መልክተኞቻቸው በግልጽ መስረጃዎች፤ በጽሁፎችም፤ አብራሪ በሆነ መጽሃፍም መጥተዋቸዋል።",
+  "sources": [
+   "The publisher's later revision of this translation, 35:25: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'መስረጃዎች' looks like a slip of spelling. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:35:45": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "35:45",
+  "defect": "The ayah loses its end: the text stops after 40 of its 110 letters.",
+  "upstream": "አላህም ሰዎችን በሠሩት ኀጢአት ቢይዝ ኖሮ በወለሏ (በምድር) ላይ ምንም ተንቀሳቃሽ",
+  "fixed": "አላህም ሰዎችን በሠሩት ኀጢአት ቢይዝ ኖሮ በወለሏ (በምድር) ላይ ምንም ተንቀሳቃሽ ባልተዋ ነበር። ኝ እስከተወሰነ ግዜ ድረስ ያቆያቸዋል። ግዜያቸው በመጣ ወቅት (በሃጢአታቸው ይቀጣቸዋል)። አላህ በባሮቹ ሁኔታ ሁሉ ተመልካች ነውና።",
+  "sources": [
+   "The publisher's later revision of this translation, 35:45: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end a lone letter 'ኝ' stands where the Arabic has 'but'. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:38:22": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "38:22",
+  "defect": "The ayah loses its end: the text stops after 83 of its 97 letters.",
+  "upstream": "በዳውድ ላይም በገቡ ጊዜ ከእነርሱም በደነገጠ ጊዜ «አትፍራ፤ (እኛ) ከፊላችን በከፊሉ ላይ ወሰን ያለፈ ሁለት ተከራካሪዎች ነን፡፡ በመካከላችንም በእውነት ፍረድ፡፡ አታዳላም፡፡ ወደ",
+  "fixed": "በዳውድ ላይም በገቡ ጊዜ ከእነርሱም በደነገጠ ጊዜ «አትፍራ፤ (እኛ) ከፊላችን በከፊሉ ላይ ወሰን ያለፈ ሁለት ተከራካሪዎች ነን፡፡ በመካከላችንም በእውነት ፍረድ፡፡ አታዳላም፡፡ ወደ ትክክለኛው መንገድም ምረን።",
+  "sources": [
+   "The publisher's later revision of this translation, 38:22: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The whole text, like the cut one, lacks the Arabic's 'they said' and the closing quotation mark: the later revision lacks them too, and the repair does not supply them. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:38:23": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "38:23",
+  "defect": "The ayah loses its end: the text stops after 38 of its 70 letters.",
+  "upstream": "«ይህ ወንድሜ ነው፤ ለእርሱ ዘጠና ዘጠኝ ሴቶች በጎች አሉት፡፡ ለኔም አንዲት ሴት በግ",
+  "fixed": "«ይህ ወንድሜ ነው፤ ለእርሱ ዘጠና ዘጠኝ ሴቶች በጎች አሉት፡፡ ለኔም አንዲት ሴት በግ አለችኝ፤ እሷን ለእኔ አድርጋት አለኝ። በንግግርም አቸነፈኝ\" አለው።",
+  "sources": [
+   "The publisher's later revision of this translation, 38:23: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'አቸነፈኝ' looks like a slip of spelling. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:39:32": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "39:32",
+  "defect": "The ayah loses its end: the text stops after 43 of its 66 letters.",
+  "upstream": "በአላህም ላይ ከዋሸ እውነቱንም በመጣለት ጊዜ ከአስተባበለ ሰው ይበልጥ በዳይ ማን ነው?",
+  "fixed": "በአላህም ላይ ከዋሸ እውነቱንም በመጣለት ጊዜ ከአስተባበለ ሰው ይበልጥ በዳይ ማን ነው? ገሀነም ውስጥለከሃዲዎች መኖሪያ የለምን? (አለ)።",
+  "sources": [
+   "The publisher's later revision of this translation, 39:32: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end closes with a gloss in brackets, '(አለ)'. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:39:71": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "39:71",
+  "defect": "The ayah loses its end: the text stops after 81 of its 177 letters.",
+  "upstream": "እነዚያ የካዱትም የተከፋፈሉ ጭፍሮች ኾነው ወደ ገሀነም ይንነዳሉ፡፡ በመጧትም ጊዜ ደጃፎችዋ ይከፈታሉ፡፡ ዘበኞችዋም «ከእናንተ የኾኑ መልክተኞች የጌታችሁን አንቀጾች",
+  "fixed": "እነዚያ የካዱትም የተከፋፈሉ ጭፍሮች ኾነው ወደ ገሀነም ይንነዳሉ፡፡ በመጧትም ጊዜ ደጃፎችዋ ይከፈታሉ፡፡ ዘበኞችዋም «ከእናንተ የኾኑ መልክተኞች የጌታችሁን አንቀጾች በናንተ ላይ የሚያነቡላችሁ የዚህንም ቀን መገናኘት የምያስጠነቅቋችሁ መል እክተኞች አልመጣችሁምን ነበርን?\" ይሏቸዋል። \"የለም መጥተውልናል። ግን የቅጣትቱ ቃል በከሃዲያን ላይ ተረጋገጠች\" ይላሉ።",
+  "sources": [
+   "The publisher's later revision of this translation, 39:71: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end writes 'messengers' in another spelling than the start ('መል እክተኞች' beside 'መልክተኞች'), and 'የቅጣትቱ' looks like a slip of spelling. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:40:50": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "40:50",
+  "defect": "The ayah loses its end: the text stops after 70 of its 106 letters.",
+  "upstream": "(ዘበኞቹም) «መልእክተኞቻችሁ በተዓምራቶች ይመጡላችሁ አልነበሩምን?» ይላሉ፡፡ (ከሓዲዎቹም) «እንዴታ መጥተውናል እንጅ፤ (ግን አስተባበልናቸው)» ይላሉ፡፡",
+  "fixed": "(ዘበኞቹም) «መልእክተኞቻችሁ በተዓምራቶች ይመጡላችሁ አልነበሩምን?» ይላሉ፡፡ (ከሓዲዎቹም) «እንዴታ መጥተውናል እንጅ፤ (ግን አስተባበልናቸው)» ይላሉ፡፡ \"እንግድያውስ ጸልዩ የከሃዲያን ጸሎት በካንቱ እንጂ አይደለም\" ይሏቸዋል።",
+  "sources": [
+   "The publisher's later revision of this translation, 40:50: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'በካንቱ' looks like a slip of spelling. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:41:50": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "41:50",
+  "defect": "The ayah loses its end: the text stops after 43 of its 159 letters.",
+  "upstream": "ካገኘችውም መከራ በኋላ ከእኛ የኾነን እዝነት ብናቀምሰው «ይህ ለእኔ (በሥራዬ የተገባኝ)",
+  "fixed": "ካገኘችውም መከራ በኋላ ከእኛ የኾነን እዝነት ብናቀምሰው «ይህ ለእኔ (በሥራዬ የተገባኝ) ነው፤ ሳዓቲቱም መጪ ናት ብዬ አላስብም። ወደ ጌታዬ ብመለስ (እንኳን) ለእኔ በርሱ ዘንድ መልካሚቱ ገነት በእርግጥ አለችልኝ\" ይላል። እነዚህም የካዱትን ስራዎቻቸውን በእርግጥ እንነግራቸዋለን። ከበረታውም ስቃይም በእርግጥ እናቀምሳቸዋለን።",
+  "sources": [
+   "The publisher's later revision of this translation, 41:50: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end adds the word 'Paradise' ('ገነት') without brackets. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:45:15": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "45:15",
+  "defect": "The ayah loses its end: the text stops after 40 of its 47 letters.",
+  "upstream": "መልካምን የሠራ ሰው ለነፍሱ ነው፡፡ ያከፋም ሰው በእርሷ ላይ ነው፡፡ ከዚያም ወደ ጌታችሁ",
+  "fixed": "መልካምን የሠራ ሰው ለነፍሱ ነው፡፡ ያከፋም ሰው በእርሷ ላይ ነው፡፡ ከዚያም ወደ ጌታችሁ ትመለሳላችሁ።",
+  "sources": [
+   "The publisher's later revision of this translation, 45:15: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:46:17": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "46:17",
+  "defect": "The ayah loses its end: the text stops after 118 of its 142 letters.",
+  "upstream": "ያንንም ለወላጆቹ «ፎህ ለእናንተ ከእኔ በፊት የክፍል ዘመናት ሰዎች (ሳይወጡ) በእርግጥ ያለፉ ሲኾኑ (ከመቃብር) እንድወጥጣ ታስፈራሩኛላችሁን?» ያለውን ሁለቱም (ወላጆቹ) አላህን የሚለምኑ ሲኾኑ (ባታምን) «ወዮልህ፡፡ እመን፡፡ የአላህ ቀጠሮ እርግጠኛ ነው፡፡»",
+  "fixed": "ያንንም ለወላጆቹ «ፎህ ለእናንተ ከእኔ በፊት የክፍል ዘመናት ሰዎች (ሳይወጡ) በእርግጥ ያለፉ ሲኾኑ (ከመቃብር) እንድወጥጣ ታስፈራሩኛላችሁን?» ያለውን ሁለቱም (ወላጆቹ) አላህን የሚለምኑ ሲኾኑ (ባታምን) «ወዮልህ፡፡ እመን፡፡ የአላህ ቀጠሮ እርግጠኛ ነው፡፡» \"ይህ የቀደምቶች ተረት እንጅ ሌላ አይደለም\" ይላል።",
+  "sources": [
+   "The publisher's later revision of this translation, 46:17: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:57:8": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "57:8",
+  "defect": "The ayah loses its end: the text stops after 37 of its 83 letters.",
+  "upstream": "መልክተኛው በጌታችሁ እንድታምኑ የሚጠራችሁ ሲኾን (ጌታችሁ) ኪዳናችሁንም",
+  "fixed": "መልክተኛው በጌታችሁ እንድታምኑ የሚጠራችሁ ሲኾን (ጌታችሁ) ኪዳናችሁንም የያዛችሁ ስሆን በአላህ የማታምኑት ለናንተ ምን አላችሁ? የምታምኑ ብትሆኑ (ወደ እምነት ቸኩሉ)።",
+  "sources": [
+   "The publisher's later revision of this translation, 57:8: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end closes with a gloss in brackets, and 'የያዛችሁ ስሆን' looks garbled. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:59:21": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "59:21",
+  "defect": "The ayah loses its end: the text stops after 44 of its 78 letters.",
+  "upstream": "ይህንን ቁርኣን በተራራ ላይ ባወረድነው ኖሮ ከአላህ ፍራቻ (የተነሳ) ተዋራጅ ተሰንጣቂ ኾኖ",
+  "fixed": "ይህንን ቁርኣን በተራራ ላይ ባወረድነው ኖሮ ከአላህ ፍራቻ (የተነሳ) ተዋራጅ ተሰንጣቂ ኾኖ ባየሀው ነበር። ይህችንም ምሳሌ ይገመግሙ ዘንድ ለሰዎች እንገልጻለን",
+  "sources": [
+   "The publisher's later revision of this translation, 59:21: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end has no full stop, and says 'this example' in the singular where the Arabic has the plural. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:59:24": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "59:24",
+  "defect": "The ayah loses its end: the text stops after 76 of its 86 letters.",
+  "upstream": "እርሱ አላህ ፈጣሪው (ከኢምንት) አስገኚው፣ ቅርጽን አሳማሪው ነው፡፡ ለእርሱ መልካሞች ስሞች አልሉት፡፡ በሰማያትና በምድርም ያለው ሁሉ ለእርሱ ያሞግሳል፡፡ እርሱም",
+  "fixed": "እርሱ አላህ ፈጣሪው (ከኢምንት) አስገኚው፣ ቅርጽን አሳማሪው ነው፡፡ ለእርሱ መልካሞች ስሞች አልሉት፡፡ በሰማያትና በምድርም ያለው ሁሉ ለእርሱ ያሞግሳል፡፡ እርሱም አሸናፊ ጥበበኛ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 59:24: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:33:5": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "33:5",
+  "defect": "The ayah stops inside a bracket, before its last sentence.",
+  "upstream": "ለአባቶቻቸው (በማስጠጋት) ጥሯቸው፡፡ እርሱ አላህ ዘንድ ትክክለኛ ነው፡፡ አባቶቻቸውንም ባታውቁ በሃይማኖት ወንድሞቻችሁና ዘመዶቻችሁ ናቸው፡፡ በእርሱ በተሳሳታችሁበት ነገርም በእናንተ ላይ ኀጢአት የለባችሁም፡፡ ግን ልቦቻችሁ ዐውቀው በሠሩት (ኀጢአት",
+  "fixed": "ለአባቶቻቸው (በማስጠጋት) ጥሯቸው፡፡ እርሱ አላህ ዘንድ ትክክለኛ ነው፡፡ አባቶቻቸውንም ባታውቁ በሃይማኖት ወንድሞቻችሁና ዘመዶቻችሁ ናቸው፡፡ በእርሱ በተሳሳታችሁበት ነገርም በእናንተ ላይ ኀጢአት የለባችሁም፡፡ ግን ልቦቻችሁ ዐውቀው በሠሩት (ኀጢአት) አለባችሁ። አላህ መሃሪና አዛኝ ነው።",
+  "sources": [
+   "The publisher's later revision of this translation, 33:5: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). The books' text stops at the word 'ኀጢአት', inside a bracket; what the later revision has after that same word is added: ') አለባችሁ። አላህ መሃሪና አዛኝ ነው።'. The books' own words are all kept.",
+   "Not taken: the later revision words the clause before it anew ('በሠራችሁት (ስህተት ኀጢአት)' where the books have 'በሠሩት (ኀጢአት'). The added end is the later revision's own typing (another full stop)."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:24:11": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "24:11",
+  "defect": "The ayah stops in the middle of a sentence and so says the opposite of the Arabic: it ends 'for you it is an evil thing', where the Arabic says 'do not think it evil for you: it is good for you', and four clauses are missing.",
+  "upstream": "እነዚያ መጥፎን ውሸት ያመጡ ከናንተው የኾኑ ጭፍሮች ናቸው፡፡ ለእናንተ ክፉ ነገር ነው",
+  "fixed": "እነዚያ መጥፎን ውሸት ያመጡ ከናንተው የኾኑ ጭፍሮች ናቸው፡፡ ለእናንተ ክፉ ነገር እንደሆነ አታስቡት። በእውነቱ እሱ ለናንተ መልካም ነገር ነው። ከእነሱ ለእያንዳዱ ሰው ከሃጥአት የሰራው ስራ ዋጋ አለው። ያም ከነሱ ትልቁን ሃጥአት የተሸከመው ለርሱ ከባድ ቅጣት አለው።",
+  "sources": [
+   "The publisher's later revision of this translation, 24:11: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah. Its first 11 words are the books' words; the books' twelfth and last word, 'ነው' ('is'), stands there as 'እንደሆነ አታስቡት።' ('do not think that it is'), and the rest follows.",
+   "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
+   "A second reader (2026-12-06), who cannot judge Amharic spelling with certainty, marked: In the added part 'ለእያንዳዱ' looks like a slip for 'ለእያንዳንዱ', and it spells 'ሃጥአት' where this translation elsewhere spells 'ኀጢአት'. Left as the publisher has it."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:6:91": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "6:91",
+  "defect": "The ayah's end is not at its place: it stands at the start of the next ayah (6:92).",
+  "upstream": "«አላህ በሰው ላይ ምንም አላወረደም» ባሉም ጊዜ አላህን ተገቢ ክብሩን አላከበሩትም፡፡ (እንዲህ) በላቸው፡- «ያንን ብርሃንና ለሰዎች መሪ ኾኖ ሙሳ ያመጣውን መጽሐፍ ክፍልፍሎች የምታደርጉት ስትኾኑ ማን አወረደው (የወደዳችኋትን) ትገልጿታላችሁ ብዙውንም ትደብቃላችሁ፡፡ እናንተም አባቶቻችሁም ያላወቃችሁትን ተስተማራችሁ፤»",
+  "fixed": "«አላህ በሰው ላይ ምንም አላወረደም» ባሉም ጊዜ አላህን ተገቢ ክብሩን አላከበሩትም፡፡ (እንዲህ) በላቸው፡- «ያንን ብርሃንና ለሰዎች መሪ ኾኖ ሙሳ ያመጣውን መጽሐፍ ክፍልፍሎች የምታደርጉት ስትኾኑ ማን አወረደው (የወደዳችኋትን) ትገልጿታላችሁ ብዙውንም ትደብቃላችሁ፡፡ እናንተም አባቶቻችሁም ያላወቃችሁትን ተስተማራችሁ፤» «አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡",
+  "sources": [
+   "The books' own words, moved back from the start of 6:92: '«አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡'. No word is added or taken away.",
+   "The publisher's later revision of this translation, 6:91 and 6:92: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 6:91 with this sentence and begins 6:92 after it. The Arabic of 6:91 ends with 'Say: Allah. Then leave them to play in their vain talk'."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:6:92": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "6:92",
+  "defect": "The ayah begins with the end of the ayah before it (6:91).",
+  "upstream": "«አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡ ይህም ያወረድነው የኾነ ብሩክ ያንንም በፊቱ የነበረውን (መጽሐፍ) አረጋጋጭ መጽሐፍ ነው፡፡ የከተሞችን እናት (መካን) እና በዙሪያዋ ያሉትንም ሰዎች ልታስጠነቅቅበት (አወረድነው)፡፡ እነዚያም በመጨረሻይቱ ዓለም የሚያምኑት እነርሱ በሶላታቸው ላይ የሚጠባበቁ ሲኾኑ በርሱ ያምናሉ፡፡",
+  "fixed": "ይህም ያወረድነው የኾነ ብሩክ ያንንም በፊቱ የነበረውን (መጽሐፍ) አረጋጋጭ መጽሐፍ ነው፡፡ የከተሞችን እናት (መካን) እና በዙሪያዋ ያሉትንም ሰዎች ልታስጠነቅቅበት (አወረድነው)፡፡ እነዚያም በመጨረሻይቱ ዓለም የሚያምኑት እነርሱ በሶላታቸው ላይ የሚጠባበቁ ሲኾኑ በርሱ ያምናሉ፡፡",
+  "sources": [
+   "The books' own words: the first sentence, '«አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡', is moved to the end of 6:91, where it belongs. No word is added or taken away.",
+   "The publisher's later revision of this translation, 6:91 and 6:92: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 6:91 with this sentence and begins 6:92 after it. The Arabic of 6:91 ends with 'Say: Allah. Then leave them to play in their vain talk'."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:42:45": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "42:45",
+  "defect": "The ayah's end is not at its place: it stands at the start of the next ayah (42:46).",
+  "upstream": "ከውርደት የተነሳ ፈሪዎች ኾነው በዓይን ስርቆት ወደእርሷ (ወደ እሳት) እያስተዋሉ በእርሷ ላይ የሚቀረቡ ሲኾኑ ታያቸዋለህ፡፡ እነዚያም ያመኑት፡- «በእርግጥ ከሳሪዎቹ እነዚያ ነፍሶቻቸውንና ቤተሰቦቻቸውን በትንሣኤ ቀን ያከሰሩት ናቸው» ይላሉ፡፡",
+  "fixed": "ከውርደት የተነሳ ፈሪዎች ኾነው በዓይን ስርቆት ወደእርሷ (ወደ እሳት) እያስተዋሉ በእርሷ ላይ የሚቀረቡ ሲኾኑ ታያቸዋለህ፡፡ እነዚያም ያመኑት፡- «በእርግጥ ከሳሪዎቹ እነዚያ ነፍሶቻቸውንና ቤተሰቦቻቸውን በትንሣኤ ቀን ያከሰሩት ናቸው» ይላሉ፡፡ ንቁ! በደለኞች በእርግጥ በዘውታሪ ስቃይ ውስጥ ናቸው፡፡",
+  "sources": [
+   "The books' own words, moved back from the start of 42:46: 'ንቁ! በደለኞች በእርግጥ በዘውታሪ ስቃይ ውስጥ ናቸው፡፡'. No word is added or taken away.",
+   "The publisher's later revision of this translation, 42:45 and 42:46: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 42:45 with this sentence and begins 42:46 after it, in another wording of the sentence (the books' own words are kept). The Arabic of 42:45 ends with 'Truly, the wrongdoers are in a lasting punishment'."
+  ],
+  "patched": "2026-12-06"
+ },
+ "87:42:46": {
+  "resource_id": 87,
+  "edition": "Amharic, Sadiq and Sani",
+  "verse_key": "42:46",
+  "defect": "The ayah begins with the end of the ayah before it (42:45).",
+  "upstream": "ንቁ! በደለኞች በእርግጥ በዘውታሪ ስቃይ ውስጥ ናቸው፡፡ ለእነርሱም ከአላህ ሌላ የሚረዷቸው ዘመዶች ምንም አልነበሩዋቸውም፡፡ አላህም የሚያጠመው ሰው ለእርሱ (ወደ እውነት) ምንም መንገድ የለውም፡፡",
+  "fixed": "ለእነርሱም ከአላህ ሌላ የሚረዷቸው ዘመዶች ምንም አልነበሩዋቸውም፡፡ አላህም የሚያጠመው ሰው ለእርሱ (ወደ እውነት) ምንም መንገድ የለውም፡፡",
+  "sources": [
+   "The books' own words: the first sentence, 'ንቁ! በደለኞች በእርግጥ በዘውታሪ ስቃይ ውስጥ ናቸው፡፡', is moved to the end of 42:45, where it belongs. No word is added or taken away.",
+   "The publisher's later revision of this translation, 42:45 and 42:46: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 42:45 with this sentence and begins 42:46 after it, in another wording of the sentence (the books' own words are kept). The Arabic of 42:45 ends with 'Truly, the wrongdoers are in a lasting punishment'."
+  ],
+  "patched": "2026-12-06"
  }
 }
