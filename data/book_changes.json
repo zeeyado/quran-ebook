@@ -44,6 +44,17 @@
     "title-page"
    ],
    "line": "The Warsh books: the line under the title, \"برواية ورش عن نافع\", is written in the Warsh font on the cover and on the title page, with the fa and the final noon as the Warsh print writes them."
+  },
+  {
+   "id": "2026-12-06-arabic-ayah-by-ayah-cover-grey",
+   "date": "2026-12-06",
+   "books": [
+    "quran_*_ayah_ar"
+   ],
+   "parts": [
+    "cover"
+   ],
+   "line": "The three Arabic-only books with one ayah per block: the cover is grey, as the cover of every book of that layout, with the riwayah as its one line and the title centred. It was black and gold, with the layout's name as a second line."
   }
  ]
 }

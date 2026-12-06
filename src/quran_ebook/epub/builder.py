@@ -830,18 +830,15 @@ def cover_plan(config: BuildConfig) -> tuple[str, list[cover_picture.TextLine]]:
             style = "bilingual"
     else:
         style = "arabic"
-        # Arabic-only ayah-per-block: label the layout on the cover. The
-        # black Arabic cover otherwise shows the riwayah only and the flowing
-        # and ayah-by-ayah books become indistinguishable. The second line is
-        # Arabic, so it is set in the font of the riwayah line. Two label
-        # lines crowd the centered glyph, so the glyph is pushed up like
-        # every translated edition ("interactive" = the same black/gold
-        # preset, raised glyph); the centered glyph stays the flowing
-        # Arabic-only signature (owner call 2026-07-19).
+        # A cover's colour says the book's layout, and its lines say the
+        # riwayah, then the language and the content, never the layout's
+        # name (the owner's rule, 2026-12-06). So the Arabic-only book with
+        # one ayah per block is grey, as every book of that layout, with its
+        # one line and the glyph centred, as the other one-line cover has
+        # it. (Until then it was black and gold, with the layout's name as a
+        # second line to tell it from the flowing book.)
         if layout == "by_surah":
-            lines.append(cover_picture.TextLine(
-                "آية بآية", riwayah_font, _COVER_TR_BASE_SIZE))
-            style = "interactive"
+            style = "ayah_arabic"
         elif layout == "wbw":
             # Glosses-only wbw stays in the cream wbw cover family; the
             # gloss language is disclosed on the label line (title parity).

@@ -1,7 +1,7 @@
 {
   "_about": "The cover pictures of a fixed set of books, by checksum: scripts/check_cover_picture.py draws them anew on every machine and compares. Written by its --record.",
   "covers": {
-    "quran_hafs-indopak_nastaleeq_ayah_ar": "399b2af7d36111510d9728a0ee6babec86b891b85ea9866e11641208c506c602",
+    "quran_hafs-indopak_nastaleeq_ayah_ar": "c519db408215c9cb588675dadab4f6bf25d6704a8bae404d0ab3084416a7f5e2",
     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-am-sadiq": "d6e2c11233298bce06be8f6bbcc9657821a2261e0b62ad5b05fe861de8baf482",
     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul": "a43381188321547c54db93692bc7330c7c8f1a0ee3a7d3eabc1e5a8fde14426f",
     "quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad-fn": "24565d41bb96615dfd4e15974015b9476186ead35c560eebdc9328fe1b9026bb",
@@ -22,7 +22,7 @@
     "quran_hafs-uthmani_kfgqpc_flow_ar": "4abd3e720a3ffe7e2f99a2d9fcfb6fc59f6eb62af3ee7926c952d93f9709f28c",
     "quran_hafs-uthmani_kfgqpc_word-inline_ar-en-sahih": "c8298e98c9fa2b56a385ad452674246e002d92a807fd824bef7d9d5e1e3371c2",
     "quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih": "82c59adbf47edbbad84243078287ddef3fa66cf99557d0d1d66566008fbc6ee1",
-    "quran_warsh-uthmani_kfgqpc_ayah_ar": "d5ad1f1141866c7f2ef22caeb2b83538795734474cb53479fe881bb5b846538e",
+    "quran_warsh-uthmani_kfgqpc_ayah_ar": "3e5875f0f6172c2cfd78e0dfc6b632846365b10447eac81800cd898f14afbb34",
     "quran_warsh-uthmani_kfgqpc_flow_ar": "89831b103c1e9d088445c2c67dfd11b7a2b0485fe40df07ee046d14948656699"
   }
 }

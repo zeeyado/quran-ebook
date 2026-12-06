@@ -9,7 +9,9 @@ that to its word, in three parts:
    cover font has, a piece too wide to break, too many rows, digits beside
    right-to-left text, an outline off the grid), the order of text of two
    directions, where a long line breaks, how outlines are filled, a first
-   line in a book's own font on the common font's row and at its height.
+   line in a book's own font on the common font's row and at its height;
+   and the rule of the covers themselves: the colour says the layout, no
+   line names it.
 2. The covers of a fixed set of books are drawn and compared with the
    pictures on record (data/cover_pictures.json: a checksum per book). The
    set holds every kind: each style, each cover font, a line of two
@@ -56,7 +58,7 @@ RECORD = ROOT / "data" / "cover_pictures.json"
 BOOKS = [
     "configs/arabic/hafs_inline.yaml",                 # the glyph centred, one line
     "configs/arabic/warsh_inline.yaml",                # ... its line in the book's own font
-    "configs/arabic/warsh_ayah.yaml",                  # two Arabic lines, black and gold
+    "configs/arabic/warsh_ayah.yaml",                  # grey, the glyph centred, one line
     "configs/bilingual/en_sahih_warsh.yaml",           # the book's own font, then a Latin line
     "configs/arabic/indopak_ayah.yaml",
     "configs/bilingual/en_sahih.yaml",                 # grey; a short Latin line
@@ -253,6 +255,34 @@ def made_up_cases() -> list[tuple[bool, str]]:
         by_rule = round(cp.FIRST_LINE_SIZE * common_height * upem / (common_upem * height))
         check(look.riwayah_line.cover_size == by_rule,
               f"the riwayah line of {key} is as high as the common font's ({by_rule} dots by the rule)")
+
+    # A cover's colour says the book's layout, and its lines never name the
+    # layout: on the books of the record, one of every kind.
+    from quran_ebook.config.schema import load_config
+    from quran_ebook.epub import builder
+
+    black, grey, cream = "#1A1A1A", "#B0B0B0", "#F5F0E8"
+    colour_of = {"inline": black, "interactive_inline": black,
+                 "by_surah": grey, "wbw": cream}
+    layout_names = ("آية بآية", "كلمة بكلمة", "تفاعلي")
+    off_colour, off_glyph, named = [], [], []
+    for path in BOOKS:
+        config = load_config(ROOT / path)
+        style, plan = builder.cover_plan(config)
+        background, _glyph, _text, centred = cp.STYLES[style]
+        if background != colour_of.get(config.layout.structure):
+            off_colour.append(path)
+        if centred != (len(plan) == 1):
+            off_glyph.append(path)
+        if any(word in line.text for line in plan for word in layout_names):
+            named.append(path)
+    check(not off_colour, "a cover's colour says the layout (black: the text flows, "
+                          "grey: one ayah per block, cream: word by word)"
+                          + (f"; not so: {', '.join(off_colour)}" if off_colour else ""))
+    check(not off_glyph, "the glyph is centred on a cover with one line and raised on every other"
+                         + (f"; not so: {', '.join(off_glyph)}" if off_glyph else ""))
+    check(not named, "no line of a cover names the layout"
+                     + (f"; one does: {', '.join(named)}" if named else ""))
 
     # Breaking.
     def rows(text_: str, font: str = "sans", size: int = 72) -> int:

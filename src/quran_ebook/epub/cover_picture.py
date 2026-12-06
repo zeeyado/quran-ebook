@@ -59,13 +59,16 @@ _ONE = 1 << _BITS
 _MASK = _ONE - 1
 
 # Styles: background, colour of the title glyph, colour of the lines, and
-# whether the glyph is centred on the whole picture (the Arabic-only book
-# that flows) or in its upper 1200 dots (every cover with a second line).
+# whether the glyph is centred on the whole picture (a cover with one line:
+# the two kinds of Arabic-only book) or in its upper 1200 dots (every cover
+# with a second line). The background says the book's layout: black a book
+# whose text flows, grey a book with one ayah per block, cream word by word.
 STYLES: dict[str, tuple[str, str, str, bool]] = {
     "arabic": ("#1A1A1A", "#C5A55A", "#C5A55A", True),
     "interactive": ("#1A1A1A", "#C5A55A", "#C5A55A", False),
     "wbw": ("#F5F0E8", "#333333", "#444444", False),
     "bilingual": ("#B0B0B0", "#1A1A1A", "#222222", False),
+    "ayah_arabic": ("#B0B0B0", "#1A1A1A", "#222222", True),
 }
 
 TITLE_CHAR = "\uE076"     # the drawn title in the common Quran font
