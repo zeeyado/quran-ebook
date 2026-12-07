@@ -66,6 +66,7 @@ BOOKS = [
     "configs/bilingual/sw_barwani.yaml",               # a line a few dots too wide
     "configs/wbw/en_sahih.yaml",                       # the cream style
     "configs/interactive/en_sahih.yaml",               # black and gold with a second line
+    "configs/ayah-popup/en_sahih.yaml",                # grey: one ayah per block, the second text in a popup
     "configs/bilingual/ar_mukhtasar.yaml",             # right to left, then left to right
     "configs/bilingual/fa_dari.yaml",                  # Arabic script in the first line's font
     "configs/bilingual/ur_maududi.yaml",               # nastaliq, two rows
@@ -256,33 +257,38 @@ def made_up_cases() -> list[tuple[bool, str]]:
         check(look.riwayah_line.cover_size == by_rule,
               f"the riwayah line of {key} is as high as the common font's ({by_rule} dots by the rule)")
 
-    # A cover's colour says the book's layout, and its lines never name the
-    # layout: on the books of the record, one of every kind.
-    from quran_ebook.config.schema import load_config
+    # A cover's colour says how the book's text is laid out (it flows, one
+    # ayah per block, word by word), whatever a tap opens: on EVERY config
+    # that can be built. And no line of a cover names the layout: on the
+    # books of the release set and of the record.
+    from quran_ebook.config.schema import _VARIANT_STRUCT, load_config
     from quran_ebook.epub import builder
 
     black, grey, cream = "#1A1A1A", "#B0B0B0", "#F5F0E8"
-    colour_of = {"inline": black, "interactive_inline": black,
-                 "by_surah": grey, "wbw": cream}
+    colour_of = {"flow": black, "ayah": grey, "word": cream}
     layout_names = ("آية بآية", "كلمة بكلمة", "تفاعلي")
+    published = {line.strip() for line in (ROOT / "release_set.txt").read_text(encoding="utf-8").splitlines()
+                 if line.strip() and not line.startswith("#")} | set(BOOKS)
+    every = sorted(str(path.relative_to(ROOT)) for path in (ROOT / "configs").rglob("*.yaml"))
     off_colour, off_glyph, named = [], [], []
-    for path in BOOKS:
+    for path in every:
         config = load_config(ROOT / path)
         style, plan = builder.cover_plan(config)
         background, _glyph, _text, centred = cp.STYLES[style]
-        if background != colour_of.get(config.layout.structure):
+        if background != colour_of[_VARIANT_STRUCT[config.layout.structure][0]]:
             off_colour.append(path)
         if centred != (len(plan) == 1):
             off_glyph.append(path)
-        if any(word in line.text for line in plan for word in layout_names):
+        if path in published and any(word in line.text for line in plan for word in layout_names):
             named.append(path)
-    check(not off_colour, "a cover's colour says the layout (black: the text flows, "
-                          "grey: one ayah per block, cream: word by word)"
-                          + (f"; not so: {', '.join(off_colour)}" if off_colour else ""))
+    check(len(every) > 600 and published <= set(every), "every config is read for the cover's rules")
+    check(not off_colour, f"a cover's colour says the layout on all {len(every)} configs (black: the text "
+                          "flows, grey: one ayah per block, cream: word by word)"
+                          + (f"; not so: {', '.join(off_colour[:8])}" if off_colour else ""))
     check(not off_glyph, "the glyph is centred on a cover with one line and raised on every other"
-                         + (f"; not so: {', '.join(off_glyph)}" if off_glyph else ""))
-    check(not named, "no line of a cover names the layout"
-                     + (f"; one does: {', '.join(named)}" if named else ""))
+                         + (f"; not so: {', '.join(off_glyph[:8])}" if off_glyph else ""))
+    check(not named, f"no line of a cover names the layout ({len(published)} books: the release set and the record)"
+                     + (f"; one does: {', '.join(named[:8])}" if named else ""))
 
     # Breaking.
     def rows(text_: str, font: str = "sans", size: int = 72) -> int:

@@ -822,9 +822,13 @@ def cover_plan(config: BuildConfig) -> tuple[str, list[cover_picture.TextLine]]:
                    else _COVER_TR_BASE_SIZE)
         lines.append(cover_picture.TextLine(second_text_label(config), tr_font,
                                             tr_size))
+        # The colour says the layout, not what a tap opens: word by word is
+        # cream and one ayah per block is grey, also where the second text
+        # stands in a popup behind the ayah's number (grey since 2026-12-07;
+        # black and gold until then, as the flowing book with popups).
         if layout in ("wbw", "wbw_popup"):
             style = "wbw"
-        elif layout in ("interactive_inline", "ayah_popup"):
+        elif layout == "interactive_inline":
             style = "interactive"
         else:
             style = "bilingual"
