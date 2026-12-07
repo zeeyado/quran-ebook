@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:root</id>
   <title>Quran EPUBs (quran-ebook)</title>
-  <updated>2026-12-06T20:55:14Z</updated>
+  <updated>2026-12-07T21:48:18Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -61,35 +61,35 @@
   <entry>
     <id>urn:quran-ebook:opds:languages</id>
     <title>By language</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/languages.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
     <content type="text">256 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:layouts</id>
     <title>By layout</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/layouts.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
     <content type="text">262 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:scripts</id>
     <title>By script</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/scripts.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
     <content type="text">262 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:arabic</id>
     <title>Arabic only</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/arabic.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">6 books</content>
   </entry>
   <entry>
     <id>urn:quran-ebook:opds:tafsir</id>
     <title>With tafsir</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <link rel="subsection" href="https://zeeyado.github.io/quran-ebook/test/opds/tafsir.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
     <content type="text">1 books</content>
   </entry>

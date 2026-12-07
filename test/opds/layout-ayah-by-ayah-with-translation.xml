@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:layout-ayah-by-ayah-with-translation</id>
   <title>Ayah-by-ayah with translation</title>
-  <updated>2026-12-06T20:55:14Z</updated>
+  <updated>2026-12-07T21:48:18Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/layout-ayah-by-ayah-with-translation.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -60,7 +60,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sq-ahmeti</id>
     <title>Albanian · Sherif Ahmeti · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Shqip — BETA: feedback welcome</content>
@@ -69,7 +69,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti</id>
     <title>Albanian · Sherif Ahmeti · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Shqip</content>
@@ -78,7 +78,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sq-ahmeti</id>
     <title>Albanian · Sherif Ahmeti · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sherif Ahmeti</name></author>
     <dc:language>sq</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Shqip — BETA: feedback welcome</content>
@@ -87,7 +87,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-am-sadiq</id>
     <title>Amharic · ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · አማርኛ — BETA: feedback welcome</content>
@@ -96,7 +96,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-am-sadiq</id>
     <title>Amharic · ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · አማርኛ</content>
@@ -105,7 +105,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-am-sadiq</id>
     <title>Amharic · ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · አማርኛ — BETA: feedback welcome</content>
@@ -114,7 +114,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar_tafsir-mukhtasar-ar</id>
     <title>Arabic · المختصر في التفسير · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>المختصر في التفسير</name></author>
     <dc:language>ar</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · تفسير</content>
@@ -123,7 +123,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-az-musayev</id>
     <title>Azerbaijani · Əlixan Musayev · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Əlixan Musayev</name></author>
     <dc:language>az</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Azərbaycanca — BETA: feedback welcome</content>
@@ -132,7 +132,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-az-musayev</id>
     <title>Azerbaijani · Əlixan Musayev · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Əlixan Musayev</name></author>
     <dc:language>az</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Azərbaycanca</content>
@@ -141,7 +141,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-az-musayev</id>
     <title>Azerbaijani · Əlixan Musayev · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Əlixan Musayev</name></author>
     <dc:language>az</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Azərbaycanca — BETA: feedback welcome</content>
@@ -150,7 +150,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-bn-taisirul</id>
     <title>Bengali · তাইসীরুল কুরআন · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · বাংলা — BETA: feedback welcome</content>
@@ -159,7 +159,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul</id>
     <title>Bengali · তাইসীরুল কুরআন · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · বাংলা</content>
@@ -168,7 +168,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-bn-taisirul</id>
     <title>Bengali · তাইসীরুল কুরআন · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>তাইসীরুল কুরআন</name></author>
     <dc:language>bn</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · বাংলা — BETA: feedback welcome</content>
@@ -177,7 +177,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-bs-korkut</id>
     <title>Bosnian · Besim Korkut · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Besim Korkut</name></author>
     <dc:language>bs</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Bosanski — BETA: feedback welcome</content>
@@ -186,7 +186,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-bs-korkut</id>
     <title>Bosnian · Besim Korkut · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Besim Korkut</name></author>
     <dc:language>bs</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Bosanski</content>
@@ -195,7 +195,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-bs-korkut</id>
     <title>Bosnian · Besim Korkut · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Besim Korkut</name></author>
     <dc:language>bs</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Bosanski — BETA: feedback welcome</content>
@@ -204,7 +204,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-zh-majian</id>
     <title>Chinese · 马坚 · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · 中文 — BETA: feedback welcome</content>
@@ -213,7 +213,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-zh-majian</id>
     <title>Chinese · 马坚 · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · 中文</content>
@@ -222,7 +222,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-zh-majian</id>
     <title>Chinese · 马坚 · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>马坚</name></author>
     <dc:language>zh</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · 中文 — BETA: feedback welcome</content>
@@ -231,7 +231,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-nl-siregar</id>
     <title>Dutch · Sofian S. Siregar · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sofian S. Siregar</name></author>
     <dc:language>nl</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Nederlands — BETA: feedback welcome</content>
@@ -240,7 +240,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-nl-siregar</id>
     <title>Dutch · Sofian S. Siregar · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sofian S. Siregar</name></author>
     <dc:language>nl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Nederlands</content>
@@ -249,7 +249,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-nl-siregar</id>
     <title>Dutch · Sofian S. Siregar · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sofian S. Siregar</name></author>
     <dc:language>nl</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Nederlands — BETA: feedback welcome</content>
@@ -258,7 +258,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-hilali-khan</id>
     <title>English · Al-Hilali &amp; Khan · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Al-Hilali &amp; Khan</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -267,7 +267,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-khattab</id>
     <title>English · Dr. Mustafa Khattab (The Clear Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -276,7 +276,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-khattab-fn</id>
     <title>English · Dr. Mustafa Khattab (The Clear Quran, Annotated) · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Dr. Mustafa Khattab (The Clear Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -285,7 +285,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-haleem</id>
     <title>English · M.A.S. Abdel Haleem · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>M.A.S. Abdel Haleem</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -294,7 +294,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad</id>
     <title>English · Muhammad Asad (The Message of the Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -303,7 +303,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-asad-fn</id>
     <title>English · Muhammad Asad (The Message of the Quran, Annotated) · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Asad (The Message of the Quran, Annotated)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -312,7 +312,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-en-sahih</id>
     <title>English · Sahih International · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · English — BETA: feedback welcome</content>
@@ -321,7 +321,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-sahih</id>
     <title>English · Sahih International · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -330,7 +330,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-en-sahih</id>
     <title>English · Sahih International · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sahih International</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · English — BETA: feedback welcome</content>
@@ -339,7 +339,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-en-maududi</id>
     <title>English · Sayyid Abul Ala Maududi (Tafhim ul-Quran) · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sayyid Abul Ala Maududi (Tafhim ul-Quran)</name></author>
     <dc:language>en</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · English</content>
@@ -348,7 +348,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tl-darsalam</id>
     <title>Filipino · Dar Al-Salam Center · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Dar Al-Salam Center</name></author>
     <dc:language>tl</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Filipino — BETA: feedback welcome</content>
@@ -357,7 +357,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tl-darsalam</id>
     <title>Filipino · Dar Al-Salam Center · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Dar Al-Salam Center</name></author>
     <dc:language>tl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Filipino</content>
@@ -366,7 +366,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tl-darsalam</id>
     <title>Filipino · Dar Al-Salam Center · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Dar Al-Salam Center</name></author>
     <dc:language>tl</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Filipino — BETA: feedback welcome</content>
@@ -375,7 +375,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-fr-hamidullah</id>
     <title>French · Muhammad Hamidullah · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Français — BETA: feedback welcome</content>
@@ -384,7 +384,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah</id>
     <title>French · Muhammad Hamidullah · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Français</content>
@@ -393,7 +393,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-fr-hamidullah</id>
     <title>French · Muhammad Hamidullah · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Hamidullah</name></author>
     <dc:language>fr</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Français — BETA: feedback welcome</content>
@@ -402,7 +402,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ff-ruwwad</id>
     <title>Fulfulde · Rowad Translation Center · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Rowad Translation Center</name></author>
     <dc:language>ff</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Fulfulde — BETA: feedback welcome</content>
@@ -411,7 +411,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ff-ruwwad</id>
     <title>Fulfulde · Rowad Translation Center · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Rowad Translation Center</name></author>
     <dc:language>ff</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Fulfulde</content>
@@ -420,7 +420,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ff-ruwwad</id>
     <title>Fulfulde · Rowad Translation Center · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Rowad Translation Center</name></author>
     <dc:language>ff</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Fulfulde — BETA: feedback welcome</content>
@@ -429,7 +429,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-de-bubenheim</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Deutsch — BETA: feedback welcome</content>
@@ -438,7 +438,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Deutsch</content>
@@ -447,7 +447,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-de-bubenheim</id>
     <title>German · Frank Bubenheim and Dr. Nadeem Elyas · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Frank Bubenheim and Dr. Nadeem Elyas</name></author>
     <dc:language>de</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Deutsch — BETA: feedback welcome</content>
@@ -456,7 +456,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ha-gumi</id>
     <title>Hausa · Abubakar Mahmoud Gumi · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Hausa — BETA: feedback welcome</content>
@@ -465,7 +465,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ha-gumi</id>
     <title>Hausa · Abubakar Mahmoud Gumi · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Hausa</content>
@@ -474,7 +474,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ha-gumi</id>
     <title>Hausa · Abubakar Mahmoud Gumi · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Abubakar Mahmoud Gumi</name></author>
     <dc:language>ha</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Hausa — BETA: feedback welcome</content>
@@ -483,7 +483,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-hi-umari</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · हिन्दी — BETA: feedback welcome</content>
@@ -492,7 +492,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-hi-umari</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · हिन्दी</content>
@@ -501,7 +501,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-hi-umari</id>
     <title>Hindi · अज़ीज़ुल हक़ उमरी · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>अज़ीज़ुल हक़ उमरी</name></author>
     <dc:language>hi</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · हिन्दी — BETA: feedback welcome</content>
@@ -510,7 +510,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-id-ministry</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Bahasa Indonesia — BETA: feedback welcome</content>
@@ -519,7 +519,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-id-ministry</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Bahasa Indonesia</content>
@@ -528,7 +528,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-id-ministry</id>
     <title>Indonesian · Kementerian Agama Republik Indonesia · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Kementerian Agama Republik Indonesia</name></author>
     <dc:language>id</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Bahasa Indonesia — BETA: feedback welcome</content>
@@ -537,7 +537,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-it-piccardo</id>
     <title>Italian · Hamza Roberto Piccardo · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Hamza Roberto Piccardo</name></author>
     <dc:language>it</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Italiano — BETA: feedback welcome</content>
@@ -546,7 +546,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-it-piccardo</id>
     <title>Italian · Hamza Roberto Piccardo · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Hamza Roberto Piccardo</name></author>
     <dc:language>it</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Italiano</content>
@@ -555,7 +555,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-it-piccardo</id>
     <title>Italian · Hamza Roberto Piccardo · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Hamza Roberto Piccardo</name></author>
     <dc:language>it</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Italiano — BETA: feedback welcome</content>
@@ -564,7 +564,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ja-sato</id>
     <title>Japanese · サイード佐藤 · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · 日本語 — BETA: feedback welcome</content>
@@ -573,7 +573,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ja-sato</id>
     <title>Japanese · サイード佐藤 · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · 日本語</content>
@@ -582,7 +582,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ja-sato</id>
     <title>Japanese · サイード佐藤 · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>サイード佐藤</name></author>
     <dc:language>ja</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · 日本語 — BETA: feedback welcome</content>
@@ -591,7 +591,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-kk-altay</id>
     <title>Kazakh · Халифа Алтай · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Халифа Алтай</name></author>
     <dc:language>kk</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Қазақша — BETA: feedback welcome</content>
@@ -600,7 +600,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-kk-altay</id>
     <title>Kazakh · Халифа Алтай · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Халифа Алтай</name></author>
     <dc:language>kk</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Қазақша</content>
@@ -609,7 +609,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-kk-altay</id>
     <title>Kazakh · Халифа Алтай · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Халифа Алтай</name></author>
     <dc:language>kk</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Қазақша — BETA: feedback welcome</content>
@@ -618,7 +618,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ko-choi</id>
     <title>Korean · 최영길 · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>최영길</name></author>
     <dc:language>ko</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · 한국어 — BETA: feedback welcome</content>
@@ -627,7 +627,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ko-choi</id>
     <title>Korean · 최영길 · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>최영길</name></author>
     <dc:language>ko</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · 한국어</content>
@@ -636,7 +636,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ko-choi</id>
     <title>Korean · 최영길 · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>최영길</name></author>
     <dc:language>ko</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · 한국어 — BETA: feedback welcome</content>
@@ -645,7 +645,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ku-bamoki</id>
     <title>Kurdish · محمد صالح باموکی · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>محمد صالح باموکی</name></author>
     <dc:language>ku</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · کوردی — BETA: feedback welcome</content>
@@ -654,7 +654,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki</id>
     <title>Kurdish · محمد صالح باموکی · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>محمد صالح باموکی</name></author>
     <dc:language>ku</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · کوردی</content>
@@ -663,7 +663,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ku-bamoki</id>
     <title>Kurdish · محمد صالح باموکی · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>محمد صالح باموکی</name></author>
     <dc:language>ku</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · کوردی — BETA: feedback welcome</content>
@@ -672,7 +672,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ms-basmeih</id>
     <title>Malay · Abdullah Muhammad Basmeih · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Bahasa Melayu — BETA: feedback welcome</content>
@@ -681,7 +681,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih</id>
     <title>Malay · Abdullah Muhammad Basmeih · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Bahasa Melayu</content>
@@ -690,7 +690,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ms-basmeih</id>
     <title>Malay · Abdullah Muhammad Basmeih · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Abdullah Muhammad Basmeih</name></author>
     <dc:language>ms</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Bahasa Melayu — BETA: feedback welcome</content>
@@ -699,7 +699,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ml-hameed</id>
     <title>Malayalam · അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · മലയാളം — BETA: feedback welcome</content>
@@ -708,7 +708,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ml-hameed</id>
     <title>Malayalam · അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · മലയാളം</content>
@@ -717,7 +717,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ml-hameed</id>
     <title>Malayalam · അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ് · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>അബ്ദുൽ ഹമീദ് &amp; കുഞ്ഞിമുഹമ്മദ്</name></author>
     <dc:language>ml</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · മലയാളം — BETA: feedback welcome</content>
@@ -726,7 +726,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-no-berg</id>
     <title>Norwegian · Einar Berg · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Einar Berg</name></author>
     <dc:language>no</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Norsk — BETA: feedback welcome</content>
@@ -735,7 +735,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-no-berg</id>
     <title>Norwegian · Einar Berg · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Einar Berg</name></author>
     <dc:language>no</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Norsk</content>
@@ -744,7 +744,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-no-berg</id>
     <title>Norwegian · Einar Berg · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Einar Berg</name></author>
     <dc:language>no</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Norsk — BETA: feedback welcome</content>
@@ -753,7 +753,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ps-abulsalam</id>
     <title>Pashto · ابو زکریا عبدالسلام · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ابو زکریا عبدالسلام</name></author>
     <dc:language>ps</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · پښتو — BETA: feedback welcome</content>
@@ -762,7 +762,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ps-abulsalam</id>
     <title>Pashto · ابو زکریا عبدالسلام · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ابو زکریا عبدالسلام</name></author>
     <dc:language>ps</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · پښتو</content>
@@ -771,7 +771,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ps-abulsalam</id>
     <title>Pashto · ابو زکریا عبدالسلام · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ابو زکریا عبدالسلام</name></author>
     <dc:language>ps</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · پښتو — BETA: feedback welcome</content>
@@ -780,7 +780,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-fa-dari</id>
     <title>Persian · حسین تاجی گله داری · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · فارسی — BETA: feedback welcome</content>
@@ -789,7 +789,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-fa-dari</id>
     <title>Persian · حسین تاجی گله داری · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · فارسی</content>
@@ -798,7 +798,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-fa-dari</id>
     <title>Persian · حسین تاجی گله داری · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>حسین تاجی گله داری</name></author>
     <dc:language>fa</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · فارسی — BETA: feedback welcome</content>
@@ -807,7 +807,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-pl-bielawski</id>
     <title>Polish · Józef Bielawski · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Józef Bielawski</name></author>
     <dc:language>pl</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Polski — BETA: feedback welcome</content>
@@ -816,7 +816,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-pl-bielawski</id>
     <title>Polish · Józef Bielawski · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Józef Bielawski</name></author>
     <dc:language>pl</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Polski</content>
@@ -825,7 +825,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-pl-bielawski</id>
     <title>Polish · Józef Bielawski · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Józef Bielawski</name></author>
     <dc:language>pl</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Polski — BETA: feedback welcome</content>
@@ -834,7 +834,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-pt-nasr</id>
     <title>Portuguese · Helmi Nasr · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Helmi Nasr</name></author>
     <dc:language>pt</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Português — BETA: feedback welcome</content>
@@ -843,7 +843,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-pt-nasr</id>
     <title>Portuguese · Helmi Nasr · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Helmi Nasr</name></author>
     <dc:language>pt</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Português</content>
@@ -852,7 +852,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-pt-nasr</id>
     <title>Portuguese · Helmi Nasr · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Helmi Nasr</name></author>
     <dc:language>pt</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Português — BETA: feedback welcome</content>
@@ -861,7 +861,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ru-kuliev</id>
     <title>Russian · Эльмир Кулиев · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Русский — BETA: feedback welcome</content>
@@ -870,7 +870,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev</id>
     <title>Russian · Эльмир Кулиев · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Русский</content>
@@ -879,7 +879,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev</id>
     <title>Russian · Эльмир Кулиев · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Русский — BETA: feedback welcome</content>
@@ -888,7 +888,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-so-abduh</id>
     <title>Somali · Mahmud Muhammad Abduh · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Mahmud Muhammad Abduh</name></author>
     <dc:language>so</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Soomaali — BETA: feedback welcome</content>
@@ -897,7 +897,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-so-abduh</id>
     <title>Somali · Mahmud Muhammad Abduh · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Mahmud Muhammad Abduh</name></author>
     <dc:language>so</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Soomaali</content>
@@ -906,7 +906,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-so-abduh</id>
     <title>Somali · Mahmud Muhammad Abduh · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Mahmud Muhammad Abduh</name></author>
     <dc:language>so</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Soomaali — BETA: feedback welcome</content>
@@ -915,7 +915,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-es-garcia</id>
     <title>Spanish · Sheikh Isa Garcia · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Español — BETA: feedback welcome</content>
@@ -924,7 +924,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-es-garcia</id>
     <title>Spanish · Sheikh Isa Garcia · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Español</content>
@@ -933,7 +933,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-es-garcia</id>
     <title>Spanish · Sheikh Isa Garcia · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Sheikh Isa Garcia</name></author>
     <dc:language>es</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Español — BETA: feedback welcome</content>
@@ -942,7 +942,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sw-barwani</id>
     <title>Swahili · Ali Muhsin Al-Barwani · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Ali Muhsin Al-Barwani</name></author>
     <dc:language>sw</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Kiswahili — BETA: feedback welcome</content>
@@ -951,7 +951,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sw-barwani</id>
     <title>Swahili · Ali Muhsin Al-Barwani · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Ali Muhsin Al-Barwani</name></author>
     <dc:language>sw</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Kiswahili</content>
@@ -960,7 +960,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sw-barwani</id>
     <title>Swahili · Ali Muhsin Al-Barwani · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Ali Muhsin Al-Barwani</name></author>
     <dc:language>sw</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Kiswahili — BETA: feedback welcome</content>
@@ -969,7 +969,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-sv-bernstrom</id>
     <title>Swedish · Knut Bernström · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Knut Bernström</name></author>
     <dc:language>sv</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Svenska — BETA: feedback welcome</content>
@@ -978,7 +978,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom</id>
     <title>Swedish · Knut Bernström · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Knut Bernström</name></author>
     <dc:language>sv</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Svenska</content>
@@ -987,7 +987,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-sv-bernstrom</id>
     <title>Swedish · Knut Bernström · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Knut Bernström</name></author>
     <dc:language>sv</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Svenska — BETA: feedback welcome</content>
@@ -996,7 +996,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tg-mirof</id>
     <title>Tajik · Хоҷа Мироф &amp; Хоҷа Мир · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Тоҷикӣ — BETA: feedback welcome</content>
@@ -1005,7 +1005,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tg-mirof</id>
     <title>Tajik · Хоҷа Мироф &amp; Хоҷа Мир · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Тоҷикӣ</content>
@@ -1014,7 +1014,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tg-mirof</id>
     <title>Tajik · Хоҷа Мироф &amp; Хоҷа Мир · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Хоҷа Мироф &amp; Хоҷа Мир</name></author>
     <dc:language>tg</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Тоҷикӣ — BETA: feedback welcome</content>
@@ -1023,7 +1023,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ta-baqavi</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · தமிழ் — BETA: feedback welcome</content>
@@ -1032,7 +1032,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · தமிழ்</content>
@@ -1041,7 +1041,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ta-baqavi</id>
     <title>Tamil · அப்துல் ஹமீத் பாகவி · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>அப்துல் ஹமீத் பாகவி</name></author>
     <dc:language>ta</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · தமிழ் — BETA: feedback welcome</content>
@@ -1050,7 +1050,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-th-fahad</id>
     <title>Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</name></author>
     <dc:language>th</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · ไทย — BETA: feedback welcome</content>
@@ -1059,7 +1059,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-th-fahad</id>
     <title>Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</name></author>
     <dc:language>th</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · ไทย</content>
@@ -1068,7 +1068,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-th-fahad</id>
     <title>Thai · ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>ศูนย์กษัตริย์ฟะฮัดเพื่อการจัดพิมพ์อัลกุรอาน</name></author>
     <dc:language>th</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · ไทย — BETA: feedback welcome</content>
@@ -1077,7 +1077,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-tr-diyanet</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Türkçe — BETA: feedback welcome</content>
@@ -1086,7 +1086,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-tr-diyanet</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Türkçe</content>
@@ -1095,7 +1095,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-tr-diyanet</id>
     <title>Turkish · Diyanet İşleri Başkanlığı · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Diyanet İşleri Başkanlığı</name></author>
     <dc:language>tr</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Türkçe — BETA: feedback welcome</content>
@@ -1104,7 +1104,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uk-yaqubovic</id>
     <title>Ukrainian · Михайло Якубович · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Михайло Якубович</name></author>
     <dc:language>uk</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Українська — BETA: feedback welcome</content>
@@ -1113,7 +1113,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-uk-yaqubovic</id>
     <title>Ukrainian · Михайло Якубович · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Михайло Якубович</name></author>
     <dc:language>uk</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Українська</content>
@@ -1122,7 +1122,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-uk-yaqubovic</id>
     <title>Ukrainian · Михайло Якубович · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Михайло Якубович</name></author>
     <dc:language>uk</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Українська — BETA: feedback welcome</content>
@@ -1131,7 +1131,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-maududi</id>
     <title>Urdu · تفہیم القرآن - سید ابو الاعلیٰ مودودی · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>تفہیم القرآن - سید ابو الاعلیٰ مودودی</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · اردو</content>
@@ -1140,7 +1140,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ur-jalandhari</id>
     <title>Urdu · فتح محمد جالندھری · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · اردو — BETA: feedback welcome</content>
@@ -1149,7 +1149,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ur-jalandhari</id>
     <title>Urdu · فتح محمد جالندھری · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · اردو</content>
@@ -1158,7 +1158,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ur-jalandhari</id>
     <title>Urdu · فتح محمد جالندھری · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>فتح محمد جالندھری</name></author>
     <dc:language>ur</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · اردو — BETA: feedback welcome</content>
@@ -1167,7 +1167,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-ug-saleh</id>
     <title>Uyghur · مۇھەممەد سالىھ · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · ئۇيغۇرچە — BETA: feedback welcome</content>
@@ -1176,7 +1176,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ug-saleh</id>
     <title>Uyghur · مۇھەممەد سالىھ · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · ئۇيغۇرچە</content>
@@ -1185,7 +1185,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-ug-saleh</id>
     <title>Uyghur · مۇھەممەد سالىھ · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>مۇھەممەد سالىھ</name></author>
     <dc:language>ug</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · ئۇيغۇرچە — BETA: feedback welcome</content>
@@ -1194,7 +1194,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uz-yusuf</id>
     <title>Uzbek · Muhammad Sodiq Muhammad Yusuf · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Oʻzbekcha — BETA: feedback welcome</content>
@@ -1203,7 +1203,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-uz-yusuf</id>
     <title>Uzbek · Muhammad Sodiq Muhammad Yusuf · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Oʻzbekcha</content>
@@ -1212,7 +1212,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-uz-yusuf</id>
     <title>Uzbek · Muhammad Sodiq Muhammad Yusuf · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Oʻzbekcha — BETA: feedback welcome</content>
@@ -1221,7 +1221,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-vi-ruwwad</id>
     <title>Vietnamese · Trung tâm Dịch thuật Rowwad · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Trung tâm Dịch thuật Rowwad</name></author>
     <dc:language>vi</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Tiếng Việt — BETA: feedback welcome</content>
@@ -1230,7 +1230,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-vi-ruwwad</id>
     <title>Vietnamese · Trung tâm Dịch thuật Rowwad · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Trung tâm Dịch thuật Rowwad</name></author>
     <dc:language>vi</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Tiếng Việt</content>
@@ -1239,7 +1239,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-vi-ruwwad</id>
     <title>Vietnamese · Trung tâm Dịch thuật Rowwad · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Trung tâm Dịch thuật Rowwad</name></author>
     <dc:language>vi</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Tiếng Việt — BETA: feedback welcome</content>
@@ -1248,7 +1248,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-yo-mikael</id>
     <title>Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Hafs · IndoPak · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Yorùbá — BETA: feedback welcome</content>
@@ -1257,7 +1257,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-yo-mikael</id>
     <title>Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Hafs · Uthmani</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Yorùbá</content>
@@ -1266,7 +1266,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-yo-mikael</id>
     <title>Yoruba · Shaykh Abu Rahimah Mikael Aykyuni · Warsh · Uthmani · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Shaykh Abu Rahimah Mikael Aykyuni</name></author>
     <dc:language>yo</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · Yorùbá — BETA: feedback welcome</content>

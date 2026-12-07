@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-ru+script-hafs-uthmani-kfgqpc</id>
   <title>Russian · Русский · Hafs · Uthmani (KFGQPC)</title>
-  <updated>2026-12-06T20:55:14Z</updated>
+  <updated>2026-12-07T21:48:18Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-ru+script-hafs-uthmani-kfgqpc.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -55,7 +55,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-ru-kuliev</id>
     <title>Эльмир Кулиев · ayah-by-ayah</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · Русский</content>
@@ -64,7 +64,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-ru-kuliev</id>
     <title>Эльмир Кулиев · continuous + tap-translation</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · Русский</content>
@@ -73,7 +73,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-ru-kuliev_gloss-en</id>
     <title>Эльмир Кулиев · word-by-word · English glosses</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Эльмир Кулиев</name></author>
     <dc:language>ru</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · Русский · English WBW</content>

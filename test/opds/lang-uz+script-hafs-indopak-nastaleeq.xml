@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-uz+script-hafs-indopak-nastaleeq</id>
   <title>Uzbek · Oʻzbekcha · Hafs · IndoPak (Nastaleeq)</title>
-  <updated>2026-12-06T20:55:14Z</updated>
+  <updated>2026-12-07T21:48:18Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-uz+script-hafs-indopak-nastaleeq.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -54,7 +54,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-uz-yusuf</id>
     <title>Muhammad Sodiq Muhammad Yusuf · ayah-by-ayah · beta</title>
-    <updated>2026-12-06T20:55:14Z</updated>
+    <updated>2026-12-07T21:48:18Z</updated>
     <author><name>Muhammad Sodiq Muhammad Yusuf</name></author>
     <dc:language>uz</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · Oʻzbekcha — BETA: feedback welcome</content>
