@@ -121,8 +121,8 @@
     "resource": "Indopak 15 lines layout - Qudratullah",
     "page": "/resources/mushaf-layout/12",
     "title": "Fixed page 443 and 472",
-    "ours": "data/qudratullah-indopak-15-lines.db (our copy of 2026-07-11) and the page numbers of the IndoPak books made from it",
-    "done": "open: our copy shows the fault the note names (page 472). The corrected file needs a sign-in. The books use only the page on which an ayah starts, which the correction should not move: to prove with the new file"
+    "ours": "data/qudratullah-indopak-15-lines.db (QUL's corrected file of 2026-09-30 since 2026-12-07) and the page numbers of the IndoPak books made from it",
+    "done": "done 2026-12-07: the corrected file (fetched signed in) is in data/. It differs from the copy of 2026-07-11 in its name line, in the centred flag of six lines of page 1, and in line 1 of page 472, which now ends with the ayah's end mark (one word id more; line 2 starts one later); no page starts or ends at another word. The page map made from it is byte for byte the one before: no page number of a book moves"
    },
    {
     "n": 21,

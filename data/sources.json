@@ -320,7 +320,7 @@
    "held": {
     "file": "data/indopak_15_qudratullah_pages.json"
    },
-   "version": "made by tools/build_indopak_pagemap.py from QUL's layout file (data/qudratullah-indopak-15-lines.db, our copy of 2026-07-11)",
+   "version": "made by tools/build_indopak_pagemap.py from QUL's layout file (data/qudratullah-indopak-15-lines.db: QUL's corrected file of 2026-09-30, in place since 2026-12-07; the page map made from it is, byte for byte, the one made from the copy of 2026-07-11)",
    "feeds": "the page numbers of the IndoPak books",
    "ours": "",
    "newer": "QUL corrected two pages of this layout on 2026-09-30; the corrected file needs a sign-in. The books use only the page on which an ayah starts, which the correction should not move."

@@ -35,7 +35,7 @@ SNAPSHOT_PATH = _DATA / "snapshot_manifest.json"
 TRANSLATION_PATCHES = _DATA / "translation_patches.json"
 FOOTNOTE_PATCHES = _DATA / "footnote_patches.json"
 
-QUL_CHANGE_LOGS = "https://qul.tarteel.ai/change_logs"
+QUL_CHANGE_LOGS = "https://qul.tarteel.ai/changelog"   # /change_logs until QUL's rebuild; that address redirects
 
 
 def _read(path: Path) -> dict:
@@ -246,10 +246,47 @@ def _plain(fragment: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
 
 
+def _kind_of(resource_page: str) -> str:
+    """The kind of resource a note is about, from the resource's address
+    ("/resources/mushaf-layout/..." gives "Mushaf layout")."""
+    parts = resource_page.strip("/").split("/")
+    return parts[1].replace("-", " ").capitalize() if len(parts) > 1 and parts[0] == "resources" else ""
+
+
+def _parse_qul_changelog_list(page: str) -> list[dict]:
+    """The notes of one page in the form QUL serves since its rebuild: a
+    list, each item with the day ("16 November 2026"), a link
+    "/changelog/<number>" around the title, the words, and "Resource:" with
+    the resource's link. The kind is read from the resource's address."""
+    notes = []
+    listing = re.search(r'<ol\b[^>]*aria-label="Changelog"[^>]*>(.*?)</ol>', page, re.S)
+    for item in re.findall(r"<li\b.*?</li>", listing.group(1) if listing else "", re.S):
+        link = re.search(r'<a\b[^>]*href="/changelog/(\d+)"[^>]*>(.*?)</a>', item, re.S)
+        when = re.search(r"<span\b[^>]*>\s*(\d{1,2}) ([A-Z][a-z]+) (\d{4})\s*</span>", item)
+        resource = re.search(r'Resource:\s*<a\b[^>]*href="(/resources/[^"]+)"[^>]*>(.*?)</a>', item, re.S)
+        if not (link and when and when.group(2) in _MONTHS):
+            continue
+        words = [w for w in re.findall(r"<p\b[^>]*>(.*?)</p>", item, re.S) if "Resource:" not in w]
+        notes.append({
+            "n": int(link.group(1)),
+            "date": f"{when.group(3)}-{_MONTHS[when.group(2)]:02d}-{int(when.group(1)):02d}",
+            "kind": _kind_of(resource.group(1)) if resource else "",
+            "resource": _plain(resource.group(2)) if resource else "",
+            "page": resource.group(1) if resource else "",
+            "title": _plain(link.group(2)),
+            "words": _plain(words[0]) if words else "",
+        })
+    return notes
+
+
 def parse_qul_change_logs(page: str) -> list[dict]:
     """The notes of one page of QUL's change notes: number, day, kind of
-    resource, the resource's name and page, the title and the words."""
-    notes = []
+    resource, the resource's name and page, the title and the words. Reads
+    the form QUL serves since its rebuild (a list) and the form before it
+    (one article per note)."""
+    notes = _parse_qul_changelog_list(page)
+    if notes:
+        return notes
     for block in re.findall(r"<article\b.*?</article>", page, re.S):
         number = re.search(r'href="/change_logs/(\d+)"', block)
         title = re.search(r"<h2\b[^>]*>(.*?)</h2>", block, re.S)
