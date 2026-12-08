@@ -19,7 +19,7 @@
   <a href="screenshots/ibrahim-wbw.png"><img src="screenshots/ibrahim-wbw.png" width="250" alt="Word by word"></a>
 </p>
 
-Pre-built and reproducible Quran EPUBs with correct Arabic rendering, in 42 languages.
+Pre-built and reproducible Quran EPUBs with correct Arabic rendering.
 
 Three Arabic texts (Hafs in the Uthmani script, Hafs in the IndoPak script, and Warsh), alone or with one of 50 translations, in several layouts: 262 books in all.
 
