@@ -1086,6 +1086,35 @@ def texts_list():
                    + (f"  [{marks}]" if marks else ""))
 
 
+@texts.command("page")
+@click.option("--set", "set_file", type=click.Path(exists=True, dir_okay=False), default=None,
+              help="The books whose texts the page covers (default: release_set.txt).")
+@click.option("-o", "--output", type=click.Path(dir_okay=False), default=None,
+              help="Where to write the page (default: KNOWN_ISSUES.md in the repository).")
+@click.option("--check", is_flag=True, help="Write nothing: is the page on file the one the data gives?")
+def texts_page(set_file: str | None, output: str | None, check: bool):
+    """Write the page of known issues in the texts, from the data files.
+
+    What is known to be wrong in the texts of the published books, how heavy
+    each issue is and what was done about it: the list of texts, the repairs
+    of ayahs with what each rests on, the mended notes. The page is never
+    edited by hand; after a change to the data, write it again.
+    """
+    from . import issues_page
+
+    page = issues_page.render(_REPO_ROOT, Path(set_file) if set_file else _REPO_ROOT / "release_set.txt") + "\n"
+    target = Path(output) if output else _REPO_ROOT / issues_page.PAGE
+    if check:
+        if not target.exists() or target.read_text(encoding="utf-8") != page:
+            click.secho(f"{target.name} is not the page the data gives: write it again (quran-ebook texts page)",
+                        fg="red", err=True)
+            raise SystemExit(1)
+        click.secho(f"{target.name} is the page the data gives", fg="green")
+        return
+    target.write_text(page, encoding="utf-8")
+    click.echo(f"written: {target} ({page.count(chr(10))} lines)")
+
+
 @main.group()
 def sources():
     """Where everything comes from: the places, what we hold of each and of

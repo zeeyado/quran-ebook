@@ -116,7 +116,7 @@
      "what": "After the ayah and its note mark stood a reference in brackets, '(26:2)'.",
      "severity": "look",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "repaired",
      "since": "2026-12-05",
      "repaired_by": "data/translation_patches.json",
@@ -127,7 +127,7 @@
      "what": "The second letter's name read 'Min' for 'Mim'.",
      "severity": "look",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "repaired",
      "since": "2026-12-05",
      "repaired_by": "data/translation_patches.json",
@@ -141,6 +141,17 @@
      "found_by": "a comparison of the two copies (2026-12-05)",
      "state": "open",
      "since": "2026-12-05"
+    },
+    {
+     "where": "26:110, 26:169, 27:32, 36:13, 46:9, 52:17, 52:22",
+     "what": "After the ayah's text stands a reference in brackets ('(26:110)', '(26:70)', '(26:33)', '(34:14)', '(45:10)', '(51:18)', '(51:23)') that a second copy of the same translation does not have. The same at 36:1 ('(26:2)'), where a repair takes it out.",
+     "severity": "look",
+     "origin": "not established",
+     "found_by": "a count over the whole text by program (2026-12-08): 8 of 6,236 ayahs end with such a reference",
+     "state": "open",
+     "since": "2026-12-08",
+     "copies": "QUL's copy of the same translation without notes (919) has all eight ayahs without the reference.",
+     "note": "A fault of a kind: whether it comes from the edition's digital text or from the way this repository took the text out of it is not established. One of the eight is repaired, seven are not: they are to be decided as one."
     }
    ]
   },
@@ -1057,7 +1068,7 @@
      "where": "2:49",
      "severity": "look",
      "origin": "source",
-     "found_by": "the second reading of a repair (2026-12-06)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-06); no person has checked it",
      "state": "open",
      "since": "2026-12-06",
      "what": "A clause stands twice: 'and let your daughters live and let your daughters live'.",
@@ -1625,7 +1636,7 @@
      "what": "Misspelled words: 'waaheen' for 'waarheen', 'aait wie' for 'aan wie'.",
      "severity": "look",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "open",
      "since": "2026-12-05",
      "copies": "Tanzil's copy (nl.siregar) and QUL's (144) have the same."
@@ -1883,7 +1894,7 @@
      "what": "The last character of the ayah is missing: in 5,592 ayahs a closing mark, in 105 the last letter of the last word (3:181 'кар' for 'кару', 4:105 'захиснико' for 'захисником').",
      "severity": "missing",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "open",
      "since": "2026-12-05",
      "copies": "QUL's copy (217) has the whole ends. It also carries 472 note marks whose texts QUL's public data does not give; the books' copy has no notes."
@@ -2395,7 +2406,7 @@
      "what": "After the ayah's end stood a damaged piece of the end of 3:183.",
      "severity": "wrong",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "repaired",
      "since": "2026-12-05",
      "repaired_by": "data/translation_patches.json",
@@ -2406,7 +2417,7 @@
      "what": "Lacks words of the Arabic ('which you spoke of: why then did you kill them'): it reads '... dan dengan (korban) yang kamu membunuh mereka'.",
      "severity": "missing",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "open",
      "since": "2026-12-05",
      "copies": "QUL's copy (784) and Tanzil's (ms.basmeih) lack the same words, and the publishers' site has no Malay edition. A damaged copy of this ayah's end stood after 3:180 until that ayah's repair of 2026-12-05 (it is kept in the repair's entry): it reads 'yang katakan, maka membunuh mereka' and '(dalam apa yang kamu dakwakan itu)?', so it has 'katakan, maka' and 'apa', which this ayah lacks, and lacks words itself. No copy with the whole sentence is known."
@@ -2653,7 +2664,7 @@
      "what": "21:7 holds the text of 21:70. 42:1 holds a sentence ('Indeed He knows everything') where the ayah is the two letters ha, mim. 24:35 says 'neither of the east nor of the east' for 'nor of the west'.",
      "severity": "wrong",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "open",
      "since": "2026-12-05",
      "copies": "QUL's copy 230 has all three right."
@@ -2663,7 +2674,7 @@
      "what": "Only a part of the ayah is there: in the first eleven only its end, in the last eight only its start (counted where QUL's copy 230 has at least 15 letters and three tenths more). A second reader named more places of the same kinds (gaps inside an ayah, words of a neighbour): about 40 in all, not read again yet.",
      "severity": "missing",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "open",
      "since": "2026-12-05",
      "copies": "QUL's copy 230 has them whole."
@@ -2968,7 +2979,7 @@
      "what": "The ayah is cut so that it says the opposite of the Arabic: it ends 'it is an evil thing for you' where the Arabic says 'do not think it evil for you; rather it is good for you', and four clauses are missing.",
      "severity": "wrong",
      "origin": "source",
-     "found_by": "a second reading of a repair (2026-12-05)",
+     "found_by": "a second reading of a repair by an AI model (2026-12-05); no person has checked it",
      "state": "repaired",
      "since": "2026-12-05",
      "copies": "QUL's copy (87) and QuranEnc (amharic_sadiq 1.1.2) have the whole ayah.",
