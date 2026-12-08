@@ -6,7 +6,12 @@
 
 </div>
 
-> **Preview.** This branch shows the coming version of the project. Its books are **test builds**: they are replaced often, and they are not a release. The stable release is [v0.10.0](../../releases/latest), described on the [main branch](../../tree/main). To report what you find here, [open an issue](../../issues).
+> **Preview of v1.0.0.** This branch shows the coming version of the project. Its first beta is out: [v1.0.0-beta1](../../releases/tag/v1.0.0-beta1), with every book in [BOOKS.md](BOOKS.md). The downloads on this page come from the **test build**, which is replaced often and is not a release. The stable release is [v0.10.0](../../releases/latest), described on the [main branch](../../tree/main). To report what you find here, [open an issue](../../issues).
+
+<p align="center">
+  <a href="../../releases/tag/v1.0.0-beta1"><img src="https://img.shields.io/github/v/release/zeeyado/quran-ebook?include_prereleases&filter=v*-*&label=pre-release" alt="Pre-release"></a>
+  <a href="../../releases/tag/test-build"><img src="https://img.shields.io/github/v/release/zeeyado/quran-ebook?include_prereleases&display_name=release&filter=Test%20build*&label=" alt="Test build"></a>
+</p>
 
 <p align="center">
   <a href="screenshots/kahf-ar-no-margin-page.png"><img src="screenshots/kahf-ar-no-margin-page.png" width="250" alt="Arabic flowing text"></a>
@@ -14,7 +19,13 @@
   <a href="screenshots/ibrahim-wbw.png"><img src="screenshots/ibrahim-wbw.png" width="250" alt="Word by word"></a>
 </p>
 
-Free Quran EPUBs with correct Arabic: the Arabic text alone, and with 50 translations in 42 languages. There are three Arabic texts (Hafs in the Uthmani script, Hafs in the IndoPak script, and Warsh) and several layouts: 262 books in all. Every book is built by the code in this repo.
+Pre-built and reproducible Quran EPUBs with correct Arabic rendering, in 42 languages.
+
+Three Arabic texts (Hafs in the Uthmani script, Hafs in the IndoPak script, and Warsh), alone or with one of 50 translations, in several layouts: 262 books in all.
+
+Best used in **[KOReader](https://koreader.rocks/)**, where the [plugin](#the-koreader-plugin) shows a translation, a tafsir and the grammar of any ayah, and the [word dictionary](#word-dictionary) gives the meaning and grammar of every word.
+
+This tool uses validated script/font pairing to avoid the rendering bugs (broken sukun marks, mangled ligatures) common in other Quran EPUBs.
 
 ## Get a book
 
