@@ -109,18 +109,12 @@ from pathlib import Path
 GROUNDS = ("moved", "doubled", "second-copy", "announced")
 STANDINGS = ("proven", "by-copy", "by-names", "owner", "waits", "refused")
 
-#: The entries on file on 2026-12-08 that fit no kind and wait for the owner's
-#: word (keep, or out), each with the pin of its two texts.
-WAITING = {
-    "qul:919:18:12": "5d3dfd3fe71cc0e7",     # a note's passage inside the ayah
-    "local:asad:39:38": "29794173ebedf11e",  # a note's passage inside the ayah
-    "local:asad:36:1": "d6ed16990f3c59df",   # a reference in brackets after the ayah
-    "local:asad:41:1": "feae41cdb393e808",   # one word written otherwise
-    "local:asad:46:1": "f7f72d7aa6814dbe",   # one word written otherwise
-    "211:25:20": "0600c0c613d7b413",         # the ayah before it, in another wording, in its place
-    "39:3:180": "5580a8d13f72ae64",          # a damaged piece of another ayah after its end
-    "87:24:11": "8b1f25c59cfb1a03",          # the witness words the word at the cut anew
-}
+#: The entries that fit no kind and wait for the owner's word (keep, or out),
+#: each with the pin of its two texts. None waits today: eight were on file
+#: when the rule was written, and the owner ruled on them on 2026-12-08 (they
+#: stand in OWNER_KEPT). Nothing new is added here: a find that fits no kind is
+#: an open fault of the text, not a repair.
+WAITING: dict[str, str] = {}
 
 #: The entries that fit no kind and that the owner has ruled to keep, each with
 #: the pin of its two texts. A new one is added here on the owner's word alone,
@@ -131,6 +125,15 @@ OWNER_KEPT = {
     "87:33:5": "0873fcb59bbf6c9a",        # the later revision's ayah whole
     "32:27:48": "cb4150e0c0b8b564",       # one text held two ayahs: where it is cut in two
     "32:27:49": "66346a531e11bb93",       # the second half of that text
+    # the eight that waited until the owner's word of 2026-12-08
+    "qul:919:18:12": "5d3dfd3fe71cc0e7",     # a note's passage inside the ayah
+    "local:asad:39:38": "29794173ebedf11e",  # a note's passage inside the ayah
+    "local:asad:36:1": "d6ed16990f3c59df",   # a reference in brackets after the ayah
+    "local:asad:41:1": "feae41cdb393e808",   # one word written otherwise
+    "local:asad:46:1": "f7f72d7aa6814dbe",   # one word written otherwise
+    "211:25:20": "0600c0c613d7b413",         # the ayah before it, in another wording, in its place
+    "39:3:180": "5580a8d13f72ae64",          # a damaged piece of another ayah after its end
+    "87:24:11": "8b1f25c59cfb1a03",          # the witness words the word at the cut anew
 }
 
 #: The runs of ayahs whose texts are one ayah off and were placed by the names

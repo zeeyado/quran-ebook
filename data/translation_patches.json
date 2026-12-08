@@ -1,5 +1,5 @@
 {
- "_about": "Repairs of translation ayahs that a source serves damaged. Key: <translation id>:<surah>:<ayah> for the Quran.com API, and <source>:<id>:<surah>:<ayah> for another source: qul:<translation id>, local:<edition> (a text bundled here), fawazahmed0:<edition>. 'upstream' pins the exact damaged text: the repair applies only while the source still serves it, so a fix at the source wins by itself. 'fixed' is the text the books use instead. 'ground' says what the repair rests on, and a program checks it from this file alone (src/quran_ebook/repair_rule.py; the loader refuses the file otherwise): 'moved' (the source's own text of the ayahs under 'from', each of which has an entry of its own, so the text leaves the ayah it was served at; 'placed_by' says what shows where it belongs: a second copy, the 'witness', or the names and numbers of the Arabic), 'doubled' (a text served twice, once taken out), 'second-copy' (a second public copy of the same translation, under 'witness': which copy, its address, the day it was read, its text at this ayah; and the served text must be cut short, or moved away by another entry), 'announced' (a correction the source announced, a note of data/source_watch.json, with the corrected ayah as the witness). 'from_texts' holds the source's text of an ayah that has no entry of its own. An entry that a program cannot prove carries 'owner' (the owner's words and the day they ruled to keep it) or, for the few that were on file before the rule, 'waits' (what a program cannot show; the owner has not ruled yet). What rests on a reading, a person's or a model's, is not added here: it is an open fault of the text in data/texts.json.",
+ "_about": "Repairs of translation ayahs that a source serves damaged. Key: <translation id>:<surah>:<ayah> for the Quran.com API, and <source>:<id>:<surah>:<ayah> for another source: qul:<translation id>, local:<edition> (a text bundled here), fawazahmed0:<edition>. 'upstream' pins the exact damaged text: the repair applies only while the source still serves it, so a fix at the source wins by itself. 'fixed' is the text the books use instead. 'ground' says what the repair rests on, and a program checks it from this file alone (src/quran_ebook/repair_rule.py; the loader refuses the file otherwise): 'moved' (the source's own text of the ayahs under 'from', each of which has an entry of its own, so the text leaves the ayah it was served at; 'placed_by' says what shows where it belongs: a second copy, the 'witness', or the names and numbers of the Arabic), 'doubled' (a text served twice, once taken out), 'second-copy' (a second public copy of the same translation, under 'witness': which copy, its address, the day it was read, its text at this ayah; and the served text must be cut short, or moved away by another entry), 'announced' (a correction the source announced, a note of data/source_watch.json, with the corrected ayah as the witness). 'from_texts' holds the source's text of an ayah that has no entry of its own. An entry that fits no kind carries 'owner': the owner's words, what they were said to, and the day they ruled to keep it. ('waits', what a program cannot show, stood on the few such entries that were on file before the rule until the owner ruled on them; none waits today.) What rests on a reading, a person's or a model's, is not added here: it is an open fault of the text in data/texts.json.",
  "27:26:63": {
   "resource_id": 27,
   "edition": "German, Bubenheim and Elyas",
@@ -86,7 +86,11 @@
    "read": "2026-12-08",
    "text": "and then We awakened them:<sup foot_note=18010>10</sup> [and We did all this] so that We might mark out [to the world]<sup foot_note=18011>11</sup> which of the two points of view showed a better comprehension of the time-span during which they had remained in this state.<sup foot_note=18012>12</sup>"
   },
-  "waits": "The second copy has the ayah without the passage. A program cannot show that the passage is foreign here: it would have to find it in the translator's note, whose text is not in this entry."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the first of the eight): the repair takes 61 words out of the ayah; all 61 stand as one stretch, letter for letter, in the translator's note at 18:9 in the annotated copy of the same translation, and the second copy has the ayah without them. A program cannot show from this entry that the passage is foreign here",
+   "day": "2026-12-08"
+  }
  },
  "42:17:32": {
   "resource_id": 42,
@@ -1535,7 +1539,11 @@
    "read": "2026-07-18",
    "text": "And thus it is [with most people]: if thou ask them, “Who is it that has created the heavens and the earth?” - they will surely answer, “God.” Say: “Have you, then, ever considered what it is that you invoke instead of God? If God wills that harm should befall me, could those [imaginary powers] remove the harm inflicted by Him? Or, if He wills that grace should alight on me, could they withhold His grace [from me]?” Say: “God is enough for me! In Him [alone] place their trust all who have trust [in His existence].”"
   },
-  "waits": "The second copy has the ayah without the passage, and with a bracket, a capital letter and the word 'if' otherwise beside it. A program cannot show that the passage is foreign here."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the second of the eight): the repair takes the label '39:37' and 53 words out of the ayah; the 53 stand as one stretch, letter for letter, in the same copy's note at 39:32. Beside that it writes 'people]: if' for 'people):' and 'will' for 'Will', as the second copy has them. A program cannot show that the passage is foreign here, nor which copy is right at the two small places",
+   "day": "2026-12-08"
+  }
  },
  "39:27:30": {
   "resource_id": 39,
@@ -1578,7 +1586,11 @@
    "read": "2026-07-27",
    "text": "Hindi Kami nagsugo bago mo ng mga isinugo malibang tunay na sila ay talagang kumakain ng pagkain at lumalakad sa mga palengke. Gumawa Kami sa ilan sa inyo para sa iba pa bilang pagsubok. Makatitiis ba kayo? Laging ang Panginoon mo ay Nakakikita."
   },
-  "waits": "The served text is this translation's 25:19 in another wording, not letter for letter, so that it is the wrong ayah's text is a reading. The new text is the later revision's 25:20."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the sixth of the eight): the repair puts the later revision's 25:20 in place of the served text; 31 of the served text's 35 words stand in the served 25:19 in the same order. That the served text is 25:19 in another wording, and so the wrong ayah's text, is a reading: it is not that ayah letter for letter",
+   "day": "2026-12-08"
+  }
  },
  "217:89:29": {
   "resource_id": 217,
@@ -1625,7 +1637,11 @@
    "read": "2026-07-27",
    "text": "Dan jangan sekali-kali orang-orang yang bakhil dengan harta benda yang telah dikurniakan Allah kepada mereka dari kemurahanNya - menyangka bahawa keadaan bakhilnya itu baik bagi mereka. Bahkan ia adalah buruk bagi mereka. Mereka akan dikalongkan (diseksa) dengan apa yang mereka bakhilkan itu pada hari kiamat kelak. Dan bagi Allah jualah hak milik segala warisan (isi) langit dan bumi. Dan (ingatlah), Allah Maha Mengetahui dengan mendalam akan segala yang kamu kerjakan."
   },
-  "waits": "The served text has a piece after the ayah's end that the second copy lacks. The piece stands nowhere else letter for letter (it is a damaged form of the end of 3:183 and holds words that 3:183 lacks), so that it is foreign here is a reading."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the seventh of the eight): the repair takes a piece of 22 words off the ayah's end, which the second copy does not have there; 18 of the 22 words stand at the served 3:183 in the same order, and 4 do not stand at 3:183 ('katakan,', 'maka', 'apa', and the last word, which carries a closing quotation mark). That the piece is foreign here is a reading: it stands nowhere else letter for letter",
+   "day": "2026-12-08"
+  }
  },
  "local:asad:36:1": {
   "resource_id": "asad",
@@ -1647,7 +1663,11 @@
    "read": "2026-07-18",
    "text": "O THOU human being!"
   },
-  "waits": "The second copy has the ayah without '(26:2)'. Nothing but that copy says that the reference is no part of the ayah."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the third of the eight): the repair takes '(26:2)' off the ayah's end; 8 of the 6,236 ayahs of this copy end with such a reference in brackets (26:110, 26:169, 27:32, 36:1, 36:13, 46:9, 52:17, 52:22), the second copy has none, and only this one is repaired. The advice was to keep it for now and to decide the eight places as one later. Nothing but the second copy says that the reference is no part of the ayah",
+   "day": "2026-12-08"
+  }
  },
  "local:asad:41:1": {
   "resource_id": "asad",
@@ -1669,7 +1689,11 @@
    "read": "2026-07-18",
    "text": "Ha. Mim."
   },
-  "waits": "The two copies differ in one word ('Min', 'Mim'). Which of them is right is a reading."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the fourth of the eight): the repair writes 'Ha. Mim.' for 'Ha. Min.'; this copy writes 'Mim.' at the five other surahs that open with these letters (40:1, 42:1 to 45:1), and the second copy writes 'Mim.' at all seven. Which of the two copies is right at this ayah is a reading",
+   "day": "2026-12-08"
+  }
  },
  "local:asad:46:1": {
   "resource_id": "asad",
@@ -1691,7 +1715,11 @@
    "read": "2026-07-18",
    "text": "Ha. Mim."
   },
-  "waits": "The two copies differ in one word ('Min', 'Mim'). Which of them is right is a reading."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the fifth of the eight): the repair writes 'Ha. Mim.' for 'Ha. Min.'; this copy writes 'Mim.' at the five other surahs that open with these letters (40:1, 42:1 to 45:1), and the second copy writes 'Mim.' at all seven. Which of the two copies is right at this ayah is a reading",
+   "day": "2026-12-08"
+  }
  },
  "87:4:25": {
   "resource_id": 87,
@@ -2334,7 +2362,11 @@
    "read": "2026-07-27",
    "text": "እነዚያ መጥፎን ውሸት ያመጡ ከናንተው የኾኑ ጭፍሮች ናቸው፡፡ ለእናንተ ክፉ ነገር እንደሆነ አታስቡት። በእውነቱ እሱ ለናንተ መልካም ነገር ነው። ከእነሱ ለእያንዳዱ ሰው ከሃጥአት የሰራው ስራ ዋጋ አለው። ያም ከነሱ ትልቁን ሃጥአት የተሸከመው ለርሱ ከባድ ቅጣት አለው።"
   },
-  "waits": "The served text is the start of the later revision's ayah but for its last word, which that revision words anew: a program cannot show a plain cut."
+  "owner": {
+   "words": "accept advice",
+   "to": "the report of 2026-12-08 listed the eight repairs that fit no kind of the rule, each with what a program counts and the advice to keep it; this is the advice to keep it (the eighth of the eight): the repair puts the publisher's later revision's ayah (36 words) in place of the served one (12 words); the first 11 served words are the later revision's first 11, and the twelfth differs. A program cannot show a plain cut: the later revision words the word at the cut anew",
+   "day": "2026-12-08"
+  }
  },
  "87:6:91": {
   "resource_id": 87,

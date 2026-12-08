@@ -308,17 +308,33 @@ for key in sorted(rule.WAITING):
     check(key in REAL and standing(REAL, key) == "waits", f"the entry {key} waits for the owner's word")
 for key in sorted(rule.OWNER_KEPT):
     check(key in REAL and standing(REAL, key) == "owner", f"the entry {key} is kept on the owner's word")
-a_waiting = sorted(rule.WAITING)[0]
-if a_waiting in REAL:
-    check(refused({**REAL, a_waiting: {**REAL[a_waiting], "fixed": REAL[a_waiting]["fixed"] + " "}}, a_waiting),
-          "a waiting entry stands byte for byte: a space added to its text is refused")
-    check(refused({**REAL, a_waiting: {**REAL[a_waiting], "fixed": REAL[a_waiting]["fixed"] + "\udc80"}}, a_waiting),
-          "a waiting entry with a character that is no character is refused, without a crash")
 a_kept = sorted(rule.OWNER_KEPT)[0]
 if a_kept in REAL:
+    check(refused({**REAL, a_kept: {**REAL[a_kept], "fixed": REAL[a_kept]["fixed"] + " "}}, a_kept),
+          "a kept entry stands byte for byte: a space added to its text is refused")
+    check(refused({**REAL, a_kept: {**REAL[a_kept], "fixed": REAL[a_kept]["fixed"] + "\udc80"}}, a_kept),
+          "a kept entry with a character that is no character is refused, without a crash")
     check(refused({**REAL, a_kept: {**REAL[a_kept], "owner": {"words": "keep", "day": "0000-99-99"}}}, a_kept),
           "the owner's word with a day that is no day is refused")
     check(refused({**REAL, a_kept: {**REAL[a_kept], "waits": "x"}}, a_kept), "an entry with 'owner' and 'waits' is refused")
+# No entry of the file waits since the owner ruled on the eight that did (2026-12-08). The standing is still the
+# rule's: it is tried on a made-up entry that the rule's own list names for the length of these cases, through the
+# path a real one takes.
+made = {"9:3:5": {**more["9:3:5"], "waits": "nothing shows which copy is right"}}
+rule.WAITING["9:3:5"] = rule.pin(made["9:3:5"])
+try:
+    check(stands(made, "waits"), "an entry the rule names as waiting, with its two texts as pinned, waits")
+    check(list(rule.waiting(made, NOTES)) == ["9:3:5"], "the list of waiting entries, which the gate prints, names it")
+    check(refused({"9:3:5": {**made["9:3:5"], "fixed": made["9:3:5"]["fixed"] + " "}}, "9:3:5"),
+          "a waiting entry stands byte for byte: a space added to its text is refused")
+    check(refused({"9:3:5": {**made["9:3:5"], "waits": " "}}, "9:3:5"), "a 'waits' that says nothing is refused")
+    kept_in_the_file_alone = {k: v for k, v in made["9:3:5"].items() if k != "waits"}
+    kept_in_the_file_alone["owner"] = {"words": "keep", "day": "2026-12-08"}
+    check(refused({"9:3:5": kept_in_the_file_alone}, "9:3:5"),
+          "a waiting entry does not become a kept one in the file alone: the rule's list of kept entries must name it")
+finally:
+    del rule.WAITING["9:3:5"]
+check(refused(made, "9:3:5"), "without its name in the rule's list the same entry is refused again")
 try:
     rule.require({"9:5:1": {"upstream": "A.", "fixed": "B."}}, NOTES)
     check(False, "the loader's stop is raised")
