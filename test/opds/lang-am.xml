@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/terms/" xmlns:thr="http://purl.org/syndication/thread/1.0" xmlns:opds="http://opds-spec.org/2010/catalog">
   <id>urn:quran-ebook:opds:lang-am</id>
   <title>Amharic · አማርኛ</title>
-  <updated>2026-12-07T21:48:18Z</updated>
+  <updated>2026-12-08T15:11:23Z</updated>
   <link rel="self" href="https://zeeyado.github.io/quran-ebook/test/opds/lang-am.xml" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
   <link rel="start" href="https://zeeyado.github.io/quran-ebook/test/opds/root.xml" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
   <author><name>quran-ebook</name></author>
@@ -58,7 +58,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-indopak_nastaleeq_ayah-inline_ar-am-sadiq</id>
     <title>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · IndoPak · ayah-by-ayah · beta</title>
-    <updated>2026-12-07T21:48:18Z</updated>
+    <updated>2026-12-08T15:11:23Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الکریم بالرسم الهندي · آية بآية · አማርኛ — BETA: feedback welcome</content>
@@ -67,7 +67,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_ayah-inline_ar-am-sadiq</id>
     <title>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · Uthmani · ayah-by-ayah</title>
-    <updated>2026-12-07T21:48:18Z</updated>
+    <updated>2026-12-08T15:11:23Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · آية بآية · አማርኛ</content>
@@ -76,7 +76,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_flow-popup_ar-am-sadiq</id>
     <title>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · Uthmani · continuous + tap-translation</title>
-    <updated>2026-12-07T21:48:18Z</updated>
+    <updated>2026-12-08T15:11:23Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · نص مستمر · አማርኛ</content>
@@ -85,7 +85,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_hafs-uthmani_kfgqpc_word-inline_ar-am-sadiq_gloss-en</id>
     <title>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Hafs · Uthmani · word-by-word · English glosses</title>
-    <updated>2026-12-07T21:48:18Z</updated>
+    <updated>2026-12-08T15:11:23Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية حفص عن عاصم · كلمة بكلمة · አማርኛ · English WBW</content>
@@ -94,7 +94,7 @@
   <entry>
     <id>urn:quran-ebook:variant:quran_warsh-uthmani_kfgqpc_ayah-inline_ar-am-sadiq</id>
     <title>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ · Warsh · Uthmani · ayah-by-ayah · beta</title>
-    <updated>2026-12-07T21:48:18Z</updated>
+    <updated>2026-12-08T15:11:23Z</updated>
     <author><name>ሙሐመድ ሳዲቅ &amp; ሙሐመድ ሳኒ ሐቢብ</name></author>
     <dc:language>am</dc:language>
     <content type="text">القرآن الكريم برواية ورش عن نافع · آية بآية · አማርኛ — BETA: feedback welcome</content>
