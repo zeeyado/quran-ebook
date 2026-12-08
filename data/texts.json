@@ -8,7 +8,7 @@
    "digests": {
     "hafs": "6b38235132bc946ff84437533257886f2b220c5cee7d426778243355dc33d0d3"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -34,7 +34,7 @@
     "hafs": "3877da579b1ac0e0057fbc6ac4189dbd9d8d4acc29bccb05c862c0e23792e533",
     "warsh": "25c98c751839ad495d8bfa201e96aa162089548f56df7a4492688218a20cd9fc"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -48,7 +48,7 @@
      "T5_typo_like": 34,
      "T6": 0,
      "T7": 0,
-     "T3": 2
+     "T3": 0
     }
    },
    "faults": [
@@ -82,7 +82,7 @@
    "digests": {
     "hafs": "a0d4387a26a7315d77262d837aa302f31b2430746176fc193d60d8abdeb261b9"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -151,7 +151,7 @@
    "digests": {
     "hafs": "598cb45b1447a5c61cd2900a6e3d97ed3ac3d983629161b5239d8c82090deb5c"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -935,7 +935,7 @@
     "hafs": "1421d8348d9b128620cf3a03a9a35897da7aaef350c4f58324eea8ed08847be1",
     "warsh": "07d4bd3580a0bdb36851cab8fccd7477385ee98a0b5f2e8630bcbf278f1a8f8a"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -949,7 +949,7 @@
      "T5_typo_like": 1,
      "T6": 0,
      "T7": 0,
-     "T3": 1
+     "T3": 0
     }
    },
    "faults": [
@@ -995,7 +995,7 @@
     "hafs": "b2dd4f4a36a5551aa71b246232b6a60fd69eecec390ef2ace1df69ca305a9889",
     "warsh": "5690b27bd26276b0138baa101b0d4ea41251686e8811936becc5ebfe365ad2d6"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1090,9 +1090,9 @@
    "name": "Muhammad Asad (The Message of the Quran)",
    "language": "en",
    "digests": {
-    "hafs": "832956111609a01642648db9ce01697e6eb69a14af2712fa6fdb86e9662a9a49"
+    "hafs": "0f85b589a8f6b86dbf308c25c3de0729b45cbcd94583ad886041e9d31c6865b3"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1106,7 +1106,7 @@
      "T5_typo_like": 66,
      "T6": 0,
      "T7": 162,
-     "T3": 2
+     "T3": 0
     }
    },
    "faults": [
@@ -1246,7 +1246,7 @@
     "hafs": "bc5068520c304bf3c6e5ebf538ca7c0525ab1b91068f42d6242c4806dda06c6f",
     "warsh": "b7287d4556e138d17c715beea761fa4ebd7b75b2d775ecd8f32e41ece9f2cbc1"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1292,7 +1292,7 @@
     "hafs": "17acd383b2d0eda7be5155a1d41efb90c731a3aa9318baa9c4d8331dbda2e99a",
     "warsh": "e752ea9ab987c704c629a691e117db0d09b73731a983e3f0c67b99c5795c98b2"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1329,7 +1329,7 @@
     "hafs": "ca18a16b06ed1e2b5c5f516d4294077f777275ec6919c6d17788fa4e1a4b74ce",
     "warsh": "19c0fbb9a69adc84e4ab736e92c65d5827947e2db1a6aeb1bc9a46afe99c8a8f"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1355,7 +1355,7 @@
     "hafs": "167410fc20a2c40c728a24ea95eff2e46aa502c765bdb0e0dbd94a7d97770a34",
     "warsh": "8b9f9ac96ef7fe27ebb87d65062b4c41da35c4d57985372f71d5eeed8a5bdeff"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1401,7 +1401,7 @@
     "hafs": "065b25d384273fbeff8e468105ff4cf257419060e7af64d19440a57ae7748550",
     "warsh": "c33fd8e768ac0321ec4e64f2ff6d13fa95ce458da8d08a1c7217bee8883e3977"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1427,7 +1427,7 @@
     "hafs": "85ded3be85b96f0b4adc787a9f6099588b5ad062d7b85224167fd69b78081c11",
     "warsh": "ea7d7bd77bb284f2672b05dfe71bed6c4d0e2df480312aab1726504be9c46ca6"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1453,7 +1453,7 @@
     "hafs": "afed69eceebc7984fe052a5d953bf62c49347c1a6e55eab35830d2be45b7e8fb",
     "warsh": "c8ebbf6fcc844e05141449fd7a26010922584109c6707bfc3613d12575160abb"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1499,7 +1499,7 @@
     "hafs": "097391920b27c0b205cc0812eb5df6a580b2912f4b3ae90af9e4c3e1c8fc52da",
     "warsh": "8ca9bebcc4a1e97888a7b4066b2cad133a70088f95902e0f606e42b1660649c7"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1513,7 +1513,7 @@
      "T5_typo_like": 0,
      "T6": 13,
      "T7": 22,
-     "T3": 1
+     "T3": 0
     }
    },
    "faults": [
@@ -1545,7 +1545,7 @@
     "hafs": "c32dde8ecec30655345e357132debe81f0e06d67b4ae85f3a460159488e51c21",
     "warsh": "2a35b1033d69f32f6bc276f8e010e761a2b0b11ac08938c52a48749f1e499734"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1579,16 +1579,16 @@
    "name": "Sofian S. Siregar",
    "language": "nl",
    "digests": {
-    "hafs": "ba431191869a62018be1739e0fde450e33bdc164fcce989c5b856e4672d0b9a8",
-    "warsh": "64542cd52d5fc95db2c72b1241344d10cf29448f56636019a6a8110ab350be8a"
+    "hafs": "34fe9ab0cc922ab0781ab5d642f9c3c2e9daebc0c14bbe0461160a37078f3be6",
+    "warsh": "6759072e1c9f487b2ec86ba5e8fe0bfe3a54a06a6af3b91e05280cca99ff7592"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
      "T2": 5,
      "T3b": 0,
-     "T4": 6,
+     "T4": 7,
      "T5_damage": 0,
      "T5_markup": 0,
      "T5_script": 2,
@@ -1596,21 +1596,20 @@
      "T5_typo_like": 81,
      "T6": 0,
      "T7": 9,
-     "T3": 1
+     "T3": 0
     }
    },
    "faults": [
     {
      "where": "28:53",
-     "what": "After its own text it carries the sentence that also stands at 28:60.",
+     "what": "After its own text the ayah carries a sentence that stands, in slightly other words, at 28:60 ('En welke dingen jullie ook gegeven werden: ...').",
      "severity": "wrong",
      "origin": "source",
      "found_by": "T4",
-     "state": "repaired",
+     "state": "open",
      "since": "2026-12-01",
-     "repaired_by": "data/translation_patches.json",
-     "decided": "2026-12-05",
-     "copies": "Tanzil's copy (nl.siregar) and QUL's (144) hold the same: no copy without the fault was found."
+     "copies": "Tanzil's copy (nl.siregar) and QUL's (144) hold the same: no copy without the fault was found.",
+     "note": "Repaired by a cut from 2026-12-05 to 2026-12-08 and then taken out again. The sentence stands at 28:60 in other words, not letter for letter: that it does not belong here is a reading, and a reading is no ground for a repair (the rule of 2026-12-08). The book prints the ayah as the source serves it. A point for a report to the source."
     },
     {
      "where": "44:37",
@@ -1641,7 +1640,7 @@
     "hafs": "c99d8d5d7564183145d093da7ebc995206f58aaa4485899c764cc723c42b3d52",
     "warsh": "3f407532cbbcb2f77e162ae4354b408b565c3350ee1d2f2da101a3a61374c5ba"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1678,7 +1677,7 @@
     "hafs": "1f9848984b29f432e7b282f8c4684e48fe354c83942faf735ec98cdd34b20cbd",
     "warsh": "a5914ae1115670d1a6879c226ac5b69e9ad13e59a7739903d46e553516ee3e83"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1704,7 +1703,7 @@
     "hafs": "28d3a22d7c541088b7b54b20070dd1c3734e3a0d629376bd9ea651d9b3e4e1ba",
     "warsh": "7a072f221191185e09f25d1a28f5236207ae3377cbc1b52aa513ddc0376f98d0"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1752,7 +1751,7 @@
    "digests": {
     "hafs": "27bc388fba1ccf91f77faa19c7fba6ed958e1eac678671e89540e4e49fe26c61"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1800,7 +1799,7 @@
     "hafs": "3f724f18cf566dfa4d6a6a63bce069e851c951d1c5051d02a4a9970deb0b379e",
     "warsh": "ae11d957b6d119b2bf824cfcbb62e41a787bf8b12127e40c7a8f36b795d65d53"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1814,7 +1813,7 @@
      "T5_typo_like": 0,
      "T6": 0,
      "T7": 5,
-     "T3": 8
+     "T3": 0
     }
    },
    "faults": [
@@ -1899,7 +1898,7 @@
     "hafs": "014ce4386bc5af1ed4951285fdd0c864c235c43844c1b09af516b03f37f71271",
     "warsh": "5e1b753dc276ecce5cb8f72cf7f96b20953e2128e4354c89aab8336db3459163"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1913,7 +1912,7 @@
      "T5_typo_like": 0,
      "T6": 0,
      "T7": 24,
-     "T3": 4
+     "T3": 0
     }
    },
    "faults": [
@@ -1946,7 +1945,7 @@
     "hafs": "169157ad56bb19988823df78c3ceb153aad475ba45f46ea3937ab3b8d0dc5d62",
     "warsh": "f6db804424263bec693111448a57670a8f1ac44bd9a35d6758d8ddd9b9b5f991"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -1983,7 +1982,7 @@
     "hafs": "cb5a9b0ad6b3f42097b918b895b8bf47c0cd110d39ebe6630482ec0bed677917",
     "warsh": "87141bbd250e06fd7bb0e0d33faa1c2360644d77930ec315e70a0c6fe46ecc87"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2009,7 +2008,7 @@
     "hafs": "4a7b539d875c0448d4139cc482579d5325c08b01779c914439df21b90cb2ade4",
     "warsh": "6083ff969e7dcba185893cf8d7a5d2c3747472a562b52cbd2974d388047cbfcc"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2052,10 +2051,10 @@
    "name": "Fatah Muhammad Jalandhari",
    "language": "ur",
    "digests": {
-    "hafs": "289dfb102ec79655ee9f73677e8355f099d78b682af0ea17cdc9cbc4670e3b1f",
-    "warsh": "a14b8fdd8b3560adbbc8435968502ee107ef86b185b897dea8a93a598c1213d3"
+    "hafs": "4eaa62c356cc1b4d2d46013401e495d6d24dca9ca9dce19028c53baed3ecabfc",
+    "warsh": "f7d1f9662c296a180cca3f5b3c29feef8ed4dcd1b78f18b44ffd9a0ae06592d8"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2069,21 +2068,20 @@
      "T5_typo_like": 0,
      "T6": 0,
      "T7": 27,
-     "T3": 1
+     "T3": 0
     }
    },
    "faults": [
     {
      "where": "11:108",
-     "what": "Repeats the end of 11:107.",
+     "what": "The ayah stands twice: first a run of it that ends with the last sentence of 11:107 ('your Lord does what He wills'), then the ayah whole with its own end ('a gift that is never cut off').",
      "severity": "wrong",
      "origin": "source",
      "found_by": "T2",
-     "state": "repaired",
+     "state": "open",
      "since": "2026-12-01",
-     "repaired_by": "data/translation_patches.json",
-     "decided": "2026-12-05",
-     "copies": "Tanzil's copy (ur.jalandhry) and QUL's (234) hold the same doubled text: no copy without the fault was found."
+     "copies": "Tanzil's copy (ur.jalandhry) and QUL's (234) hold the same doubled text: no copy without the fault was found.",
+     "note": "Repaired by a cut from 2026-12-05 to 2026-12-08 and then taken out again. The first run is typed otherwise than the second (a comma, another spelling of one word), so the words that were cut stand nowhere else letter for letter: that they are a double is a reading, and a reading is no ground for a repair (the rule of 2026-12-08). The book prints the ayah as the source serves it. A point for a report to the source."
     }
    ]
   },
@@ -2095,7 +2093,7 @@
     "hafs": "ccf643d8ec3ec599505b4a4bd413fbcd79c5aca88d17762a0115e77419bb7934",
     "warsh": "c8aaf08b23ac7c31ca15bb08e28a3d6391f6618f74c7b5976c8499ad00dc4176"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2163,7 +2161,7 @@
     "hafs": "0f0c99fbe9cc05c6816de010a5343605a07cfe2e235dc6e7ae5de35a854240fe",
     "warsh": "bc2405ac4068841aa32124c1b4318753a54d85ad0cbb5433ba9156d16c7bdf58"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2200,7 +2198,7 @@
     "hafs": "e6f0d2d2794f26e38ffaf42bffdc6296d9d0b1e13384ac81c158225f235b4875",
     "warsh": "57fa7fc09d986e34cbe7bda598de1d22d57ea8e2ccef1cb98af5dd6572e591b3"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2214,7 +2212,7 @@
      "T5_typo_like": 9,
      "T6": 0,
      "T7": 6,
-     "T3": 1
+     "T3": 0
     }
    },
    "faults": [
@@ -2239,7 +2237,7 @@
     "hafs": "0f8a313ec8509683d041c7dc5bcd33608188d512d496a275afb5c798b02f89f2",
     "warsh": "16f3e77f677e3231699f0cbe1b69fd8bbb2394dc11d8373dc67dac44400b5450"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2253,7 +2251,7 @@
      "T5_typo_like": 91,
      "T6": 0,
      "T7": 22,
-     "T3": 8
+     "T3": 0
     }
    },
    "faults": [
@@ -2288,7 +2286,7 @@
     "hafs": "01308a0d9cc2aac22d489af5005bbc14bab778e1de229674121ecf60cb192d5f",
     "warsh": "8727a7dc1d7a593abcac48b380b34f8d501b6e99dba81a4ec63a13fe0f7ab6c4"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2337,7 +2335,7 @@
     "hafs": "c5955074e1517fd394d6230430ee50be99370bdf2f2031558ba36e942ed43300",
     "warsh": "6cace34a9330863e8ca254a935428fc219c7da18873abaaa11fff72011c6e85e"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2363,7 +2361,7 @@
     "hafs": "6bc7813ac0827219ba0aa6c4b298d7638b7ab780a11fa31b9729a74c038478de",
     "warsh": "88011630af72055d89ce37906b5a16a08d27500c5cf776d7794fdc481286197d"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2423,7 +2421,7 @@
     "hafs": "80ae037923cdcf46cc961c68a0f07924a092e74803816c2a6a985b6af8d43f80",
     "warsh": "8fd25a8de6fc5ad5e9591b1bf0038f41791ae6456cb21e482f0e2ccc27c833f5"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2449,7 +2447,7 @@
     "hafs": "75b4341401af60f3f0b8597d82c718e4240692c132e40414e4fe322f130fb37b",
     "warsh": "e3621490b53bc5c863a22f6a55cbc9cb701a260581a3a292fa9abe3d8c6ca544"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2463,7 +2461,7 @@
      "T5_typo_like": 34,
      "T6": 0,
      "T7": 7,
-     "T3": 50
+     "T3": 0
     }
    },
    "faults": [
@@ -2507,7 +2505,7 @@
     "hafs": "8c6f911aeffc854f1f07dbd151ddfc491ca465fd6effea4fa9131dbe4f614e4e",
     "warsh": "451a03a3026b3ce718932e7da2c22860661c37cdeac08a78694f0908fe7768d6"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2544,7 +2542,7 @@
     "hafs": "7f733d1bffd3881cc3ae3cd1f8e85249cd8379c1cc35c129253881710a220337",
     "warsh": "528653bc6eb8482e966908f16f567aeda1688af41a5273f5ae7558352bcb7026"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2570,7 +2568,7 @@
     "hafs": "b313eee959e2e958c23728e2519217d1593d659e042ac27d936f23936f77f557",
     "warsh": "d204bdbf9c868e772b74babf7e7d043ab3a92d1d66828def54aa5e4d2867fa30"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2596,7 +2594,7 @@
     "hafs": "aab3d63d8eec88902e83666bcb71d283a1edacb90da67b921c83a0fb50306b5c",
     "warsh": "99e90b727c39e2936590c48220b53ef94b2d44407b698ee435f7b4bb4f403d0c"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2610,7 +2608,7 @@
      "T5_typo_like": 3,
      "T6": 0,
      "T7": 0,
-     "T3": 12
+     "T3": 0
     }
    }
   },
@@ -2690,7 +2688,7 @@
     "hafs": "97978d5e9e86b28991aff5290be5b2151dbd45446b1b621bc93199e5e1a9b4c7",
     "warsh": "2b33b5362cea5e5027137713dbec53f7ca61844e0a1b3a34d16ccfd4a23dd3da"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2704,7 +2702,7 @@
      "T5_typo_like": 1,
      "T6": 3,
      "T7": 0,
-     "T3": 1
+     "T3": 0
     }
    }
   },
@@ -2716,7 +2714,7 @@
     "hafs": "a9c61b87352cf7cdc58c0843a10d1b70ded9e1f8518ddeabbdd5db744f460a05",
     "warsh": "b8cc6c0da4fb459421732a92081339288fabd7e290ab750ef7e4b2a3edf756db"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2753,7 +2751,7 @@
     "hafs": "3a13b72817d54f42caedd7a6dfed02dfa68a530775eae765e6af106a064c8276",
     "warsh": "3ba7fbca8fd0953df2ad37d38041693b3b7a13311baf0640c318c05a908b29e8"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2767,7 +2765,7 @@
      "T5_typo_like": 1,
      "T6": 1,
      "T7": 0,
-     "T3": 10
+     "T3": 0
     }
    }
   },
@@ -2779,7 +2777,7 @@
     "hafs": "5e0f4ffc18d676a98fd7b0081643797c3bf8d53ae9701d9ee41f36fd9f63da7d",
     "warsh": "f3248df8fb0896583c3fd9536d1f6f95993823b4123c0a0ee2b9d6de650a5073"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2816,7 +2814,7 @@
     "hafs": "16e116f4d24a7d666efe4b14732268f33e5e88c348a578584cfb88fa97b9cea9",
     "warsh": "f54aa4bbed430614570cd9c3ea695a80c1097ff042656bca13eeef710021bf8c"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2853,7 +2851,7 @@
     "hafs": "d76d5b3b5a3d897685864bbb903981cf1cc056804a94fb999ded97881bbee91e",
     "warsh": "cac967e6c907f36dd2f2dee2a4afb6ea088d1f1229a5cc22f694e73a153583a9"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2867,7 +2865,7 @@
      "T5_typo_like": 10,
      "T6": 13,
      "T7": 7,
-     "T3": 33
+     "T3": 0
     }
    },
    "faults": [
@@ -2899,7 +2897,7 @@
    "digests": {
     "hafs": "8bd398fc83664b5706e866ac321756a33a4eefab69827b80902f4d4b5fa2e2a9"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2922,10 +2920,10 @@
    "name": "Sadiq and Sani",
    "language": "am",
    "digests": {
-    "hafs": "6f6c23b535398a78e6343c524fe8e684bf554d54ba7f57797f62663df147bf89",
-    "warsh": "7a200987730eae8531d905091421dcb37bbe04e3907d68d240ecc4d485506465"
+    "hafs": "19e8c1f474b3139f0b89e130141a2283f198782fe59b5557c47d8413755ab6b2",
+    "warsh": "e5899948404ac492962520c7d0b5a727fb45c7b023dbeade6d3c1ca97ec7cb98"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -2954,7 +2952,7 @@
      "copies": "QUL's copy (87) and QuranEnc (amharic_sadiq 1.1.2) hold the whole text of every one and agree letter for letter (one copy: a later revision). The ends they add are typed in another hand (another full stop, plain quotation marks), and a second reader found slips in some of them (24:54, 35:45 and nine more).",
      "repaired_by": "data/translation_patches.json",
      "decided": "2026-12-06",
-     "note": "29 ayahs: the ayah as the publisher's later revision has it (its start is the books' text, letter for letter; the end is the later revision's own typing, taken as it stands: the owner's choice of 2026-12-06; where a second reader marked a slip in it, the entry names it). 33:5: the books' own words kept, the later revision's end added. 6:91 and 42:45: the end moved back from the start of the next ayah of the books' own copy (6:92, 42:46)."
+     "note": "29 ayahs: the ayah as the publisher's later revision has it (its start is the books' text, letter for letter; the end is the later revision's own typing, taken as it stands: the owner's choice of 2026-12-06; where a second reader marked a slip in it, the entry names it). 33:5: the later revision's ayah whole since 2026-12-08 (the owner's word; until then the books' own words were kept and only the later revision's end added, on a reader's opinion: that revision words the clause before the cut anew). 6:91 and 42:45: the end moved back from the start of the next ayah of the books' own copy (6:92, 42:46)."
     },
     {
      "where": "4:71",
@@ -2985,10 +2983,10 @@
    "name": "Sherif Ahmeti",
    "language": "sq",
    "digests": {
-    "hafs": "bb62c9c0de4677005260658d3758b5b40d11c493421d4a0fffd010940e5febc7",
-    "warsh": "6c92ae0ac143ebebb1f3ec72482beb9ddd4e1ab1c6732a020885a3f52df5651b"
+    "hafs": "ce3e2eaa79aa5130fab90127073eee430f3d08920dc36a8a13e0f8fffa0e11ab",
+    "warsh": "aa7574d7d4ac5252f4e16fdaf036af4c7549dbf5f6e9c223d792f6777c125cbb"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -3002,7 +3000,7 @@
      "T5_typo_like": 25,
      "T6": 0,
      "T7": 50,
-     "T3": 28
+     "T3": 0
     }
    },
    "faults": [
@@ -3016,7 +3014,7 @@
      "since": "2026-12-01",
      "repaired": "2026-12-02",
      "repaired_by": "data/translation_patches.json (29 entries)",
-     "note": "17:48 to 17:74 are the source's own texts, moved to their ayah. 17:47 is not in this source: its words are those of a second copy of the same translation (of another origin), which keeps no punctuation at an ayah's end, so the closing quotation mark and the full stop are set as this text most often has them. 17:75 had two words doubled; the source's second copy of the sentence (it stood at 17:74) is used. QUL's copy still has the fault (T3 counts 28)."
+     "note": "17:48 to 17:74 are the source's own texts, moved to their ayah. 17:47 is not in this source: its words are those of a second copy of the same translation (of another origin), and since 2026-12-08 they stand as that copy writes them, character for character (the apostrophe as an acute accent, speech opened with a plain mark, no closing mark and no full stop at the end: until then the entry had set those in this text's usual form, marks of the repairer's own). 17:75 had two words doubled; the source's second copy of the sentence (it stood at 17:74) is used. QUL's copy still has the fault (T3 counts 28)."
     },
     {
      "where": "13 places",
@@ -3036,7 +3034,7 @@
    "digests": {
     "hafs": "de5b1bc428fc83b0c5f254f2ec9192564f95f07de7cda22438234e4f1db8d145"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,
@@ -3099,7 +3097,7 @@
    "digests": {
     "hafs": "ee967e79badfd57509a70fb38e45e550f35c9b947ac1f5e66cc526079672a408"
    },
-   "checked": "2026-12-07",
+   "checked": "2026-12-08",
    "found": {
     "hafs": {
      "T1": 0,

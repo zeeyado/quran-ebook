@@ -1,5 +1,5 @@
 {
- "_about": "Verified repairs of translation ayahs that a source serves damaged. Key: <translation id>:<surah>:<ayah> for the Quran.com API, and <source>:<id>:<surah>:<ayah> for another source: qul:<translation id>, local:<edition> (a text bundled here), fawazahmed0:<edition>. 'upstream' pins the exact damaged text: the repair applies only while the source still serves it, so a fix at the source wins by itself. 'fixed' is the text the books use instead.",
+ "_about": "Repairs of translation ayahs that a source serves damaged. Key: <translation id>:<surah>:<ayah> for the Quran.com API, and <source>:<id>:<surah>:<ayah> for another source: qul:<translation id>, local:<edition> (a text bundled here), fawazahmed0:<edition>. 'upstream' pins the exact damaged text: the repair applies only while the source still serves it, so a fix at the source wins by itself. 'fixed' is the text the books use instead. 'ground' says what the repair rests on, and a program checks it from this file alone (src/quran_ebook/repair_rule.py; the loader refuses the file otherwise): 'moved' (the source's own text of the ayahs under 'from', each of which has an entry of its own, so the text leaves the ayah it was served at; 'placed_by' says what shows where it belongs: a second copy, the 'witness', or the names and numbers of the Arabic), 'doubled' (a text served twice, once taken out), 'second-copy' (a second public copy of the same translation, under 'witness': which copy, its address, the day it was read, its text at this ayah; and the served text must be cut short, or moved away by another entry), 'announced' (a correction the source announced, a note of data/source_watch.json, with the corrected ayah as the witness). 'from_texts' holds the source's text of an ayah that has no entry of its own. An entry that a program cannot prove carries 'owner' (the owner's words and the day they ruled to keep it) or, for the few that were on file before the rule, 'waits' (what a program cannot show; the owner has not ruled yet). What rests on a reading, a person's or a model's, is not added here: it is an open fault of the text in data/texts.json.",
  "27:26:63": {
   "resource_id": 27,
   "edition": "German, Bubenheim and Elyas",
@@ -10,7 +10,14 @@
   "sources": [
    "QUL translation 27, ayah 26:63: the second sentence, word for word. The first sentence keeps this edition's own spelling of the name (Musa)."
   ],
-  "patched": "2026-11-11"
+  "patched": "2026-11-11",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's copy of this translation (number 27)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/27/by_range?from=26:63&to=26:63",
+   "read": "2026-07-27",
+   "text": "Da gaben Wir Mūsā ein: „Schlag mit deinem Stock auf das Meer.“ So spaltete es sich, und jeder Teil war wie ein gewaltiger Berg."
+  }
  },
  "203:27:1": {
   "resource_id": 203,
@@ -22,7 +29,14 @@
   "sources": [
    "QUL translation 203, ayah 27:1, word for word."
   ],
-  "patched": "2026-11-11"
+  "patched": "2026-11-11",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's copy of this translation (number 203)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/203/by_range?from=27:1&to=27:1",
+   "read": "2026-07-27",
+   "text": "Tâ-Sîn. [These letters are one of the miracles of the Qur’ân, and none but Allâh (Alone) knows their meanings]. These are the Verses of the Qur’an, and (it is) a Book (that makes things) clear:"
+  }
  },
  "31:42:3": {
   "resource_id": 31,
@@ -34,7 +48,8 @@
   "sources": [
    "The repeated copy is removed; nothing else changes. (QUL translation 31 carries the same repetition.)"
   ],
-  "patched": "2026-11-11"
+  "patched": "2026-11-11",
+  "ground": "doubled"
  },
  "31:42:4": {
   "resource_id": 31,
@@ -46,7 +61,11 @@
   "sources": [
    "QUL translation 31, ayah 42:4, word for word."
   ],
-  "patched": "2026-11-11"
+  "patched": "2026-11-11",
+  "ground": "doubled",
+  "from": [
+   "42:3"
+  ]
  },
  "qul:919:18:12": {
   "resource_id": 919,
@@ -59,7 +78,15 @@
   "sources": [
    "The annotated Asad text bundled in data/asad (18:12 without its note marks), word for word; it equals the served text with the passage taken out."
   ],
-  "patched": "2026-11-18"
+  "patched": "2026-11-18",
+  "ground": "second-copy",
+  "witness": {
+   "what": "The annotated text of the same translation that is bundled with this repository (of another origin)",
+   "address": "data/asad/18.json in this repository",
+   "read": "2026-12-08",
+   "text": "and then We awakened them:<sup foot_note=18010>10</sup> [and We did all this] so that We might mark out [to the world]<sup foot_note=18011>11</sup> which of the two points of view showed a better comprehension of the time-span during which they had remained in this state.<sup foot_note=18012>12</sup>"
+  },
+  "waits": "The second copy has the ayah without the passage. A program cannot show that the passage is foreign here: it would have to find it in the translator's note, whose text is not in this entry."
  },
  "42:17:32": {
   "resource_id": 42,
@@ -67,7 +94,12 @@
   "verse_key": "17:32",
   "defect": "Holds the translation of 17:33. Its own translation stands at 17:81: the source's texts of 17:32 to 17:81 are turned by one ayah.",
   "upstream": "I nie pozbawiajcie nikogo życia, które Bóg uczynił świętym, chyba że zgodnie z prawem! A jeśli kto został zabity niesprawiedliwie, to My dajemy jego bliskiemu władzę. Lecz niech on nie przesadza w zabijaniu; on z pewnością otrzyma pomoc!",
-  "fixed": "I nie zbliżajcie się do cudzołóstwa! Zaprawdę, jest to czyn szpetny i jakże to zła droga!"
+  "fixed": "I nie zbliżajcie się do cudzołóstwa! Zaprawdę, jest to czyn szpetny i jakże to zła droga!",
+  "ground": "moved",
+  "from": [
+   "17:81"
+  ],
+  "placed_by": "names"
  },
  "42:17:33": {
   "resource_id": 42,
@@ -75,7 +107,12 @@
   "verse_key": "17:33",
   "defect": "Holds the translation of 17:34. Its own translation stands at 17:32.",
   "upstream": "Zbliżajcie się do majątku sieroty w sposób najbardziej odpowiedni; zanim ona dojdzie do wieku dojrzałego. Wypełniajcie wasze zobowiązania, ponieważ o zobowiązanie zapytają.",
-  "fixed": "I nie pozbawiajcie nikogo życia, które Bóg uczynił świętym, chyba że zgodnie z prawem! A jeśli kto został zabity niesprawiedliwie, to My dajemy jego bliskiemu władzę. Lecz niech on nie przesadza w zabijaniu; on z pewnością otrzyma pomoc!"
+  "fixed": "I nie pozbawiajcie nikogo życia, które Bóg uczynił świętym, chyba że zgodnie z prawem! A jeśli kto został zabity niesprawiedliwie, to My dajemy jego bliskiemu władzę. Lecz niech on nie przesadza w zabijaniu; on z pewnością otrzyma pomoc!",
+  "ground": "moved",
+  "from": [
+   "17:32"
+  ],
+  "placed_by": "names"
  },
  "42:17:34": {
   "resource_id": 42,
@@ -83,7 +120,12 @@
   "verse_key": "17:34",
   "defect": "Holds the translation of 17:35. Its own translation stands at 17:33.",
   "upstream": "Dawajcie pełną miarę, kiedy mierzycie, i ważcie wagą sprawiedliwą! To jest lepsze i piękniejsze w swoim rezultacie.",
-  "fixed": "Zbliżajcie się do majątku sieroty w sposób najbardziej odpowiedni; zanim ona dojdzie do wieku dojrzałego. Wypełniajcie wasze zobowiązania, ponieważ o zobowiązanie zapytają."
+  "fixed": "Zbliżajcie się do majątku sieroty w sposób najbardziej odpowiedni; zanim ona dojdzie do wieku dojrzałego. Wypełniajcie wasze zobowiązania, ponieważ o zobowiązanie zapytają.",
+  "ground": "moved",
+  "from": [
+   "17:33"
+  ],
+  "placed_by": "names"
  },
  "42:17:35": {
   "resource_id": 42,
@@ -91,7 +133,12 @@
   "verse_key": "17:35",
   "defect": "Holds the translation of 17:36. Its own translation stands at 17:34.",
   "upstream": "I nie idź w ślad za tym, o czym nie masz wcale wiedzy! Zaprawdę, słuch, wzrok i serce bądź z tego zdawały sprawę!",
-  "fixed": "Dawajcie pełną miarę, kiedy mierzycie, i ważcie wagą sprawiedliwą! To jest lepsze i piękniejsze w swoim rezultacie."
+  "fixed": "Dawajcie pełną miarę, kiedy mierzycie, i ważcie wagą sprawiedliwą! To jest lepsze i piękniejsze w swoim rezultacie.",
+  "ground": "moved",
+  "from": [
+   "17:34"
+  ],
+  "placed_by": "names"
  },
  "42:17:36": {
   "resource_id": 42,
@@ -99,7 +146,12 @@
   "verse_key": "17:36",
   "defect": "Holds the translation of 17:37. Its own translation stands at 17:35.",
   "upstream": "I nie stąpaj dumnie po ziemi, bo przecież nie rozerwiesz ziemi ani nie osiągniesz wysokości gór.",
-  "fixed": "I nie idź w ślad za tym, o czym nie masz wcale wiedzy! Zaprawdę, słuch, wzrok i serce bądź z tego zdawały sprawę!"
+  "fixed": "I nie idź w ślad za tym, o czym nie masz wcale wiedzy! Zaprawdę, słuch, wzrok i serce bądź z tego zdawały sprawę!",
+  "ground": "moved",
+  "from": [
+   "17:35"
+  ],
+  "placed_by": "names"
  },
  "42:17:37": {
   "resource_id": 42,
@@ -107,7 +159,12 @@
   "verse_key": "17:37",
   "defect": "Holds the translation of 17:38. Its own translation stands at 17:36.",
   "upstream": "To, co jest złe w tym wszystkim, jest dla twego Pana wstrętne.",
-  "fixed": "I nie stąpaj dumnie po ziemi, bo przecież nie rozerwiesz ziemi ani nie osiągniesz wysokości gór."
+  "fixed": "I nie stąpaj dumnie po ziemi, bo przecież nie rozerwiesz ziemi ani nie osiągniesz wysokości gór.",
+  "ground": "moved",
+  "from": [
+   "17:36"
+  ],
+  "placed_by": "names"
  },
  "42:17:38": {
   "resource_id": 42,
@@ -115,7 +172,12 @@
   "verse_key": "17:38",
   "defect": "Holds the translation of 17:39. Its own translation stands at 17:37.",
   "upstream": "Oto co objawił ci twój Pan z mądrości. I nie umieszczaj obok Boga żadnego innego boga, bo zostaniesz wrzucony do Gehenny, zganiony, wzgardzony.",
-  "fixed": "To, co jest złe w tym wszystkim, jest dla twego Pana wstrętne."
+  "fixed": "To, co jest złe w tym wszystkim, jest dla twego Pana wstrętne.",
+  "ground": "moved",
+  "from": [
+   "17:37"
+  ],
+  "placed_by": "names"
  },
  "42:17:39": {
   "resource_id": 42,
@@ -123,7 +185,12 @@
   "verse_key": "17:39",
   "defect": "Holds the translation of 17:40. Its own translation stands at 17:38.",
   "upstream": "Czyż wasz Pan tylko dla was wybrał synów, a dla Siebie wziął córki spośród aniołów? Zaprawdę, mówicie straszne słowo!",
-  "fixed": "Oto co objawił ci twój Pan z mądrości. I nie umieszczaj obok Boga żadnego innego boga, bo zostaniesz wrzucony do Gehenny, zganiony, wzgardzony."
+  "fixed": "Oto co objawił ci twój Pan z mądrości. I nie umieszczaj obok Boga żadnego innego boga, bo zostaniesz wrzucony do Gehenny, zganiony, wzgardzony.",
+  "ground": "moved",
+  "from": [
+   "17:38"
+  ],
+  "placed_by": "names"
  },
  "42:17:40": {
   "resource_id": 42,
@@ -131,7 +198,12 @@
   "verse_key": "17:40",
   "defect": "Holds the translation of 17:41. Its own translation stands at 17:39.",
   "upstream": "Daliśmy w tym Koranie wyjaśnienia, aby byli napomniani, lecz to powiększyło tylko ich niechęć.",
-  "fixed": "Czyż wasz Pan tylko dla was wybrał synów, a dla Siebie wziął córki spośród aniołów? Zaprawdę, mówicie straszne słowo!"
+  "fixed": "Czyż wasz Pan tylko dla was wybrał synów, a dla Siebie wziął córki spośród aniołów? Zaprawdę, mówicie straszne słowo!",
+  "ground": "moved",
+  "from": [
+   "17:39"
+  ],
+  "placed_by": "names"
  },
  "42:17:41": {
   "resource_id": 42,
@@ -139,7 +211,12 @@
   "verse_key": "17:41",
   "defect": "Holds the translation of 17:42. Its own translation stands at 17:40.",
   "upstream": "Powiedz: \"Jeśliby razem z Nim byli jacyś bogowie, jak mówią, to oni poszukiwaliby drogi aż do Władcy Tronu.\"",
-  "fixed": "Daliśmy w tym Koranie wyjaśnienia, aby byli napomniani, lecz to powiększyło tylko ich niechęć."
+  "fixed": "Daliśmy w tym Koranie wyjaśnienia, aby byli napomniani, lecz to powiększyło tylko ich niechęć.",
+  "ground": "moved",
+  "from": [
+   "17:40"
+  ],
+  "placed_by": "names"
  },
  "42:17:42": {
   "resource_id": 42,
@@ -147,7 +224,12 @@
   "verse_key": "17:42",
   "defect": "Holds the translation of 17:43. Its own translation stands at 17:41.",
   "upstream": "Niech Mu będzie chwała! On jest wynioślejszy ponad to, co mówią, wyniosłością wielką!",
-  "fixed": "Powiedz: \"Jeśliby razem z Nim byli jacyś bogowie, jak mówią, to oni poszukiwaliby drogi aż do Władcy Tronu.\""
+  "fixed": "Powiedz: \"Jeśliby razem z Nim byli jacyś bogowie, jak mówią, to oni poszukiwaliby drogi aż do Władcy Tronu.\"",
+  "ground": "moved",
+  "from": [
+   "17:41"
+  ],
+  "placed_by": "names"
  },
  "42:17:43": {
   "resource_id": 42,
@@ -155,7 +237,12 @@
   "verse_key": "17:43",
   "defect": "Holds the translation of 17:44. Its own translation stands at 17:42.",
   "upstream": "Wysławia Go siedem niebios i ziemia oraz ci, którzy się tam znajdują. I nie ma żadnej rzeczy, która by nie głosiła Jego chwały. Lecz wy nie pojmujecie ich wysławiania. Zaprawdę, On jest Wspaniałomyślny, Przebaczający!",
-  "fixed": "Niech Mu będzie chwała! On jest wynioślejszy ponad to, co mówią, wyniosłością wielką!"
+  "fixed": "Niech Mu będzie chwała! On jest wynioślejszy ponad to, co mówią, wyniosłością wielką!",
+  "ground": "moved",
+  "from": [
+   "17:42"
+  ],
+  "placed_by": "names"
  },
  "42:17:44": {
   "resource_id": 42,
@@ -163,7 +250,12 @@
   "verse_key": "17:44",
   "defect": "Holds the translation of 17:45. Its own translation stands at 17:43.",
   "upstream": "A kiedy recytujesz Koran, to My zaciągamy zasłonę między tobą a tymi, którzy nie wierzą w życie ostateczne.",
-  "fixed": "Wysławia Go siedem niebios i ziemia oraz ci, którzy się tam znajdują. I nie ma żadnej rzeczy, która by nie głosiła Jego chwały. Lecz wy nie pojmujecie ich wysławiania. Zaprawdę, On jest Wspaniałomyślny, Przebaczający!"
+  "fixed": "Wysławia Go siedem niebios i ziemia oraz ci, którzy się tam znajdują. I nie ma żadnej rzeczy, która by nie głosiła Jego chwały. Lecz wy nie pojmujecie ich wysławiania. Zaprawdę, On jest Wspaniałomyślny, Przebaczający!",
+  "ground": "moved",
+  "from": [
+   "17:43"
+  ],
+  "placed_by": "names"
  },
  "42:17:45": {
   "resource_id": 42,
@@ -171,7 +263,12 @@
   "verse_key": "17:45",
   "defect": "Holds the translation of 17:46. Its own translation stands at 17:44.",
   "upstream": "Położyliśmy na ich serca osłony, aby nie pojmowali, a na ich uszy - głuchotę. Kiedy wspominasz w Koranie swego Pana, Jedynego, oni odwracają się plecami ze wstrętem.",
-  "fixed": "A kiedy recytujesz Koran, to My zaciągamy zasłonę między tobą a tymi, którzy nie wierzą w życie ostateczne."
+  "fixed": "A kiedy recytujesz Koran, to My zaciągamy zasłonę między tobą a tymi, którzy nie wierzą w życie ostateczne.",
+  "ground": "moved",
+  "from": [
+   "17:44"
+  ],
+  "placed_by": "names"
  },
  "42:17:46": {
   "resource_id": 42,
@@ -179,7 +276,12 @@
   "verse_key": "17:46",
   "defect": "Holds the translation of 17:47. Its own translation stands at 17:45.",
   "upstream": "My wiemy doskonale, czemu oni się przysłuchują, kiedy się tobie przysłuchują, a także, kiedy się potajemnie zmawiają, gdy niesprawiedliwi mówią: \"Wy postępujecie tylko za człowiekiem zaczarowanym!\"",
-  "fixed": "Położyliśmy na ich serca osłony, aby nie pojmowali, a na ich uszy - głuchotę. Kiedy wspominasz w Koranie swego Pana, Jedynego, oni odwracają się plecami ze wstrętem."
+  "fixed": "Położyliśmy na ich serca osłony, aby nie pojmowali, a na ich uszy - głuchotę. Kiedy wspominasz w Koranie swego Pana, Jedynego, oni odwracają się plecami ze wstrętem.",
+  "ground": "moved",
+  "from": [
+   "17:45"
+  ],
+  "placed_by": "names"
  },
  "42:17:47": {
   "resource_id": 42,
@@ -187,7 +289,12 @@
   "verse_key": "17:47",
   "defect": "Holds the translation of 17:48. Its own translation stands at 17:46.",
   "upstream": "Popatrz, jakie oni przytaczają tobie przypowieści; w ten sposób błądzą i nie mogą znaleźć drogi!",
-  "fixed": "My wiemy doskonale, czemu oni się przysłuchują, kiedy się tobie przysłuchują, a także, kiedy się potajemnie zmawiają, gdy niesprawiedliwi mówią: \"Wy postępujecie tylko za człowiekiem zaczarowanym!\""
+  "fixed": "My wiemy doskonale, czemu oni się przysłuchują, kiedy się tobie przysłuchują, a także, kiedy się potajemnie zmawiają, gdy niesprawiedliwi mówią: \"Wy postępujecie tylko za człowiekiem zaczarowanym!\"",
+  "ground": "moved",
+  "from": [
+   "17:46"
+  ],
+  "placed_by": "names"
  },
  "42:17:48": {
   "resource_id": 42,
@@ -195,7 +302,12 @@
   "verse_key": "17:48",
   "defect": "Holds the translation of 17:49. Its own translation stands at 17:47.",
   "upstream": "Oni powiedzieli: \"Kiedy będziemy kośćmi i prochem, to czyż będziemy wskrzeszeni w nowym stworzeniu?\"",
-  "fixed": "Popatrz, jakie oni przytaczają tobie przypowieści; w ten sposób błądzą i nie mogą znaleźć drogi!"
+  "fixed": "Popatrz, jakie oni przytaczają tobie przypowieści; w ten sposób błądzą i nie mogą znaleźć drogi!",
+  "ground": "moved",
+  "from": [
+   "17:47"
+  ],
+  "placed_by": "names"
  },
  "42:17:49": {
   "resource_id": 42,
@@ -203,7 +315,12 @@
   "verse_key": "17:49",
   "defect": "Holds the translation of 17:50. Its own translation stands at 17:48.",
   "upstream": "Powiedz: \"Moglibyście nawet być kamieniem lub żelazem,",
-  "fixed": "Oni powiedzieli: \"Kiedy będziemy kośćmi i prochem, to czyż będziemy wskrzeszeni w nowym stworzeniu?\""
+  "fixed": "Oni powiedzieli: \"Kiedy będziemy kośćmi i prochem, to czyż będziemy wskrzeszeni w nowym stworzeniu?\"",
+  "ground": "moved",
+  "from": [
+   "17:48"
+  ],
+  "placed_by": "names"
  },
  "42:17:50": {
   "resource_id": 42,
@@ -211,7 +328,12 @@
   "verse_key": "17:50",
   "defect": "Holds the translation of 17:51. Its own translation stands at 17:49.",
   "upstream": "Lub jakimkolwiek tworem, który wyda się wam wielki!\" Wtedy oni powiedzą: \"Kto spowoduje, iż powrócimy?\" Powiedz: \"Ten, który was stworzył po raz pierwszy.\" Oni wtedy potrząsną głowami i powiedzą: \"Kiedy to?\" Powiedz: \"Być może, wkrótce.\"",
-  "fixed": "Powiedz: \"Moglibyście nawet być kamieniem lub żelazem,"
+  "fixed": "Powiedz: \"Moglibyście nawet być kamieniem lub żelazem,",
+  "ground": "moved",
+  "from": [
+   "17:49"
+  ],
+  "placed_by": "names"
  },
  "42:17:51": {
   "resource_id": 42,
@@ -219,7 +341,12 @@
   "verse_key": "17:51",
   "defect": "Holds the translation of 17:52. Its own translation stands at 17:50.",
   "upstream": "W tym Dniu, kiedy On was wezwie, a wy odpowiecie przez Jego wysławienie, pomyślicie sobie, iż przebywaliście tylko małą chwilę.",
-  "fixed": "Lub jakimkolwiek tworem, który wyda się wam wielki!\" Wtedy oni powiedzą: \"Kto spowoduje, iż powrócimy?\" Powiedz: \"Ten, który was stworzył po raz pierwszy.\" Oni wtedy potrząsną głowami i powiedzą: \"Kiedy to?\" Powiedz: \"Być może, wkrótce.\""
+  "fixed": "Lub jakimkolwiek tworem, który wyda się wam wielki!\" Wtedy oni powiedzą: \"Kto spowoduje, iż powrócimy?\" Powiedz: \"Ten, który was stworzył po raz pierwszy.\" Oni wtedy potrząsną głowami i powiedzą: \"Kiedy to?\" Powiedz: \"Być może, wkrótce.\"",
+  "ground": "moved",
+  "from": [
+   "17:50"
+  ],
+  "placed_by": "names"
  },
  "42:17:52": {
   "resource_id": 42,
@@ -227,7 +354,12 @@
   "verse_key": "17:52",
   "defect": "Holds the translation of 17:53. Its own translation stands at 17:51.",
   "upstream": "I powiedz Moim sługom, żeby mówili to, co jest lepsze. Zaprawdę, szatan wznieca spory pomiędzy nimi; zaprawdę, szatan jest dla człowieka wrogiem oczywistym!",
-  "fixed": "W tym Dniu, kiedy On was wezwie, a wy odpowiecie przez Jego wysławienie, pomyślicie sobie, iż przebywaliście tylko małą chwilę."
+  "fixed": "W tym Dniu, kiedy On was wezwie, a wy odpowiecie przez Jego wysławienie, pomyślicie sobie, iż przebywaliście tylko małą chwilę.",
+  "ground": "moved",
+  "from": [
+   "17:51"
+  ],
+  "placed_by": "names"
  },
  "42:17:53": {
   "resource_id": 42,
@@ -235,7 +367,12 @@
   "verse_key": "17:53",
   "defect": "Holds the translation of 17:54. Its own translation stands at 17:52.",
   "upstream": "Wasz Pan zna was najlepiej. Jeśli On zechce, okaże wam miłosierdzie, albo jeśli zechce, On was ukarze. I My nie posłaliśmy ciebie jako opiekuna nad nimi.",
-  "fixed": "I powiedz Moim sługom, żeby mówili to, co jest lepsze. Zaprawdę, szatan wznieca spory pomiędzy nimi; zaprawdę, szatan jest dla człowieka wrogiem oczywistym!"
+  "fixed": "I powiedz Moim sługom, żeby mówili to, co jest lepsze. Zaprawdę, szatan wznieca spory pomiędzy nimi; zaprawdę, szatan jest dla człowieka wrogiem oczywistym!",
+  "ground": "moved",
+  "from": [
+   "17:52"
+  ],
+  "placed_by": "names"
  },
  "42:17:54": {
   "resource_id": 42,
@@ -243,7 +380,12 @@
   "verse_key": "17:54",
   "defect": "Holds the translation of 17:55. Its own translation stands at 17:53.",
   "upstream": "Twój Pan zna najlepiej tych, którzy są w niebiosach i na ziemi. My już wyróżniliśmy jednych proroków nad innymi i Dawidowi daliśmy Psalmy.",
-  "fixed": "Wasz Pan zna was najlepiej. Jeśli On zechce, okaże wam miłosierdzie, albo jeśli zechce, On was ukarze. I My nie posłaliśmy ciebie jako opiekuna nad nimi."
+  "fixed": "Wasz Pan zna was najlepiej. Jeśli On zechce, okaże wam miłosierdzie, albo jeśli zechce, On was ukarze. I My nie posłaliśmy ciebie jako opiekuna nad nimi.",
+  "ground": "moved",
+  "from": [
+   "17:53"
+  ],
+  "placed_by": "names"
  },
  "42:17:55": {
   "resource_id": 42,
@@ -251,7 +393,12 @@
   "verse_key": "17:55",
   "defect": "Holds the translation of 17:56. Its own translation stands at 17:54.",
   "upstream": "Powiedz: \"Wzywajcie tych, których wy uznajecie poza Nim! Oni nie są w stanie usunąć od was zła ani nawet go przesunąć.\"",
-  "fixed": "Twój Pan zna najlepiej tych, którzy są w niebiosach i na ziemi. My już wyróżniliśmy jednych proroków nad innymi i Dawidowi daliśmy Psalmy."
+  "fixed": "Twój Pan zna najlepiej tych, którzy są w niebiosach i na ziemi. My już wyróżniliśmy jednych proroków nad innymi i Dawidowi daliśmy Psalmy.",
+  "ground": "moved",
+  "from": [
+   "17:54"
+  ],
+  "placed_by": "names"
  },
  "42:17:56": {
   "resource_id": 42,
@@ -259,7 +406,12 @@
   "verse_key": "17:56",
   "defect": "Holds the translation of 17:57. Its own translation stands at 17:55.",
   "upstream": "Ci, których oni wzywają, sami poszukują sposobu największego przybliżenia się do ich Pana; mają oni nadzieję na Jego miłosierdzie i obawiają się Jego kary. Zaprawdę, kary twego Pana należy się strzec!",
-  "fixed": "Powiedz: \"Wzywajcie tych, których wy uznajecie poza Nim! Oni nie są w stanie usunąć od was zła ani nawet go przesunąć.\""
+  "fixed": "Powiedz: \"Wzywajcie tych, których wy uznajecie poza Nim! Oni nie są w stanie usunąć od was zła ani nawet go przesunąć.\"",
+  "ground": "moved",
+  "from": [
+   "17:55"
+  ],
+  "placed_by": "names"
  },
  "42:17:57": {
   "resource_id": 42,
@@ -267,7 +419,12 @@
   "verse_key": "17:57",
   "defect": "Holds the translation of 17:58. Its own translation stands at 17:56.",
   "upstream": "I nie ma miasta, którego byśmy nie zniszczyli przed Dniem Zmartwychwstania lub którego byśmy nie ukarali karą okrutną. To jest zaznaczone w księdze.",
-  "fixed": "Ci, których oni wzywają, sami poszukują sposobu największego przybliżenia się do ich Pana; mają oni nadzieję na Jego miłosierdzie i obawiają się Jego kary. Zaprawdę, kary twego Pana należy się strzec!"
+  "fixed": "Ci, których oni wzywają, sami poszukują sposobu największego przybliżenia się do ich Pana; mają oni nadzieję na Jego miłosierdzie i obawiają się Jego kary. Zaprawdę, kary twego Pana należy się strzec!",
+  "ground": "moved",
+  "from": [
+   "17:56"
+  ],
+  "placed_by": "names"
  },
  "42:17:58": {
   "resource_id": 42,
@@ -275,7 +432,12 @@
   "verse_key": "17:58",
   "defect": "Holds the translation of 17:59. Its own translation stands at 17:57.",
   "upstream": "Od wysłania znaków mogłoby powstrzymać Nas jedynie to, iż przodkowie uznali je za kłamstwo. I tak daliśmy ludowi Samud wielbłądzicę, jak jasny znak, lecz oni postąpili z nią niesprawiedliwie. My posyłamy Nasze znaki tylko po to, by przestraszyć.",
-  "fixed": "I nie ma miasta, którego byśmy nie zniszczyli przed Dniem Zmartwychwstania lub którego byśmy nie ukarali karą okrutną. To jest zaznaczone w księdze."
+  "fixed": "I nie ma miasta, którego byśmy nie zniszczyli przed Dniem Zmartwychwstania lub którego byśmy nie ukarali karą okrutną. To jest zaznaczone w księdze.",
+  "ground": "moved",
+  "from": [
+   "17:57"
+  ],
+  "placed_by": "names"
  },
  "42:17:59": {
   "resource_id": 42,
@@ -283,7 +445,12 @@
   "verse_key": "17:59",
   "defect": "Holds the translation of 17:60. Its own translation stands at 17:58.",
   "upstream": "Oto powiedzieliśmy tobie: \"Zaprawdę, twój Pan obejmuje ludzi!\" I uczyniliśmy to widzenie, które tobie pokazaliśmy, tylko doświadczeniem dla ludzi, podobnie jak drzewo przeklęte w Koranie. My ich straszymy, lecz to tylko powiększa ich wielki bunt.",
-  "fixed": "Od wysłania znaków mogłoby powstrzymać Nas jedynie to, iż przodkowie uznali je za kłamstwo. I tak daliśmy ludowi Samud wielbłądzicę, jak jasny znak, lecz oni postąpili z nią niesprawiedliwie. My posyłamy Nasze znaki tylko po to, by przestraszyć."
+  "fixed": "Od wysłania znaków mogłoby powstrzymać Nas jedynie to, iż przodkowie uznali je za kłamstwo. I tak daliśmy ludowi Samud wielbłądzicę, jak jasny znak, lecz oni postąpili z nią niesprawiedliwie. My posyłamy Nasze znaki tylko po to, by przestraszyć.",
+  "ground": "moved",
+  "from": [
+   "17:58"
+  ],
+  "placed_by": "names"
  },
  "42:17:60": {
   "resource_id": 42,
@@ -291,7 +458,12 @@
   "verse_key": "17:60",
   "defect": "Holds the translation of 17:61. Its own translation stands at 17:59.",
   "upstream": "I oto powiedzieliśmy do aniołów: \"Oddajcie pokłon Adamowi!\" I oni oddali mu pokłon, z wyjątkiem Iblisa, który powiedział: \"Czyż mam oddać pokłon temu, którego stworzyłeś z gliny?\"",
-  "fixed": "Oto powiedzieliśmy tobie: \"Zaprawdę, twój Pan obejmuje ludzi!\" I uczyniliśmy to widzenie, które tobie pokazaliśmy, tylko doświadczeniem dla ludzi, podobnie jak drzewo przeklęte w Koranie. My ich straszymy, lecz to tylko powiększa ich wielki bunt."
+  "fixed": "Oto powiedzieliśmy tobie: \"Zaprawdę, twój Pan obejmuje ludzi!\" I uczyniliśmy to widzenie, które tobie pokazaliśmy, tylko doświadczeniem dla ludzi, podobnie jak drzewo przeklęte w Koranie. My ich straszymy, lecz to tylko powiększa ich wielki bunt.",
+  "ground": "moved",
+  "from": [
+   "17:59"
+  ],
+  "placed_by": "names"
  },
  "42:17:61": {
   "resource_id": 42,
@@ -299,7 +471,12 @@
   "verse_key": "17:61",
   "defect": "Holds the translation of 17:62. Its own translation stands at 17:60.",
   "upstream": "I dalej mówił: \"Czy Ty widzisz? Oto ten, którego uczciłeś bardziej ode mnie. Jeśli mi dasz zwłokę do Dnia Zmartwychwstania, to ja niezawodnie zniszczę jego potomstwo, z wyjątkiem nielicznych.\"",
-  "fixed": "I oto powiedzieliśmy do aniołów: \"Oddajcie pokłon Adamowi!\" I oni oddali mu pokłon, z wyjątkiem Iblisa, który powiedział: \"Czyż mam oddać pokłon temu, którego stworzyłeś z gliny?\""
+  "fixed": "I oto powiedzieliśmy do aniołów: \"Oddajcie pokłon Adamowi!\" I oni oddali mu pokłon, z wyjątkiem Iblisa, który powiedział: \"Czyż mam oddać pokłon temu, którego stworzyłeś z gliny?\"",
+  "ground": "moved",
+  "from": [
+   "17:60"
+  ],
+  "placed_by": "names"
  },
  "42:17:62": {
   "resource_id": 42,
@@ -307,7 +484,12 @@
   "verse_key": "17:62",
   "defect": "Holds the translation of 17:63. Its own translation stands at 17:61.",
   "upstream": "Powiedział On: \"Idź precz! A ci spośród nich, którzy pójdą za tobą... zaprawdę, Gehenna będzie waszą zapłatą, zapłatą obfitą!",
-  "fixed": "I dalej mówił: \"Czy Ty widzisz? Oto ten, którego uczciłeś bardziej ode mnie. Jeśli mi dasz zwłokę do Dnia Zmartwychwstania, to ja niezawodnie zniszczę jego potomstwo, z wyjątkiem nielicznych.\""
+  "fixed": "I dalej mówił: \"Czy Ty widzisz? Oto ten, którego uczciłeś bardziej ode mnie. Jeśli mi dasz zwłokę do Dnia Zmartwychwstania, to ja niezawodnie zniszczę jego potomstwo, z wyjątkiem nielicznych.\"",
+  "ground": "moved",
+  "from": [
+   "17:61"
+  ],
+  "placed_by": "names"
  },
  "42:17:63": {
   "resource_id": 42,
@@ -315,7 +497,12 @@
   "verse_key": "17:63",
   "defect": "Holds the translation of 17:64. Its own translation stands at 17:62.",
   "upstream": "Zwódź swoim głosem, kogo potrafisz spośród nich! Zbieraj przeciwko nim twoją konnicę i twoją piechotę! Miej uczestnictwo z nimi w ich bogactwach i w ich dzieciach! Czyń im obietnice! - Ale szatan obiecuje im tylko dla zmylenia -",
-  "fixed": "Powiedział On: \"Idź precz! A ci spośród nich, którzy pójdą za tobą... zaprawdę, Gehenna będzie waszą zapłatą, zapłatą obfitą!"
+  "fixed": "Powiedział On: \"Idź precz! A ci spośród nich, którzy pójdą za tobą... zaprawdę, Gehenna będzie waszą zapłatą, zapłatą obfitą!",
+  "ground": "moved",
+  "from": [
+   "17:62"
+  ],
+  "placed_by": "names"
  },
  "42:17:64": {
   "resource_id": 42,
@@ -323,7 +510,12 @@
   "verse_key": "17:64",
   "defect": "Holds the translation of 17:65. Its own translation stands at 17:63.",
   "upstream": "Lecz, zaprawdę, ty nad Moimi sługami nie masz władzy! Twój Pan wystarczy jako opiekun!\"",
-  "fixed": "Zwódź swoim głosem, kogo potrafisz spośród nich! Zbieraj przeciwko nim twoją konnicę i twoją piechotę! Miej uczestnictwo z nimi w ich bogactwach i w ich dzieciach! Czyń im obietnice! - Ale szatan obiecuje im tylko dla zmylenia -"
+  "fixed": "Zwódź swoim głosem, kogo potrafisz spośród nich! Zbieraj przeciwko nim twoją konnicę i twoją piechotę! Miej uczestnictwo z nimi w ich bogactwach i w ich dzieciach! Czyń im obietnice! - Ale szatan obiecuje im tylko dla zmylenia -",
+  "ground": "moved",
+  "from": [
+   "17:63"
+  ],
+  "placed_by": "names"
  },
  "42:17:65": {
   "resource_id": 42,
@@ -331,7 +523,12 @@
   "verse_key": "17:65",
   "defect": "Holds the translation of 17:66. Its own translation stands at 17:64.",
   "upstream": "Wasz Pan jest Tym, który dla was pędzi statek po morzu, abyście poszukiwali Jego dobroci. Zaprawdę, On jest dla was miłosierny!",
-  "fixed": "Lecz, zaprawdę, ty nad Moimi sługami nie masz władzy! Twój Pan wystarczy jako opiekun!\""
+  "fixed": "Lecz, zaprawdę, ty nad Moimi sługami nie masz władzy! Twój Pan wystarczy jako opiekun!\"",
+  "ground": "moved",
+  "from": [
+   "17:64"
+  ],
+  "placed_by": "names"
  },
  "42:17:66": {
   "resource_id": 42,
@@ -339,7 +536,12 @@
   "verse_key": "17:66",
   "defect": "Holds the translation of 17:67. Its own translation stands at 17:65.",
   "upstream": "A kiedy dotknie was na morzu nieszczęście, daleko od was są ci, których wzywacie, poza Nim. Lecz kiedy On wyratuje was, wyprowadzając na ląd, wy się odwracacie. Zaprawdę, człowiek jest niewdzięczny!",
-  "fixed": "Wasz Pan jest Tym, który dla was pędzi statek po morzu, abyście poszukiwali Jego dobroci. Zaprawdę, On jest dla was miłosierny!"
+  "fixed": "Wasz Pan jest Tym, który dla was pędzi statek po morzu, abyście poszukiwali Jego dobroci. Zaprawdę, On jest dla was miłosierny!",
+  "ground": "moved",
+  "from": [
+   "17:65"
+  ],
+  "placed_by": "names"
  },
  "42:17:67": {
   "resource_id": 42,
@@ -347,7 +549,12 @@
   "verse_key": "17:67",
   "defect": "Holds the translation of 17:68. Its own translation stands at 17:66.",
   "upstream": "Czy jesteście pewni tego, iż On nie pogrąży razem z wami szmat lądu albo iż nie wyśle przeciwko wam wichru z kamieniami - a wtedy nie znajdziecie żadnego opiekuna?!",
-  "fixed": "A kiedy dotknie was na morzu nieszczęście, daleko od was są ci, których wzywacie, poza Nim. Lecz kiedy On wyratuje was, wyprowadzając na ląd, wy się odwracacie. Zaprawdę, człowiek jest niewdzięczny!"
+  "fixed": "A kiedy dotknie was na morzu nieszczęście, daleko od was są ci, których wzywacie, poza Nim. Lecz kiedy On wyratuje was, wyprowadzając na ląd, wy się odwracacie. Zaprawdę, człowiek jest niewdzięczny!",
+  "ground": "moved",
+  "from": [
+   "17:66"
+  ],
+  "placed_by": "names"
  },
  "42:17:68": {
   "resource_id": 42,
@@ -355,7 +562,12 @@
   "verse_key": "17:68",
   "defect": "Holds the translation of 17:69. Its own translation stands at 17:67.",
   "upstream": "Albo czy jesteście zabezpieczeni przed tym, iż On zawróci was tutaj po raz drugi i rozpęta przeciwko wam gwałtowny huragan, i potopi was za to, iż pozostaliście niewiernymi? Wtedy nie znajdziecie przeciwko Nam żadnego wspomożyciela.",
-  "fixed": "Czy jesteście pewni tego, iż On nie pogrąży razem z wami szmat lądu albo iż nie wyśle przeciwko wam wichru z kamieniami - a wtedy nie znajdziecie żadnego opiekuna?!"
+  "fixed": "Czy jesteście pewni tego, iż On nie pogrąży razem z wami szmat lądu albo iż nie wyśle przeciwko wam wichru z kamieniami - a wtedy nie znajdziecie żadnego opiekuna?!",
+  "ground": "moved",
+  "from": [
+   "17:67"
+  ],
+  "placed_by": "names"
  },
  "42:17:69": {
   "resource_id": 42,
@@ -363,7 +575,12 @@
   "verse_key": "17:69",
   "defect": "Holds the translation of 17:70. Its own translation stands at 17:68.",
   "upstream": "My obdarzyliśmy szlachetnością synów Adama. My nosiliśmy ich na lądzie i na morzu. My zaopatrzyliśmy ich wspaniałymi dobrami. My wyróżniliśmy ich wielkim wyróżnieniem ponad wielu spośród tych, których stworzyliśmy.",
-  "fixed": "Albo czy jesteście zabezpieczeni przed tym, iż On zawróci was tutaj po raz drugi i rozpęta przeciwko wam gwałtowny huragan, i potopi was za to, iż pozostaliście niewiernymi? Wtedy nie znajdziecie przeciwko Nam żadnego wspomożyciela."
+  "fixed": "Albo czy jesteście zabezpieczeni przed tym, iż On zawróci was tutaj po raz drugi i rozpęta przeciwko wam gwałtowny huragan, i potopi was za to, iż pozostaliście niewiernymi? Wtedy nie znajdziecie przeciwko Nam żadnego wspomożyciela.",
+  "ground": "moved",
+  "from": [
+   "17:68"
+  ],
+  "placed_by": "names"
  },
  "42:17:70": {
   "resource_id": 42,
@@ -371,7 +588,12 @@
   "verse_key": "17:70",
   "defect": "Holds the translation of 17:71. Its own translation stands at 17:69.",
   "upstream": "W Dniu, kiedy wezwiemy wszystkich ludzi razem z ich przewodnikiem, to ci, którym zostanie dana księga do ich prawicy - będą czytać swoją księgę i nie zostanie im wyrządzona niesprawiedliwość, nawet na łupinkę daktyla.",
-  "fixed": "My obdarzyliśmy szlachetnością synów Adama. My nosiliśmy ich na lądzie i na morzu. My zaopatrzyliśmy ich wspaniałymi dobrami. My wyróżniliśmy ich wielkim wyróżnieniem ponad wielu spośród tych, których stworzyliśmy."
+  "fixed": "My obdarzyliśmy szlachetnością synów Adama. My nosiliśmy ich na lądzie i na morzu. My zaopatrzyliśmy ich wspaniałymi dobrami. My wyróżniliśmy ich wielkim wyróżnieniem ponad wielu spośród tych, których stworzyliśmy.",
+  "ground": "moved",
+  "from": [
+   "17:69"
+  ],
+  "placed_by": "names"
  },
  "42:17:71": {
   "resource_id": 42,
@@ -379,7 +601,12 @@
   "verse_key": "17:71",
   "defect": "Holds the translation of 17:72. Its own translation stands at 17:70.",
   "upstream": "A kto był ślepy w tym życiu, będzie ślepy w życiu ostatecznym i jeszcze bardziej zabłądzi z drogi.",
-  "fixed": "W Dniu, kiedy wezwiemy wszystkich ludzi razem z ich przewodnikiem, to ci, którym zostanie dana księga do ich prawicy - będą czytać swoją księgę i nie zostanie im wyrządzona niesprawiedliwość, nawet na łupinkę daktyla."
+  "fixed": "W Dniu, kiedy wezwiemy wszystkich ludzi razem z ich przewodnikiem, to ci, którym zostanie dana księga do ich prawicy - będą czytać swoją księgę i nie zostanie im wyrządzona niesprawiedliwość, nawet na łupinkę daktyla.",
+  "ground": "moved",
+  "from": [
+   "17:70"
+  ],
+  "placed_by": "names"
  },
  "42:17:72": {
   "resource_id": 42,
@@ -387,7 +614,12 @@
   "verse_key": "17:72",
   "defect": "Holds the translation of 17:73. Its own translation stands at 17:71.",
   "upstream": "Oni byli już bliscy tego, by pokusą odwieść cię od wszystkiego, co tobie objawiliśmy; abyś wymyślił przeciwko Nam coś innego. I wtedy oni wzięliby sobie ciebie jako bliskiego przyjaciela.",
-  "fixed": "A kto był ślepy w tym życiu, będzie ślepy w życiu ostatecznym i jeszcze bardziej zabłądzi z drogi."
+  "fixed": "A kto był ślepy w tym życiu, będzie ślepy w życiu ostatecznym i jeszcze bardziej zabłądzi z drogi.",
+  "ground": "moved",
+  "from": [
+   "17:71"
+  ],
+  "placed_by": "names"
  },
  "42:17:73": {
   "resource_id": 42,
@@ -395,7 +627,12 @@
   "verse_key": "17:73",
   "defect": "Holds the translation of 17:74. Its own translation stands at 17:72.",
   "upstream": "I gdybyśmy cię nie umocnili, to byłbyś gotów skłonić się ku nim.",
-  "fixed": "Oni byli już bliscy tego, by pokusą odwieść cię od wszystkiego, co tobie objawiliśmy; abyś wymyślił przeciwko Nam coś innego. I wtedy oni wzięliby sobie ciebie jako bliskiego przyjaciela."
+  "fixed": "Oni byli już bliscy tego, by pokusą odwieść cię od wszystkiego, co tobie objawiliśmy; abyś wymyślił przeciwko Nam coś innego. I wtedy oni wzięliby sobie ciebie jako bliskiego przyjaciela.",
+  "ground": "moved",
+  "from": [
+   "17:72"
+  ],
+  "placed_by": "names"
  },
  "42:17:74": {
   "resource_id": 42,
@@ -403,7 +640,12 @@
   "verse_key": "17:74",
   "defect": "Holds the translation of 17:75. Its own translation stands at 17:73.",
   "upstream": "Wtedy dalibyśmy ci zakosztować podwójnie życia i podwójnie śmierci. Potem już nie znalazłbyś dla siebie, przeciwko Nam, żadnego pomocnika.",
-  "fixed": "I gdybyśmy cię nie umocnili, to byłbyś gotów skłonić się ku nim."
+  "fixed": "I gdybyśmy cię nie umocnili, to byłbyś gotów skłonić się ku nim.",
+  "ground": "moved",
+  "from": [
+   "17:73"
+  ],
+  "placed_by": "names"
  },
  "42:17:75": {
   "resource_id": 42,
@@ -411,7 +653,12 @@
   "verse_key": "17:75",
   "defect": "Holds the translation of 17:76. Its own translation stands at 17:74.",
   "upstream": "Oni omal nie zdołali cię skłonić do opuszczenia tej ziemi, by ciebie z niej wypędzić; ale oni wtedy przebywaliby na niej tylko niewiele czasu po tobie.",
-  "fixed": "Wtedy dalibyśmy ci zakosztować podwójnie życia i podwójnie śmierci. Potem już nie znalazłbyś dla siebie, przeciwko Nam, żadnego pomocnika."
+  "fixed": "Wtedy dalibyśmy ci zakosztować podwójnie życia i podwójnie śmierci. Potem już nie znalazłbyś dla siebie, przeciwko Nam, żadnego pomocnika.",
+  "ground": "moved",
+  "from": [
+   "17:74"
+  ],
+  "placed_by": "names"
  },
  "42:17:76": {
   "resource_id": 42,
@@ -419,7 +666,12 @@
   "verse_key": "17:76",
   "defect": "Holds the translation of 17:77. Its own translation stands at 17:75.",
   "upstream": "Taki był zwyczaj w postępowaniu względem tych, których wysłaliśmy przed tobą, spośród Naszych posłańców; a ty nie znajdziesz zmiany dla Naszego zwyczaju.",
-  "fixed": "Oni omal nie zdołali cię skłonić do opuszczenia tej ziemi, by ciebie z niej wypędzić; ale oni wtedy przebywaliby na niej tylko niewiele czasu po tobie."
+  "fixed": "Oni omal nie zdołali cię skłonić do opuszczenia tej ziemi, by ciebie z niej wypędzić; ale oni wtedy przebywaliby na niej tylko niewiele czasu po tobie.",
+  "ground": "moved",
+  "from": [
+   "17:75"
+  ],
+  "placed_by": "names"
  },
  "42:17:77": {
   "resource_id": 42,
@@ -427,7 +679,12 @@
   "verse_key": "17:77",
   "defect": "Holds the translation of 17:78. Its own translation stands at 17:76.",
   "upstream": "Odprawiaj modlitwę przy skłanianiu się słońca, aż do ciemności nocy, a recytację - o świcie. Zaprawdę, recytacja o świcie znajduje świadków!",
-  "fixed": "Taki był zwyczaj w postępowaniu względem tych, których wysłaliśmy przed tobą, spośród Naszych posłańców; a ty nie znajdziesz zmiany dla Naszego zwyczaju."
+  "fixed": "Taki był zwyczaj w postępowaniu względem tych, których wysłaliśmy przed tobą, spośród Naszych posłańców; a ty nie znajdziesz zmiany dla Naszego zwyczaju.",
+  "ground": "moved",
+  "from": [
+   "17:76"
+  ],
+  "placed_by": "names"
  },
  "42:17:78": {
   "resource_id": 42,
@@ -435,7 +692,12 @@
   "verse_key": "17:78",
   "defect": "Holds the translation of 17:79. Its own translation stands at 17:77.",
   "upstream": "A nocą czuwaj na modlitwie, to będzie dla ciebie zasługa dobrowolna; być może, twój Pan pośle cię na miejsce chwalebne.",
-  "fixed": "Odprawiaj modlitwę przy skłanianiu się słońca, aż do ciemności nocy, a recytację - o świcie. Zaprawdę, recytacja o świcie znajduje świadków!"
+  "fixed": "Odprawiaj modlitwę przy skłanianiu się słońca, aż do ciemności nocy, a recytację - o świcie. Zaprawdę, recytacja o świcie znajduje świadków!",
+  "ground": "moved",
+  "from": [
+   "17:77"
+  ],
+  "placed_by": "names"
  },
  "42:17:79": {
   "resource_id": 42,
@@ -443,7 +705,12 @@
   "verse_key": "17:79",
   "defect": "Holds the translation of 17:80. Its own translation stands at 17:78.",
   "upstream": "I powiedz: \"Panie mój! Wprowadź mnie wejściem prawdy i wyprowadź mnie wyjściem prawdy! I daj mi, z Twojej strony, władzę wspomagającą!\"",
-  "fixed": "A nocą czuwaj na modlitwie, to będzie dla ciebie zasługa dobrowolna; być może, twój Pan pośle cię na miejsce chwalebne."
+  "fixed": "A nocą czuwaj na modlitwie, to będzie dla ciebie zasługa dobrowolna; być może, twój Pan pośle cię na miejsce chwalebne.",
+  "ground": "moved",
+  "from": [
+   "17:78"
+  ],
+  "placed_by": "names"
  },
  "42:17:80": {
   "resource_id": 42,
@@ -451,7 +718,12 @@
   "verse_key": "17:80",
   "defect": "Holds the translation of 17:81. Its own translation stands at 17:79.",
   "upstream": "I powiedz: \"Przyszła prawda i zniknął fałsz. Zaprawdę, fałsz musi zniknąć!\"",
-  "fixed": "I powiedz: \"Panie mój! Wprowadź mnie wejściem prawdy i wyprowadź mnie wyjściem prawdy! I daj mi, z Twojej strony, władzę wspomagającą!\""
+  "fixed": "I powiedz: \"Panie mój! Wprowadź mnie wejściem prawdy i wyprowadź mnie wyjściem prawdy! I daj mi, z Twojej strony, władzę wspomagającą!\"",
+  "ground": "moved",
+  "from": [
+   "17:79"
+  ],
+  "placed_by": "names"
  },
  "42:17:81": {
   "resource_id": 42,
@@ -459,15 +731,28 @@
   "verse_key": "17:81",
   "defect": "Holds the translation of 17:32. Its own translation stands at 17:80.",
   "upstream": "I nie zbliżajcie się do cudzołóstwa! Zaprawdę, jest to czyn szpetny i jakże to zła droga!",
-  "fixed": "I powiedz: \"Przyszła prawda i zniknął fałsz. Zaprawdę, fałsz musi zniknąć!\""
+  "fixed": "I powiedz: \"Przyszła prawda i zniknął fałsz. Zaprawdę, fałsz musi zniknąć!\"",
+  "ground": "moved",
+  "from": [
+   "17:80"
+  ],
+  "placed_by": "names"
  },
  "89:17:47": {
   "resource_id": 89,
   "edition": "Albanian, Sherif Ahmeti",
   "verse_key": "17:47",
-  "defect": "Holds the translation of 17:48. Its own translation is in no copy of this source: the words here are those of a second copy of the same translation (of another origin), which has all of 17:47 to 17:75 at their ayahs. That copy keeps no punctuation at an ayah's end: the closing quotation mark and the full stop are set here in the form this text most often has.",
+  "defect": "Holds the translation of 17:48. Its own translation is in no copy of this source: the text here is that of a second copy of the same translation (of another origin), which has all of 17:47 to 17:75 at their ayahs. It stands here as that copy writes it, character for character: the apostrophe as an acute accent, speech opened with a plain mark, no punctuation at the ayah's end. (Until 2026-12-08 the entry set those three in the form this text most often has, and added a closing mark and a full stop: marks of the repairer's own.)",
   "upstream": "Shih se si të mveshin ty epitete (i çmendur, poet, i magjepsur), andaj ata kanë humbur dhe nuk mund të gjejnë rrugën (e vërtetë).",
-  "fixed": "Ne e dimë më së miri përse ata e dëgjojnë atë (Kur’anin) kur vijnë të dëgjojnë ty dhe kur ata bisedojnë fshehtazi dhe kur ata zullumqarë thonë: “Ju nuk jeni kah pasoni tjetër, përveç një njeri të magjepsur”."
+  "fixed": "Ne e dimë më së miri përse ata e dëgjojnë atë (Kur´anin) kur vijnë të dëgjojnë ty dhe kur ata bisedojnë fshehtazi dhe kur ata zullumqarë thonë: \"Ju nuk jeni kah pasoni tjetër, përveç një njeri të magjepsur",
+  "patched": "2026-12-08",
+  "ground": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Ne e dimë më së miri përse ata e dëgjojnë atë (Kur´anin) kur vijnë të dëgjojnë ty dhe kur ata bisedojnë fshehtazi dhe kur ata zullumqarë thonë: \"Ju nuk jeni kah pasoni tjetër, përveç një njeri të magjepsur"
+  }
  },
  "89:17:48": {
   "resource_id": 89,
@@ -475,7 +760,18 @@
   "verse_key": "17:48",
   "defect": "Holds the translation of 17:49. Its own translation stands at 17:47.",
   "upstream": "Ata thanë: “Apasi të bëhemi eshtra të kalbur, dhe e pluhur, a mos do të bëhemi krijesë e re e ringjallur?”",
-  "fixed": "Shih se si të mveshin ty epitete (i çmendur, poet, i magjepsur), andaj ata kanë humbur dhe nuk mund të gjejnë rrugën (e vërtetë)."
+  "fixed": "Shih se si të mveshin ty epitete (i çmendur, poet, i magjepsur), andaj ata kanë humbur dhe nuk mund të gjejnë rrugën (e vërtetë).",
+  "ground": "moved",
+  "from": [
+   "17:47"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Shih se si të mveshin ty epitete (i çmendur, poet, i magjepsur), andaj ata kanë humbur dhe nuk mund ta gjejnë rrugën (e vërtetë)"
+  }
  },
  "89:17:49": {
   "resource_id": 89,
@@ -483,7 +779,18 @@
   "verse_key": "17:49",
   "defect": "Holds the translation of 17:50. Its own translation stands at 17:48.",
   "upstream": "Thuaj: “Edhe nëse të jeni gurë a hekur!”",
-  "fixed": "Ata thanë: “Apasi të bëhemi eshtra të kalbur, dhe e pluhur, a mos do të bëhemi krijesë e re e ringjallur?”"
+  "fixed": "Ata thanë: “Apasi të bëhemi eshtra të kalbur, dhe e pluhur, a mos do të bëhemi krijesë e re e ringjallur?”",
+  "ground": "moved",
+  "from": [
+   "17:48"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Ata thanë: \"A pasi të bëhemi eshtra të kalbur, dhé e pluhur, a mos do të bëhemi krijesë e re e ringjallur"
+  }
  },
  "89:17:50": {
   "resource_id": 89,
@@ -491,7 +798,18 @@
   "verse_key": "17:50",
   "defect": "Holds the translation of 17:51. Its own translation stands at 17:49.",
   "upstream": "Ose ndonjë krijesë që ju duket e madhe! Ata do të thonë: “Kush do të në rikthejë neve në jetë?” Thuaj: “Ai që ju krijoi për të parën herë!?? E ata do të tundin kokat e tyre nga ti e do të thonë: “Kur është ajo (ringjallja)?” Thuaj: “Ndoshta do të jetë afër!”",
-  "fixed": "Thuaj: “Edhe nëse të jeni gurë a hekur!”"
+  "fixed": "Thuaj: “Edhe nëse të jeni gurë a hekur!”",
+  "ground": "moved",
+  "from": [
+   "17:49"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Thuaj: \"Edhe nëse të jeni gurë a hekur"
+  }
  },
  "89:17:51": {
   "resource_id": 89,
@@ -499,7 +817,18 @@
   "verse_key": "17:51",
   "defect": "Holds the translation of 17:52. Its own translation stands at 17:50.",
   "upstream": "(ringjallja është) Atë ditë kur Ai j thërret, kurse ju i përgjigjeni të përulur e duke lavdëruar Atë, e ju duket se ju qëndruat (në dynja) vetëëm pak kohë.",
-  "fixed": "Ose ndonjë krijesë që ju duket e madhe! Ata do të thonë: “Kush do të në rikthejë neve në jetë?” Thuaj: “Ai që ju krijoi për të parën herë!?? E ata do të tundin kokat e tyre nga ti e do të thonë: “Kur është ajo (ringjallja)?” Thuaj: “Ndoshta do të jetë afër!”"
+  "fixed": "Ose ndonjë krijesë që ju duket e madhe! Ata do të thonë: “Kush do të në rikthejë neve në jetë?” Thuaj: “Ai që ju krijoi për të parën herë!?? E ata do të tundin kokat e tyre nga ti e do të thonë: “Kur është ajo (ringjallja)?” Thuaj: “Ndoshta do të jetë afër!”",
+  "ground": "moved",
+  "from": [
+   "17:50"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Ose ndonjë krijesë që ju duket e madhe! Ata do të thonë: \"Kush do të na rikthejë neve në jetë?\" Thuaj: \"Ai që ju krijoi për të parën herë!\" E ata do t´i tundin kokat e tyre nga ti e do të thonë: \"Kur është ajo (ringjallja)?\" Thuaj: \"Ndoshta do të jetë afë"
+  }
  },
  "89:17:52": {
   "resource_id": 89,
@@ -507,7 +836,18 @@
   "verse_key": "17:52",
   "defect": "Holds the translation of 17:53. Its own translation stands at 17:51.",
   "upstream": "E ti robve të Mi thuaju: “Le ta thon ata që është më e mira, pse djalli ndësen mes tyre, e është e ditur se djalli është armik i hapët i njeriut”.",
-  "fixed": "(ringjallja është) Atë ditë kur Ai j thërret, kurse ju i përgjigjeni të përulur e duke lavdëruar Atë, e ju duket se ju qëndruat (në dynja) vetëëm pak kohë."
+  "fixed": "(ringjallja është) Atë ditë kur Ai j thërret, kurse ju i përgjigjeni të përulur e duke lavdëruar Atë, e ju duket se ju qëndruat (në dynja) vetëëm pak kohë.",
+  "ground": "moved",
+  "from": [
+   "17:51"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "(ringjallja është) Atë ditë kur Ai ju thërret, kurse ju i përgjigjeni të përulur e duke e lavdëruar Atë, e ju duket se nuk qëndruat (në Dunja) vetëm pak kohë"
+  }
  },
  "89:17:53": {
   "resource_id": 89,
@@ -515,7 +855,18 @@
   "verse_key": "17:53",
   "defect": "Holds the translation of 17:54. Its own translation stands at 17:52.",
   "upstream": "Zoti i juaj më së miri e di gjendjen tuaj, nëse Ai do, ju mëshiron dhe nëse Ai do, ju dënon, e ty (Muhammed) nuk të kemi dërguar rojë të tyre (nuk të besuam ty punën e tyre e t’i fusësh me dhunë në besim).",
-  "fixed": "E ti robve të Mi thuaju: “Le ta thon ata që është më e mira, pse djalli ndësen mes tyre, e është e ditur se djalli është armik i hapët i njeriut”."
+  "fixed": "E ti robve të Mi thuaju: “Le ta thon ata që është më e mira, pse djalli ndësen mes tyre, e është e ditur se djalli është armik i hapët i njeriut”.",
+  "ground": "moved",
+  "from": [
+   "17:52"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "E ti robve të Mi thuaju: \"Le ta thonë atë që është më e mira, pse djalli ndërsen mes tyre, e është e ditur se djalli është armik i hapët i njeriut"
+  }
  },
  "89:17:54": {
   "resource_id": 89,
@@ -523,7 +874,18 @@
   "verse_key": "17:54",
   "defect": "Holds the translation of 17:55. Its own translation stands at 17:53.",
   "upstream": "Zoti yt e di më së miri gjenden e atij që është në qiej e tokë. Ne kemi dalluar disa pejgamberë nga të tjerët, prandaj, Davudit i kemi dhënë Zebur (shënime).",
-  "fixed": "Zoti i juaj më së miri e di gjendjen tuaj, nëse Ai do, ju mëshiron dhe nëse Ai do, ju dënon, e ty (Muhammed) nuk të kemi dërguar rojë të tyre (nuk të besuam ty punën e tyre e t’i fusësh me dhunë në besim)."
+  "fixed": "Zoti i juaj më së miri e di gjendjen tuaj, nëse Ai do, ju mëshiron dhe nëse Ai do, ju dënon, e ty (Muhammed) nuk të kemi dërguar rojë të tyre (nuk të besuam ty punën e tyre e t’i fusësh me dhunë në besim).",
+  "ground": "moved",
+  "from": [
+   "17:53"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Zoti i juaj më së miri e di gjendjen tuaj, nëse Ai do, ju mëshiron dhe nëse Ai do, ju dënon, e ty (Muhammed) nuk të kemi dërguar roje të tyre (nuk ta besuam ty punën e tyre e t´i fusësh me dhunë në besim)"
+  }
  },
  "89:17:55": {
   "resource_id": 89,
@@ -531,7 +893,18 @@
   "verse_key": "17:55",
   "defect": "Holds the translation of 17:56. Its own translation stands at 17:54.",
   "upstream": "Thuaj: “Ftoni ata, të cilët i menduat (zota) pos Atij, e ata nuk mund të heqin prej jush mjerimin, as nuk mund të mënjanojnë”.",
-  "fixed": "Zoti yt e di më së miri gjenden e atij që është në qiej e tokë. Ne kemi dalluar disa pejgamberë nga të tjerët, prandaj, Davudit i kemi dhënë Zebur (shënime)."
+  "fixed": "Zoti yt e di më së miri gjenden e atij që është në qiej e tokë. Ne kemi dalluar disa pejgamberë nga të tjerët, prandaj, Davudit i kemi dhënë Zebur (shënime).",
+  "ground": "moved",
+  "from": [
+   "17:54"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Zoti yt e di më së miri gjendjen e atij që është në qiej e tokë. Ne kemi dalluar disa pejgamberë nga të tjerët, prandaj Davudit i kemi dhënë Zebur (shënime)"
+  }
  },
  "89:17:56": {
   "resource_id": 89,
@@ -539,7 +912,18 @@
   "verse_key": "17:56",
   "defect": "Holds the translation of 17:57. Its own translation stands at 17:55.",
   "upstream": "Të tillë (zotat) që këta po lusin (pos Zotit), vetë ata (zotat e tyre) kërkojnë afrimin (te Zoti i vërtetë), shpresojnë në mëshirën e Tij dhe i frikësohen dënimit të Tij. Vërtet, dënimit të Zotit tënf ëshë për t’iu ruajtur.",
-  "fixed": "Thuaj: “Ftoni ata, të cilët i menduat (zota) pos Atij, e ata nuk mund të heqin prej jush mjerimin, as nuk mund të mënjanojnë”."
+  "fixed": "Thuaj: “Ftoni ata, të cilët i menduat (zota) pos Atij, e ata nuk mund të heqin prej jush mjerimin, as nuk mund të mënjanojnë”.",
+  "ground": "moved",
+  "from": [
+   "17:55"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Thuaj: \"Ftoni ata, të cilët i menduat (zota) pos Atij, e ata nuk mund ta heqin prej jush mjerimin, as nuk mund ta mënjanojnë"
+  }
  },
  "89:17:57": {
   "resource_id": 89,
@@ -547,7 +931,18 @@
   "verse_key": "17:57",
   "defect": "Holds the translation of 17:58. Its own translation stands at 17:56.",
   "upstream": "Nuk ka asnjë nga fshatrat (nga vendbanimet e kundërshtarëve) e që Ne nuk do ta shkatërrojmë ose ndëshkojmë atë me dënim të ashpër para ditës së kijametit. Kjo është theksuar në Libër (lehvi mahfudh).",
-  "fixed": "Të tillë (zotat) që këta po lusin (pos Zotit), vetë ata (zotat e tyre) kërkojnë afrimin (te Zoti i vërtetë), shpresojnë në mëshirën e Tij dhe i frikësohen dënimit të Tij. Vërtet, dënimit të Zotit tënf ëshë për t’iu ruajtur."
+  "fixed": "Të tillë (zotat) që këta po lusin (pos Zotit), vetë ata (zotat e tyre) kërkojnë afrimin (te Zoti i vërtetë), shpresojnë në mëshirën e Tij dhe i frikësohen dënimit të Tij. Vërtet, dënimit të Zotit tënf ëshë për t’iu ruajtur.",
+  "ground": "moved",
+  "from": [
+   "17:56"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Të tillët (zotat) që këta po lusin (pos Zotit), vetë ata (zotat e tyre) kërkojnë afrimin (te Zoti i vërtetë), shpresojnë në mëshirën e Tij dhe i frikësohen dënimit të Tij. Vërtet, dënimit të Zotit tënd është për t´iu ruajtur"
+  }
  },
  "89:17:58": {
   "resource_id": 89,
@@ -555,7 +950,18 @@
   "verse_key": "17:58",
   "defect": "Holds the translation of 17:59. Its own translation stands at 17:57.",
   "upstream": "Neve nuk na pengoi asgjë që t’u sjellim argumente (mrekulli0, pos asaj që ata të parët i përgënjeshtruan ato. Ne i dhamë Themudit deven (mrekulli) konkrete, e ata e mohuan atë. E mrekullitë (ose fenomenet natyrore që shkatërrojnë), Ne nuk i dërgojmë për tjetër vetëm për frikësim.",
-  "fixed": "Nuk ka asnjë nga fshatrat (nga vendbanimet e kundërshtarëve) e që Ne nuk do ta shkatërrojmë ose ndëshkojmë atë me dënim të ashpër para ditës së kijametit. Kjo është theksuar në Libër (lehvi mahfudh)."
+  "fixed": "Nuk ka asnjë nga fshatrat (nga vendbanimet e kundërshtarëve) e që Ne nuk do ta shkatërrojmë ose ndëshkojmë atë me dënim të ashpër para ditës së kijametit. Kjo është theksuar në Libër (lehvi mahfudh).",
+  "ground": "moved",
+  "from": [
+   "17:57"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Nuk ka asnjë nga fshatrat (nga vendbanimet e kundërshtarëve) e që Ne nuk do ta shkatërrojmë ose ndëshkojmë atë me një dënim të ashpër para ditës së kijametit. Kjo është theksuar në Libër (Lehvi Mahfudh)"
+  }
  },
  "89:17:59": {
   "resource_id": 89,
@@ -563,7 +969,18 @@
   "verse_key": "17:59",
   "defect": "Holds the translation of 17:60. Its own translation stands at 17:58.",
   "upstream": "përkujto, kur Ne të thamë: “Zoti yt ka përfshirë (me dijen e Vet) të gjithë njerëzit (e di që këta nuk besojmë edhe në ju sjellësh mrekulli). E atë pamjen tënde që të treguam (natën e Miraxhit) dhe pemën e mallkuar (të përmendur në Kur’an), nuk ibëmë tjetër vetëm sprovë për njerëz. Ne i frikësojmë ata (idhujtarët), po nuk shton ai tjetër vetëm se rebelim të madh.",
-  "fixed": "Neve nuk na pengoi asgjë që t’u sjellim argumente (mrekulli0, pos asaj që ata të parët i përgënjeshtruan ato. Ne i dhamë Themudit deven (mrekulli) konkrete, e ata e mohuan atë. E mrekullitë (ose fenomenet natyrore që shkatërrojnë), Ne nuk i dërgojmë për tjetër vetëm për frikësim."
+  "fixed": "Neve nuk na pengoi asgjë që t’u sjellim argumente (mrekulli0, pos asaj që ata të parët i përgënjeshtruan ato. Ne i dhamë Themudit deven (mrekulli) konkrete, e ata e mohuan atë. E mrekullitë (ose fenomenet natyrore që shkatërrojnë), Ne nuk i dërgojmë për tjetër vetëm për frikësim.",
+  "ground": "moved",
+  "from": [
+   "17:58"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Neve nuk na pengoi asgjë që t´u sjellim argumente (mrekulli), pos asaj që ata të parët i përgënjeshtruan ato. Ne i dhamë Themudit deven (mrekulli) konkrete, e ata e mohuan atë. E mrekullitë (ose fenomenet natyrore që shkatërrojnë), Ne nuk i dërgojmë për t"
+  }
  },
  "89:17:60": {
   "resource_id": 89,
@@ -571,7 +988,18 @@
   "verse_key": "17:60",
   "defect": "Holds the translation of 17:61. Its own translation stands at 17:59.",
   "upstream": "Përkujto kur Ne u thamë engjëjve: “Bëni sexhde Ademit!” (në shenjë përshëndetjeje) e ata i bënë, me përjashtim të Iblisit. Ai tha: “A t’i bej sexhde atij që e krijove nga balta?”",
-  "fixed": "përkujto, kur Ne të thamë: “Zoti yt ka përfshirë (me dijen e Vet) të gjithë njerëzit (e di që këta nuk besojmë edhe në ju sjellësh mrekulli). E atë pamjen tënde që të treguam (natën e Miraxhit) dhe pemën e mallkuar (të përmendur në Kur’an), nuk ibëmë tjetër vetëm sprovë për njerëz. Ne i frikësojmë ata (idhujtarët), po nuk shton ai tjetër vetëm se rebelim të madh."
+  "fixed": "përkujto, kur Ne të thamë: “Zoti yt ka përfshirë (me dijen e Vet) të gjithë njerëzit (e di që këta nuk besojmë edhe në ju sjellësh mrekulli). E atë pamjen tënde që të treguam (natën e Miraxhit) dhe pemën e mallkuar (të përmendur në Kur’an), nuk ibëmë tjetër vetëm sprovë për njerëz. Ne i frikësojmë ata (idhujtarët), po nuk shton ai tjetër vetëm se rebelim të madh.",
+  "ground": "moved",
+  "from": [
+   "17:59"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Përkujto, kur Ne të thamë: \"Zoti yt ka përfshirë (me dijen e Vet) të gjithë njerëzit (e di që këta nuk besojnë edhe në ju sjellësh mrekulli). E atë pamjen tënde që ta treguam (natën e Miraxhit) dhe pemën e mallkuar (të përmendur në Kur´an), nuk i bëmë për"
+  }
  },
  "89:17:61": {
   "resource_id": 89,
@@ -579,7 +1007,18 @@
   "verse_key": "17:61",
   "defect": "Holds the translation of 17:62. Its own translation stands at 17:60.",
   "upstream": "(mandej vazhdoi e) tha: “A e sheh (i tha Zotit) këtë që Ti e vlerësove mbi mua, nëse më lë të jetojë deri në ditën e kijametit, unë gjithsesi do t’i shfaros pasardhësit e tij, më përjashtim të një pakice”.",
-  "fixed": "Përkujto kur Ne u thamë engjëjve: “Bëni sexhde Ademit!” (në shenjë përshëndetjeje) e ata i bënë, me përjashtim të Iblisit. Ai tha: “A t’i bej sexhde atij që e krijove nga balta?”"
+  "fixed": "Përkujto kur Ne u thamë engjëjve: “Bëni sexhde Ademit!” (në shenjë përshëndetjeje) e ata i bënë, me përjashtim të Iblisit. Ai tha: “A t’i bej sexhde atij që e krijove nga balta?”",
+  "ground": "moved",
+  "from": [
+   "17:60"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Përkujto kur Ne u thamë engjëjve: \"Bëni sexhde Ademit!\" (në shenjë përshëndetjeje) e ata i bënë, me përjashtim të Iblisit. Ai tha: \"A t´i bëj sexhde atij që e krijove nga balta"
+  }
  },
  "89:17:62": {
   "resource_id": 89,
@@ -587,7 +1026,18 @@
   "verse_key": "17:62",
   "defect": "Holds the translation of 17:63. Its own translation stands at 17:61.",
   "upstream": "(Zoti) tha: “Shko, ekush prej tyre vjen pas teje, shpërblimi juaj është Xhehennemi, shpërblim i plotë”.",
-  "fixed": "(mandej vazhdoi e) tha: “A e sheh (i tha Zotit) këtë që Ti e vlerësove mbi mua, nëse më lë të jetojë deri në ditën e kijametit, unë gjithsesi do t’i shfaros pasardhësit e tij, më përjashtim të një pakice”."
+  "fixed": "(mandej vazhdoi e) tha: “A e sheh (i tha Zotit) këtë që Ti e vlerësove mbi mua, nëse më lë të jetojë deri në ditën e kijametit, unë gjithsesi do t’i shfaros pasardhësit e tij, më përjashtim të një pakice”.",
+  "ground": "moved",
+  "from": [
+   "17:61"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "(Mandej vazhdoi e) Tha: \"A e sheh (i tha Zotit) këtë që Ti e vlerësove mbi mua, nëse më lë të jetojë deri në ditën e kijametit, unë gjithsesi do t´i shfaros pasardhësit e tij, me përjashtim të një pakice"
+  }
  },
  "89:17:63": {
   "resource_id": 89,
@@ -595,7 +1045,18 @@
   "verse_key": "17:63",
   "defect": "Holds the translation of 17:64. Its own translation stands at 17:62.",
   "upstream": "Dhe me atë alarmin e zërit tënd, mashtroje atë që mundesh prej tyre, me kalorësit e këmbësorët tu thirri (bërtitu) ata, përzieju me ta në pasuri dhe në fëmijë dhe premtoju atyre, po shejtani nuk u premton tjetër, përveç mashtrim.",
-  "fixed": "(Zoti) tha: “Shko, ekush prej tyre vjen pas teje, shpërblimi juaj është Xhehennemi, shpërblim i plotë”."
+  "fixed": "(Zoti) tha: “Shko, ekush prej tyre vjen pas teje, shpërblimi juaj është Xhehennemi, shpërblim i plotë”.",
+  "ground": "moved",
+  "from": [
+   "17:62"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "(Zoti) Tha: \"Shko, e kush prej tyre vjen pas teje, shpërblimi juaj është xhehennemi, shpërblim i plotë"
+  }
  },
  "89:17:64": {
   "resource_id": 89,
@@ -603,7 +1064,18 @@
   "verse_key": "17:64",
   "defect": "Holds the translation of 17:65. Its own translation stands at 17:63.",
   "upstream": "Në të vërtet, ti nuk ke kurrfarë fuqie ndaj robërve të Mi. Mbrojtja e Zotit tënd është e mjaftueshme (për ata).",
-  "fixed": "Dhe me atë alarmin e zërit tënd, mashtroje atë që mundesh prej tyre, me kalorësit e këmbësorët tu thirri (bërtitu) ata, përzieju me ta në pasuri dhe në fëmijë dhe premtoju atyre, po shejtani nuk u premton tjetër, përveç mashtrim."
+  "fixed": "Dhe me atë alarmin e zërit tënd, mashtroje atë që mundesh prej tyre, me kalorësit e këmbësorët tu thirri (bërtitu) ata, përzieju me ta në pasuri dhe në fëmijë dhe premtoju atyre, po shejtani nuk u premton tjetër, përveç mashtrim.",
+  "ground": "moved",
+  "from": [
+   "17:63"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Dhe me atë alarmin e zërit tënd, mashtroje atë që mundesh prej tyre, me kalorësit e këmbësorët tu thirri (bërtitu) ata, përzieju me ta në pasuri dhe në fëmijë dhe premtoju atyre, po shejtani nuk u premton tjetër, përveç mashtrim"
+  }
  },
  "89:17:65": {
   "resource_id": 89,
@@ -611,7 +1083,18 @@
   "verse_key": "17:65",
   "defect": "Holds the translation of 17:66. Its own translation stands at 17:64.",
   "upstream": "Zoti juaj është Ai që për ju mundëssoi lundrimin e anijeve në det në mënyrë që të kërkoni nga të mirat e Tij. Vërtet, Ai është shumë mëshirues ndaj jush.",
-  "fixed": "Në të vërtet, ti nuk ke kurrfarë fuqie ndaj robërve të Mi. Mbrojtja e Zotit tënd është e mjaftueshme (për ata)."
+  "fixed": "Në të vërtet, ti nuk ke kurrfarë fuqie ndaj robërve të Mi. Mbrojtja e Zotit tënd është e mjaftueshme (për ata).",
+  "ground": "moved",
+  "from": [
+   "17:64"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Në të vërtetë, ti nuk ke kurrfarë fuqie ndaj robërve të Mi. Mbrojtja e Zotit tënd është e mjaftueshme (për ata)"
+  }
  },
  "89:17:66": {
   "resource_id": 89,
@@ -619,7 +1102,18 @@
   "verse_key": "17:66",
   "defect": "Holds the translation of 17:67. Its own translation stands at 17:65.",
   "upstream": "E kur ju kap juve paniku (frika) në det, i humbni (nga kujtesa) ata që i lutni, u mbete vetëm Ai (All-llahu), mirpo pasi që Ai t’ju shpëtojë e të arrini në tokë, ia ktheni shpinën. Ashtu, njeriu është përbuzës.",
-  "fixed": "Zoti juaj është Ai që për ju mundëssoi lundrimin e anijeve në det në mënyrë që të kërkoni nga të mirat e Tij. Vërtet, Ai është shumë mëshirues ndaj jush."
+  "fixed": "Zoti juaj është Ai që për ju mundëssoi lundrimin e anijeve në det në mënyrë që të kërkoni nga të mirat e Tij. Vërtet, Ai është shumë mëshirues ndaj jush.",
+  "ground": "moved",
+  "from": [
+   "17:65"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Zoti juaj është Ai që për ju mundësoi lundrimin e anijeve në det, në mënyrë që të kërkoni nga të mirat e Tij. Vërtet, Ai është shumë mëshirues ndaj jush"
+  }
  },
  "89:17:67": {
   "resource_id": 89,
@@ -627,7 +1121,18 @@
   "verse_key": "17:67",
   "defect": "Holds the translation of 17:68. Its own translation stands at 17:66.",
   "upstream": "A mos jeni të siguruar që nuk do t’u shafitë në tokë ose nuk do t’ju lëshojëndonjë shtërngatë e ju nuk do të keni mbrojtës.",
-  "fixed": "E kur ju kap juve paniku (frika) në det, i humbni (nga kujtesa) ata që i lutni, u mbete vetëm Ai (All-llahu), mirpo pasi që Ai t’ju shpëtojë e të arrini në tokë, ia ktheni shpinën. Ashtu, njeriu është përbuzës."
+  "fixed": "E kur ju kap juve paniku (frika) në det, i humbni (nga kujtesa) ata që i lutni, u mbete vetëm Ai (All-llahu), mirpo pasi që Ai t’ju shpëtojë e të arrini në tokë, ia ktheni shpinën. Ashtu, njeriu është përbuzës.",
+  "ground": "moved",
+  "from": [
+   "17:66"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "E kur ju kap juve paniku (frika) në det, i humbni (nga kujtesa) ata që i lutni, u mbetet vetëm Ai (All-llahu), mirëpo pasi që Ai t´ju shpëtojë e të arrini në tokë, ia ktheni shpinën. Ashtu, njeriu është përbuzës"
+  }
  },
  "89:17:68": {
   "resource_id": 89,
@@ -635,7 +1140,18 @@
   "verse_key": "17:68",
   "defect": "Holds the translation of 17:69. Its own translation stands at 17:67.",
   "upstream": "A mos jeni të sigurt se Ai nuk do t’ju kthejë njëherë tjetër në det, et’ju lëshojë ndonje furtunë të erës, e për shkak të mosbesimit tuaj t’ju fndosë, e pastaj nuk do të gjeni kiush do të hakmerrej kundër nesh për ju.",
-  "fixed": "A mos jeni të siguruar që nuk do t’u shafitë në tokë ose nuk do t’ju lëshojëndonjë shtërngatë e ju nuk do të keni mbrojtës."
+  "fixed": "A mos jeni të siguruar që nuk do t’u shafitë në tokë ose nuk do t’ju lëshojëndonjë shtërngatë e ju nuk do të keni mbrojtës.",
+  "ground": "moved",
+  "from": [
+   "17:67"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "A mos jeni të siguruar që nuk do tu shafitë në tokë ose nuk do t´ju lëshojë ndonjë shtrëngatë e ju nuk do të keni mbrojtës"
+  }
  },
  "89:17:69": {
   "resource_id": 89,
@@ -643,7 +1159,18 @@
   "verse_key": "17:69",
   "defect": "Holds the translation of 17:70. Its own translation stands at 17:68.",
   "upstream": "Ne, vërtet nderuam pasardhësit e Ademit (njerëzit), u mundësuam të udhëtojnë hipur në tokë e në det, ibegatuam me ushqime të mira, i vlerësuam ata (i lartësuam) ndaj shumicës së krijesave që Ne i krijuam.",
-  "fixed": "A mos jeni të sigurt se Ai nuk do t’ju kthejë njëherë tjetër në det, et’ju lëshojë ndonje furtunë të erës, e për shkak të mosbesimit tuaj t’ju fndosë, e pastaj nuk do të gjeni kiush do të hakmerrej kundër nesh për ju."
+  "fixed": "A mos jeni të sigurt se Ai nuk do t’ju kthejë njëherë tjetër në det, et’ju lëshojë ndonje furtunë të erës, e për shkak të mosbesimit tuaj t’ju fndosë, e pastaj nuk do të gjeni kiush do të hakmerrej kundër nesh për ju.",
+  "ground": "moved",
+  "from": [
+   "17:68"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "A mos jeni të sigurt se Ai nuk do t´ju kthejë njëherë tjetër në det, e t´ju lëshojë ndonjë furtunë të erës, e për shkak të mosbesimit tuaj t´ju fundosë, e pastaj nuk do të gjeni kush do të hakmerrej kundër nesh për ju"
+  }
  },
  "89:17:70": {
   "resource_id": 89,
@@ -651,7 +1178,18 @@
   "verse_key": "17:70",
   "defect": "Holds the translation of 17:71. Its own translation stands at 17:69.",
   "upstream": "(përkujto) Ditën kur do të thërrasim secilin njeri me prijësin (librin, pejgamberin, shënimet e veprave) e tyre. E atij që i jepet libri i tij nga e djathta e tij, të tillët i lexojnë shënimet e tyre (të mira), dhe nuk u bëhet e padrejtë asnjë fije.",
-  "fixed": "Ne, vërtet nderuam pasardhësit e Ademit (njerëzit), u mundësuam të udhëtojnë hipur në tokë e në det, ibegatuam me ushqime të mira, i vlerësuam ata (i lartësuam) ndaj shumicës së krijesave që Ne i krijuam."
+  "fixed": "Ne, vërtet nderuam pasardhësit e Ademit (njerëzit), u mundësuam të udhëtojnë hipur në tokë e në det, ibegatuam me ushqime të mira, i vlerësuam ata (i lartësuam) ndaj shumicës së krijesave që Ne i krijuam.",
+  "ground": "moved",
+  "from": [
+   "17:69"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Ne vërtet nderuam pasardhësit e Ademit (njerëzit), u mundësuam të udhëtojnë hipur në tokë e në det, i begatuam me ushqime të mira, i vlerësuam ata (i lartësuam) ndaj shumicës së krijesave që Ne i krijuam"
+  }
  },
  "89:17:71": {
   "resource_id": 89,
@@ -659,7 +1197,18 @@
   "verse_key": "17:71",
   "defect": "Holds the translation of 17:72. Its own translation stands at 17:70.",
   "upstream": "E kush ka qenë i verbër në këtë (botë), ai do të jetë edhe në botën tjetër i verbër dhe më i humburi i rrugës së drejtë.",
-  "fixed": "(përkujto) Ditën kur do të thërrasim secilin njeri me prijësin (librin, pejgamberin, shënimet e veprave) e tyre. E atij që i jepet libri i tij nga e djathta e tij, të tillët i lexojnë shënimet e tyre (të mira), dhe nuk u bëhet e padrejtë asnjë fije."
+  "fixed": "(përkujto) Ditën kur do të thërrasim secilin njeri me prijësin (librin, pejgamberin, shënimet e veprave) e tyre. E atij që i jepet libri i tij nga e djathta e tij, të tillët i lexojnë shënimet e tyre (të mira), dhe nuk u bëhet e padrejtë asnjë fije.",
+  "ground": "moved",
+  "from": [
+   "17:70"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "(Përkujto) Ditën kur do ta thërrasim secilin njeri me prijësin (librin, pejgamberin, shënimet e veprave) e tyre. E atij që i jepet libri i tij nga e djathta e tij, të tillët i lexojnë shënimet e tyre (të mira), dhe nuk u bëhet e padrejtë asnjë fije"
+  }
  },
  "89:17:72": {
   "resource_id": 89,
@@ -667,7 +1216,18 @@
   "verse_key": "17:72",
   "defect": "Holds the translation of 17:73. Its own translation stands at 17:71.",
   "upstream": "Në të vërtetë ata (idhujtarët) gati arritën të sprovijnë ty nga ajo që Ne ta shpallëm, e të trillosh tjetër nga çka të shpallëm, e atëherë do të zinin ty mik.",
-  "fixed": "E kush ka qenë i verbër në këtë (botë), ai do të jetë edhe në botën tjetër i verbër dhe më i humburi i rrugës së drejtë."
+  "fixed": "E kush ka qenë i verbër në këtë (botë), ai do të jetë edhe në botën tjetër i verbër dhe më i humburi i rrugës së drejtë.",
+  "ground": "moved",
+  "from": [
+   "17:71"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "E kush ka qenë i verbër në këtë (botë), ai do të jetë edhe në botën tjetër i verbër dhe më i humburi i rrugës së drejtë"
+  }
  },
  "89:17:73": {
   "resource_id": 89,
@@ -675,7 +1235,18 @@
   "verse_key": "17:73",
   "defect": "Holds the translation of 17:74. Its own translation stands at 17:72.",
   "upstream": "Dhe sikur Ne të mos të kishim forcuar ty, ti gati anove diçka pak te ta.",
-  "fixed": "Në të vërtetë ata (idhujtarët) gati arritën të sprovijnë ty nga ajo që Ne ta shpallëm, e të trillosh tjetër nga çka të shpallëm, e atëherë do të zinin ty mik."
+  "fixed": "Në të vërtetë ata (idhujtarët) gati arritën të sprovijnë ty nga ajo që Ne ta shpallëm, e të trillosh tjetër nga çka të shpallëm, e atëherë do të zinin ty mik.",
+  "ground": "moved",
+  "from": [
+   "17:72"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Në të vërtetë ata (idhujtarët) gati arritën të sprovojnë ty nga ajo që Ne ta shpallëm, e të trillosh tjetër nga çka të shpallëm, e atëherë do të zinin ty mik"
+  }
  },
  "89:17:74": {
   "resource_id": 89,
@@ -683,7 +1254,18 @@
   "verse_key": "17:74",
   "defect": "Holds the translation of 17:75. Its own translation stands at 17:73.",
   "upstream": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të gjeje mbrojtës kundër nesh.",
-  "fixed": "Dhe sikur Ne të mos të kishim forcuar ty, ti gati anove diçka pak te ta."
+  "fixed": "Dhe sikur Ne të mos të kishim forcuar ty, ti gati anove diçka pak te ta.",
+  "ground": "moved",
+  "from": [
+   "17:73"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "Dhe sikur Ne të mos të kishim forcuar ty, ti gati anove diçka pak te ta"
+  }
  },
  "89:17:75": {
   "resource_id": 89,
@@ -691,7 +1273,18 @@
   "verse_key": "17:75",
   "defect": "The words 'do të' are there twice. The source has this ayah's translation a second time, without the doubled words, at 17:74: that text is used.",
   "upstream": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të do të gjeje mbrojtës kundër nesh.",
-  "fixed": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të gjeje mbrojtës kundër nesh."
+  "fixed": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të gjeje mbrojtës kundër nesh.",
+  "ground": "moved",
+  "from": [
+   "17:74"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "The edition 'sqi-unknown' of the fawazahmed0 collection: the same translation, of another origin",
+   "address": "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1/editions/sqi-unknown/17.json",
+   "read": "2026-12-01",
+   "text": "E atëherë Ne do ta shijonim mundimin dyfish të kësaj jete dhe dyfish të jetës tjetër, e pastaj ti nuk do të gjeje mbrojtës kundër nesh"
+  }
  },
  "32:27:48": {
   "resource_id": 32,
@@ -699,7 +1292,17 @@
   "verse_key": "27:48",
   "defect": "Holds the translations of 27:48 and 27:49 as one text. It is cut where the second ayah starts ('Suka ce:', 'They said:'); the label '49.' that stood there is at 27:55.",
   "upstream": "Kuma waɗansu jama'a tara sun kasance a cikin birnin, sunã yin ɓarna, kuma bã su kyautatãwa. Suka ce: &quot;Ku yi rantsuwa da Allah, lalle zã mu kwãnan masa, shi da mutãnensa sa'an nan mu ce wa waliyyinsa. 'Ba mu halarci halakar mutãnensa ba kuma mũ, haƙĩ ƙa, mãsu gaskiya ne'.&quot;",
-  "fixed": "Kuma waɗansu jama'a tara sun kasance a cikin birnin, sunã yin ɓarna, kuma bã su kyautatãwa."
+  "fixed": "Kuma waɗansu jama'a tara sun kasance a cikin birnin, sunã yin ɓarna, kuma bã su kyautatãwa.",
+  "ground": "moved",
+  "from": [
+   "27:48"
+  ],
+  "placed_by": "names",
+  "owner": {
+   "words": "agree",
+   "to": "the report of 2026-12-07 listed eight things outside a ground a program can check, with advice for each; this is the advice to keep it (the eighth of the eight): the source serves the texts of 27:48 and 27:49 as one, and where that text is cut in two ('Suka ce:', 'They said:') is a reading",
+   "day": "2026-12-08"
+  }
  },
  "32:27:49": {
   "resource_id": 32,
@@ -707,7 +1310,17 @@
   "verse_key": "27:49",
   "defect": "Holds the translation of 27:50. Its own translation is the second half of the source's 27:48.",
   "upstream": "Kuma suka ƙulla mãkirci, kuma Muka ƙulla sakamakon mãkirci, alhãli sũ ba su sani ba.",
-  "fixed": "Suka ce: &quot;Ku yi rantsuwa da Allah, lalle zã mu kwãnan masa, shi da mutãnensa sa'an nan mu ce wa waliyyinsa. 'Ba mu halarci halakar mutãnensa ba kuma mũ, haƙĩ ƙa, mãsu gaskiya ne'.&quot;"
+  "fixed": "Suka ce: &quot;Ku yi rantsuwa da Allah, lalle zã mu kwãnan masa, shi da mutãnensa sa'an nan mu ce wa waliyyinsa. 'Ba mu halarci halakar mutãnensa ba kuma mũ, haƙĩ ƙa, mãsu gaskiya ne'.&quot;",
+  "ground": "moved",
+  "from": [
+   "27:48"
+  ],
+  "placed_by": "names",
+  "owner": {
+   "words": "agree",
+   "to": "the report of 2026-12-07 listed eight things outside a ground a program can check, with advice for each; this is the advice to keep it (the eighth of the eight): the second half of the text that the source serves at 27:48, cut where a reading puts the start of 27:49",
+   "day": "2026-12-08"
+  }
  },
  "32:27:50": {
   "resource_id": 32,
@@ -715,7 +1328,12 @@
   "verse_key": "27:50",
   "defect": "Holds the translation of 27:51. Its own translation stands at 27:49.",
   "upstream": "Ka dũba yadda ãƙibar mãkircinsu ta kasance lalle Mũ Mun darkãke su da mutãnensu, gabã ɗaya.",
-  "fixed": "Kuma suka ƙulla mãkirci, kuma Muka ƙulla sakamakon mãkirci, alhãli sũ ba su sani ba."
+  "fixed": "Kuma suka ƙulla mãkirci, kuma Muka ƙulla sakamakon mãkirci, alhãli sũ ba su sani ba.",
+  "ground": "moved",
+  "from": [
+   "27:49"
+  ],
+  "placed_by": "names"
  },
  "32:27:51": {
   "resource_id": 32,
@@ -723,7 +1341,12 @@
   "verse_key": "27:51",
   "defect": "Holds the translation of 27:52. Its own translation stands at 27:50.",
   "upstream": "Waɗancan, gidãjensu ne, wõfintattu sabõda zãluncin da suka yi, lalle ne a wancan akwai ãyã ga mutãne waɗanda suke sani.",
-  "fixed": "Ka dũba yadda ãƙibar mãkircinsu ta kasance lalle Mũ Mun darkãke su da mutãnensu, gabã ɗaya."
+  "fixed": "Ka dũba yadda ãƙibar mãkircinsu ta kasance lalle Mũ Mun darkãke su da mutãnensu, gabã ɗaya.",
+  "ground": "moved",
+  "from": [
+   "27:50"
+  ],
+  "placed_by": "names"
  },
  "32:27:52": {
   "resource_id": 32,
@@ -731,7 +1354,12 @@
   "verse_key": "27:52",
   "defect": "Holds the translation of 27:53. Its own translation stands at 27:51.",
   "upstream": "Muka tsĩrar da waɗanda suka yi ĩmãni, kuma sun kasance sunã taƙawa.",
-  "fixed": "Waɗancan, gidãjensu ne, wõfintattu sabõda zãluncin da suka yi, lalle ne a wancan akwai ãyã ga mutãne waɗanda suke sani."
+  "fixed": "Waɗancan, gidãjensu ne, wõfintattu sabõda zãluncin da suka yi, lalle ne a wancan akwai ãyã ga mutãne waɗanda suke sani.",
+  "ground": "moved",
+  "from": [
+   "27:51"
+  ],
+  "placed_by": "names"
  },
  "32:27:53": {
   "resource_id": 32,
@@ -739,7 +1367,12 @@
   "verse_key": "27:53",
   "defect": "Holds the translation of 27:54. Its own translation stands at 27:52.",
   "upstream": "Da Lũdu, a lõkacin da ya ce wa mutãnensa, &quot;Shin kunã jẽ wa alfasha ne, alhãli, kuwa kunã gani?&quot;",
-  "fixed": "Muka tsĩrar da waɗanda suka yi ĩmãni, kuma sun kasance sunã taƙawa."
+  "fixed": "Muka tsĩrar da waɗanda suka yi ĩmãni, kuma sun kasance sunã taƙawa.",
+  "ground": "moved",
+  "from": [
+   "27:52"
+  ],
+  "placed_by": "names"
  },
  "32:27:54": {
   "resource_id": 32,
@@ -747,7 +1380,12 @@
   "verse_key": "27:54",
   "defect": "Holds the translation of 27:55. Its own translation stands at 27:53.",
   "upstream": "&quot;Shin lalle kũ haƙĩƙa kunã je wa maza da sha'awa baicin mãtã? Ã'a, kũ wasu irin mutãne ne kuna aikin jãhilci.&quot;",
-  "fixed": "Da Lũdu, a lõkacin da ya ce wa mutãnensa, &quot;Shin kunã jẽ wa alfasha ne, alhãli, kuwa kunã gani?&quot;"
+  "fixed": "Da Lũdu, a lõkacin da ya ce wa mutãnensa, &quot;Shin kunã jẽ wa alfasha ne, alhãli, kuwa kunã gani?&quot;",
+  "ground": "moved",
+  "from": [
+   "27:53"
+  ],
+  "placed_by": "names"
  },
  "32:27:55": {
   "resource_id": 32,
@@ -755,7 +1393,12 @@
   "verse_key": "27:55",
   "defect": "Holds only the label '49.'. Its own translation stands at 27:54.",
   "upstream": "49.",
-  "fixed": "&quot;Shin lalle kũ haƙĩƙa kunã je wa maza da sha'awa baicin mãtã? Ã'a, kũ wasu irin mutãne ne kuna aikin jãhilci.&quot;"
+  "fixed": "&quot;Shin lalle kũ haƙĩƙa kunã je wa maza da sha'awa baicin mãtã? Ã'a, kũ wasu irin mutãne ne kuna aikin jãhilci.&quot;",
+  "ground": "moved",
+  "from": [
+   "27:54"
+  ],
+  "placed_by": "names"
  },
  "27:25:26": {
   "resource_id": 27,
@@ -768,7 +1411,18 @@
    "QUL translation 27, ayah 25:26, as corrected there on 2026-09-24 (its public change log: \"Corrected translation for ayah 25:26\"): the same sentence with \"Allerbarmer\".",
    "The edition itself: it writes \"Allerbarmer\" or \"Allerbarmers\" at 57 places and \"Allerbanner\" only here."
   ],
-  "patched": "2026-12-02"
+  "patched": "2026-12-02",
+  "ground": "announced",
+  "announcement": {
+   "place": "qul",
+   "n": 16
+  },
+  "witness": {
+   "what": "QUL's translation 27, as QUL serves it since the correction it announced",
+   "address": "https://qul.tarteel.ai/api/v1/translations/27/by_range?from=25:26&to=25:26",
+   "read": "2026-12-02",
+   "text": "an jenem Tag gehört die Herrschaft, die wahre (Herrschaft) dem Allerbarmer, und es wird für die Ungläubigen ein schwerer Tag sein."
+  }
  },
  "33:2:135": {
   "resource_id": 33,
@@ -781,7 +1435,18 @@
    "QUL translation 33, ayah 2:135, as corrected there on 2026-06-23 (its public change log: \"Fix Indonesian translation for ayah 2:135\"): the same sentence with \"tidak\".",
    "The edition itself: at 3:67, 3:95, 6:161, 16:120 and 16:123, where the Arabic has the same clause, it writes the negation (\"tidaklah termasuk\", \"tidak termasuk\", \"bukanlah termasuk\")."
   ],
-  "patched": "2026-12-02"
+  "patched": "2026-12-02",
+  "ground": "announced",
+  "announcement": {
+   "place": "qul",
+   "n": 4
+  },
+  "witness": {
+   "what": "QUL's translation 33, as QUL serves it since the correction it announced",
+   "address": "https://qul.tarteel.ai/api/v1/translations/33/by_range?from=2:135&to=2:135",
+   "read": "2026-12-02",
+   "text": "Dan mereka berkata, \"Jadilah kamu (penganut) Yahudi atau Nasrani, niscaya kamu mendapat petunjuk.\" Katakanlah, \"(Tidak!) Tetapi (kami mengikuti) agama Ibrahim yang lurus dan dia tidak termasuk golongan orang yang mempersekutukan Tuhan.\""
+  }
  },
  "20:3:32": {
   "resource_id": 20,
@@ -794,7 +1459,18 @@
    "QUL translation 20, ayah 3:32, as corrected there on 2026-08-18 (its public change log: \"Corrected the translation of ayah 3:32 from 'But if you turn away' to 'But if they turn away'\"): the same sentence with \"they\".",
    "A third copy of the edition, of another origin (the edition eng-ummmuhammad of the fawazahmed0 collection): \"But if they turn away\"."
   ],
-  "patched": "2026-12-02"
+  "patched": "2026-12-02",
+  "ground": "announced",
+  "announcement": {
+   "place": "qul",
+   "n": 13
+  },
+  "witness": {
+   "what": "QUL's translation 20, as QUL serves it since the correction it announced",
+   "address": "https://qul.tarteel.ai/api/v1/translations/20/by_range?from=3:32&to=3:32",
+   "read": "2026-12-02",
+   "text": "Say, \"Obey Allāh and the Messenger. But if they turn away - then indeed, Allāh does not like the disbelievers.\""
+  }
  },
  "qul:919:7:1": {
   "resource_id": 919,
@@ -808,7 +1484,14 @@
    "The annotated Asad text bundled in data/asad, 7:1 (without its note mark): 'Alif. Lam. Mim. Sad.'",
    "The Arabic of the ayah is four letters: alif, lam, mim, sad."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "The annotated text of the same translation that is bundled with this repository (of another origin)",
+   "address": "data/asad/7.json in this repository",
+   "read": "2026-12-08",
+   "text": "Alif. Lam. Mim. Sad.<sup foot_note=7001>1</sup>"
+  }
  },
  "qul:919:40:11": {
   "resource_id": 919,
@@ -817,12 +1500,19 @@
   "verse_key": "40:11",
   "defect": "Stops after the first sentence: 'But now that we have acknowledged our sins, is there any way out [of this second death]?' and the closing quotation mark are missing.",
   "upstream": "[Whereupon] they will exclaim: “O our Sus­tainer! Twice hast Thou caused us to die, just as twice Thou hast brought us to life!",
-  "fixed": "[Whereupon] they will exclaim: “O our Sus­tainer! Twice hast Thou caused us to die, just as twice Thou hast brought us to life! But now that we have acknowledged our sins, is there any way out [of this second death]?”",
+  "fixed": "[Whereupon] they will exclaim: “O our Sus­tainer! Twice hast Thou caused us to die, just as twice Thou hast brought us to life! But now that we have acknowledged our sins, is there any way out [of this second death]?\"",
   "sources": [
-   "The annotated Asad text bundled in data/asad, 40:11 (without its note mark): the same first sentence, then 'But now that we have acknowledged our sins, is there any way out [of this second death]?' and a closing quotation mark. The mark is written here in the form this copy closes speech with (as at 40:10 and 40:12), where the witness has the plain one.",
+   "The annotated Asad text bundled in data/asad, 40:11 (without its note mark): the same first sentence, then 'But now that we have acknowledged our sins, is there any way out [of this second death]?' and a closing quotation mark. Both are put in as the witness writes them: the closing mark is its plain one. (Until 2026-12-08 the entry wrote that mark in the form this copy closes speech with: a mark of the repairer's own.)",
    "The Arabic of the ayah goes on after the two deaths and the two lives: 'so we have confessed our sins: is there any way out?'"
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-08",
+  "ground": "second-copy",
+  "witness": {
+   "what": "The annotated text of the same translation that is bundled with this repository (of another origin)",
+   "address": "data/asad/40.json in this repository",
+   "read": "2026-12-08",
+   "text": "[Whereupon] they will exclaim: \"O our Sustainer! Twice hast Thou caused us to die, just as twice Thou hast brought us to life!<sup foot_note=40009>9</sup> But now that we have acknowledged our sins, is there any way out [of this second death]?\""
+  }
  },
  "local:asad:39:38": {
   "resource_id": "asad",
@@ -837,7 +1527,15 @@
    "The same phrase at 29:61, 31:25 and 43:9 of this text: '[with most people]: if', with the note mark after 'if'.",
    "The passage cut from the end is, letter for letter, the text of note 37, which stands at 39:32 where its mark is: nothing is lost."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 919: the same translation without its notes",
+   "address": "https://qul.tarteel.ai/api/v1/translations/919/by_range?from=39:38&to=39:38",
+   "read": "2026-07-18",
+   "text": "And thus it is [with most people]: if thou ask them, “Who is it that has created the heavens and the earth?” - they will surely answer, “God.” Say: “Have you, then, ever considered what it is that you invoke instead of God? If God wills that harm should befall me, could those [imaginary powers] remove the harm inflicted by Him? Or, if He wills that grace should alight on me, could they withhold His grace [from me]?” Say: “God is enough for me! In Him [alone] place their trust all who have trust [in His existence].”"
+  },
+  "waits": "The second copy has the ayah without the passage, and with a bracket, a capital letter and the word 'if' otherwise beside it. A program cannot show that the passage is foreign here."
  },
  "39:27:30": {
   "resource_id": 39,
@@ -851,7 +1549,14 @@
    "The same words are this translation's own 1:1.",
    "The Arabic of the ayah ends with the basmala."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 784: the same translation in another typography",
+   "address": "https://qul.tarteel.ai/api/v1/translations/784/by_range?from=27:30&to=27:30",
+   "read": "2026-07-27",
+   "text": "“Sesungguhnya surat itu dari Nabi Sulaiman, dan kandungannya (seperti berikut): ‘Dengan nama Allah, Yang Maha Pemurah, lagi Maha Mengasihani."
+  }
  },
  "211:25:20": {
   "resource_id": 211,
@@ -865,35 +1570,15 @@
    "The later revision of this translation, 25:20, as two places serve it letter for letter (they count as one copy): QUL translation 211, and QuranEnc (tagalog_rwwad, version 1.1.4, named there 'Filipino Translation (Tagalog) - Rowwad Translation Center'), read on 2026-12-05.",
    "The copy the books use has no text of its own for this ayah, so the ayah's text is the later revision's."
   ],
-  "patched": "2026-12-05"
- },
- "234:11:108": {
-  "resource_id": 234,
-  "edition": "Urdu, Fateh Muhammad Jalandhari",
-  "verse_key": "11:108",
-  "defect": "The ayah stands twice: first a run of it that ends with the last sentence of 11:107 ('your Lord does what He wills'), then the ayah's text with its own end ('a gift that is never cut off').",
-  "upstream": "اور جو نیک بخت ہوں گے، وہ بہشت میں داخل کیے جائیں گے اور جب تک آسمان اور زمین ہیں ہمیشہ اسی میں رہیں گے مگر جتنا تمہارا پروردگار چاہے۔ بےشک تمہارا پروردگار جو چاہتا ہے کردیتا ہے۔ اور جو نیک بخت ہوں گے وہ بہشت میں داخل کئے جائیں گے (اور) جب تک آسمان اور زمین ہیں ہمیشہ اسی میں رہیں گے۔ مگر جتنا تمہارا پروردگار چاہے۔ یہ (خدا کی) بخشش ہے جو کبھی منقطع نہیں ہوگی",
-  "fixed": "اور جو نیک بخت ہوں گے وہ بہشت میں داخل کئے جائیں گے (اور) جب تک آسمان اور زمین ہیں ہمیشہ اسی میں رہیں گے۔ مگر جتنا تمہارا پروردگار چاہے۔ یہ (خدا کی) بخشش ہے جو کبھی منقطع نہیں ہوگی",
-  "sources": [
-   "The text itself: what is cut opens with the ayah's own opening words and ends with the last sentence of 11:107, which stands at 11:107 in this translation.",
-   "The Arabic of 11:108 ends with 'a gift never cut off', as the kept text does; 'your Lord does what He wills' is the end of 11:107.",
-   "No copy of another origin was found: Tanzil's copy (ur.jalandhry) and QUL's (234) hold the same doubled text."
-  ],
-  "patched": "2026-12-05"
- },
- "144:28:53": {
-  "resource_id": 144,
-  "edition": "Dutch, Sofian S. Siregar",
-  "verse_key": "28:53",
-  "defect": "After its own text the ayah carries the sentence that belongs to 28:60 ('En welke dingen jullie ook gegeven werden: ...'), in a slightly different wording.",
-  "upstream": "En wanneer hij (de Koran) aan hen voorgedragen wordt, zeggen zij: \"Wij geloven erin. Voorwaar, het is de Waarheid van onze Heer. Voorwaar, wij hadden ons ervóór al overgegeven (aan Allah).\" En welke dingen jullie ook gegeven werden: zij zijn de genietingen van het wereldse leven en haar versiering. Maar wat van de Zijde van Allah komt is beter en blijvender. Begrijpen jullie dan niet?",
-  "fixed": "En wanneer hij (de Koran) aan hen voorgedragen wordt, zeggen zij: \"Wij geloven erin. Voorwaar, het is de Waarheid van onze Heer. Voorwaar, wij hadden ons ervóór al overgegeven (aan Allah).\"",
-  "sources": [
-   "The Arabic of 28:53 ends with 'we had surrendered already before it'.",
-   "The sentence cut from the end stands at 28:60 of this translation, where it belongs.",
-   "No copy of another origin was found: Tanzil's copy (nl.siregar) and QUL's (144) hold the same."
-  ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 211: the later revision of this translation",
+   "address": "https://qul.tarteel.ai/api/v1/translations/211/by_range?from=25:20&to=25:20",
+   "read": "2026-07-27",
+   "text": "Hindi Kami nagsugo bago mo ng mga isinugo malibang tunay na sila ay talagang kumakain ng pagkain at lumalakad sa mga palengke. Gumawa Kami sa ilan sa inyo para sa iba pa bilang pagsubok. Makatitiis ba kayo? Laging ang Panginoon mo ay Nakakikita."
+  },
+  "waits": "The served text is this translation's 25:19 in another wording, not letter for letter, so that it is the wrong ayah's text is a reading. The new text is the later revision's 25:20."
  },
  "217:89:29": {
   "resource_id": 217,
@@ -907,7 +1592,19 @@
    "The words cut from the end are those of 89:30 of this translation, without its opening 'and'.",
    "No copy without the fault was found: QUL's copy (217) holds the same doubled text (with a closing mark)."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "doubled",
+  "from": [
+   "89:30"
+  ],
+  "from_texts": {
+   "89:30": "І увійди до раю Мого"
+  },
+  "owner": {
+   "words": "agree",
+   "to": "the report of 2026-12-07 listed eight things outside a ground a program can check, with advice for each; this is the advice to keep this cut (the second of the eight): the words taken out are those of 89:30 but for its first word 'І' (And) and a capital letter",
+   "day": "2026-12-08"
+  }
  },
  "39:3:180": {
   "resource_id": 39,
@@ -920,7 +1617,15 @@
    "QUL translation 784 (the same translation in another typography), 3:180: letter for letter the kept text, and it ends there.",
    "The Arabic of 3:180 ends with 'Allah is aware of what you do', as the kept text does. The piece cut is a damaged copy of the end of 3:183. It is not letter for letter what stands at 3:183 of this copy: it has 'yang katakan, maka membunuh mereka' where 3:183 has 'yang kamu membunuh mereka', and 'dalam apa yang' where 3:183 has 'dalam yang'. So the words 'katakan, maka' and 'apa' stand in no ayah of this copy; they are kept here, in the pinned text, as the one witness of what 3:183 lacks."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 784: the same translation in another typography",
+   "address": "https://qul.tarteel.ai/api/v1/translations/784/by_range?from=3:180&to=3:180",
+   "read": "2026-07-27",
+   "text": "Dan jangan sekali-kali orang-orang yang bakhil dengan harta benda yang telah dikurniakan Allah kepada mereka dari kemurahanNya - menyangka bahawa keadaan bakhilnya itu baik bagi mereka. Bahkan ia adalah buruk bagi mereka. Mereka akan dikalongkan (diseksa) dengan apa yang mereka bakhilkan itu pada hari kiamat kelak. Dan bagi Allah jualah hak milik segala warisan (isi) langit dan bumi. Dan (ingatlah), Allah Maha Mengetahui dengan mendalam akan segala yang kamu kerjakan."
+  },
+  "waits": "The served text has a piece after the ayah's end that the second copy lacks. The piece stands nowhere else letter for letter (it is a damaged form of the end of 3:183 and holds words that 3:183 lacks), so that it is foreign here is a reading."
  },
  "local:asad:36:1": {
   "resource_id": "asad",
@@ -934,7 +1639,15 @@
    "QUL translation 919 (the same translation, without notes), 36:1: 'O THOU human being!', and nothing after it.",
    "No other ayah of this text ends with a reference in brackets after its last note mark (searched over all 6,236)."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 919: the same translation without its notes",
+   "address": "https://qul.tarteel.ai/api/v1/translations/919/by_range?from=36:1&to=36:1",
+   "read": "2026-07-18",
+   "text": "O THOU human being!"
+  },
+  "waits": "The second copy has the ayah without '(26:2)'. Nothing but that copy says that the reference is no part of the ayah."
  },
  "local:asad:41:1": {
   "resource_id": "asad",
@@ -948,7 +1661,15 @@
    "QUL translation 919 (the same translation, without notes), 41:1: 'Ha. Mim.'",
    "The same two letters open surahs 42, 43, 44 and 45 of this text as 'Ha. Mim.'; the Arabic is ha, mim."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 919: the same translation without its notes",
+   "address": "https://qul.tarteel.ai/api/v1/translations/919/by_range?from=41:1&to=41:1",
+   "read": "2026-07-18",
+   "text": "Ha. Mim."
+  },
+  "waits": "The two copies differ in one word ('Min', 'Mim'). Which of them is right is a reading."
  },
  "local:asad:46:1": {
   "resource_id": "asad",
@@ -962,7 +1683,15 @@
    "QUL translation 919 (the same translation, without notes), 46:1: 'Ha. Mim.'",
    "The same two letters open surahs 42, 43, 44 and 45 of this text as 'Ha. Mim.'; the Arabic is ha, mim."
   ],
-  "patched": "2026-12-05"
+  "patched": "2026-12-05",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 919: the same translation without its notes",
+   "address": "https://qul.tarteel.ai/api/v1/translations/919/by_range?from=46:1&to=46:1",
+   "read": "2026-07-18",
+   "text": "Ha. Mim."
+  },
+  "waits": "The two copies differ in one word ('Min', 'Mim'). Which of them is right is a reading."
  },
  "87:4:25": {
   "resource_id": 87,
@@ -975,7 +1704,14 @@
    "The publisher's later revision of this translation, 4:25: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=4:25&to=4:25",
+   "read": "2026-07-27",
+   "text": "ከናንተም ውስጥ ጥብቆች ምእምናት የኾኑትን ለማግባት ሀብትን ያልቻለ ሰው እጆቻችሁ ንብረት ካደረጓቸው ከምእምናት ወጣቶቻችሁ (ባሪያን ያግባ)፡፡ አላህም እምነታችሁን ዐዋቂ ነው፡፡ ከፊላችሁ ከከፊሉ (የተራባ) ነው፡፡ (ባሮችን) በጌቶቻቸውም ፈቃድ አግቡዋቸው፡፡ መህሮቻቸውንም በመልካም መንገድ ስጧቸው፡፡ ጥብቆች ኾነው ዝሙተኞች ያልኾኑ የስርቆሽ ወዳጆችንም ያልያዙ ሲኾኑ (አግቧቸው)፡፡ በማግባት በተጠበቁም ጊዜ መጥፎን ሥራ ቢሠሩ በእነርሱ ላይ ከቅጣት በነጻዎቹ ላይ ያለው ግማሽ አለባቸው፡፡ ይኸ (ባሪያን ማግባት) ከናንተ ዝሙትን ለፈራ ሰው ነው፡፡ መታገሳችሁ ለናንተ በላጭ ነው። አላህም መሓሪ አዛኝ ነው።"
+  }
  },
  "87:22:13": {
   "resource_id": 87,
@@ -988,7 +1724,14 @@
    "The publisher's later revision of this translation, 22:13: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=22:13&to=22:13",
+   "read": "2026-07-27",
+   "text": "ያንን ከጥቅሙ ይልቅ ጉዳቱ የሚቀርብን ይግገዛል፡፡ ረዳቱ ምንኛ ከፋ! ወዳጁም ምንኛ ከፋ!"
+  }
  },
  "87:24:23": {
   "resource_id": 87,
@@ -1001,7 +1744,14 @@
    "The publisher's later revision of this translation, 24:23: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=24:23&to=24:23",
+   "read": "2026-07-27",
+   "text": "እነዚያ ጥብቆቹን ከዝሙት ዘንጊዎቹን ምእምናት የሚሰድቡ፤ በቅርቢቱም በመጨረሻይቱም ዓለም ተረገሙ። ለእነርሱም ታላቅ ቅጣት አላቸው።"
+  }
  },
  "87:24:53": {
   "resource_id": 87,
@@ -1015,7 +1765,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The whole text, like the cut one, lacks the Arabic's word for 'say' and the closing quotation mark: the later revision lacks them too, and the repair does not supply them. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=24:53&to=24:53",
+   "read": "2026-07-27",
+   "text": "(ለዘመቻ) ብታዛቸውም በእርግጥ ሊወጡ የጠነከሩ መሓሎቻቸውን በአላህ ስም ይምላሉ፡፡ «አትማሉ፤ የታወቀች (የንፍቅና) መታዘዝ ናትና፡፡ አላህ በምትሠሩት ነገር ሁሉ ውስጥ ዐዋቂ ነው።"
+  }
  },
  "87:24:54": {
   "resource_id": 87,
@@ -1029,7 +1786,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end one word is split by a space ('በመል እክተኛው'), 'ላር' looks like a slip for 'ላይ', and a quotation opened with « is closed with a straight mark. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=24:54&to=24:54",
+   "read": "2026-07-27",
+   "text": "«አላህን ተገዙ፡፡ መልክተኛውንም ታዘዙ፤ ብትሸሹም (አትጎዱትም)፡፡ በእርሱ ላይ ያለበት የተገደደውን ማድረስ ብቻ ነው፡፡ በእናንተም ላይ ያለባችሁ የተገደዳችሁት (መታዘዝ) ብቻ ነው። ብትታዘዙትም ወደ ቀናው መንገድ ትመራላችሁ። በመል እክተኛው ላር ግልጽ መድረስ እንጅ ሌላ የለበትምና።\" በላቸው።"
+  }
  },
  "87:25:2": {
   "resource_id": 87,
@@ -1042,7 +1806,14 @@
    "The publisher's later revision of this translation, 25:2: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=25:2&to=25:2",
+   "read": "2026-07-27",
+   "text": "(እርሱ) ያ የሰማያትና የምድር ንግሥና የእርሱ ብቻ የኾነ፣ ልጅንም ያልያዘ፣ በንግሥናውም ተጋሪ የሌለው፤ ሁሉንም ነገር የፈጠረና በትክክልም (በስራአት) የመጠነው አምላክ ነው።"
+  }
  },
  "87:26:27": {
   "resource_id": 87,
@@ -1055,7 +1826,14 @@
    "The publisher's later revision of this translation, 26:27: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=26:27&to=26:27",
+   "read": "2026-07-27",
+   "text": "(ፈርዖን) \"ያ ወደናንተ የተላከው መልእክተኛችሁ በእርግጥ እብድ ነው\" አለ።"
+  }
  },
  "87:27:18": {
   "resource_id": 87,
@@ -1069,7 +1847,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'ስሆኑ' looks like a slip of spelling. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=27:18&to=27:18",
+   "read": "2026-07-27",
+   "text": "በጉንዳንም ሸለቆ በመጡ ጊዜ አንዲት ጉንዳን «እናንተ ጉንዳኖች ሆይ! ወደ መኖሪያዎቻችሁ ግቡ ሱሌይማንና ሰራዊቱ እነሱ የማያውቁ ስሆኑ እንዳይሰባብሯችሁ\" አለች።"
+  }
  },
  "87:28:19": {
   "resource_id": 87,
@@ -1082,7 +1867,14 @@
    "The publisher's later revision of this translation, 28:19: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=28:19&to=28:19",
+   "read": "2026-07-27",
+   "text": "(ሙሳ) ያንን እርሱ ለሁለቱም ጠላት የሆነውን ሰው በኃይል ሊይዘው በፈለገም ጊዜ «ሙሳ ሆይ በትላንትናው ቀን ነፍስን እንደ ገደልክ ልትገድለኝ ትፈልጋለህን? በምድር ላይ ጨካኝ መሆን እንጅ ሌላ አትፈልግም ከመልካም ሰሪዎች መሆን አትፈልግም\" አለው።"
+  }
  },
  "87:28:48": {
   "resource_id": 87,
@@ -1096,7 +1888,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end puts the statement 'we disbelieve in all' as a question. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=28:48&to=28:48",
+   "read": "2026-07-27",
+   "text": "እውነቱም ከእኛ ዘንድ በመጣላቸው ጊዜ «ለሙሳ የተሰጠው ብጤ አይስሰጠውም ኖሯልን?» አሉ፡፡ «ከዚህ በፊት ሙሳ በተሰጠው አልካዱምን? የተረዳዱ ሁለት ድግምቶች ናቸው» አሉ፡፡ \"እኛ በሁሉም ከሃዲያን ነን አላሉምን?\"።"
+  }
  },
  "87:30:43": {
   "resource_id": 87,
@@ -1109,7 +1908,14 @@
    "The publisher's later revision of this translation, 30:43: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=30:43&to=30:43",
+   "read": "2026-07-27",
+   "text": "ለርሱ መመለስ የሌለው ቀን (የትንሣኤ ቀን) ከአላህ ሳይመጣ በፊት ፊትህን ወደ ቀጥተኛው ሃይማኖት (እስልምና) ቀጥ አድርግ። በዚያ ቀን (ወደ ገነትና ወደ እሳት) ይለያያሉ።"
+  }
  },
  "87:31:14": {
   "resource_id": 87,
@@ -1123,7 +1929,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'ውስጥነው' (two words run together) and 'መመለሸው' look like slips. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=31:14&to=31:14",
+   "read": "2026-07-27",
+   "text": "ሰውንም በወላጆቹ (በጎ እንዲያደርግ) በጥብቅ አዘዝነው፡፡ እናቱ ከድካም በላይ በሆነ ድካም አረገዘችው። ጡት መጣያው በሁለት አመት ውስጥነው። \"ለእኔም ለወላጆችህም አመስግን\" በማለት አዘዝነው። መመለሸው ወደ እኔ ብቻ ነው።"
+  }
  },
  "87:32:26": {
   "resource_id": 87,
@@ -1136,7 +1949,14 @@
    "The publisher's later revision of this translation, 32:26: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=32:26&to=32:26",
+   "read": "2026-07-27",
+   "text": "ከክፍለ ዘመናት ሰዎች ብዙዎችን ያጠፋን መሆናችን በመኖሪያዎቻቸው የሚሄዱ ሲሆኑ እነርሱ አልተገለጻላቸውምን? በዚህ ውስጥ አያሌ ምልክቶች አሉበት። አይሰሙምን?"
+  }
  },
  "87:33:25": {
   "resource_id": 87,
@@ -1149,7 +1969,14 @@
    "The publisher's later revision of this translation, 33:25: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=33:25&to=33:25",
+   "read": "2026-07-27",
+   "text": "እነዚያንም የካዱትን በቁጭታቸው የተመሉ መልካምን ነገር ያላገኙ ሆነው አላህ መለሳቸው። አማኞችንም አላህ መጋደልን በቃቸው። አላህ ብርቱና ሁሉን አሸናፊ ነውና።"
+  }
  },
  "87:34:31": {
   "resource_id": 87,
@@ -1163,7 +1990,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'በምቆሙ' and 'ኖሮትክክለኛ' (two words run together) look like slips. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=34:31&to=34:31",
+   "read": "2026-07-27",
+   "text": "እነዚያ የካዱትም በዚህ ቁርኣን በዚያ ከበፊቱ ባለውም (መጽሐፍ) በጭራሽ አናምንም አሉ፡፡ በዳዮች ከፊላቸው ወደ ከፊሉ ንግግርን የሚመላለሱ ሆነው በጌታቸው ዘንድ በምቆሙ ግዜ ብታይ ኖሮ (አስደናቂን ነገር ታይ ነበር)። እነዚያ የተዋረዱት ለእነዚያ ለኮሩት\"እናንተ ባልነበራችሁ ኖሮትክክለኛ አማኞች በሆንን ነበር።\" ይላሉ።"
+  }
  },
  "87:35:9": {
   "resource_id": 87,
@@ -1176,7 +2010,14 @@
    "The publisher's later revision of this translation, 35:9: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=35:9&to=35:9",
+   "read": "2026-07-27",
+   "text": "አላህም ያ ነፋሶችን የላከ ነው፡፡ ደመናዎችንም ትቀሰቅሳለች፤ ወደ ሙት (ድርቅ) አገርም እንነዳዋለን፡፡ በእርሱም ምድርን ከሞተች በኋላ ሕያው እናደርጋታለን፡፡ ሙታንንም መቀስቀስ ልክ እንደዚህ ነው።"
+  }
  },
  "87:35:25": {
   "resource_id": 87,
@@ -1190,7 +2031,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'መስረጃዎች' looks like a slip of spelling. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=35:25&to=35:25",
+   "read": "2026-07-27",
+   "text": "ቢያስተባብሉህም እነዚያ ከበፊታቸው የነበሩት በእርግጥ አስተባብለዋል፡፡ መልክተኞቻቸው በግልጽ መስረጃዎች፤ በጽሁፎችም፤ አብራሪ በሆነ መጽሃፍም መጥተዋቸዋል።"
+  }
  },
  "87:35:45": {
   "resource_id": 87,
@@ -1204,7 +2052,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end a lone letter 'ኝ' stands where the Arabic has 'but'. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=35:45&to=35:45",
+   "read": "2026-07-27",
+   "text": "አላህም ሰዎችን በሠሩት ኀጢአት ቢይዝ ኖሮ በወለሏ (በምድር) ላይ ምንም ተንቀሳቃሽ ባልተዋ ነበር። ኝ እስከተወሰነ ግዜ ድረስ ያቆያቸዋል። ግዜያቸው በመጣ ወቅት (በሃጢአታቸው ይቀጣቸዋል)። አላህ በባሮቹ ሁኔታ ሁሉ ተመልካች ነውና።"
+  }
  },
  "87:38:22": {
   "resource_id": 87,
@@ -1218,7 +2073,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The whole text, like the cut one, lacks the Arabic's 'they said' and the closing quotation mark: the later revision lacks them too, and the repair does not supply them. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=38:22&to=38:22",
+   "read": "2026-07-27",
+   "text": "በዳውድ ላይም በገቡ ጊዜ ከእነርሱም በደነገጠ ጊዜ «አትፍራ፤ (እኛ) ከፊላችን በከፊሉ ላይ ወሰን ያለፈ ሁለት ተከራካሪዎች ነን፡፡ በመካከላችንም በእውነት ፍረድ፡፡ አታዳላም፡፡ ወደ ትክክለኛው መንገድም ምረን።"
+  }
  },
  "87:38:23": {
   "resource_id": 87,
@@ -1232,7 +2094,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'አቸነፈኝ' looks like a slip of spelling. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=38:23&to=38:23",
+   "read": "2026-07-27",
+   "text": "«ይህ ወንድሜ ነው፤ ለእርሱ ዘጠና ዘጠኝ ሴቶች በጎች አሉት፡፡ ለኔም አንዲት ሴት በግ አለችኝ፤ እሷን ለእኔ አድርጋት አለኝ። በንግግርም አቸነፈኝ\" አለው።"
+  }
  },
  "87:39:32": {
   "resource_id": 87,
@@ -1246,7 +2115,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end closes with a gloss in brackets, '(አለ)'. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=39:32&to=39:32",
+   "read": "2026-07-27",
+   "text": "በአላህም ላይ ከዋሸ እውነቱንም በመጣለት ጊዜ ከአስተባበለ ሰው ይበልጥ በዳይ ማን ነው? ገሀነም ውስጥለከሃዲዎች መኖሪያ የለምን? (አለ)።"
+  }
  },
  "87:39:71": {
   "resource_id": 87,
@@ -1260,7 +2136,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end writes 'messengers' in another spelling than the start ('መል እክተኞች' beside 'መልክተኞች'), and 'የቅጣትቱ' looks like a slip of spelling. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=39:71&to=39:71",
+   "read": "2026-07-27",
+   "text": "እነዚያ የካዱትም የተከፋፈሉ ጭፍሮች ኾነው ወደ ገሀነም ይንነዳሉ፡፡ በመጧትም ጊዜ ደጃፎችዋ ይከፈታሉ፡፡ ዘበኞችዋም «ከእናንተ የኾኑ መልክተኞች የጌታችሁን አንቀጾች በናንተ ላይ የሚያነቡላችሁ የዚህንም ቀን መገናኘት የምያስጠነቅቋችሁ መል እክተኞች አልመጣችሁምን ነበርን?\" ይሏቸዋል። \"የለም መጥተውልናል። ግን የቅጣትቱ ቃል በከሃዲያን ላይ ተረጋገጠች\" ይላሉ።"
+  }
  },
  "87:40:50": {
   "resource_id": 87,
@@ -1274,7 +2157,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: In the added end 'በካንቱ' looks like a slip of spelling. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=40:50&to=40:50",
+   "read": "2026-07-27",
+   "text": "(ዘበኞቹም) «መልእክተኞቻችሁ በተዓምራቶች ይመጡላችሁ አልነበሩምን?» ይላሉ፡፡ (ከሓዲዎቹም) «እንዴታ መጥተውናል እንጅ፤ (ግን አስተባበልናቸው)» ይላሉ፡፡ \"እንግድያውስ ጸልዩ የከሃዲያን ጸሎት በካንቱ እንጂ አይደለም\" ይሏቸዋል።"
+  }
  },
  "87:41:50": {
   "resource_id": 87,
@@ -1288,7 +2178,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end adds the word 'Paradise' ('ገነት') without brackets. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=41:50&to=41:50",
+   "read": "2026-07-27",
+   "text": "ካገኘችውም መከራ በኋላ ከእኛ የኾነን እዝነት ብናቀምሰው «ይህ ለእኔ (በሥራዬ የተገባኝ) ነው፤ ሳዓቲቱም መጪ ናት ብዬ አላስብም። ወደ ጌታዬ ብመለስ (እንኳን) ለእኔ በርሱ ዘንድ መልካሚቱ ገነት በእርግጥ አለችልኝ\" ይላል። እነዚህም የካዱትን ስራዎቻቸውን በእርግጥ እንነግራቸዋለን። ከበረታውም ስቃይም በእርግጥ እናቀምሳቸዋለን።"
+  }
  },
  "87:45:15": {
   "resource_id": 87,
@@ -1301,7 +2198,14 @@
    "The publisher's later revision of this translation, 45:15: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=45:15&to=45:15",
+   "read": "2026-07-27",
+   "text": "መልካምን የሠራ ሰው ለነፍሱ ነው፡፡ ያከፋም ሰው በእርሷ ላይ ነው፡፡ ከዚያም ወደ ጌታችሁ ትመለሳላችሁ።"
+  }
  },
  "87:46:17": {
   "resource_id": 87,
@@ -1314,7 +2218,14 @@
    "The publisher's later revision of this translation, 46:17: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=46:17&to=46:17",
+   "read": "2026-07-27",
+   "text": "ያንንም ለወላጆቹ «ፎህ ለእናንተ ከእኔ በፊት የክፍል ዘመናት ሰዎች (ሳይወጡ) በእርግጥ ያለፉ ሲኾኑ (ከመቃብር) እንድወጥጣ ታስፈራሩኛላችሁን?» ያለውን ሁለቱም (ወላጆቹ) አላህን የሚለምኑ ሲኾኑ (ባታምን) «ወዮልህ፡፡ እመን፡፡ የአላህ ቀጠሮ እርግጠኛ ነው፡፡» \"ይህ የቀደምቶች ተረት እንጅ ሌላ አይደለም\" ይላል።"
+  }
  },
  "87:57:8": {
   "resource_id": 87,
@@ -1328,7 +2239,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end closes with a gloss in brackets, and 'የያዛችሁ ስሆን' looks garbled. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=57:8&to=57:8",
+   "read": "2026-07-27",
+   "text": "መልክተኛው በጌታችሁ እንድታምኑ የሚጠራችሁ ሲኾን (ጌታችሁ) ኪዳናችሁንም የያዛችሁ ስሆን በአላህ የማታምኑት ለናንተ ምን አላችሁ? የምታምኑ ብትሆኑ (ወደ እምነት ቸኩሉ)።"
+  }
  },
  "87:59:21": {
   "resource_id": 87,
@@ -1342,7 +2260,14 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-05), who cannot judge Amharic spelling with certainty, marked: The added end has no full stop, and says 'this example' in the singular where the Arabic has the plural. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=59:21&to=59:21",
+   "read": "2026-07-27",
+   "text": "ይህንን ቁርኣን በተራራ ላይ ባወረድነው ኖሮ ከአላህ ፍራቻ (የተነሳ) ተዋራጅ ተሰንጣቂ ኾኖ ባየሀው ነበር። ይህችንም ምሳሌ ይገመግሙ ዘንድ ለሰዎች እንገልጻለን"
+  }
  },
  "87:59:24": {
   "resource_id": 87,
@@ -1355,7 +2280,14 @@
    "The publisher's later revision of this translation, 59:24: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-05, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It has the whole ayah; the books' text is its start, letter for letter.",
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=59:24&to=59:24",
+   "read": "2026-07-27",
+   "text": "እርሱ አላህ ፈጣሪው (ከኢምንት) አስገኚው፣ ቅርጽን አሳማሪው ነው፡፡ ለእርሱ መልካሞች ስሞች አልሉት፡፡ በሰማያትና በምድርም ያለው ሁሉ ለእርሱ ያሞግሳል፡፡ እርሱም አሸናፊ ጥበበኛ ነው።"
+  }
  },
  "87:33:5": {
   "resource_id": 87,
@@ -1363,12 +2295,24 @@
   "verse_key": "33:5",
   "defect": "The ayah stops inside a bracket, before its last sentence.",
   "upstream": "ለአባቶቻቸው (በማስጠጋት) ጥሯቸው፡፡ እርሱ አላህ ዘንድ ትክክለኛ ነው፡፡ አባቶቻቸውንም ባታውቁ በሃይማኖት ወንድሞቻችሁና ዘመዶቻችሁ ናቸው፡፡ በእርሱ በተሳሳታችሁበት ነገርም በእናንተ ላይ ኀጢአት የለባችሁም፡፡ ግን ልቦቻችሁ ዐውቀው በሠሩት (ኀጢአት",
-  "fixed": "ለአባቶቻቸው (በማስጠጋት) ጥሯቸው፡፡ እርሱ አላህ ዘንድ ትክክለኛ ነው፡፡ አባቶቻቸውንም ባታውቁ በሃይማኖት ወንድሞቻችሁና ዘመዶቻችሁ ናቸው፡፡ በእርሱ በተሳሳታችሁበት ነገርም በእናንተ ላይ ኀጢአት የለባችሁም፡፡ ግን ልቦቻችሁ ዐውቀው በሠሩት (ኀጢአት) አለባችሁ። አላህ መሃሪና አዛኝ ነው።",
+  "fixed": "ለአባቶቻቸው (በማስጠጋት) ጥሯቸው፡፡ እርሱ አላህ ዘንድ ትክክለኛ ነው፡፡ አባቶቻቸውንም ባታውቁ በሃይማኖት ወንድሞቻችሁና ዘመዶቻችሁ ናቸው፡፡ በእርሱ በተሳሳታችሁበት ነገርም በእናንተ ላይ ኀጢአት የለባችሁም፡፡ ግን ልቦቻችሁ ዐውቀው በሠራችሁት (ስህተት ኀጢአት) አለባችሁ። አላህ መሃሪና አዛኝ ነው።",
   "sources": [
-   "The publisher's later revision of this translation, 33:5: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). The books' text stops at the word 'ኀጢአት', inside a bracket; what the later revision has after that same word is added: ') አለባችሁ። አላህ መሃሪና አዛኝ ነው።'. The books' own words are all kept.",
-   "Not taken: the later revision words the clause before it anew ('በሠራችሁት (ስህተት ኀጢአት)' where the books have 'በሠሩት (ኀጢአት'). The added end is the later revision's own typing (another full stop)."
+   "The publisher's later revision of this translation, 33:5, whole: QUL's translation 87, and the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2, read on 2026-12-06), which has the same text letter for letter (one witness, not two).",
+   "From 2026-12-06 to 2026-12-08 this entry kept the books' own words and added only the later revision's end, because the later revision words the clause before the cut anew ('በሠራችሁት (ስህተት ኀጢአት)' where the books' text has 'በሠሩት (ኀጢአት') and a reader had judged the books' verb closer to the Arabic. That was a mix no copy has, made on a reading: under the rule of 2026-12-08 the ayah is the witness's, whole, like the other ayahs of this text that were cut."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-08",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=33:5&to=33:5",
+   "read": "2026-07-27",
+   "text": "ለአባቶቻቸው (በማስጠጋት) ጥሯቸው፡፡ እርሱ አላህ ዘንድ ትክክለኛ ነው፡፡ አባቶቻቸውንም ባታውቁ በሃይማኖት ወንድሞቻችሁና ዘመዶቻችሁ ናቸው፡፡ በእርሱ በተሳሳታችሁበት ነገርም በእናንተ ላይ ኀጢአት የለባችሁም፡፡ ግን ልቦቻችሁ ዐውቀው በሠራችሁት (ስህተት ኀጢአት) አለባችሁ። አላህ መሃሪና አዛኝ ነው።"
+  },
+  "owner": {
+   "words": "agree",
+   "to": "the report of 2026-12-07 listed eight things outside a ground a program can check, with advice for each; this is the advice to take the publisher's later revision's ayah whole (the fifth of the eight), although that revision words the clause before the cut anew, so the served text is not the plain start of it",
+   "day": "2026-12-08"
+  }
  },
  "87:24:11": {
   "resource_id": 87,
@@ -1382,7 +2326,15 @@
    "The later revision's text is taken as the publisher has it (the end is typed by another hand: another full stop, plain quotation marks): a repair writes no words of its own.",
    "A second reader (2026-12-06), who cannot judge Amharic spelling with certainty, marked: In the added part 'ለእያንዳዱ' looks like a slip for 'ለእያንዳንዱ', and it spells 'ሃጥአት' where this translation elsewhere spells 'ኀጢአት'. Left as the publisher has it."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=24:11&to=24:11",
+   "read": "2026-07-27",
+   "text": "እነዚያ መጥፎን ውሸት ያመጡ ከናንተው የኾኑ ጭፍሮች ናቸው፡፡ ለእናንተ ክፉ ነገር እንደሆነ አታስቡት። በእውነቱ እሱ ለናንተ መልካም ነገር ነው። ከእነሱ ለእያንዳዱ ሰው ከሃጥአት የሰራው ስራ ዋጋ አለው። ያም ከነሱ ትልቁን ሃጥአት የተሸከመው ለርሱ ከባድ ቅጣት አለው።"
+  },
+  "waits": "The served text is the start of the later revision's ayah but for its last word, which that revision words anew: a program cannot show a plain cut."
  },
  "87:6:91": {
   "resource_id": 87,
@@ -1395,7 +2347,19 @@
    "The books' own words, moved back from the start of 6:92: '«አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡'. No word is added or taken away.",
    "The publisher's later revision of this translation, 6:91 and 6:92: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 6:91 with this sentence and begins 6:92 after it. The Arabic of 6:91 ends with 'Say: Allah. Then leave them to play in their vain talk'."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "moved",
+  "from": [
+   "6:91",
+   "6:92"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=6:91&to=6:91",
+   "read": "2026-07-27",
+   "text": "«አላህ በሰው ላይ ምንም አላወረደም» ባሉም ጊዜ አላህን ተገቢ ክብሩን አላከበሩትም፡፡ (እንዲህ) በላቸው፡- «ያንን ብርሃንና ለሰዎች መሪ ኾኖ ሙሳ ያመጣውን መጽሐፍ ክፍልፍሎች የምታደርጉት ስትኾኑ ማን አወረደው (የወደዳችኋትን) ትገልጿታላችሁ ብዙውንም ትደብቃላችሁ፡፡ እናንተም አባቶቻችሁም ያላወቃችሁትን ተስተማራችሁ፤«አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡"
+  }
  },
  "87:6:92": {
   "resource_id": 87,
@@ -1408,7 +2372,18 @@
    "The books' own words: the first sentence, '«አላህ (አወረደው)» በላቸው፡፡ ከዚያም በውሸታቸው ውስጥ የሚጫወቱ ሲኾኑ ተዋቸው፡፡', is moved to the end of 6:91, where it belongs. No word is added or taken away.",
    "The publisher's later revision of this translation, 6:91 and 6:92: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 6:91 with this sentence and begins 6:92 after it. The Arabic of 6:91 ends with 'Say: Allah. Then leave them to play in their vain talk'."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "moved",
+  "from": [
+   "6:92"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=6:92&to=6:92",
+   "read": "2026-07-27",
+   "text": "ይህም ያወረድነው የኾነ ብሩክ ያንንም በፊቱ የነበረውን (መጽሐፍ) አረጋጋጭ መጽሐፍ ነው፡፡ የከተሞችን እናት (መካን) እና በዙሪያዋ ያሉትንም ሰዎች ልታስጠነቅቅበት (አወረድነው)፡፡ እነዚያም በመጨረሻይቱ ዓለም የሚያምኑት እነርሱ በሶላታቸው ላይ የሚጠባበቁ ሲኾኑ በርሱ ያምናሉ፡፡"
+  }
  },
  "87:42:45": {
   "resource_id": 87,
@@ -1421,7 +2396,19 @@
    "The books' own words, moved back from the start of 42:46: 'ንቁ! በደለኞች በእርግጥ በዘውታሪ ስቃይ ውስጥ ናቸው፡፡'. No word is added or taken away.",
    "The publisher's later revision of this translation, 42:45 and 42:46: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 42:45 with this sentence and begins 42:46 after it, in another wording of the sentence (the books' own words are kept). The Arabic of 42:45 ends with 'Truly, the wrongdoers are in a lasting punishment'."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "moved",
+  "from": [
+   "42:45",
+   "42:46"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=42:45&to=42:45",
+   "read": "2026-07-27",
+   "text": "ከውርደት የተነሳ ፈሪዎች ኾነው በዓይን ስርቆት ወደእርሷ (ወደ እሳት) እያስተዋሉ በእርሷ ላይ የሚቀረቡ ሲኾኑ ታያቸዋለህ፡፡ እነዚያም ያመኑት፡- «በእርግጥ ከሳሪዎቹ እነዚያ ነፍሶቻቸውንና ቤተሰቦቻቸውን በትንሣኤ ቀን ያከሰሩት ናቸው» ይላሉ፡፡ አስተውሉ በደለኞች በእርግጥ ዘውታሪ ስቃይ ውስጥ ናቸው።"
+  }
  },
  "87:42:46": {
   "resource_id": 87,
@@ -1434,7 +2421,18 @@
    "The books' own words: the first sentence, 'ንቁ! በደለኞች በእርግጥ በዘውታሪ ስቃይ ውስጥ ናቸው፡፡', is moved to the end of 42:45, where it belongs. No word is added or taken away.",
    "The publisher's later revision of this translation, 42:45 and 42:46: read on the publishers' own site (QuranEnc, amharic_sadiq, version 1.1.2) on 2026-12-06, and in QUL's translation 87, which is the same text letter for letter (one witness, not two). It ends 42:45 with this sentence and begins 42:46 after it, in another wording of the sentence (the books' own words are kept). The Arabic of 42:45 ends with 'Truly, the wrongdoers are in a lasting punishment'."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "moved",
+  "from": [
+   "42:46"
+  ],
+  "placed_by": "second-copy",
+  "witness": {
+   "what": "QUL's translation 87: the publisher's later revision of this translation (the publishers' own site has the same text letter for letter: one witness, not two)",
+   "address": "https://qul.tarteel.ai/api/v1/translations/87/by_range?from=42:46&to=42:46",
+   "read": "2026-07-27",
+   "text": "ለእነርሱም ከአላህ ሌላ የሚረዷቸው ዘመዶች ምንም አልነበሩዋቸውም፡፡ አላህም የሚያጠመው ሰው ለእርሱ (ወደ እውነት) ምንም መንገድ የለውም፡፡"
+  }
  },
  "qul:217:89:29": {
   "resource_id": 217,
@@ -1448,6 +2446,18 @@
    "The words cut from the end are those of 89:30 of this translation, without its opening 'and'.",
    "QUL's copy (217), which the books take from 2026-12-06 on, holds the same doubled text as the copy they took before (Quran.com 217), with a closing mark: the repair of 2026-12-05, under this copy's key."
   ],
-  "patched": "2026-12-06"
+  "patched": "2026-12-06",
+  "ground": "doubled",
+  "from": [
+   "89:30"
+  ],
+  "from_texts": {
+   "89:30": "І увійди до раю Мого!"
+  },
+  "owner": {
+   "words": "agree",
+   "to": "the report of 2026-12-07 listed eight things outside a ground a program can check, with advice for each; this is the advice to keep this cut (the second of the eight): the words taken out are those of 89:30 but for its first word 'І' (And) and a capital letter",
+   "day": "2026-12-08"
+  }
  }
 }

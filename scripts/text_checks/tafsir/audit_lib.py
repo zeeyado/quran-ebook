@@ -43,6 +43,14 @@ def _repo_root() -> Path:
 
 REPO = _repo_root()
 
+# The package of THIS tree comes first, also when a script runs isolated (-I) or in a copy
+# of the repository beside an installed one: a check must read the loaders and the repair
+# file of the tree it stands in, not those of the installed package.
+import sys  # noqa: E402
+
+if str(REPO / "src") not in sys.path:
+    sys.path.insert(0, str(REPO / "src"))
+
 
 # ---------------------------------------------------------------------------
 # No network, in any form

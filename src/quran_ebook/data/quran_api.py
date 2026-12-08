@@ -16,6 +16,7 @@ from pathlib import Path
 import click
 import httpx
 
+from .. import repair_rule
 from ..models import Ayah, Footnote, Mushaf, Surah, Word
 from .cache import (
     OfflineCacheMiss, cache_get, cache_set, get_cache_dir, get_stale_policy,
@@ -58,7 +59,10 @@ def _get_footnote_patches() -> dict:
 # "<source>:<translation id>:<surah>:<ayah>" for another source ("qul").
 # Like a footnote patch, each entry pins the exact damaged upstream text, so
 # the repair applies only while upstream still has it: an upstream fix wins
-# by itself.
+# by itself. Every entry names what it rests on, and the file is refused when
+# an entry rests on nothing a program can check (repair_rule: the source's own
+# words moved, a text served twice, a second copy of a text that is cut short,
+# a correction the source announced; never a reading).
 _TRANSLATION_PATCHES_PATH = (
     Path(__file__).resolve().parent.parent.parent.parent
     / "data" / "translation_patches.json"
@@ -74,6 +78,8 @@ def _get_translation_patches() -> dict:
                 _TRANSLATION_PATCHES_PATH.read_text(encoding="utf-8"))
         except FileNotFoundError:
             loaded = {}
+        if loaded:
+            repair_rule.require(loaded, repair_rule.notes_on_record())
         _translation_patches = {
             k: v for k, v in loaded.items() if not k.startswith("_")}
     return _translation_patches
@@ -100,21 +106,38 @@ def _apply_translation_patches(
             if k.startswith(prefix)}
     if not hits:
         return verses
-    out = list(verses)
+    # Every entry of the chapter is held against the text as it is served BEFORE any is applied:
+    # the entries of a chapter rest on each other (a text moved from one ayah to the next), so
+    # one that no longer fits must stop the chapter, never leave it half repaired.
+    # A surah's entries stand or fall together: every one fits the text as served (then all are
+    # applied), or the source already serves every repaired text (then none is). Anything between
+    # stops the build, never a half-repaired surah.
+    as_pinned, repaired_at_source = [], []
     for key, patch in hits.items():
         ayah = int(key.rsplit(":", 1)[1])
-        if not 1 <= ayah <= len(out):
-            continue
-        raw = out[ayah - 1].get("text", "")
-        if _squash_ws(raw) == _squash_ws(patch["fixed"]):
-            continue  # upstream now serves the repaired text
+        if not 1 <= ayah <= len(verses):
+            raise repair_rule.RepairRuleError(
+                f"the repair {key} names an ayah that surah {chapter_number} of this text does not have "
+                f"({len(verses)} ayahs): data/translation_patches.json")
+        raw = verses[ayah - 1].get("text", "")
         if _squash_ws(raw) == _squash_ws(patch["upstream"]):
-            out[ayah - 1] = {**out[ayah - 1], "text": patch["fixed"]}
+            as_pinned.append((ayah, patch))
+        elif _squash_ws(raw) == _squash_ws(patch["fixed"]):
+            repaired_at_source.append(key)
         else:
-            click.echo(
-                f"  NOTE: translation {resource_id}, ayah {chapter_number}:{ayah} "
-                "no longer matches its pinned damaged text. Repair skipped; "
-                "review data/translation_patches.json against upstream")
+            raise repair_rule.RepairRuleError(
+                f"translation {resource_id}, ayah {chapter_number}:{ayah}: the source no longer serves the text "
+                f"that the repair {key} pins, and it does not serve the repaired text either. A repair applies "
+                "only to the text it pins: look at the entry again (data/translation_patches.json), and at "
+                "the entries of the same surah that take their text from this ayah")
+    if as_pinned and repaired_at_source:
+        raise repair_rule.RepairRuleError(
+            f"translation {resource_id}, surah {chapter_number}: the source now serves the repaired text at "
+            f"{', '.join(repaired_at_source)} and still the pinned one at the other repaired ayahs of the surah. "
+            "The entries of a surah rest on each other: look at them again (data/translation_patches.json)")
+    out = list(verses)
+    for ayah, patch in as_pinned:
+        out[ayah - 1] = {**verses[ayah - 1], "text": patch["fixed"]}
     return out
 
 

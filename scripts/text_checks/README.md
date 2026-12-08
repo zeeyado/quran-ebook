@@ -44,6 +44,10 @@ quran-ebook texts repairs --notes                      # the repaired notes
 quran-ebook texts repairs --day 2026-12-05 --json --set release_set.txt
                                                        # the same as one JSON document (see "Showing the repairs to a person")
 
+# The rule for repairs, on made-up cases and on the repair file: every entry rests on a ground a program can check
+python scripts/check_repair_rule.py
+python scripts/check_repair_rule.py --list             # every entry with its ground and its standing
+
 # Every repair read against the ayahs beside it (a second; run it after any change to the repair file)
 python -I scripts/text_checks/translations/repairs_check.py
 python -I scripts/text_checks/translations/repairs_check.py --proposed <a file of repairs not written yet>
@@ -89,19 +93,47 @@ A fault found by reading a book is a sign that a check is missing: add the check
 
 ## How a fault is repaired
 
-One way for every fault, so that a repair is never one reader's view of one copy. Work through `quran-ebook texts faults --set release_set.txt` from the top: the heaviest kind first.
+**The rule (2026-12-08): a repair rests on facts a program can check, never on a reading of the language.** `src/quran_ebook/repair_rule.py` holds it. Every entry of `data/translation_patches.json` names its ground and carries its evidence, and the loader refuses the file when an entry does not pass. The program checks two things: that no character of the new text is the repairer's own, and that the served text stands to the evidence in the way the entry's ground says.
+
+| Ground | The facts the program checks | The evidence in the entry |
+|---|---|---|
+| `moved` | The new text is the source's own, taken from the ayahs it is served at: a text one ayah off, two ayahs served as one, an ayah's end served at the next ayah. Every such ayah has an entry of its own, and the entries take each served word exactly once: a text is not copied and not cut | `from` (the ayahs), `placed_by`: `second-copy` with a `witness` that has the text at the new ayah, or `names` (the names and numbers of the Arabic; only in the runs the rule lists, where no second copy has the texts in order) |
+| `doubled` | Nothing is put in. The ayah is served as one text twice in a row; or it is served with the whole text of the ayah before or after it at its start or end | for a neighbour: `from`, and `from_texts` where that ayah has no entry |
+| `second-copy` | The new text is a second public copy's ayah (or the served text with that copy's end put in), and the served text is the start of the witness's ayah, or another entry moves its whole served text away | `witness`: which copy, its public address, the day it was read, its text at this ayah |
+| `announced` | The source's own note about this ayah of this text is on record, and the new text is its corrected ayah | `announcement` (the note in `data/source_watch.json`) and the corrected ayah as the `witness` |
+
+**What a program cannot show** is which of two texts that differ is the right one. A served text that is the start of a second copy's ayah may be cut short, or the second copy may have words more: five ayahs of one text are on record as complete although a later revision continues each of them. So an entry's standing says how far the program's word goes:
+
+- `proven`: the source itself or the text itself shows it, and nothing rests on a choice between two texts: a correction the source announced, a text served twice.
+- `by-copy`: the facts are checked by program. That the second copy is the right one of the two is the premise of the kind, not a thing a program shows.
+- `by-names`: the words are checked to be the source's own, each served word once, one ayah off the same way across a run the rule lists. That the run is off, and where it starts, is told by the names and numbers of the Arabic.
+- `owner`: the facts of no kind hold; the owner has ruled to keep the entry, with their words and the day in it.
+- `waits`: the facts of no kind hold; the entry was on file before the rule, and the owner has not ruled yet.
+
+Which entries of a kind were written was chosen by reading: a kind's facts hold at more ayahs than are repaired. The kinds are the owner's to accept or to decline as kinds. The entries that stand as `owner` or `waits` are named in the rule's module with a pin of their two texts: no other entry can take such a standing, and a named one loses it when a text changes. The gate names the entries that wait, and a release stops on them.
+
+**What is no repair.** Two copies that differ in a way no kind covers (a clause one has and the other lacks inside the ayah, a word written otherwise, a stretch one has more) do not say which of them is right. A find of that sort, and any find that rests on a reading, a person's or a model's, is not lost: it is an open fault of the text, with everything that was found and whose reading it is, and a point for a report to the source, who can check it against the print. A second reader does not turn a reading into a ground.
+
+`python scripts/check_repair_rule.py` tries the rule on made-up cases (what it must let through and what it must refuse), holds the repair file to it, and compares what the file records with the sources on the machine; `--list` prints every entry with its ground and its standing.
+
+**Two layers.** The first reads the repair file alone and trusts what it records; the loader runs it on every load. The second compares every recorded text (the pinned served text, the text of another ayah, the witness) with the sources on the machine, so that a wrong record cannot pass as proof; the gate runs both and stops on a difference. A witness that is not in the data cache cannot be compared: fetch it through the loader first. **The loader stops** when a pinned text is neither what the source serves nor the repaired text: the entries of a surah rest on each other, so a surah is never left half repaired. After a fetch in which a source changed a repaired ayah, look at the entry again.
+
+**A rule is proven on what it must refuse.** Before a change to the rule lands: run it on the repairs that were taken out, each under every ground with the best evidence there is, and let a second reviewer try to break it. The first form of this rule passed every entry on file and would have let through 14 repairs that a reading had decided.
+
+One way for every fault. Work through `quran-ebook texts faults --set release_set.txt` from the top: the heaviest kind first.
 
 | # | Step | What it leaves behind |
 |---|---|---|
 | 1 | **Name the fault.** Its line in `data/texts.json` says where, what, how heavy, whose | the line, `"state": "open"` |
-| 2 | **Find a witness that is not the same copy.** In this order: the source's own change notes (`quran-ebook sources watch`); a copy of another origin (the publisher's own edition, or another place's copy that does not have the fault); the Arabic of the ayah, where a name or a number stands at one ayah only, or where the text itself shows the fault (an ayah's words twice, the next ayah's words after its own) | what the witness is and where it came from |
-| 3 | **Write the repair** where its kind belongs: `data/translation_patches.json` for an ayah's text (every source's texts pass through it: the key is `<id>:<surah>:<ayah>` for Quran.com, `qul:<id>:...`, `local:<edition>:...` for a text bundled here, `fawazahmed0:<edition>:...`), `data/footnote_patches.json` for a note, the loader only for a fault of a whole kind. The entry names its witness | the entry |
-| 4 | **Read the repair against its neighbours** (a program: `repairs_check.py --proposed <file>`). Two questions: does text the repair ADDS stand in the ayah before or after it already (it would then stand twice), and do words the repair CUTS stand anywhere else (if not, they leave the book, and they may be the one witness of what another ayah lacks). The places at the top of its two lists are read | the two lists, and what was read at each place on top |
-| 5 | **A second reading.** A reader who has not seen the first one's reasoning reads the repair against the raw sources: is the fault real, does the witness say what the repair says, is anything else touched | "holds", or the point where it does not |
-| 6 | **Apply only what both hold.** What they do not agree on stays open | |
+| 2 | **Look for what a program can check.** The source's own change notes (`quran-ebook sources watch`); the same source's text at the ayahs around it (is this ayah's text served one ayah off, twice, or at the next ayah); a copy of another origin (the publisher's own edition, another place's copy), compared over the whole text first, so that it is known what that copy is | which of the four grounds holds, and its evidence |
+| 3 | **No ground: no repair.** The fault's line stays open and says what was found: what each copy has, what a reading suggests and whose reading it is ("by an AI model; no person has checked it"). It is a point for a report to the source (`quran-ebook sources report <place>`). The owner can still decide: accept, defer with a note, or the text out | the line, with `copies` and `found_by` |
+| 4 | **Write the entry** with its ground and its evidence: `data/translation_patches.json` for an ayah's text (every source's texts pass through it: the key is `<id>:<surah>:<ayah>` for Quran.com, `qul:<id>:...`, `local:<edition>:...` for a text bundled here, `fawazahmed0:<edition>:...`), `data/footnote_patches.json` for a note, the loader only for a fault of a whole kind | the entry |
+| 5 | **Hold it to the rule:** `python scripts/check_repair_rule.py` | its standing, or the reason it is refused |
+| 6 | **Read the repair against its neighbours** (a program that reads the surah as served: `repairs_check.py --proposed <file>`). Two questions: does text the repair ADDS stand in the ayah before or after it already (it would then stand twice), and do words the repair CUTS stand anywhere else (if not, they would leave the book: such a cut is no repair) | the two lists, and what was read at each place on top |
 | 7 | **Check and record.** The suite for the text's kind: the fault is gone and no count of a reliable check has risen. Then `record.py`, and the fault's line says `"state": "repaired"` | the new digest and counts in the list |
 | 8 | **Know which books change.** `quran-ebook books expect --set release_set.txt --against test` names them from the record of what each book is made of, before anything is built; the build then checks it | the books of the next publish |
-| 9 | **What cannot be repaired goes to a person as one line**: accept, defer with a note, or the text out | the decision in the fault's line |
+
+A reading still has its use: it casts the net. A reader, a person or a model, who is given both copies and the Arabic finds faults that no check finds. What a reading finds is written down as a fault and reported; what a program can then show about it decides whether it is repaired.
 
 ### Showing the repairs to a person
 
@@ -117,14 +149,14 @@ A walk through the repairs that a person can check by eye:
 Rules of thumb, each learned from a repair that went wrong first:
 
 - **Copies that agree letter for letter are one copy.** Three places can serve the same faulty text. A witness counts only when its origin is another.
-- **A repair moves or restores the source's own words.** It never writes new ones. Where a whole newer revision of a text is the cure, that revision goes through the whole suite as a new text before it replaces the old one.
+- **A repair moves or restores the source's own words.** It never writes new ones, and it never sets a mark of the repairer's own: a second copy's ayah is taken as that copy writes it, punctuation included. Where a whole newer revision of a text is the cure, that revision goes through the whole suite as a new text before it replaces the old one.
 - **Nothing is said beyond what the check can see.** A comparison that reads short entries proves nothing about long ones; a count comes from the output, not from memory.
 - **Know what the other copy is before it is a witness.** Count the ayahs that are the same in both copies, spaces and punctuation aside (marks count as letters: in Thai and the Indic scripts the vowels are marks, and a count of letters alone calls different ayahs the same). All of them: one copy, no witness. Nearly all: the same edition, a witness where the two differ. About half: another revision of the translation; its words are a later state of the text, and an entry that takes them says so.
 - **Read the next ayah before an end is restored.** An ayah that stops early may have its end at the start of the next ayah of the same copy. Then the repair is a move of the source's own words; an end taken from another copy would stand twice.
 - **A fault's line is a pointer, not a measure.** Read the place anew against the other copy before the repair is written: the line may name one ayah of a stretch, or half of the ayahs.
-- **Before words are cut, ask where else they stand.** A stray piece after an ayah is often a damaged copy of another ayah's end, and it can hold words that the other ayah has lost. The cut is still right; the entry then says which words stand nowhere else, and the other ayah's fault line names the piece as a witness.
+- **Before words are cut, ask where else they stand.** A stray piece after an ayah is often a damaged copy of another ayah's end, and it can hold words that the other ayah has lost. Words that stand nowhere else letter for letter are not cut by a repair: the piece is an open fault of both ayahs, and a point for the source.
 - **A batch is sized by a count over the whole text.** Before a number of damaged ayahs is given to anyone, compare the copy with its witness over every ayah (where does one hold a stretch the other lacks, the longest first) and read the list down. A reader's estimate from a sample is not a count: one text was called "about 40 damaged ayahs" and had 105.
-- **Ask first whether a better copy of the whole text exists.** A copy that is damaged in a hundred ayahs is not patched ayah by ayah when another typing or a later revision of the same translation is whole there. The better copy becomes the text (as a new text: the whole suite, its own entry in the list), and the repairs are the places where the better copy is wrong, with the old copy as their witness.
+- **Ask first whether a better copy of the whole text exists.** A copy that is damaged in a hundred ayahs is not patched ayah by ayah when another typing or a later revision of the same translation is whole there. The better copy becomes the text (as a new text: the whole suite, its own entry in the list), by the owner's decision. Where the better copy differs from the old one, a program cannot say which is right: those places are open faults and points for the source, not repairs.
 - **Read both copies against the original.** The better copy has faults of its own. A reader who gets both texts and the Arabic and is asked for the state of each finds them; a reader who is asked only what is wrong with the damaged copy does not.
 - **A verdict from a short excerpt is a pointer.** A reader who sees a few letters around a difference can say which reading looks right; whether it IS right needs the whole ayah. At one ayah the copy had a clause twice ("let your daughters live", twice), the other copy had "let your sons live" as the first of the two, and the excerpt made that look like the right word. The second reader, with the whole ayah and the Arabic, stopped it.
 - **A mark without its note is taken out, and counted.** A source may serve a translation's note marks without the notes. An empty note in a book is worse than none: the marks are taken out at loading, the count is written into the text's entry as a fault of the kind "missing", and it is decided like any other fault.

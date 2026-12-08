@@ -27,6 +27,14 @@ def repo_root() -> Path:
     raise SystemExit("repository root not found above " + str(here))
 
 
+# The package of THIS tree comes first, also when a script runs isolated (-I) or in a copy
+# of the repository beside an installed one: a check must read the loaders and the repair
+# file of the tree it stands in, not those of the installed package.
+import sys  # noqa: E402
+
+if str(repo_root() / "src") not in sys.path:
+    sys.path.insert(0, str(repo_root() / "src"))
+
 TRIED_REQUESTS: list[str] = []
 
 

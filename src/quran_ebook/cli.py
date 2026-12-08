@@ -668,6 +668,39 @@ def texts_gate(config_paths: tuple[str, ...], set_file: str | None, release: boo
         click.secho("Provide config paths, or use --set.", fg="red", err=True)
         raise SystemExit(1)
 
+    # The repairs first: a build refuses the repair file when an entry rests on nothing a
+    # program can check, so nothing could be loaded after that.
+    from . import repair_rule as R
+
+    repairs = json.loads((_REPO_ROOT / "data" / "translation_patches.json").read_text(encoding="utf-8"))
+    notes = R.notes_on_record()
+    repair_count = R.counts(repairs, notes)
+    repair_waits = R.waiting(repairs, notes)
+    click.echo(f"repairs of ayahs: {sum(repair_count.values())}; {repair_count['proven']} proven by program, "
+               f"{repair_count['by-copy']} resting on a second copy, "
+               f"{repair_count['by-names']} on the names and numbers of the Arabic "
+               f"(for both the words and the facts are checked by program), "
+               f"{repair_count['owner']} kept on the owner's word, {repair_count['waits']} wait for the owner's word, "
+               f"{repair_count['refused']} refused")
+    for key, why in repair_waits.items():
+        click.echo(f"  waits: {key} {repairs[key].get('edition', '')}: {why}")
+    refused_repairs = R.faults(repairs, notes)
+    if refused_repairs:
+        for key, reasons in refused_repairs.items():
+            click.secho(f"  STOP: the repair {key}: {reasons[0]}", fg="red", err=True)
+        click.secho("  A repair rests on the source's own words, a text served twice, a second copy of a text "
+                    "that is cut short, or a correction the source announced. What rests on a reading is an "
+                    "open fault of the text (data/texts.json), not a repair.", fg="red", err=True)
+        raise SystemExit(1)
+    # what the entries record, against the sources on this machine: a wrong record is no proof
+    compared, not_as_recorded = R.evidence(repairs, _REPO_ROOT)
+    click.echo("  the repairs' recorded texts against the sources on this machine: "
+               + "; ".join(f"{n} {what}" for what, n in sorted(compared.items())))
+    if not_as_recorded:
+        for line in not_as_recorded:
+            click.secho(f"  STOP: {line}", fg="red", err=True)
+        raise SystemExit(1)
+
     entries = T.load_list()
     wanted = T.texts_of_configs(load_config(p) for p in config_paths)
     # one line per text: its forms (the numberings it is laid on) together
@@ -713,11 +746,15 @@ def texts_gate(config_paths: tuple[str, ...], set_file: str | None, release: boo
         click.echo(f"  known, put off: {line}")
     for line in stops:
         click.secho(f"  STOP: {line}", fg="red", err=True)
-    if stops or (release and waiting):
+    if stops or (release and (waiting or repair_waits)):
         if release and waiting and not stops:
             click.secho("  A release needs a decision on each open fault (data/texts.json): "
                         "repaired, accepted, deferred with a note, or the text out.",
                         fg="red", err=True)
+        if release and repair_waits and not stops:
+            click.secho("  A release needs the owner's word on each repair that waits "
+                        "(data/translation_patches.json): keep, with their words and the day under "
+                        "\"owner\", or the repair out and its fault open.", fg="red", err=True)
         raise SystemExit(1)
     click.secho("  the gate is passed", fg="green")
 
@@ -942,7 +979,24 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
         click.echo(f"{shown} repaired note(s) shown")
         return
 
+    from . import repair_rule as R
+
     entries = json.loads((_REPO_ROOT / "data" / "translation_patches.json").read_text(encoding="utf-8"))
+    standing = R.standings(entries, R.notes_on_record())
+    stands = {"proven": "proven by program",
+              "by-copy": "the facts checked by program; that the second copy is the right one is the kind's premise",
+              "by-names": "the words checked by program; the place told by the names and numbers of the Arabic",
+              "owner": "kept on the owner's word",
+              "waits": "waits for the owner's word", "refused": "REFUSED by the rule"}
+
+    def rests_on(key: str, e: dict) -> str:
+        how = {"moved": "the source's own words, moved", "doubled": "a text served twice, once taken out",
+               "second-copy": "a second copy of the same translation",
+               "announced": "a correction the source announced"}.get(e.get("ground"), "no ground named")
+        if e.get("ground") == "moved" and e.get("placed_by") == "second-copy":
+            how += " (placed by a second copy)"
+        return f"{how}; {stands[standing[key][0]]}"
+
     on_file = shown = 0
     rows = []
     for key, e in entries.items():
@@ -969,6 +1023,10 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
                    "taken_out": cut, "put_in": added,
                    "before": e["upstream"], "after": e["fixed"],
                    "how_we_know": as_list(e.get("sources")),
+                   "rests_on": e.get("ground"), "standing": standing[key][0],
+                   "taken_from": e.get("from"), "placed_by": e.get("placed_by"),
+                   "witness": e.get("witness"), "announcement": e.get("announcement"),
+                   "owner": e.get("owner"), "waits": e.get("waits"),
                    "in_a_book": place(surah, ayah)}
             if books_of is not None:
                 row["books"] = books_of.get(text, [])
@@ -977,6 +1035,9 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
         click.echo(f"{key}   {e.get('edition', '?')}   ayah {e.get('verse_key', '?')}   "
                    f"repaired {patched or '(day not recorded)'}")
         click.echo(f"    what was wrong: {e.get('defect', '')}")
+        click.echo(f"    rests on: {rests_on(key, e)}")
+        if e.get("waits"):
+            click.echo(f"    a program cannot show: {e['waits']}")
         for piece in cut:
             click.echo(f"    taken out: {piece}")
         for piece in added:
@@ -990,7 +1051,13 @@ def texts_repairs(day: str | None, since: str | None, text_key: str | None, full
         click.echo(json.dumps({
             "about": "Repairs of ayahs in translations (data/translation_patches.json). 'before' is the "
                      "ayah as the source serves it, 'after' as the books print it; 'taken_out' and "
-                     "'put_in' are the stretches of words that differ. 'text' is the text's key in the "
+                     "'put_in' are the stretches of words that differ. 'rests_on' is the repair's ground "
+                     "(moved, doubled, second-copy, announced) and 'standing' what the rule's program says "
+                     "of it: proven, by-copy (the facts checked; that the second copy is the right one of "
+                     "the two is the kind's premise), by-names (the words checked; the place told by the names "
+                     "and numbers of the Arabic), owner (kept on the owner's word), waits (for that word); 'taken_from', "
+                     "'placed_by', 'witness', 'announcement', 'owner' and 'waits' are its evidence. "
+                     "'text' is the text's key in the "
                      "list of texts (data/texts.json), null for a text the list does not hold. 'day' is "
                      "null where no day was recorded. 'in_a_book' names the element that holds the ayah "
                      "(id): 'hafs' in a book of the usual count, 'warsh' in a book that counts as Warsh "
