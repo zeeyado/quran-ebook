@@ -3,9 +3,10 @@
 
 The text is RELEASE_NOTES.md, then a few direct links ("Pick a book"),
 then where to find everything else: BOOKS.md (the table of every book),
-the word dictionary, renamed-files.csv (old file name, new file name) and
-the OPDS catalog. The full tables are no longer copied in here: with a few
-hundred books they made a text longer than GitHub accepts.
+the OPDS catalog, the word dictionary, renamed-files.csv (old file name,
+new file name) and KNOWN_ISSUES.md (what is known to be wrong in a text,
+and what was changed). The full tables are no longer copied in here: with
+a few hundred books they made a text longer than GitHub accepts.
 
 Guards (each fails with exit 1, and all of them run in the first seconds
 of the release workflow, before anything is built):
@@ -13,6 +14,7 @@ of the release workflow, before anything is built):
   DRAFT (the previous release's notes, or unfinished ones, never ship);
 - every picked book must be in the release set;
 - exactly one word dictionary zip must be in release/ (it is attached);
+- KNOWN_ISSUES.md must be in the repository (the text links it);
 - the text must stay under MAX_CHARS. GitHub cuts a release text at
   125,000 characters without a word.
 
@@ -27,7 +29,9 @@ Usage:
 the notes may still say DRAFT, their first line needs to name only the
 version the pre-release is for, and the text opens with a line that says
 it is a pre-release. The stage must be alpha, beta or rc with a number,
-because the version inside the books is read from the tag.
+because the version inside the books is read from the tag. A pre-release
+publishes no OPDS catalog (the stable one changes over with the release),
+so its text names the catalog of the test builds, and says so.
 
 Stdlib only: the workflow runs this before anything is installed.
 """
@@ -48,6 +52,10 @@ from quran_ebook.release_set import (  # noqa: E402
 
 REPO_URL = "https://github.com/zeeyado/quran-ebook"
 OPDS_URL = "https://zeeyado.github.io/quran-ebook/opds/root.xml"
+# The catalog of the test channel (scripts/publish.py: the channel "test").
+TEST_OPDS_URL = "https://zeeyado.github.io/quran-ebook/test/opds/root.xml"
+# The page of known issues in the texts (quran-ebook texts page writes it).
+KNOWN_ISSUES = "KNOWN_ISSUES.md"
 # GitHub's own limit is 125,000 characters; stay well under it.
 MAX_CHARS = 100_000
 # Above this the text is no longer "short": say so, but do not fail.
@@ -152,10 +160,26 @@ def pre_release_line(tag: str) -> str:
             f"[Tell us]({REPO_URL}/issues).")
 
 
+def catalog_line(tag: str) -> str:
+    """Where KOReader finds the books. The stable catalog is published by a
+    release alone, so a pre-release's text names the catalog of the test
+    builds and says what that one serves."""
+    line = "**In KOReader** you can browse and download the books on the device: "
+    pre = PRE_RELEASE.match(tag)
+    if not pre:
+        return line + f"add `{OPDS_URL}` to its OPDS catalogs."
+    return (line + f"add `{TEST_OPDS_URL}` to its OPDS catalogs. Until {pre.group(1)} "
+            "is released, that catalog serves the test builds: the books of this "
+            "pre-release, or newer ones.")
+
+
 def render(tag: str, notes: str) -> str:
     assets = f"{REPO_URL}/releases/download/{tag}"
     n_books = len(read_release_set(ROOT / DEFAULT_NAME))
     dictionary = dictionary_name()
+    if not (ROOT / KNOWN_ISSUES).is_file():
+        fail(f"{KNOWN_ISSUES} is not in the repository: the release text links it "
+             f"(quran-ebook texts page writes it)")
     lines = [pre_release_line(tag), ""] if PRE_RELEASE.match(tag) else []
     lines += [notes, ""]
     # What changed in the books since the release before, by the record
@@ -173,8 +197,7 @@ def render(tag: str, notes: str) -> str:
         f"[BOOKS.md]({REPO_URL}/blob/{tag}/BOOKS.md). "
         "Every file is also in the list of assets below.",
         "",
-        "**In KOReader** you can browse and download the books on the device: "
-        f"add `{OPDS_URL}` to its OPDS catalogs.",
+        catalog_line(tag),
         "",
         "**Word dictionary** for KOReader: long-press a word to see its meaning "
         f"and grammar. One file serves all three scripts: [{dictionary}]"
@@ -184,6 +207,10 @@ def render(tag: str, notes: str) -> str:
         "**Old file names.** The books that v0.10.0 published have new names. "
         f"[renamed-files.csv]({assets}/renamed-files.csv) lists the old and "
         "the new name of each one.",
+        "",
+        "**Known issues.** What is known to be wrong in a translation and is not "
+        "fixed, and every ayah that was changed with what the change rests on: "
+        f"[{KNOWN_ISSUES}]({REPO_URL}/blob/{tag}/{KNOWN_ISSUES}).",
         "",
         f"Reader settings and the KOReader plugin: see the "
         f"[README]({REPO_URL}/blob/{tag}/README.md).",

@@ -16,8 +16,9 @@ Usage:
 
 --tag is for a pre-release (a beta, a release candidate). A pre-release is
 never "the latest release", so a table for it has to name it: then every
-link on the page works while the pre-release is tried. For the release
-itself, write the table again without --tag.
+link on the page works while the pre-release is tried. The page then says
+that it is a pre-release, and where the last finished release is. For the
+release itself, write the table again without --tag.
 
 --tag test-build is the table of the test channel: the rolling pre-release
 that a test run of the release workflow refreshes. The page then says that
@@ -37,6 +38,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from gen_catalog import build_catalog, config_paths_for  # noqa: E402
+from gen_release_body import PRE_RELEASE  # noqa: E402  (what a pre-release tag is)
 
 OUT = ROOT / "BOOKS.md"
 DEFAULT_SET = "release_set.txt"
@@ -162,6 +164,15 @@ def render(catalog: dict, tag: str | None = None) -> str:
     which = f"Release **{tag}**" if tag else "The latest release"
     where = f"release {tag}" if tag else "the latest release"
     test_note = []
+    pre = PRE_RELEASE.match(tag) if tag else None
+    if pre:
+        which = f"Pre-release **{tag}**"
+        where = f"pre-release {tag}"
+        test_note = [
+            f"- This is a pre-release of {pre.group(1)}. The books are complete and "
+            f"checked, but details can still change before {pre.group(1)}. The last "
+            f"finished release is [here]({REPO_URL}/releases/latest).",
+        ]
     if tag == TEST_TAG:
         which = "The **test channel**"
         where = f"the test channel (the rolling pre-release `{tag}`)"

@@ -16,7 +16,24 @@
    "filename": "quran_grammar_combined_v1.4.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_grammar_combined_v1.4.zip",
    "sha256": "d98a5af408e2b9c12f275becd4de814aebf9c47ec0eca36f6f096cbd105fd94b",
-   "size": 5124365
+   "size": 5124365,
+   "files": [
+    {
+     "name": "quran_grammar_combined.dict",
+     "size": 34913058,
+     "sha256": "4cb49c2e615fbad4af2d4df6f3ccc7f57ff38bea7c71e727cd63b72592c5435d"
+    },
+    {
+     "name": "quran_grammar_combined.idx",
+     "size": 125120,
+     "sha256": "b1341a8bddcecff65b8e49398943dc94f73ec610d0408bb479e06fdb2ca815b9"
+    },
+    {
+     "name": "quran_grammar_combined.ifo",
+     "size": 115,
+     "sha256": "ccb6812f0f55778507678a60e4e3b28d5e0f4780d4d3d8a6a003a315e28ea7ff"
+    }
+   ]
   },
   {
    "name": "quran_grammar_lite",
@@ -25,7 +42,24 @@
    "filename": "quran_grammar_lite_v1.4.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_grammar_lite_v1.4.zip",
    "sha256": "712ac069832843e445fa5190838481be3298bfcedcc4931fdbc563ce118b4f97",
-   "size": 2332599
+   "size": 2332599,
+   "files": [
+    {
+     "name": "quran_grammar_lite.dict",
+     "size": 20161086,
+     "sha256": "612eafaae72d3d571b10dba303299e8bbfff49d69acdd9b77006b1bcda4183ef"
+    },
+    {
+     "name": "quran_grammar_lite.idx",
+     "size": 125120,
+     "sha256": "40581ea44e573170e94f60b5dfdb537a2211ccc1f5a77f4077ffcdf560902f7e"
+    },
+    {
+     "name": "quran_grammar_lite.ifo",
+     "size": 122,
+     "sha256": "b9f5ec24e01f92eb58cb2ab5f800a1f719fe3994d96c5f4d21cf323eabd2c1a1"
+    }
+   ]
   },
   {
    "name": "quran_irab",
@@ -34,16 +68,50 @@
    "filename": "quran_irab_v1.4.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_irab_v1.4.zip",
    "sha256": "804b7397d1a239cdeace01b3ea9a656342062f582350c52930b0481dbd3300fb",
-   "size": 2287606
+   "size": 2287606,
+   "files": [
+    {
+     "name": "quran_irab.dict",
+     "size": 14745737,
+     "sha256": "1b62ab7d506cfacd51beea61ce0f0c3ba614c0723a797932d1e5c1c22662209f"
+    },
+    {
+     "name": "quran_irab.idx",
+     "size": 125098,
+     "sha256": "18995e2a1c0d712c40060068288c7826a508b70122e799b6fe3ae09ca2281074"
+    },
+    {
+     "name": "quran_irab.ifo",
+     "size": 113,
+     "sha256": "19175f05016c16000d1708ba22689b5a2bddf96a07dcfbd38c06f6cbe294699b"
+    }
+   ]
   },
   {
    "name": "quran_qpc_en",
    "bookname": "Quran Word-by-Word (QPC Uthmani Hafs)",
-   "version": "1.4",
-   "filename": "quran_qpc_en_stardict_v1.4.zip",
-   "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_qpc_en_stardict_v1.4.zip",
-   "sha256": "b16e331959bf3ccbfe3e887be9d52bdc55dd45a5bc14ecc289aca7e471320547",
-   "size": 2921780
+   "version": "1.5",
+   "filename": "quran_qpc_en_stardict_v1.5.zip",
+   "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_qpc_en_stardict_v1.5.zip",
+   "sha256": "d6918fe80e2510d54414e64541784ca6b8595779366b7339b33ddbfd4a1c6394",
+   "size": 3717137,
+   "files": [
+    {
+     "name": "quran_qpc_en.dict.dz",
+     "size": 2937401,
+     "sha256": "0756b7911a5087e124a82d347fbc4e4a8689ba4bba7f84b44882131f1655d3bf"
+    },
+    {
+     "name": "quran_qpc_en.idx",
+     "size": 3087706,
+     "sha256": "1e36cb0ecddf451f2dc1450f853a5bd74d21d6344e2386d8bed1beba1e1c973c"
+    },
+    {
+     "name": "quran_qpc_en.ifo",
+     "size": 597,
+     "sha256": "1c5dc503ed5a39fa9923b988e59197dad15dc76c7323455c80ab356f465d5f71"
+    }
+   ]
   },
   {
    "name": "quran_surah_overview_en",
@@ -52,7 +120,24 @@
    "filename": "quran_surah_overview_en_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_surah_overview_en_v1.1.zip",
    "sha256": "39a24d3d176a34271986b091998e11f80e2e467a411cf7dc45e5a6b4dd497dff",
-   "size": 305710
+   "size": 305710,
+   "files": [
+    {
+     "name": "quran_surah_overview_en.dict",
+     "size": 936694,
+     "sha256": "3acd805ba6d3cf5d9b3d9b75d05b3a275e7f4a47c9f62f5a34f67ead13c74573"
+    },
+    {
+     "name": "quran_surah_overview_en.idx",
+     "size": 1969,
+     "sha256": "e52996037c6a21c61147306bad20cbe6b68ea5df1fc85449042fd44f21815cae"
+    },
+    {
+     "name": "quran_surah_overview_en.ifo",
+     "size": 129,
+     "sha256": "520159730bc27634761cedbe95d50aaa0c3543185ea4b8c868119c488763fcda"
+    }
+   ]
   },
   {
    "name": "quran_surah_overview_id",
@@ -61,7 +146,24 @@
    "filename": "quran_surah_overview_id_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_surah_overview_id_v1.1.zip",
    "sha256": "807cff7103ace33822eb52a60f317b5bb4e36d7d93b84dd8f29ab839705a4b9b",
-   "size": 66813
+   "size": 66813,
+   "files": [
+    {
+     "name": "quran_surah_overview_id.dict",
+     "size": 259771,
+     "sha256": "3a65f96e3f72795f31067e9e5fe862b8e798d8ac7bb0a6449cb39eb26e7410bf"
+    },
+    {
+     "name": "quran_surah_overview_id.idx",
+     "size": 1969,
+     "sha256": "c9c585b810b32af9f6f17dd5d3a3353a1e598495ed958e03663d355877f02ffd"
+    },
+    {
+     "name": "quran_surah_overview_id.ifo",
+     "size": 132,
+     "sha256": "b3f5ddd01707201e42a408c5852c60c902d527c456e0fe18b9ddecb7e5083032"
+    }
+   ]
   },
   {
    "name": "quran_surah_overview_it",
@@ -70,7 +172,24 @@
    "filename": "quran_surah_overview_it_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_surah_overview_it_v1.1.zip",
    "sha256": "e0402fe99bc0ac20ca137c1ca9b9c0e268abf40ece6da1067ebd965c6a53783e",
-   "size": 35419
+   "size": 35419,
+   "files": [
+    {
+     "name": "quran_surah_overview_it.dict",
+     "size": 107483,
+     "sha256": "0ec0b098c0087c67e7e9e22264a0fce0be033894c3cab4db6b15d370dca84af9"
+    },
+    {
+     "name": "quran_surah_overview_it.idx",
+     "size": 1934,
+     "sha256": "5ca2546df22ffc7e5fc4a302de8ba2faaad7a0aabbf197f429e8a9825b2f8804"
+    },
+    {
+     "name": "quran_surah_overview_it.ifo",
+     "size": 129,
+     "sha256": "63be33554406074deae024ebd8cfc280245c4db70ce193f11cc3d66db9968eb5"
+    }
+   ]
   },
   {
    "name": "quran_surah_overview_ml",
@@ -79,7 +198,24 @@
    "filename": "quran_surah_overview_ml_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_surah_overview_ml_v1.1.zip",
    "sha256": "904980b2a04a57a542af6d814678f8f404ea02c9957ebe0e3d115402f1d8d78e",
-   "size": 439835
+   "size": 439835,
+   "files": [
+    {
+     "name": "quran_surah_overview_ml.dict",
+     "size": 2460350,
+     "sha256": "61beed95ec9480a582721a4d9c165c26e66ae49c31cd2e834a436536cf5b7349"
+    },
+    {
+     "name": "quran_surah_overview_ml.idx",
+     "size": 1969,
+     "sha256": "e1f65620f2a037ba46a2386370602600d95564a6ff03388681986176cba04ea6"
+    },
+    {
+     "name": "quran_surah_overview_ml.ifo",
+     "size": 131,
+     "sha256": "8bbd2a25295ac9b06dc24a436133d542535015b2605e5a2da8de1b9345b11630"
+    }
+   ]
   },
   {
    "name": "quran_surah_overview_ta",
@@ -88,7 +224,24 @@
    "filename": "quran_surah_overview_ta_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_surah_overview_ta_v1.1.zip",
    "sha256": "fd26927a59c6876bab5930a6e9fe1328761cdee0410c2458c85c6aed8d450c27",
-   "size": 28187
+   "size": 28187,
+   "files": [
+    {
+     "name": "quran_surah_overview_ta.dict",
+     "size": 1516729,
+     "sha256": "c5482fc58c673e71bc9a5e287b25fab9ca0ffe64c6d9d40f97d5bc0b2907c0f1"
+    },
+    {
+     "name": "quran_surah_overview_ta.idx",
+     "size": 1969,
+     "sha256": "403ab34ca0bb99e1b689c1582a1201292e6a65eace7c1b350213acbdba6f5e6b"
+    },
+    {
+     "name": "quran_surah_overview_ta.ifo",
+     "size": 127,
+     "sha256": "eaba973ad311af4c334c10294f09adeb0b44c87769006bcff29cf71567fcc82c"
+    }
+   ]
   },
   {
    "name": "quran_surah_overview_ur",
@@ -97,7 +250,24 @@
    "filename": "quran_surah_overview_ur_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_surah_overview_ur_v1.1.zip",
    "sha256": "7ed0dbd67653d3b7d1a20e85fe45ec1a10c50e2fe8bbede8694804e216173ed9",
-   "size": 389382
+   "size": 389382,
+   "files": [
+    {
+     "name": "quran_surah_overview_ur.dict",
+     "size": 1434847,
+     "sha256": "499d56e3da79c21b20cd6f26e4feabdb642ba1baf2b823f5a471c9f0fb8989ad"
+    },
+    {
+     "name": "quran_surah_overview_ur.idx",
+     "size": 1969,
+     "sha256": "fcc005fe84a7ce03f5f20c70dd2bf5ac53b9aa12eb7a2a14665267d05acb20f0"
+    },
+    {
+     "name": "quran_surah_overview_ur.ifo",
+     "size": 126,
+     "sha256": "f773a2b96fa9cf6acdc67fdde691ef026b515d4b5a5ad6bad4b6479e1c15a31c"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_abu_bakr_zakaria",
@@ -106,7 +276,24 @@
    "filename": "quran_tafsir_abu_bakr_zakaria_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_abu_bakr_zakaria_v1.1.zip",
    "sha256": "48f95194bdc38816be3044fe1bb32a9cfef0bef5c84dbeec2126f138208a6129",
-   "size": 2724104
+   "size": 2724104,
+   "files": [
+    {
+     "name": "quran_tafsir_abu_bakr_zakaria.dict",
+     "size": 14182444,
+     "sha256": "9ebab59114837b3dc6211be67862f23bef386a6ccb98e96778d8e37998461f07"
+    },
+    {
+     "name": "quran_tafsir_abu_bakr_zakaria.idx",
+     "size": 125120,
+     "sha256": "698932c47114707ceaec7f73111f48f82220667a083ad9f289b21b03ee20333d"
+    },
+    {
+     "name": "quran_tafsir_abu_bakr_zakaria.ifo",
+     "size": 135,
+     "sha256": "5a39c61e762ad2b3f467bb71c1e9bd297a3b6304ac6f4fd883ca64585b21d588"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_ahsanul_bayaan",
@@ -115,7 +302,24 @@
    "filename": "quran_tafsir_ahsanul_bayaan_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_ahsanul_bayaan_v1.1.zip",
    "sha256": "92085d53576a5d60b803f0ffca0622bc33cee52a72df3570b6412210d3fce2a0",
-   "size": 1978205
+   "size": 1978205,
+   "files": [
+    {
+     "name": "quran_tafsir_ahsanul_bayaan.dict",
+     "size": 9879860,
+     "sha256": "306dad494a4def935ca82999512ebbe033f51ba79055a6341d2dc9a6c6207acf"
+    },
+    {
+     "name": "quran_tafsir_ahsanul_bayaan.idx",
+     "size": 125120,
+     "sha256": "0a82085d030767c480006f156d85cc42ef22082622827bad3a209573571c101e"
+    },
+    {
+     "name": "quran_tafsir_ahsanul_bayaan.ifo",
+     "size": 133,
+     "sha256": "b6fba521ef46aef37b80214c3f7962db6732aec331f38f2af333f6da6e080a32"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_baghawi",
@@ -124,7 +328,24 @@
    "filename": "quran_tafsir_baghawi_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_baghawi_v1.1.zip",
    "sha256": "1ea834b2790cb755de1744f050ddb4fcc6d65a13ab6261cd8546dee0d64801f4",
-   "size": 2186927
+   "size": 2186927,
+   "files": [
+    {
+     "name": "quran_tafsir_baghawi.dict",
+     "size": 9169274,
+     "sha256": "e92faf04bd46a8f28375152d4bd8cd94542f35960844936cb8161b1f8fecf670"
+    },
+    {
+     "name": "quran_tafsir_baghawi.idx",
+     "size": 125120,
+     "sha256": "86d47c3a4247f24a0e2f332462339e78f5371450aeea8c67cace8168364e9498"
+    },
+    {
+     "name": "quran_tafsir_baghawi.ifo",
+     "size": 134,
+     "sha256": "eecf5089453ec0a09591cb6b9f8f0ae25c31b55a59f31e171da1e85d46656eb3"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_bayan_ul_quran",
@@ -133,7 +354,24 @@
    "filename": "quran_tafsir_bayan_ul_quran_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_bayan_ul_quran_v1.1.zip",
    "sha256": "c9761a712533a6759d7a76440f7b93843e85fd41ed237e9900f3712d91b58663",
-   "size": 2355633
+   "size": 2355633,
+   "files": [
+    {
+     "name": "quran_tafsir_bayan_ul_quran.dict",
+     "size": 10207763,
+     "sha256": "4bf896a45cc079d5967c05c934518f5626401358480125de0b2a28d1a5ee6e17"
+    },
+    {
+     "name": "quran_tafsir_bayan_ul_quran.idx",
+     "size": 124298,
+     "sha256": "45d3a83d1d22a50b8232c7690a23091ec6498238ca28a4b083ba58c4c6b99407"
+    },
+    {
+     "name": "quran_tafsir_bayan_ul_quran.ifo",
+     "size": 130,
+     "sha256": "7ab2f94565b18f0c80328b702b024ed53df6b7d751fa9d9eabd03a82021781b7"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_fathul_majid",
@@ -142,7 +380,24 @@
    "filename": "quran_tafsir_fathul_majid_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_fathul_majid_v1.1.zip",
    "sha256": "395868900d9adb9e348dae1af84b21f9769088f63b75d64ff1655a1d6957ed75",
-   "size": 3683761
+   "size": 3683761,
+   "files": [
+    {
+     "name": "quran_tafsir_fathul_majid.dict",
+     "size": 50046832,
+     "sha256": "2df67f51da0558e88366fa7007c94bf41cee42f01347c74acfe471509646b079"
+    },
+    {
+     "name": "quran_tafsir_fathul_majid.idx",
+     "size": 111931,
+     "sha256": "95e3164e20368aff7dbc2d4942563d8001d0c30d0565ebf5ef289c88cc5341f3"
+    },
+    {
+     "name": "quran_tafsir_fathul_majid.ifo",
+     "size": 131,
+     "sha256": "06ef4996cb26e5d08cd81c30611948566f16b23569b773da6650e5e5d04ed3ca"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_fi_zilal_ur",
@@ -151,7 +406,24 @@
    "filename": "quran_tafsir_fi_zilal_ur_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_fi_zilal_ur_v1.1.zip",
    "sha256": "ce0be96231d263ee5674f04ea5f8ec7b9cd39f93ff253d4cc5db2e48c20ecb44",
-   "size": 7735872
+   "size": 7735872,
+   "files": [
+    {
+     "name": "quran_tafsir_fi_zilal_ur.dict",
+     "size": 44005983,
+     "sha256": "73bbf22b7204129aab33f9c386ceca81ad1db9406c61b9ce48ad737e2556fbaf"
+    },
+    {
+     "name": "quran_tafsir_fi_zilal_ur.idx",
+     "size": 124820,
+     "sha256": "6bebed46edff91bf0ce57f42d09655ff06fbc4f5ea5439bd78bffe814335379d"
+    },
+    {
+     "name": "quran_tafsir_fi_zilal_ur.ifo",
+     "size": 132,
+     "sha256": "8bea6283dc3df6f6b5818ac345adf4e389496f12bcbd898ffb20b41eac9ca05a"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_ibn_kathir_ar",
@@ -160,7 +432,24 @@
    "filename": "quran_tafsir_ibn_kathir_ar_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_ibn_kathir_ar_v1.1.zip",
    "sha256": "d3c5f65dfeec7b8515bdaf8336d1870bbc1ec078d0442e92dad365f5ea8b8d53",
-   "size": 3910416
+   "size": 3910416,
+   "files": [
+    {
+     "name": "quran_tafsir_ibn_kathir_ar.dict",
+     "size": 17638778,
+     "sha256": "ec1a18526f0cff4c1951e8c233d3b5c39dc8d343c896c3bbfc57ae6549cfc35e"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_ar.idx",
+     "size": 125120,
+     "sha256": "aa42621e3fe7c01951c19389e78ea4823dd7447a1712e30cdb132f261f7ceb34"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_ar.ifo",
+     "size": 128,
+     "sha256": "da238257f76103f0624f679fd0f6574e7c0e0092248e87b38886a632b347a9d3"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_ibn_kathir_bn",
@@ -169,7 +458,24 @@
    "filename": "quran_tafsir_ibn_kathir_bn_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_ibn_kathir_bn_v1.1.zip",
    "sha256": "79e07fe418f707ef5da82117506c63d0f7608fdd4faf052a7842e325d52c06fb",
-   "size": 9945650
+   "size": 9945650,
+   "files": [
+    {
+     "name": "quran_tafsir_ibn_kathir_bn.dict",
+     "size": 90934816,
+     "sha256": "96262884dc3e226df91ace81bb5a2c5a6e82973cbf982bd9f1f73da370616b18"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_bn.idx",
+     "size": 125120,
+     "sha256": "4cd618bf6c60b348319d5f68f290ea71194a27442148e1c6fedb8be86d813160"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_bn.ifo",
+     "size": 129,
+     "sha256": "9129cbeeded7bfb628029c6030a64541743733498f9aeb9a599f9843c6eb3bf0"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_ibn_kathir_en",
@@ -178,7 +484,24 @@
    "filename": "quran_tafsir_ibn_kathir_en_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_ibn_kathir_en_v1.1.zip",
    "sha256": "005853fd2eba13523d01f7b3b0a19733cf5130f8ca8154b59130dc18a3e698cd",
-   "size": 5192503
+   "size": 5192503,
+   "files": [
+    {
+     "name": "quran_tafsir_ibn_kathir_en.dict",
+     "size": 42212539,
+     "sha256": "64f34f7e9d5457ff01e0f554a761b918ed59718cb43670f8e0da60ce78015ec1"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_en.idx",
+     "size": 125035,
+     "sha256": "d0b1ef56804c2a51dd10f96f51d9347b3d6d5d6faf3f89b15561d92919f1a7ba"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_en.ifo",
+     "size": 129,
+     "sha256": "23d6265dbebdb38c947c59d892434fac09e786894b5d5a4f0cd73d07ae65e79e"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_ibn_kathir_ur",
@@ -187,7 +510,24 @@
    "filename": "quran_tafsir_ibn_kathir_ur_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_ibn_kathir_ur_v1.1.zip",
    "sha256": "05bc26a964f259ae3c1e495a950f93648ff058eeb9e864119ac2a1c983fb73f0",
-   "size": 6811124
+   "size": 6811124,
+   "files": [
+    {
+     "name": "quran_tafsir_ibn_kathir_ur.dict",
+     "size": 53799955,
+     "sha256": "cc7d3cb91b3301a1d54061ba4b9f786a802e1e33cf939dda8517eb4c74a72588"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_ur.idx",
+     "size": 125120,
+     "sha256": "d12b87fc2d7a879849f5295ea39f3e6d87bd6271de2583fdea9fe216dd785721"
+    },
+    {
+     "name": "quran_tafsir_ibn_kathir_ur.ifo",
+     "size": 126,
+     "sha256": "db8e789af92634a5d34a6eb5ee460584c27d26be840d45a3427bb533fac30c2d"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_maariful_quran",
@@ -196,7 +536,24 @@
    "filename": "quran_tafsir_maariful_quran_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_maariful_quran_v1.1.zip",
    "sha256": "71315f4b4b336a4b832bede5579eee7307f06273fc7bcc60a7dd16ea4d4f8b77",
-   "size": 4610573
+   "size": 4610573,
+   "files": [
+    {
+     "name": "quran_tafsir_maariful_quran.dict",
+     "size": 22113170,
+     "sha256": "99b136a15880ce3afb394c55aeeb05f52e33bd21a0ca1663136168355649dc12"
+    },
+    {
+     "name": "quran_tafsir_maariful_quran.idx",
+     "size": 124370,
+     "sha256": "3818ba26da316f26382bc09eec1f7bef96cd0d0a1cda339a5758f5759da09d07"
+    },
+    {
+     "name": "quran_tafsir_maariful_quran.ifo",
+     "size": 132,
+     "sha256": "77a0bd00994f8b90d45fba5018eb5d18f65cdeb9aff89162b6c9ef832c8c1e73"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_muyassar",
@@ -205,7 +562,24 @@
    "filename": "quran_tafsir_muyassar_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_muyassar_v1.1.zip",
    "sha256": "0987a3e66274ab8ddff05f1e002ccd2f87c63b30788dac83f82342c37ff57e7f",
-   "size": 665728
+   "size": 665728,
+   "files": [
+    {
+     "name": "quran_tafsir_muyassar.dict",
+     "size": 3197549,
+     "sha256": "718745a67c1b0f1be585e855fc21fd60c3fb1d4e06ead54acddceb2593f3cb1c"
+    },
+    {
+     "name": "quran_tafsir_muyassar.idx",
+     "size": 125120,
+     "sha256": "cef59cced78ad7203e6a8740fa43eb90d82f09ae77fce7f5090a885b11f02d73"
+    },
+    {
+     "name": "quran_tafsir_muyassar.ifo",
+     "size": 135,
+     "sha256": "680175f557374057c60e55c56a740707d05349a10d70133b94aff81df7605ecf"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_qurtubi",
@@ -214,7 +588,24 @@
    "filename": "quran_tafsir_qurtubi_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_qurtubi_v1.1.zip",
    "sha256": "13cffe800233fc50a0874ba1a03966aa7816ccbf0cfe67067f43b1ffa049a8e7",
-   "size": 5315390
+   "size": 5315390,
+   "files": [
+    {
+     "name": "quran_tafsir_qurtubi.dict",
+     "size": 20337050,
+     "sha256": "f8e1f23b1762b92692b057cdd1f86b8ed0b3ceede4190d3db6a4d0b6d58c6d94"
+    },
+    {
+     "name": "quran_tafsir_qurtubi.idx",
+     "size": 125120,
+     "sha256": "9ef74350fd81aa459599606794fdafded9a5ef915aaaea26aa9a8b4e44b983cb"
+    },
+    {
+     "name": "quran_tafsir_qurtubi.ifo",
+     "size": 136,
+     "sha256": "7f27adb455218d10b7158b7c7a11ad2bef1add028ed0656fd2ec8786bff9bd82"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_rebar",
@@ -223,7 +614,24 @@
    "filename": "quran_tafsir_rebar_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_rebar_v1.1.zip",
    "sha256": "8636cd51acf71e82e0bbacde8b7e875879a4abe0a2f5e4973fda65ad750b5239",
-   "size": 1483929
+   "size": 1483929,
+   "files": [
+    {
+     "name": "quran_tafsir_rebar.dict",
+     "size": 6939517,
+     "sha256": "8101c441c92985809fc28b4d7f05c48b154e329df317750d56945eef93536e23"
+    },
+    {
+     "name": "quran_tafsir_rebar.idx",
+     "size": 125120,
+     "sha256": "13eb305a644fe48b82df1e3be338e1dd947435439bedf47a4f7925f4d57d0e6f"
+    },
+    {
+     "name": "quran_tafsir_rebar.ifo",
+     "size": 122,
+     "sha256": "c72b119d18abca58714b8a2677e52b52304b9ca6e8675b8b1604fa28b87327e2"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_saddi_ru",
@@ -232,7 +640,24 @@
    "filename": "quran_tafsir_saddi_ru_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_saddi_ru_v1.1.zip",
    "sha256": "138aeb49460679a66e3e25d28df8c6ba8dec0a245903122cb72a2d1181ee8b2a",
-   "size": 2276949
+   "size": 2276949,
+   "files": [
+    {
+     "name": "quran_tafsir_saddi_ru.dict",
+     "size": 11586616,
+     "sha256": "af1fa40ccd9eb22a73b60d2d0549a319421be6b2d6ddcd02df275fe04fd422f3"
+    },
+    {
+     "name": "quran_tafsir_saddi_ru.idx",
+     "size": 123113,
+     "sha256": "9a3b10d414fb734ad381c5312cec4bc1bb1a395b4999f23a6fb8baea05b9fb7a"
+    },
+    {
+     "name": "quran_tafsir_saddi_ru.ifo",
+     "size": 127,
+     "sha256": "2a157fe0a98351dd26a5ffa2acc6f458a82de6822d100ef2b65ffee8be7a5965"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_saddi",
@@ -241,7 +666,24 @@
    "filename": "quran_tafsir_saddi_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_saddi_v1.1.zip",
    "sha256": "c8942a40b04a6299adacbc07b9f77e8a3363045e3b0b5e169e151a73377e1886",
-   "size": 1795905
+   "size": 1795905,
+   "files": [
+    {
+     "name": "quran_tafsir_saddi.dict",
+     "size": 6939224,
+     "sha256": "352282d88177a6d11ce62f161aa619dbb5ba9700d27f018c6f76dd6137a855ad"
+    },
+    {
+     "name": "quran_tafsir_saddi.idx",
+     "size": 125120,
+     "sha256": "c715da845bf2a655a383d25d0d4f3583b9e171f6ba15a92ad5c3619a4dc4fc4a"
+    },
+    {
+     "name": "quran_tafsir_saddi.ifo",
+     "size": 132,
+     "sha256": "799bb2ca08a322c8183e795072a4364a4e31c3d7612f9976610d2545baf7e173"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_tabari",
@@ -250,7 +692,24 @@
    "filename": "quran_tafsir_tabari_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_tabari_v1.1.zip",
    "sha256": "17f07782a9a3c64a7c6d9af98125d87d4148f6f9f7dbd7c1e792d8e5b34f1dbb",
-   "size": 8563985
+   "size": 8563985,
+   "files": [
+    {
+     "name": "quran_tafsir_tabari.dict",
+     "size": 40771086,
+     "sha256": "f96d023181ce61a6a4ec76a20a3e34d360d2132699fcdea132b753c2e20f5769"
+    },
+    {
+     "name": "quran_tafsir_tabari.idx",
+     "size": 125120,
+     "sha256": "1a89f9fd28e6de19b909d560a2ac849d23491bd373eed6d2195cea81f60f73f5"
+    },
+    {
+     "name": "quran_tafsir_tabari.ifo",
+     "size": 133,
+     "sha256": "ff3567b7994ebf7d9522589f1279e241ab3dd471e6de850d7c1077edf42c2208"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_tazkir_ul_quran_ur",
@@ -259,7 +718,24 @@
    "filename": "quran_tafsir_tazkir_ul_quran_ur_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_tazkir_ul_quran_ur_v1.1.zip",
    "sha256": "d6c8da17d39885e38bb905ddba05bdf897e9ad21d1cda39937c1547acd1c3a4d",
-   "size": 1103621
+   "size": 1103621,
+   "files": [
+    {
+     "name": "quran_tafsir_tazkir_ul_quran_ur.dict",
+     "size": 11200936,
+     "sha256": "1a75a623c595dc60c44a6ef96b2e07ef62a480153aa3b69228a1c7b9bd84ee5d"
+    },
+    {
+     "name": "quran_tafsir_tazkir_ul_quran_ur.idx",
+     "size": 107775,
+     "sha256": "f45cacb8187398a7d115389c2fe6c20bd542a3d2f534c73a27b5a972d10cfd68"
+    },
+    {
+     "name": "quran_tafsir_tazkir_ul_quran_ur.ifo",
+     "size": 141,
+     "sha256": "c0a3af17c68f39d07b19584ad4b89d5205e1e8fe40ab60e21067f489113f0f84"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_tazkirul_quran_en",
@@ -268,7 +744,24 @@
    "filename": "quran_tafsir_tazkirul_quran_en_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_tazkirul_quran_en_v1.1.zip",
    "sha256": "de2f8df2aaebfcc90d3ff8bb0f613b3d9a600bdbf13658fb57def3158a46429f",
-   "size": 903146
+   "size": 903146,
+   "files": [
+    {
+     "name": "quran_tafsir_tazkirul_quran_en.dict",
+     "size": 6313451,
+     "sha256": "81acff3920271e53e2ca21cb3e096279117f085a3b95da663dcbf1c9d6402f6e"
+    },
+    {
+     "name": "quran_tafsir_tazkirul_quran_en.idx",
+     "size": 116185,
+     "sha256": "05d28dcb2bf662bcf3b000f733c7d38209a03cd4709df5504cc103c5c5c18cd5"
+    },
+    {
+     "name": "quran_tafsir_tazkirul_quran_en.ifo",
+     "size": 143,
+     "sha256": "5e3e889e3c186e22ed08d3a34ca5f3762bd12d30d5838578f1323e0df41c0025"
+    }
+   ]
   },
   {
    "name": "quran_tafsir_wasit",
@@ -277,7 +770,24 @@
    "filename": "quran_tafsir_wasit_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_tafsir_wasit_v1.1.zip",
    "sha256": "05155daff7bc7d1297d5acd69db1e5cc96034b41b27d1ccd4b1416ba69ef3f1e",
-   "size": 4829210
+   "size": 4829210,
+   "files": [
+    {
+     "name": "quran_tafsir_wasit.dict",
+     "size": 18418668,
+     "sha256": "8c5969cebf2e41922702c5ab4aabf9239e073eb2ccce70a87854cf77f7766630"
+    },
+    {
+     "name": "quran_tafsir_wasit.idx",
+     "size": 125120,
+     "sha256": "d6cefadb806b00a5c38dab5abf6d592d2ca545b9e3f3359fdb16c7f71042c5b5"
+    },
+    {
+     "name": "quran_tafsir_wasit.ifo",
+     "size": 130,
+     "sha256": "e1396fb2b6dfe355ca7a6d0fc67071ea3dd9f8a2c274698fc5f486906e12bd65"
+    }
+   ]
   }
  ],
  "data": [
@@ -287,7 +797,14 @@
    "filename": "quran_lane_v1.0.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_lane_v1.0.zip",
    "sha256": "ec8ea27310f98230ea21e44391a3160309779226263cdf563e5fe50aee8726da",
-   "size": 13402985
+   "size": 13402985,
+   "files": [
+    {
+     "name": "lane-v1.sqlite",
+     "size": 48680960,
+     "sha256": "cab59ac973bf89f77a94961200ccdcf93fa06c180816d327abd7d18d84c2cfb6"
+    }
+   ]
   },
   {
    "name": "quran_qul",
@@ -295,7 +812,14 @@
    "filename": "quran_qul_v1.1.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_qul_v1.1.zip",
    "sha256": "652b38059f06fe8a6f77e8bd2cc8aa375326ff9184efd552a528609837c3e673",
-   "size": 649071
+   "size": 649071,
+   "files": [
+    {
+     "name": "qul-v1.sqlite",
+     "size": 1748992,
+     "sha256": "623a61ab90cbbc99d6af587c43982ff2f4d6f5d81455cde604e782666628ba28"
+    }
+   ]
   },
   {
    "name": "quran_text",
@@ -303,7 +827,15 @@
    "filename": "quran_text_v1.0.zip",
    "url": "https://github.com/zeeyado/quran-ebook/releases/latest/download/quran_text_v1.0.zip",
    "sha256": "468d76eeee918d3107c1c550d9a695a09e7682deec8488bbbbcf662c57ba4ae6",
-   "size": 2711788
+   "size": 2711788,
+   "files": [
+    {
+     "name": "text-v1.sqlite",
+     "size": 8290304,
+     "sha256": "d0cada0e846f4ccbcd2b5ff854e808cb5873c80701f0e4247e42a4e81becd3ba"
+    }
+   ]
   }
- ]
+ ],
+ "translations": []
 }
