@@ -29,7 +29,8 @@ run-name: "${{ github.event_name == 'workflow_dispatch' && format('{0} from {1}{
 #   guard      what fails in seconds or minutes: the release set, the
 #              version the books will carry, the release text, the data
 #              snapshot, the texts of the set against the list of checked
-#              texts, three sample books, and READY: the page that will
+#              texts, the page of known issues against that list, three
+#              sample books, and READY: the page that will
 #              take the files is made and shown to take a file. Nothing
 #              else starts when one fails.
 #   epubcheck  eight machines share the slow check. Always on a version
@@ -217,6 +218,14 @@ jobs:
       # every known fault (accepted, repaired, or the text out).
       - name: The texts of the release set (the list of checked texts)
         run: quran-ebook texts gate --set release_set.txt ${{ env.MODE == 'release' && '--release' || '' }}
+
+      # KNOWN_ISSUES.md is the page a reader is sent to for what is known to
+      # be wrong in a text and what was changed. It is written from the same
+      # data the step before read, and it is committed: a commit that changed
+      # that data and not the page would publish a page that says something
+      # else than the books carry.
+      - name: Check the page of known issues is current
+        run: quran-ebook texts page --check
 
       # Preflight is a drift MONITOR, not a build gate: the build is
       # pinned to the snapshot, so a dead upstream endpoint must not block a
@@ -499,6 +508,10 @@ jobs:
       # missing, or if output/ holds a book the catalog does not list.
       # Then the feeds in their stable form, the list of old and new file
       # names, and the version the books carry.
+      # The addresses in the list are those of the latest release. A
+      # pre-release is never "the latest release", so its list names the
+      # files of its own page (--tag), as its book table does: without that
+      # every address in it would lead to the release before it.
       - name: The catalog, the feeds, the list of renamed files
         run: |
           case "$ROSTER" in
@@ -506,7 +519,7 @@ jobs:
                       python scripts/gen_renamed_files.py ;;
             practice) python scripts/gen_catalog.py --require-artifacts --set canary_set.txt
                       python scripts/gen_renamed_files.py --set canary_set.txt ;;
-            *)        python scripts/gen_catalog.py --require-artifacts --set release_set.txt
+            *)        python scripts/gen_catalog.py --require-artifacts --set release_set.txt ${{ env.MODE == 'pre' && format('--tag {0}', github.ref_name) || '' }}
                       python scripts/gen_renamed_files.py --set release_set.txt ;;
           esac
           python scripts/gen_opds.py

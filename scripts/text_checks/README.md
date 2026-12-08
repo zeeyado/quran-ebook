@@ -44,6 +44,10 @@ quran-ebook texts repairs --notes                      # the repaired notes
 quran-ebook texts repairs --day 2026-12-05 --json --set release_set.txt
                                                        # the same as one JSON document (see "Showing the repairs to a person")
 
+# The public page of known issues (KNOWN_ISSUES.md), written from the list, the repairs and the mended notes
+quran-ebook texts page
+quran-ebook texts page --check                         # is the page on file the one the data gives?
+
 # The rule for repairs, on made-up cases and on the repair file: every entry rests on a ground a program can check
 python scripts/check_repair_rule.py
 python scripts/check_repair_rule.py --list             # every entry with its ground and its standing
@@ -76,6 +80,7 @@ Both suites run offline: the data cache is set to "offline" and every network ca
 2. For every real fault, write a line into the text's entry in `data/texts.json`: where, what, how heavy it is for a reader (`"severity"`, below), whose (the source's, ours, not established), which check found it, and `"state": "open"`.
 3. Run `record.py`. It records the new state. Where a count of a reliable check has risen, it refuses until someone has looked: `--reviewed`.
 4. Decide each open fault before a release: repair it (`data/translation_patches.json`, `data/footnote_patches.json`, or the loader; the next section says how, step by step), accept it (`"state": "accepted"`), put it off with the reason (`"state": "deferred", "note": "..."`), or take the text out (`"out": {"since": ..., "why": ...}`). The day of a decision may be written as `"decided"`.
+5. Write the page of known issues again (`quran-ebook texts page`) and commit it with the change. The page is what a reader is sent to, and it is written from the same data: a run on GitHub stops in its first job when the page on file is not the one the data gives.
 
 A fault's line can also say what is known beyond this project: `"copies"` (which other copies of the work have the fault and which do not) and `"reported"` (where and when it was reported to the source). `quran-ebook texts faults` prints both.
 

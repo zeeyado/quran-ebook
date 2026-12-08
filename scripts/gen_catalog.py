@@ -22,7 +22,11 @@ Fields per variant:
   status        stable | beta | experimental (tier rules, plan §0c)
   axes          the parsed grammar axes (riwayah, orthography, font,
                 granularity, placement, translation, gloss, tafsir)
-  url           floating download URL (releases/latest/download/)
+  url           floating download URL (releases/latest/download/). With
+                --tag: the address on that release's own page. A
+                pre-release is never "the latest release", so its list
+                must name its own files, or every address in it leads to
+                the release before it
   sha256, size  of the built EPUB (only when --output-dir has the file;
                 CI runs this after `build --all`)
   version       the version the book itself carries (its title page and
@@ -42,12 +46,13 @@ channel has none".
 
 Usage:
     python scripts/gen_catalog.py [-o output/catalog.json] [--output-dir output]
-                                  [--set release_set.txt]
+                                  [--set release_set.txt] [--tag v1.2.3-beta1]
 """
 
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -71,8 +76,17 @@ from quran_ebook.release_set import (  # noqa: E402
     published_before,
 )
 
-RELEASE_URL_BASE = "https://github.com/zeeyado/quran-ebook/releases/latest/download"
+REPO_URL = "https://github.com/zeeyado/quran-ebook"
+RELEASE_URL_BASE = f"{REPO_URL}/releases/latest/download"
+# What --tag takes: a tag's name as it stands in an address, nothing else.
+TAG_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]*")
 RENAME_TABLE = ROOT / RENAME_TABLE_REL
+
+
+def download_base(tag: str | None = None) -> str:
+    """Where a catalog's books are downloaded from: the latest release, or
+    with a tag that release's own page (a pre-release is never the latest)."""
+    return f"{REPO_URL}/releases/download/{tag}" if tag else RELEASE_URL_BASE
 
 
 def _lang_names(code: str, config_name: str = "") -> tuple[str, str]:
@@ -206,12 +220,14 @@ def config_paths_for(set_file: str | None) -> list[Path]:
     return sorted((ROOT / "configs").rglob("*.yaml"))
 
 
-def build_catalog(config_paths: list[Path], out_dir: Path | None = None
-                  ) -> tuple[dict, list[str]]:
+def build_catalog(config_paths: list[Path], out_dir: Path | None = None,
+                  tag: str | None = None) -> tuple[dict, list[str]]:
     """The catalog for these configs, and the file names of books that are
     not in ``out_dir`` (their sha256 and size stay null). With no
     ``out_dir`` nothing is read from disk and every book counts as missing.
+    With ``tag`` every address names that release's own page.
     """
+    base = download_base(tag)
     try:
         old_names = published_before(ROOT)
     except ValueError as e:
@@ -245,7 +261,7 @@ def build_catalog(config_paths: list[Path], out_dir: Path | None = None
             "title_en": _title_en(axes),
             "status": c.output.status,
             "axes": axes,
-            "url": f"{RELEASE_URL_BASE}/{filename}",
+            "url": f"{base}/{filename}",
             "sha256": sha,
             "size": size,
             "version": version,
@@ -288,10 +304,17 @@ def main() -> None:
     ap.add_argument("--set", dest="set_file", default=None, metavar="FILE",
                     help="Only the configs listed in FILE (the release set); "
                          "default: every config under configs/")
+    ap.add_argument("--tag", default=None, metavar="TAG",
+                    help="The addresses name this release's own page, not the "
+                         "latest release's (for a pre-release, which is never "
+                         "the latest)")
     args = ap.parse_args()
+    if args.tag is not None and not TAG_NAME.fullmatch(args.tag):
+        sys.exit(f"ERROR: --tag {args.tag!r} is not a tag's name (letters, "
+                 f"digits, dots, hyphens and underscores)")
 
     out_dir = ROOT / args.output_dir
-    catalog, missing = build_catalog(config_paths_for(args.set_file), out_dir)
+    catalog, missing = build_catalog(config_paths_for(args.set_file), out_dir, args.tag)
     variants = catalog["variants"]
 
     if missing:
@@ -323,6 +346,7 @@ def main() -> None:
     for v in variants:
         by_status[v["status"]] = by_status.get(v["status"], 0) + 1
     print(f"catalog.json: {len(variants)} variants ({by_status}) -> {out}")
+    print(f"  the books' addresses: {download_base(args.tag)}/<file>")
     by_version: dict[str, int] = {}
     for v in variants:
         if v["version"]:
