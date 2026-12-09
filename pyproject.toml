@@ -42,6 +42,14 @@ git_describe_command = ["git", "describe", "--dirty", "--tags", "--long", "--mat
 [tool.hatch.build.targets.wheel]
 packages = ["src/quran_ebook"]
 
+# A source package holds the package's own folder and nothing else. The
+# build tool leaves out only what .gitignore names (it never reads git's
+# local ignore list), so without this list a source package built in a
+# working copy would take in every other file on disk there. The tool adds
+# pyproject.toml, the readme, the licence and .gitignore by itself.
+[tool.hatch.build.targets.sdist]
+only-include = ["src/quran_ebook"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
