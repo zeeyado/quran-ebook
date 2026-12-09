@@ -1,0 +1,20 @@
+{
+ "metadata": {
+  "title": "Arabic only",
+  "modified": "2026-12-09T10:55:27Z",
+  "numberOfItems": 0
+ },
+ "links": [
+  {
+   "rel": "self",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/arabic.json",
+   "type": "application/opds+json"
+  },
+  {
+   "rel": "alternate",
+   "href": "https://zeeyado.github.io/quran-ebook/practice/opds/arabic.xml",
+   "type": "application/atom+xml;profile=opds-catalog;kind=acquisition"
+  }
+ ],
+ "publications": []
+}
