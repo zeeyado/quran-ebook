@@ -5,9 +5,16 @@ The test channel (plugin "Asset source" = test build) mirrors a real release
 from the plugin's perspective: catalog.json + EPUBs come from a workflow
 run with publish=test (scripts/publish.py); THIS script supplies the rest:
 dicts.json, dictionary ZIPs, data-package ZIPs, and the plugin ZIP — built
-from the CURRENT working tree, so the owner (and testers) can exercise the
-full asset pipeline (install / update / plugin self-update) before anything
-is officially released.
+from the plugin's checkout as its branch main holds it, so the owner (and
+testers) can exercise the full asset pipeline (install / update / plugin
+self-update) before anything is officially released.
+
+The plugin's checkout: --plugin-dir, else the environment variable
+QURAN_PLUGIN_DIR, else the folder quran.koplugin beside this repository. A
+checkout that shows another branch than main, or has changes not committed
+in a tracked file, stops the run before anything is made: a package made
+then would send that work to every device of the channel. The list names
+the commit the plugin's package was made from.
 
 ONE COMMAND, run it whenever you want the plugin to see your latest work:
 
@@ -28,8 +35,14 @@ Change detection (owner 2026-07-26 — "just upload the changed content"):
   was built or copied. Without this the plugin ZIP could never match —
   its _meta.lua is rewritten on every run — and any rebuilt dict would
   look changed on mtime alone.
-- The stamp is auto-picked: `9.MMDDN` with N the next free run-of-day,
-  read off the live manifest. `--run` / `--version` override it.
+- The stamp is auto-picked: `9.YYMMDDNN`, the date of the run and NN the
+  next free run of that day in two digits, read off the live manifest.
+  `--run` / `--version` override it. (Until 2026-12 the stamp was
+  `9.MMDDN`, with no year; a published component keeps such a stamp until
+  it changes, and every stamp of the new form sorts above it.) A changed
+  component whose new stamp would not sort above its published version, as
+  the plugin compares two versions, stops the run: no device would be
+  offered it.
 - Nothing here is BUILT. Dictionaries and data packages must already be
   built/copied; the freshness section warns about the ways that silently
   goes stale (an uncopied knowledge-base export, a builder newer than
@@ -55,7 +68,8 @@ Test-channel rules (packaging policy stays intact):
 Usage:
   python scripts/publish_test_components.py             # stage, diff, upload
   python scripts/publish_test_components.py --dry-run   # full plan, no upload
-  python scripts/publish_test_components.py --run 3     # force run-of-day digit
+  python scripts/publish_test_components.py --run 3     # force the run of the day (03)
+  python scripts/publish_test_components.py --plugin-dir DIR   # the plugin's checkout
 """
 
 import argparse
@@ -79,9 +93,9 @@ from quran_ebook import texts as text_list  # noqa: E402
 from package_release import (  # noqa: E402
     DATA_ASSETS,
     DICT_OUTPUT_DIRS,
-    PLUGIN_SOURCE,
     inner_files,
     plugin_runtime_files,
+    plugin_source,
 )
 from release_upload import reconcile  # noqa: E402
 
@@ -210,15 +224,49 @@ def flatten(manifest):
     return out
 
 
-def next_stamp(live_flat, run_override=None) -> str:
-    """`9.MMDDN`, N = next free run-of-day across the live manifest."""
-    today = datetime.date.today().strftime("%m%d")
-    if run_override is not None:
-        return f"9.{today}{run_override}"
-    used = [int(m.group(1)) for m in
-            (re.fullmatch(rf"9\.{today}(\d+)", str(e.get("version", "")))
-             for e in live_flat.values()) if m]
-    return f"9.{today}{max(used) + 1 if used else 0}"
+# A test stamp: `9.YYMMDDNN`, the date of the run (two digits each for the
+# year, the month and the day) and NN, the run of that day, in two digits.
+# The plugin compares two versions by their first two numbers (9, and the
+# eight digits after the point), so a later day, or a later run of the same
+# day, sorts above. The form before it, `9.MMDDN`, had no year (from
+# 2027-01-01 a stamp sorted below December's) and one digit for the run (a
+# tenth run of a day, 9.120310, sorted above every later day); with five or
+# six digits after the point, every stamp of that form sorts below every
+# stamp of this one.
+STAMP = re.compile(r"9\.([0-9]{6})([0-9]{2})")
+
+
+def next_stamp(live_flat, run_override=None, today=None) -> str:
+    """`9.YYMMDDNN`, NN = the next free run of the day across the live list
+    (stamps of the form before this one are never of today)."""
+    day = (today or datetime.date.today()).strftime("%y%m%d")
+    run = run_override
+    if run is None:
+        used = [int(m.group(2)) for m in
+                (STAMP.fullmatch(str(e.get("version", ""))) for e in live_flat.values())
+                if m and m.group(1) == day]
+        run = max(used) + 1 if used else 0
+    if not 0 <= run <= 99:
+        sys.exit(f"ERROR: the run of the day would be {run}: a stamp has two "
+                 f"digits for it (0 to 99). Give the whole stamp with --version.")
+    return f"9.{day}{run:02d}"
+
+
+def plugin_finds_newer(candidate, current) -> bool:
+    """Whether the plugin offers `candidate` to a device that has `current`.
+
+    The plugin's compare (versionNewer in its quran_assets.lua) reads the
+    first two numbers of each: a candidate without them is never newer, and
+    any candidate is newer than a current version without them. A test
+    stamp has exactly two numbers, so a compare that reads more numbers
+    orders stamps the same way."""
+    c = re.match(r"([0-9]+)\.([0-9]+)", str(candidate or ""))
+    u = re.match(r"([0-9]+)\.([0-9]+)", str(current or ""))
+    if not c:
+        return False
+    if not u:
+        return True
+    return (int(c.group(1)), int(c.group(2))) > (int(u.group(1)), int(u.group(2)))
 
 
 def decide(key, path, new_ver, live_flat):
@@ -289,7 +337,8 @@ def freshness_notes():
 def main():
     ap = argparse.ArgumentParser(
         description="Publish changed non-EPUB components to the test build.")
-    ap.add_argument("--run", type=int, help="force the run-of-day digit")
+    ap.add_argument("--run", type=int,
+                    help="force the run of the day, 0 to 99 (the stamp's last two digits)")
     ap.add_argument("--version", help="override the full test version stamp")
     ap.add_argument("--dry-run", action="store_true",
                     help="stage, diff and show the upload plan; upload nothing")
@@ -298,7 +347,16 @@ def main():
                          "page itself has no list (a page that was made "
                          "anew), so that unchanged components keep their "
                          "version")
+    ap.add_argument("--plugin-dir", metavar="DIR",
+                    help="the plugin's checkout (default: $QURAN_PLUGIN_DIR, "
+                         "else the folder quran.koplugin beside this repository)")
     args = ap.parse_args()
+
+    # The plugin's files, and the guard on its folder, first: a folder that
+    # shows other work than main stops the run before anything is fetched,
+    # staged or deleted.
+    plugin_dir = plugin_source(args.plugin_dir)
+    plugin_files, plugin_left_out, plugin_commit = plugin_runtime_files(plugin_dir)
 
     live = fetch_live_manifest()
     if live is None and args.versions_from:
@@ -321,6 +379,7 @@ def main():
     STAGING.mkdir(parents=True)
     manifest = json.loads(RELEASE_MANIFEST.read_text("utf-8"))
     uploads, changed, unchanged = [], [], []
+    stamped = []   # (label, key): the changed components that take the stamp
 
     def note(label, entry_version, is_changed, path):
         (changed if is_changed else unchanged).append(
@@ -333,10 +392,11 @@ def main():
     # _meta version against the manifest, so the two must agree.)
     pzip = STAGING / "quran_koplugin_test.zip"
     # The plugin's files are the ones git tracks (without dev/ and
-    # dotfiles), with their content as it is in the working tree. Never a
-    # walk of the folder: it also holds files that are no part of the plugin.
-    plugin_files, plugin_left_out = plugin_runtime_files()
-    print(f"the plugin package: {len(plugin_files)} files that git tracks"
+    # dotfiles), with their content as it is in the folder, which shows main
+    # with nothing uncommitted (the guard, at the start). Never a walk of
+    # the folder: it also holds files that are no part of the plugin.
+    print(f"the plugin package: {len(plugin_files)} files that git tracks, "
+          f"from {plugin_dir} at commit {plugin_commit} of main"
           + (f"; NOT packaged, because git does not track them: "
              f"{', '.join(plugin_left_out)} (a new module needs `git add` first)"
              if plugin_left_out else ""))
@@ -346,7 +406,7 @@ def main():
         if stage.exists():
             shutil.rmtree(stage)
         for f in plugin_files:
-            dest = stage / f.relative_to(PLUGIN_SOURCE)
+            dest = stage / f.relative_to(plugin_dir)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(f, dest)
         meta = stage / "_meta.lua"
@@ -363,8 +423,13 @@ def main():
             pver, pchanged = prev_plugin["version"], False
     if pchanged:
         build_plugin(ver)
+        stamped.append(("plugin", "plugin:quran.koplugin"))
     manifest["plugin"] = entry_for("quran.koplugin", None, pzip.name, pver, pzip,
                                    unpacked=False)
+    # The commit the package was made from. A package that did not change
+    # keeps the commit the list named for it (its files are the same).
+    manifest["plugin"]["commit"] = ((prev_plugin or {}).get("commit") if not pchanged
+                                    else None) or plugin_commit
     uploads.append(pzip)
     packages = [("plugin", "quran.koplugin", pzip)]   # (kind, name, zip)
     note("plugin", pver, pchanged, pzip)
@@ -381,6 +446,8 @@ def main():
             z = STAGING / f"{name}_test.zip"
             zip_dir(src, z, name)
             dver, dchanged = decide(key, z, ver, live_flat)
+            if dchanged:
+                stamped.append((f"dict {name}", key))
             bn = booknames.get(name) or ifo_bookname(src / f"{name}.ifo")
             dicts_out.append(entry_for(name, bn, z.name, dver, z))
         else:
@@ -411,6 +478,8 @@ def main():
         z = STAGING / f"{name}_test.zip"
         zip_files(files, z, name)
         dver, dchanged = decide("data:" + name, z, ver, live_flat)
+        if dchanged:
+            stamped.append((f"data {name}", "data:" + name))
         data_out.append(entry_for(name, None, z.name, dver, z))
         uploads.append(z)
         packages.append(("data", name, z))
@@ -439,6 +508,16 @@ def main():
     packages = [pkg for pkg in packages if pkg[2].name not in gone]
     changed = [c for c in changed if c[0] not in gone_labels]
     unchanged = [c for c in unchanged if c[0] not in gone_labels]
+    stamped = [s for s in stamped if s[0] not in gone_labels]
+
+    # A device is offered a changed component only when its new version is
+    # newer, by the plugin's compare, than the published one it has: a stamp
+    # that does not sort above it (a wrong date on this computer, a --run or
+    # --version given too low) would reach no device.
+    unseen = [f"{label}: v{ver} is not newer than its published v{prev}"
+              for label, key in stamped
+              if (prev := (live_flat.get(key) or {}).get("version")) is not None
+              and not plugin_finds_newer(ver, prev)]
 
     mpath = STAGING / "dicts.json"
     mpath.write_text(json.dumps(manifest, indent=1, ensure_ascii=False) + "\n",
@@ -456,6 +535,9 @@ def main():
         print("CHANGED (0) — every component is byte-identical to what is live.")
     print(f"UNCHANGED ({len(unchanged)}) — keep their published version, "
           f"no re-download for testers.")
+    print(f"the list names the plugin's commit: {manifest['plugin']['commit']}"
+          + (" (the one it was published with: the package did not change)"
+             if manifest["plugin"]["commit"] != plugin_commit else ""))
     if fell_back:
         print(f"\nNOT BUILT LOCALLY ({len(fell_back)}) — shipping the release/ "
               f"ZIP, so any newer content you have is NOT going up:")
@@ -480,6 +562,16 @@ def main():
         print("  A package that was built anew is recorded first (a commentary "
               "dictionary after its checks):\n"
               "    python scripts/text_checks/record.py --packages output/test_components/dicts.json")
+        sys.exit(1)
+    if unseen:
+        print(f"\nSTOPPED, nothing was uploaded: the plugin would offer these "
+              f"changes to no device, because v{ver} does not sort above what "
+              f"a device has (the plugin compares the two numbers of a version):")
+        for why in unseen:
+            print(f"  ! {why}")
+        print(f"  The stamp is made from this computer's date "
+              f"({datetime.date.today().isoformat()}) and the run of the day: check "
+              f"the date, or give a stamp above the published one with --version.")
         sys.exit(1)
 
     total_mb = sum(u.stat().st_size for u in uploads) / (1 << 20)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Generate the plugin's renamemap.lua (sister quran.koplugin checkout).
+"""Generate the plugin's renamemap.lua, written into the plugin's checkout.
 
 Source: data/filename_map_v1.csv (the frozen filename-grammar map: one row
 per config, with its old and its new file name stem).
@@ -10,18 +10,37 @@ follow their books across the rename sweep.
 Re-run at the sweep if the grammar's pending vocabulary confirmations
 change any name. Rows where old == new are omitted (nothing to migrate).
 
-Run from repo root:  python scripts/gen_renamemap.py
+Run from repo root:
+
+    python scripts/gen_renamemap.py --plugin-dir <the plugin's checkout>
+
+The plugin's folder comes from the flag alone, and the flag must be given:
+never from the environment (QURAN_PLUGIN_DIR names the plugin under test
+for other tools, and a shell that set it for a test would make this script
+write there) and never by a default. Without it nothing is written.
 """
+import argparse
 import csv
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSV = ROOT / "data" / "filename_map_v1.csv"
-OUT = ROOT.parent / "quran.koplugin" / "renamemap.lua"
 
 
 def main():
+    ap = argparse.ArgumentParser(
+        description="Write the plugin's renamemap.lua from data/filename_map_v1.csv.")
+    ap.add_argument("--plugin-dir", required=True, type=Path, metavar="DIR",
+                    help="the plugin's checkout to write renamemap.lua into "
+                         "(it must hold the plugin's _meta.lua)")
+    args = ap.parse_args()
+    plugin_dir = args.plugin_dir.expanduser()
+    if not (plugin_dir / "_meta.lua").is_file():
+        sys.exit(f"{plugin_dir} is not the plugin's checkout (no _meta.lua in it): "
+                 f"nothing was written")
+    out = plugin_dir / "renamemap.lua"
+
     if not CSV.exists():
         sys.exit(f"rename map source missing: {CSV}")
     pairs = []
@@ -45,8 +64,8 @@ def main():
     for old, new in pairs:
         lines.append(f'    ["{old}"] = "{new}",')
     lines.append("}")
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"{OUT}: {len(pairs)} rename entries")
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"{out}: {len(pairs)} rename entries")
 
 
 if __name__ == "__main__":

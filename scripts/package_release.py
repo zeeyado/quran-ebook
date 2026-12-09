@@ -12,11 +12,17 @@ Usage:
     python scripts/package_release.py --dry-run plugin
     python scripts/package_release.py --dry-run dict quran_tafsir_muyassar
 
+    # The plugin's checkout: --plugin-dir, else the environment variable
+    # QURAN_PLUGIN_DIR, else the folder quran.koplugin beside this repository:
+    python scripts/package_release.py plugin --plugin-dir <the plugin's checkout>
+
 Rules:
     - ZIP filename is versioned: quran_koplugin_v1.5.zip
     - Folder inside ZIP is NOT versioned: quran.koplugin/
     - Internal filenames never change
     - Plugin: version bumped in _meta.lua
+    - Plugin: packed only from its checkout on the branch main with nothing
+      uncommitted in its tracked files; the list names the commit
     - Dicts: no internal version field (StarDict version= is format, not ours)
     - README links and version text updated automatically
     - Always specify exactly what to package — no batch/all modes
@@ -27,6 +33,7 @@ Rules:
 import argparse
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -41,14 +48,25 @@ README = ROOT / "README.md"
 # Post-split (Phase S, 2026-07-25) the plugin lives in its own repo as a
 # sister checkout; packaging from here is transitional and moves to that
 # repo at the first packaged plugin release.
-PLUGIN_SOURCE = ROOT.parent / "quran.koplugin"
-PLUGIN_META = PLUGIN_SOURCE / "_meta.lua"
 PLUGIN_ZIP_PREFIX = "quran_koplugin"
 PLUGIN_FOLDER_IN_ZIP = "quran.koplugin"
+# The plugin's checkout that a package is made from: the flag --plugin-dir,
+# else this environment variable, else the folder beside this repository.
+PLUGIN_DIR_ENV = "QURAN_PLUGIN_DIR"
+# A package holds what this branch of the plugin holds.
+PLUGIN_BRANCH = "main"
 
 
-def plugin_runtime_files() -> tuple[list[Path], list[str]]:
-    """(the files a plugin package holds, what lies in the folder beside them).
+def plugin_source(flag: str | None = None) -> Path:
+    """The plugin's checkout: the flag, else QURAN_PLUGIN_DIR, else the
+    folder quran.koplugin beside this repository."""
+    raw = (flag or os.environ.get(PLUGIN_DIR_ENV, "")).strip()
+    return Path(raw).expanduser().resolve() if raw else ROOT.parent / "quran.koplugin"
+
+
+def plugin_runtime_files(source: Path) -> tuple[list[Path], list[str], str]:
+    """(the files a plugin package holds, what lies in the folder beside
+    them, the commit they come from).
 
     The files are the ones git tracks in the plugin's checkout, without
     dotfiles and without dev/: the same set as the repository's own archive.
@@ -58,29 +76,64 @@ def plugin_runtime_files() -> tuple[list[Path], list[str]]:
     package (2026-12-01). A new module must be known to git (`git add`)
     before a package holds it; the second list names what was left out, so
     that a forgotten module shows.
+
+    Their content is read from the folder, so the folder must show the
+    plugin's main branch with nothing uncommitted in a tracked file: a
+    folder can show another branch (work that is being tried there before
+    it lands) or changes not committed, and a package made then would send
+    them to every device of the channel. Anything else stops the run here,
+    before anything is made; both packagers ask this function.
     """
-    proc = subprocess.run(["git", "-C", str(PLUGIN_SOURCE), "ls-files", "-z"],
-                          capture_output=True)
+    def git(*args: str) -> subprocess.CompletedProcess:
+        # --no-optional-locks: a look only; git writes nothing into the folder
+        return subprocess.run(["git", "--no-optional-locks", "-C", str(source), *args],
+                              capture_output=True)
+
+    proc = git("ls-files", "-z")
     if proc.returncode != 0:
-        sys.exit(f"ERROR: {PLUGIN_SOURCE} is no git checkout of the plugin: the "
-                 f"list of its files comes from git.\n"
+        sys.exit(f"ERROR: {source} is no git checkout of the plugin: the "
+                 f"list of its files comes from git. Name the plugin's checkout "
+                 f"with --plugin-dir or {PLUGIN_DIR_ENV}.\n"
                  + proc.stderr.decode("utf-8", "replace").strip())
+    branch = git("symbolic-ref", "--quiet", "--short", "HEAD").stdout.decode("utf-8").strip()
+    if branch != PLUGIN_BRANCH:
+        shows = f"the branch {branch}" if branch else "no branch (a detached HEAD)"
+        sys.exit(f"ERROR: the plugin's folder {source} shows {shows}, not "
+                 f"{PLUGIN_BRANCH}. A package holds what {PLUGIN_BRANCH} holds, and "
+                 f"nothing was made.\n  Put the folder back on {PLUGIN_BRANCH} (work "
+                 f"that is being tried there: end the trial), then run this again.")
+    status = git("status", "--porcelain", "--untracked-files=no")
+    if status.returncode != 0:
+        sys.exit(f"ERROR: git cannot say whether the plugin's folder {source} has "
+                 f"changes that are not committed:\n"
+                 + status.stderr.decode("utf-8", "replace").strip())
+    changed = status.stdout.decode("utf-8", "replace").splitlines()
+    if changed:
+        sys.exit(f"ERROR: the plugin's folder {source} has changes that are not "
+                 f"committed. A package holds what {PLUGIN_BRANCH} holds, and nothing "
+                 f"was made:\n"
+                 + "\n".join(f"  {line}" for line in changed[:20])
+                 + ("\n  ..." if len(changed) > 20 else "")
+                 + "\n  Commit them or undo them, then run this again.")
+    commit = git("rev-parse", "--verify", "HEAD").stdout.decode("utf-8").strip()
+    if not re.fullmatch(r"[0-9a-f]{40}([0-9a-f]{24})?", commit):
+        sys.exit(f"ERROR: the plugin's folder {source} names no commit (git rev-parse HEAD)")
     files = []
     for rel in proc.stdout.decode("utf-8").split("\0"):
         parts = Path(rel).parts
         if not parts or parts[0] == "dev" or any(p.startswith(".") for p in parts):
             continue
-        f = PLUGIN_SOURCE / rel
+        f = source / rel
         if f.is_file():
             files.append(f)
     if not any(f.name == "_meta.lua" for f in files):
-        sys.exit(f"ERROR: git lists no _meta.lua in {PLUGIN_SOURCE}: this is not "
+        sys.exit(f"ERROR: git lists no _meta.lua in {source}: this is not "
                  f"the plugin's checkout")
-    packaged = {f.relative_to(PLUGIN_SOURCE).parts[0] for f in files}
+    packaged = {f.relative_to(source).parts[0] for f in files}
     left_out = sorted(
-        p.name + ("/" if p.is_dir() else "") for p in PLUGIN_SOURCE.iterdir()
+        p.name + ("/" if p.is_dir() else "") for p in source.iterdir()
         if p.name not in packaged and not p.name.startswith(".") and p.name != "dev")
-    return sorted(files), left_out
+    return sorted(files), left_out, commit
 
 # --- Dict source locations ---
 # The .ifo basename (minus extension) becomes both the folder name
@@ -129,6 +182,9 @@ DATA_ASSETS = {
 
 
 DRY_RUN = False
+# The plugin's commit, when this run made its package (package_plugin):
+# write_manifest names it in the plugin's entry of the list.
+PLUGIN_COMMIT = None
 
 # --- Translation packages (ND-28) ---
 # Built by tools/build_text_translations.py --packages: one sqlite per
@@ -188,8 +244,14 @@ def update_readme(old_filename: str, new_filename: str, old_version: str, new_ve
         print(f"  README: no references found for {old_filename}")
 
 
-def package_plugin():
+def package_plugin(source: Path):
     """Package the plugin ZIP and bump version."""
+    global PLUGIN_COMMIT
+    # The files, and the guard on the folder, BEFORE the version is written
+    # into its _meta.lua: that write is a change not committed, and the
+    # guard refuses a folder that has one.
+    source_files, left_out, commit = plugin_runtime_files(source)
+    print(f"  the plugin's checkout: {source}, commit {commit}")
     old_zip, old_version = find_current_zip(PLUGIN_ZIP_PREFIX)
     if not old_zip:
         print(f"ERROR: No existing ZIP matching {PLUGIN_ZIP_PREFIX}_v*.zip in release/")
@@ -200,7 +262,8 @@ def package_plugin():
     new_zip = RELEASE_DIR / new_filename
 
     # Bump version in _meta.lua
-    meta_text = PLUGIN_META.read_text("utf-8")
+    plugin_meta = source / "_meta.lua"
+    meta_text = plugin_meta.read_text("utf-8")
     version_line = f'    version = "{new_version}",'
     if "version =" in meta_text:
         meta_text = re.sub(r'    version = ".*",', version_line, meta_text)
@@ -218,19 +281,19 @@ def package_plugin():
         print(f"  Plugin: v{old_version} → v{new_version} (dry run)")
         return
 
-    PLUGIN_META.write_text(meta_text, "utf-8")
+    plugin_meta.write_text(meta_text, "utf-8")
     print(f"  _meta.lua: version = \"{new_version}\"")
 
     # Build ZIP: the files git tracks, without dev/ and dotfiles (the same
     # set as the repository's own archive); never a walk of the folder.
-    source_files, left_out = plugin_runtime_files()
     if left_out:
         print(f"  not packaged (git does not track them): {', '.join(left_out)}")
     with zipfile.ZipFile(new_zip, "w", zipfile.ZIP_DEFLATED) as zf:
         zf.mkdir(PLUGIN_FOLDER_IN_ZIP)
         for f in source_files:
-            arcname = f"{PLUGIN_FOLDER_IN_ZIP}/{f.relative_to(PLUGIN_SOURCE)}"
+            arcname = f"{PLUGIN_FOLDER_IN_ZIP}/{f.relative_to(source)}"
             zf.write(f, arcname)
+    PLUGIN_COMMIT = commit
 
     old_zip.unlink()
     size_kb = new_zip.stat().st_size / 1024
@@ -461,6 +524,9 @@ def write_manifest():
     data_assets = []
     translations = []
     trans_enrich = _translation_enrichment()
+    old_plugin = {}
+    if MANIFEST_PATH.exists():
+        old_plugin = json.loads(MANIFEST_PATH.read_text("utf-8")).get("plugin") or {}
     for f in sorted(RELEASE_DIR.glob("*.zip")):
         m = zip_pattern.match(f.name)
         if not m:
@@ -477,6 +543,12 @@ def write_manifest():
         }
         if prefix == PLUGIN_ZIP_PREFIX:
             plugin = {"name": PLUGIN_FOLDER_IN_ZIP, **entry}
+            # the commit the package was made from: this run's, or the one
+            # the list named for this same zip
+            commit = PLUGIN_COMMIT or (old_plugin.get("commit")
+                                       if old_plugin.get("sha256") == entry["sha256"] else None)
+            if commit:
+                plugin["commit"] = commit
             continue
         # every other kind is unpacked onto the device: name its files
         entry["files"] = inner_files(f)
@@ -518,7 +590,11 @@ def main():
                         help="Preview changes without modifying anything")
     sub = parser.add_subparsers(dest="command")
 
-    sub.add_parser("plugin", help="Package quran.koplugin")
+    plugin_parser = sub.add_parser("plugin", help="Package quran.koplugin")
+    plugin_parser.add_argument(
+        "--plugin-dir", metavar="DIR",
+        help=f"the plugin's checkout (default: ${PLUGIN_DIR_ENV}, else the "
+             f"folder quran.koplugin beside this repository)")
 
     dict_parser = sub.add_parser("dict", help="Package dictionary ZIPs")
     dict_parser.add_argument("names", nargs="+",
@@ -548,7 +624,7 @@ def main():
 
     if args.command == "plugin":
         print("Packaging plugin...")
-        package_plugin()
+        package_plugin(plugin_source(args.plugin_dir))
 
     elif args.command == "dict":
         for name in args.names:
