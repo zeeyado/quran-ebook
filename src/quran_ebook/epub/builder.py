@@ -298,12 +298,10 @@ def _reproducible_epoch() -> int | None:
 
 
 def _get_version() -> str:
-    """Get the package version for EPUB metadata."""
-    from importlib.metadata import version as pkg_version
-    try:
-        return pkg_version("quran-ebook")
-    except Exception:
-        return "dev"
+    """The version of the code that builds the book: worked out from the git
+    tags of its own tree, not from the package's install (version.py)."""
+    from ..version import build_version
+    return build_version()
 
 
 def _arabic_numerals(n: int) -> str:

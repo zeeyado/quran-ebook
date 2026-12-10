@@ -78,8 +78,19 @@ def _logged(name: str):
 
     return deco
 
+def _say_version(ctx: click.Context, _param: click.Parameter, value: bool) -> None:
+    """--version: the version the books built now carry (version.py), not the
+    one the package was installed with."""
+    if not value or ctx.resilient_parsing:
+        return
+    from .version import build_version
+    click.echo(f"quran-ebook, version {build_version()}")
+    ctx.exit()
+
+
 @click.group()
-@click.version_option()
+@click.option("--version", is_flag=True, expose_value=False, is_eager=True,
+              callback=_say_version, help="Show the version and exit.")
 def main():
     """Quran Ebook Generator — build beautiful Quran EPUBs."""
 

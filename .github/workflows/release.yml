@@ -163,11 +163,12 @@ jobs:
           pip install -e . --no-deps
 
       # The version that every book of this run will carry (title page,
-      # package file) is worked out from the git tags when the package is
-      # installed. Worked out here a second time, from git alone: a tag
-      # that is no version but was read as one, or a wrong setting, stops
-      # the run in its first minute (a tag "test-build-2026-07" once made
-      # every book say "8.dev46").
+      # package file) is worked out by the builder from the git tags of the
+      # checkout, when it builds. Worked out here first, and held to the
+      # version the package was installed with (another tool's reading of
+      # the same tags): a tag that is no version but was read as one, or a
+      # wrong setting, stops the run in its first minute (a tag
+      # "test-build-2026-07" once made every book say "8.dev46").
       - name: Check the version the books will carry
         run: python scripts/check_version.py
 
@@ -523,7 +524,7 @@ jobs:
                       python scripts/gen_renamed_files.py --set release_set.txt ;;
           esac
           python scripts/gen_opds.py
-          python -c "from importlib.metadata import version; print(version('quran-ebook'))" > output/version.txt
+          python -c "from quran_ebook.version import build_version; print(build_version())" > output/version.txt
 
       # The same feeds with a channel's own addresses (its page, its
       # folder on the site), for a run that publishes to a channel.
