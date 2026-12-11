@@ -129,10 +129,12 @@ class Asker:
 # kind is a fault: a package once went out with a file that lay in the
 # plugin's folder and was no part of the plugin (2026-12-01). A new kind of
 # file in a package is a decision: it gets its line here first.
-#   the plugin        quran.koplugin/<module>.lua, LICENSE, README.md
+#   the plugin        quran.koplugin/<module>.lua, fonts/<face>.ttf, LICENSE, README.md
 #   a dictionary      <name>/<name>.ifo .idx .dict .dict.dz .syn
 #   a data package    <name>/<file>.sqlite
-_PLUGIN_ENTRY = re.compile(r"quran\.koplugin/(?:[a-z_0-9]+\.lua|LICENSE|README\.md)")
+# The plugin's fonts/ holds the faces it draws its own pages in (since
+# 2026-12-11: King Fahd's Hafs face), a TrueType file each, no folder in it.
+_PLUGIN_ENTRY = re.compile(r"quran\.koplugin/(?:[a-z_0-9]+\.lua|fonts/[A-Za-z0-9_-]+\.ttf|LICENSE|README\.md)")
 
 
 def package_faults(kind: str, name: str, data: bytes | Path) -> list[str]:
@@ -148,7 +150,7 @@ def package_faults(kind: str, name: str, data: bytes | Path) -> list[str]:
         return [f"the package {name} cannot be read as a zip: {e}"]
     if kind == "plugin":
         ok = _PLUGIN_ENTRY.fullmatch
-        what = "a plugin file (a module, LICENSE, README.md)"
+        what = "a plugin file (a module, a face in fonts/, LICENSE, README.md)"
         if "quran.koplugin/_meta.lua" not in entries:
             return ["the plugin package holds no quran.koplugin/_meta.lua"]
     elif kind == "dict":
