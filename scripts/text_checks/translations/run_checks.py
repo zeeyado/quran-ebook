@@ -188,6 +188,8 @@ def main() -> int:
         ("book_vs_book", ("S1", "en-khattab-fn"), ("S1", "en-khattab")),
         ("book_vs_other_copy", ("S1", "ms-basmeih"), ("S3", "ms-qul784")),
         ("book_vs_other_copy", ("S1", "ff-ruwwad"), ("S3", "ff-qul800")),
+        # the books' Spanish from the publishers' own site, against QUL's copy of the same work
+        ("book_vs_other_copy", ("S1", "es-garcia"), ("S3", "es-qul83")),
     ]
     for tid in ("en-sahih", "en-haleem", "en-hilali-khan", "en-maududi", "en-asad", "en-khattab"):
         pairs.append(("base_vs_book", ("S2", tid), ("S1", tid)))

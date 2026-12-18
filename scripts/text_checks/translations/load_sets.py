@@ -78,6 +78,11 @@ def raw_chapter(meta: dict, n: int) -> list[dict]:
     src, rid, ed = meta["source"], meta["resource_id"], meta["edition"]
     if src == "local":
         return read_json(ROOT / "data" / ed / f"{n}.json")
+    if src == "quranenc":
+        # the site's answer as it was served, in the form a repair pins
+        from quran_ebook.data.quranenc import cache_key, verses_of
+        answer = cache_get(cache_key(ed, n))
+        return None if answer is None else verses_of(answer, n)
     key = {
         "quran_api": f"quran_api_trans{rid}_ch{n}",
         "qul": f"qul_trans{rid}_ch{n}",

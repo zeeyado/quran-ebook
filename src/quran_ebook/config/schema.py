@@ -83,8 +83,8 @@ class TranslationConfig(BaseModel):
     native_name: str = ""  # Translator/institute name in native script (e.g. "فتح محمد جالندھری"). Fallback: name.
     abbreviation: str = "sahih"  # Used in auto-generated filenames
     language_name: str = ""  # Native name (e.g. "Français"). Auto-resolved from registry if empty.
-    source: str = "quran_api"  # "quran_api", "fawazahmed0", "local", "qul", or "qul_tafsir"
-    edition: str = ""  # fawazahmed0 edition key (e.g. "eng-mustafakhattaba")
+    source: str = "quran_api"  # "quran_api", "fawazahmed0", "local", "qul", "qul_tafsir", or "quranenc"
+    edition: str = ""  # edition key of fawazahmed0, local or quranenc (e.g. "eng-mustafakhattaba", "spanish_garcia")
 
     @property
     def display_name(self) -> str:

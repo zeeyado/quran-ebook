@@ -24,6 +24,7 @@ from .cache import (
 from .hafs_v2 import check_hafs_v2, hafs_v2_spelling
 from .indopak_pages import load_indopak_page_map
 from .qul_api import fetch_qul_tafsir, fetch_qul_translation
+from .quranenc import fetch_quranenc_translation
 
 BASE_URL = "https://api.quran.com/api/v4"
 
@@ -210,6 +211,42 @@ def fetch_fawazahmed0_translation_repaired(
         client, chapter_number, edition)
     return _apply_translation_patches(
         f"fawazahmed0:{edition}", chapter_number, verses), from_cache
+
+
+_NOTE_ID = re.compile(r"<sup\b[^>]*\bfoot_note=[\"']?(\d+)")
+
+
+def fetch_quranenc_translation_repaired(
+    client: httpx.Client, chapter_number: int, edition: str, total_verses: int,
+) -> tuple[list[dict], bool]:
+    """A translation with its notes from the publishers' own site (QuranEnc),
+    with the verified repairs for it applied (keys
+    "quranenc:<edition>:<surah>:<ayah>").
+
+    The site's answer is read into the form of Quran.com's texts (note marks
+    as <sup foot_note=ID>N</sup>, the notes under their ids), and the reader
+    stops on a mark without its note or a note without its mark; an entry
+    pins that form. After the repairs every mark must still have its note in
+    its own ayah and every note its mark (a repair moves no notes), and no
+    note may have the number of a mended note of Quran.com."""
+    verses, from_cache = fetch_quranenc_translation(
+        client, chapter_number, edition, total_verses)
+    verses = _apply_translation_patches(f"quranenc:{edition}", chapter_number, verses)
+    mended = _get_footnote_patches()
+    for ayah, verse in enumerate(verses, 1):
+        marks = _NOTE_ID.findall(verse.get("text", ""))
+        notes = sorted(verse.get("foot_notes") or {})
+        if sorted(marks) != notes or len(set(marks)) != len(marks):
+            raise ValueError(
+                f"quranenc:{edition}, ayah {chapter_number}:{ayah}: the note marks of the text "
+                f"({', '.join(marks) or 'none'}) are not the ayah's notes ({', '.join(notes) or 'none'}). "
+                "A repair moves no notes: data/translation_patches.json")
+        taken = [m for m in marks if m in mended]
+        if taken:
+            raise ValueError(
+                f"quranenc:{edition}, ayah {chapter_number}:{ayah}: note {taken[0]} has the number of a "
+                "mended note of Quran.com (data/footnote_patches.json)")
+    return verses, from_cache
 
 
 # A character reference with its closing semicolon: &quot; &#39; &#x27;
@@ -1060,6 +1097,10 @@ def load_quran_qcf(
                 trans_data, trans_from_cache = fetch_fawazahmed0_translation_repaired(
                     client, ch_num, translation_edition
                 )
+            elif translation_source == "quranenc":
+                trans_data, trans_from_cache = fetch_quranenc_translation_repaired(
+                    client, ch_num, translation_edition, ch["verses_count"]
+                )
             elif translation_source == "qul" and translation_id is not None:
                 trans_data, trans_from_cache = fetch_qul_translation_repaired(
                     client, ch_num, translation_id, ch["verses_count"]
@@ -1350,10 +1391,11 @@ def load_quran(
             When provided, fetches translated surah names (meanings)
             for use in bilingual headers and TOC.
         translation_source: Translation data source ("quran_api", "fawazahmed0",
-            "local", "qul", or "qul_tafsir"). "qul" fetches translations from
-            QUL API, "qul_tafsir" fetches tafsirs (e.g. Al-Mukhtasar).
-        translation_edition: Edition key for fawazahmed0 CDN or local cache
-            (e.g. "eng-mustafakhattaba" or "clearquran").
+            "local", "qul", "qul_tafsir" or "quranenc"). "qul" fetches translations from
+            QUL API, "qul_tafsir" fetches tafsirs (e.g. Al-Mukhtasar), "quranenc"
+            a translation with its notes from the publishers' own site.
+        translation_edition: Edition key for fawazahmed0 CDN, local cache or
+            QuranEnc (e.g. "eng-mustafakhattaba", "clearquran", "spanish_garcia").
         wbw_language: Optional ISO language code for word-by-word glosses
             (e.g. "en"). When provided, fetches per-word translation and
             transliteration for each ayah.
@@ -1430,6 +1472,10 @@ def load_quran(
             elif translation_source == "fawazahmed0" and translation_edition:
                 trans_data, trans_from_cache = fetch_fawazahmed0_translation_repaired(
                     client, ch_num, translation_edition
+                )
+            elif translation_source == "quranenc":
+                trans_data, trans_from_cache = fetch_quranenc_translation_repaired(
+                    client, ch_num, translation_edition, ch["verses_count"]
                 )
             elif translation_source == "qul" and translation_id is not None:
                 trans_data, trans_from_cache = fetch_qul_translation_repaired(

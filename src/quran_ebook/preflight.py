@@ -18,6 +18,10 @@ import httpx
 from .config.schema import _VARIANT_STRUCT, BuildConfig, load_config
 from .data.kfgqpc import _BUNDLED_FILES, _CDN_BASE, _RIWAYAH_FILES, riwayah_rows
 from .data.quran_api import BASE_URL
+from .data.quranenc import BASE_URL as _QURANENC_BASE
+from .data.quranenc import LIST_URL as _QURANENC_LIST
+from .data.quranenc import verses_of as _quranenc_verses
+from .data.quranenc import version_against as _quranenc_version_against
 from .fonts.manager import get_font_path
 
 _FAWAZ_CDN = "https://cdn.jsdelivr.net/gh/fawazahmed0/quran-api@1"
@@ -57,6 +61,7 @@ def _collect(config_paths: list[Path], report: _Report) -> dict:
         "gloss_langs": set(),      # WBW word-fetch languages
         "kfgqpc_riwayat": set(),   # kfgqpc CDN riwayah keys
         "local_editions": set(),   # bundled repo-data editions (source=local)
+        "quranenc_editions": set(),  # QuranEnc edition keys (source=quranenc)
         "fonts": set(),
         "configs": [],
     }
@@ -99,6 +104,11 @@ def _collect(config_paths: list[Path], report: _Report) -> dict:
                     bad_translations.append(f"{path}: source=local requires translation.edition")
                 else:
                     req["local_editions"].add(cfg.translation.edition)
+            elif src == "quranenc":
+                if not cfg.translation.edition:
+                    bad_translations.append(f"{path}: source=quranenc requires translation.edition")
+                else:
+                    req["quranenc_editions"].add(cfg.translation.edition)
         if cfg.tafsir:
             # source "qul" resources are served by /translations/by_range,
             # "qul_tafsir" by /tafsirs/by_range — probe the right endpoint
@@ -229,7 +239,7 @@ def _online_checks(req: dict, report: _Report):
                 report.add(name, False, repr(e)[:100])
 
         # 4b. /resources/languages — fetched by every translation-bearing build
-        if req["resource_ids"] or req["editions"] or req["gloss_langs"]:
+        if req["resource_ids"] or req["editions"] or req["quranenc_editions"] or req["gloss_langs"]:
             try:
                 r = _get(client, f"{BASE_URL}/resources/languages")
                 langs = r.json().get("languages", [])
@@ -270,6 +280,36 @@ def _online_checks(req: dict, report: _Report):
                 report.add(name, ok, f"status={r.status_code}")
             except Exception as e:  # noqa: BLE001
                 report.add(name, False, repr(e)[:100])
+
+        # 7b. QuranEnc editions: surah 1 read whole by the books' own reader
+        #     (the number in front of each ayah, every note mark with its note)
+        for edition in sorted(req["quranenc_editions"]):
+            name = f"QuranEnc edition {edition} (surah 1 read by the books' reader)"
+            try:
+                r = _get(client, f"{_QURANENC_BASE}/translation/sura/{edition}/1")
+                verses = _quranenc_verses(r.json(), 1, 7) if r.status_code == 200 else []
+                ok = len(verses) == 7 and all(v["text"].strip() for v in verses)
+                report.add(name, ok, f"status={r.status_code}")
+            except Exception as e:  # noqa: BLE001
+                report.add(name, False, repr(e)[:100])
+
+        # 7c. QuranEnc: each edition the books hold is still the site's
+        #     version (pinned in data/sources.json); a new version is fetched
+        #     anew, checked and pinned, so this row fails until that is done
+        if req["quranenc_editions"]:
+            from .sources import load as _load_sources
+            held = _load_sources().get("sources", {}).get("quranenc", {}).get("editions", {})
+            try:
+                r = _get(client, _QURANENC_LIST)
+                listing = r.json() if r.status_code == 200 else {}
+                for edition in sorted(req["quranenc_editions"]):
+                    differs = _quranenc_version_against(listing, edition, held.get(edition))
+                    pinned = (held.get(edition) or {}).get("version")
+                    report.add(f"QuranEnc edition {edition}: the site's version is the one the books hold",
+                               differs is None,
+                               f"version {pinned}" if differs is None else f"status={r.status_code}: {differs}")
+            except Exception as e:  # noqa: BLE001
+                report.add("QuranEnc's list of editions", False, repr(e)[:100])
 
         # 8. KFGQPC CDN per configured riwayah (the only no-retry fetch in
         #    the text path — HEAD keeps the probe cheap, the file is ~10MB)

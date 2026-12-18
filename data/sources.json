@@ -45,7 +45,13 @@
    "address": "https://quranenc.com",
    "changes": "a version number per edition",
    "sign_in": "none",
-   "note": "Used as a witness and for restored notes; no book takes its text from here yet."
+   "note": "The books' Spanish translation (Isa Garcia, edition spanish_garcia) is taken from here whole, with its notes (version 1.0.2 of 2026-02-25, read on 2026-12-18). Also used as a witness and for restored notes. 'editions': the version and the last change (seconds, as the site's list gives them) of each edition the books hold; the preflight compares them with the site's list of editions, and a new version is fetched anew, checked and pinned here.",
+   "editions": {
+    "spanish_garcia": {
+     "version": "1.0.2",
+     "last_update": 1772054067
+    }
+   }
   },
   "tanzil": {
    "name": "Tanzil",
@@ -138,6 +144,12 @@
    "source": "own",
    "snapshot": "local_{id}_ch",
    "what": "a translation with its notes, taken out of the publisher's e-book by a tool of this repository"
+  },
+  {
+   "prefix": "quranenc:",
+   "source": "quranenc",
+   "snapshot": "quranenc_{id}_ch",
+   "what": "a translation with its notes from the publishers' own site"
   },
   {
    "prefix": "package:",

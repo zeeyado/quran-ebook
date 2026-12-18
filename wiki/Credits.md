@@ -11,7 +11,8 @@ This project stands on the work of others. These are its sources. Each book also
 ## Translations and tafsir
 
 - Most translations: the [Quran.com API](https://quran.com/). Each book carries its translator's name on its cover and in its metadata, and [BOOKS.md](../BOOKS.md) lists them all.
-- Muhammad Asad's translation, Al-Mukhtasar (Tafsir Center for Quranic Studies) and the abridged Tafsir Ibn Kathir: [QUL](https://qul.tarteel.ai/).
+- Muhammad Asad's translation, the Thai translation (King Fahd Complex), the Ukrainian translation (Dr. Mikhailo Yaqubovic), Al-Mukhtasar (Tafsir Center for Quranic Studies) and the abridged Tafsir Ibn Kathir: [QUL](https://qul.tarteel.ai/).
+- The Spanish translation of Isa Garcia, with its notes: [QuranEnc](https://quranenc.com/), the Encyclopedia of the Noble Quran, the publishers' own site.
 - The Clear Quran (Dr. Mustafa Khattab) and the Fulfulde translation: [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api).
 - The annotated editions of The Clear Quran and of Muhammad Asad's The Message of the Quran: taken from the published editions.
 - Word-by-word meanings: the [Quran.com API](https://quran.com/).

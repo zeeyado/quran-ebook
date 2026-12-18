@@ -17,9 +17,9 @@ If you read one of these languages and can check a place against a printed editi
 
 ## In short
 
-The 262 published books carry 51 texts. 77 issues are known in 36 of them: 22 fixed here, 54 open, 1 put off with a note, 0 accepted as they are.
+The 262 published books carry 51 texts. 80 issues are known in 36 of them: 22 fixed here, 57 open, 1 put off with a note, 0 accepted as they are.
 
-Of the 55 that are not fixed: 7 are wrong text at an ayah, 11 are something missing, 37 are text that is right but damaged or cluttered.
+Of the 58 that are not fixed: 6 are wrong text at an ayah, 11 are something missing, 41 are text that is right but damaged or cluttered.
 
 Ayahs changed here, in these texts: 140 (5 shown by program, 67 resting on a second copy, 56 resting on the names and numbers of the Arabic, 12 kept on the maintainer's word). Notes mended here: 960.
 
@@ -277,8 +277,11 @@ In 6 books.
 
 | Where | What | How heavy | State | How it was found, other copies, notes |
 |---|---|---|---|---|
-| 18:85, 37:83, 16:46, 33:45, 55:40, 37:46 | Text on the wrong ayah: 18:85 and 37:83 hold the next ayah's text; 16:46 holds a variant of 16:47; 33:45 and 55:40 hold the next ayah with its number; 37:46 holds 37:47 too. QUL's copy has them in order (another revision of the translation). | wrong text at an ayah | open | Found by the kept check T3. QUL's copy (83) is a later revision (3,515 of 6,236 ayahs are the same letters as the books' copy); the publisher's own site (QuranEnc, spanish_garcia 1.0.2) has QUL's text in all 17 ayahs read there, the six places of this fault among them. QUL's 1,156 note marks have other numbers than the books' 1,152, and QUL's public data holds no note texts: the whole revision cannot be taken by a change of source alone. |
-| 27 ayahs (7:131, 6:120, 18:27, 2:14 ...) | The ayah loses its end (7:131 stops at 'dijeron:'). | something is missing | open | Found by the kept check T3. |
+| 40:85 | The note stops inside a word: '... cuando se desencadene el castigo de Di'. | something is missing | open | Found by the kept check T6. QUL's file of 2025-05-27 has the same cut, and QUL's public copy serves the mark without the note; Quran.com's older revision has the note whole: '... el castigo de Dios.' |
+| 2:223, 10:19, 36:19 | A stray digit 1 stands before the note mark: 'quieran1', 'nación1', 'ustedes1'. | damaged or cluttered | open | Found by the kept check T5. QUL's copy has the same three; Quran.com's older revision has it in 10:19 alone. |
+| 40:75, 68:42 | A bracket missing or one too many: 40:75 begins 'Los ángeles dirán:]' with no '['; 68:42 reads '[divina], manifestándose la gravedad de la situación]', one ']' too many. | damaged or cluttered | open | Found by the kept check T7. QUL's copy the same; Quran.com's older revision has both right. |
+| 69 places in the notes of 66 ayahs (2:62, 2:140, 2:146 ...) | A lone letter r follows the Prophet's name: 'el Profeta r', 'Mujámmad r', 'el Mensajero de Dios r' (most likely the blessing sign of a symbol font that the copy lost; not read against the print). | damaged or cluttered | open | Found by a count over the whole text by program (2026-12-18). Quran.com's older revision the same (82 places in the notes of 78 ayahs). |
+| 96:17 | The note of 96:16 stands again on 96:17 (on the front part of the brain; 96:16 speaks of the forehead, 96:17 does not). | damaged or cluttered | open | Found by the kept check T6. Quran.com's older revision and QUL's file of 2025-05-27 have the note on 96:17 alone (QUL's public copy: a mark on 96:17 alone). |
 
 ### Tajik: Khawaja Mirof & Khawaja Mir
 

@@ -13,7 +13,8 @@ font:
   arabic: "kfgqpc_uthmanic_warsh"
 
 translation:
-  resource_id: 83
+  source: "quranenc"
+  edition: "spanish_garcia"
   language: "es"
   name: "Sheikh Isa Garcia"
   abbreviation: "garcia"

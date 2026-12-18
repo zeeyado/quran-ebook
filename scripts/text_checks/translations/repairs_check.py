@@ -62,7 +62,7 @@ def text_of(key: str) -> tuple[dict, int, int]:
         meta = {"source": "quran_api", "resource_id": int(head[0]), "edition": ""}
     elif head[0] == "qul":
         meta = {"source": "qul", "resource_id": int(head[1]), "edition": ""}
-    elif head[0] in ("local", "fawazahmed0"):
+    elif head[0] in ("local", "fawazahmed0", "quranenc"):
         meta = {"source": head[0], "resource_id": None, "edition": head[1]}
     else:
         raise SystemExit(f"a repair key of a form this check does not know: {key}")

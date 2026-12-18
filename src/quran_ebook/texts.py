@@ -162,7 +162,7 @@ def state_of(entry: dict) -> str:
 # ---------------------------------------------------------------------------
 
 def key_of_translation(source: str, resource_id, edition: str) -> str:
-    if source in ("local", "fawazahmed0"):
+    if source in ("local", "fawazahmed0", "quranenc"):
         return f"{source}:{edition}"
     return f"{source}:{resource_id}"
 

@@ -704,6 +704,14 @@ def _served(text: str, surah: int, root: Path) -> tuple[list[str], str] | None:
         if not path.exists():
             return None
         rows, day = json.loads(path.read_text(encoding="utf-8")), ""
+    elif kind == "quranenc":
+        # the site's answer as it was served, read into the form an entry pins
+        from .data.quranenc import cache_key, verses_of
+
+        got = _cached(cache_key(ident, surah))
+        if got is None:
+            return None
+        rows, day = verses_of(got[0], surah), got[1]
     else:
         name = {"quran_api": f"quran_api_trans{ident}_ch{surah}", "qul": f"qul_trans{ident}_ch{surah}",
                 "fawazahmed0": f"fawazahmed0_{ident}_ch{surah}"}.get(kind)

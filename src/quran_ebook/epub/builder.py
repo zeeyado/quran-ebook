@@ -162,6 +162,7 @@ _SECOND_TEXT_CREDIT = {
     "qul_tafsir": "QUL, the Quranic Universal Library (Tarteel)",
     "fawazahmed0": "the quran-api collection (fawazahmed0)",
     "local": "the published edition",
+    "quranenc": "QuranEnc, the Encyclopedia of the Noble Quran (quranenc.com)",
 }
 
 

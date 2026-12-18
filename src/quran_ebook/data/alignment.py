@@ -33,6 +33,7 @@ from .quran_api import (
     _process_translation_text,
     fetch_fawazahmed0_translation_repaired,
     fetch_qul_translation_repaired,
+    fetch_quranenc_translation_repaired,
     load_local_translation_repaired,
     surah_name_meaning,
 )
@@ -83,6 +84,8 @@ def attach_translations_via_alignment(
                 trans, _ = load_local_translation_repaired(s, edition)
             elif source == "fawazahmed0":
                 trans, _ = fetch_fawazahmed0_translation_repaired(client, s, edition)
+            elif source == "quranenc":
+                trans, _ = fetch_quranenc_translation_repaired(client, s, edition, len(h2w))
             elif source == "qul":
                 trans, _ = fetch_qul_translation_repaired(client, s, resource_id, len(h2w))
             elif source == "qul_tafsir":
