@@ -803,6 +803,74 @@ def format_root(root: str) -> str:
 
 
 # ---------------------------------------------------------------------------
+# The hidden comments of a word's entry
+# ---------------------------------------------------------------------------
+#
+# A word's entry begins with two hidden comments. The popup never shows
+# them; a reading aid (the KOReader plugin) reads them:
+#
+#     <!-- ref:S:A:W,S:A:W --><!-- radicals:ROOT -->
+#
+# 1. The place comment: "ref:", then every place where the entry's word
+#    stands, each as surah:ayah:word (the word's number in its ayah), with
+#    commas between them and nothing else. It is the entry's first bytes.
+#    Only a word's entry has one: the entries of a lemma, of a root and of
+#    a grammar term have none. Whoever tells the kinds of entry apart goes
+#    by this comment.
+#
+# 2. The root comment (since 2026-12-18), directly after the place comment,
+#    in the entry of a word that has a root: the key "radicals" (a root's
+#    letters), a colon, then the root's letters with nothing between them,
+#    as the word data spell the root (a hamza radical as a plain alef).
+#    Its rules:
+#    - The key is "radicals". It is never a word that ends in "root": every
+#      reading aid from before this comment finds the root by the letters
+#      "root:" and takes the text after the FIRST of them in the entry, so
+#      a comment that held those letters would be read as the root by all
+#      of them. Nor is it "ref" (a place) or "range" (the ayahs an entry of
+#      a dictionary keyed by ayah covers).
+#    - The value is Arabic letters alone. So the comment holds no ">" (a
+#      reader that drops tags ends a tag at the first one), no "--", and no
+#      "-" before its end (the rules of an HTML comment).
+#    - It stands only where a place comment stands, and after it.
+#
+#    It says the root of the entry's visible line ("root: " and the root
+#    with dashes between its letters). That line stays as it is: a reading
+#    aid from before the comment reads it. A newer one reads the comment
+#    first, so the label of the visible line can be another word in a
+#    dictionary of another language. The entries of a lemma and of a root
+#    have the visible line alone.
+
+ROOT_COMMENT_KEY = "radicals"
+# The letters of the Arabic alphabet, hamza forms included (U+0621 to
+# U+063A, U+0641 to U+064A); not the tatweel between them (U+0640).
+_ROOT_LETTERS = re.compile("[\u0621-\u063A\u0641-\u064A]+")
+
+
+def root_comment(root: str | None, place: str = "") -> str:
+    """The root comment of a word's entry; "" for a word without a root.
+
+    Stops the build when the comment would break its rules (above): a root
+    that is not Arabic letters alone, a key that an older reading aid would
+    take for the visible label.
+    """
+    if not root:
+        return ""
+    letters = root.replace("-", "")
+    comment = f"<!-- {ROOT_COMMENT_KEY}:{letters} -->"
+    inside = comment[len("<!--"):-len("-->")]
+    if (not _ROOT_LETTERS.fullmatch(letters)
+            or "root:" in comment
+            or ROOT_COMMENT_KEY in ("ref", "range")
+            or ">" in inside or "--" in inside or inside.endswith("-")):
+        raise SystemExit(
+            f"ERROR: the root comment of the word at {place or '?'} would "
+            f"break its rules: {comment!r}. The root must be Arabic letters "
+            f"alone, and the comment may not hold the letters 'root:'.")
+    return comment
+
+
+# ---------------------------------------------------------------------------
 # Dictionary entry building
 # ---------------------------------------------------------------------------
 
@@ -830,6 +898,8 @@ def format_root(root: str) -> str:
 # A line without a style is written without a span. Nothing may ever stand
 # between "root:" and the root: the KOReader plugin reads the root as plain
 # text right after that label, so the label cannot have a colour of its own.
+# (A plugin from before the root comment, above, reads a word's root there
+# and nowhere else; every plugin reads a lemma's and a root's entry there.)
 _STYLE_TRANSLITERATION = "font-style:italic"
 _STYLE_FAMILY = "color:#555;font-size:90%"
 _STYLE_COUNTS = "color:#777;font-size:80%"
@@ -1638,6 +1708,12 @@ def main():
                 root_usage=(root_usage_html.get(morph["root"])
                             if morph and morph.get("root") else None),
             )
+            # The root comment is the body's first bytes: pass 3 puts the
+            # place comment before it, and the same words merge into one
+            # entry as they did without it (an equal body says an equal
+            # root in its visible line).
+            html_body = root_comment(
+                morph.get("root") if morph else None, morph_key) + html_body
 
             key = (canonical, html_body)
             if key not in grouped:
