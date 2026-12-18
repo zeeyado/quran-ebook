@@ -1,9 +1,39 @@
 {
  "_about": "A source's own change notes, and what each means for us. `quran-ebook sources watch` reads the source's public page, names the notes that are not here yet (--record adds them, with nothing decided), and lists the ones that still wait. 'ours': the text, package or file of ours that the note is about, or nothing. 'done': what was done; a line that starts with 'open' waits for work, an empty one for a decision.",
  "qul": {
-  "address": "https://qul.tarteel.ai/change_logs",
-  "read": "2026-12-02",
+  "address": "https://qul.tarteel.ai/changelog",
+  "read": "2026-12-18",
   "notes": [
+   {
+    "n": 37,
+    "date": "2026-12-17",
+    "kind": "Transliteration",
+    "resource": "English Transliteration(RTF Updated)",
+    "page": "/resources/transliteration/english-transliteration-rtf-updated",
+    "title": "Fixed vowels in English Transliteration",
+    "ours": "no book: no book of the release set shows a transliteration (wbw_transliteration: false in all its word-by-word configs), and the word dictionary takes its transliteration from Quran.com's word data, not from QUL. One of the plugin's translation packages, which are not published yet, is this edition (en-qul1565, QUL's copy of 2026-07-27)",
+    "done": "looked at 2026-12-18: the note's page names the 29 ayahs (4:25, 5:50, 5:60, 6:32, 10:61, 11:62, 11:105, 11:110, 12:1, 12:90, 14:9, 15:54, 21:37, 24:30, 24:54, 27:32, 34:5, 41:13, 42:17, 43:31, 45:11, 46:32, 51:59, 55:12, 60:2, 69:7, 69:27, 75:37, 85:15) and two of the words (lakam for lakum at 60:2, mureebun for mureebin at 11:62). A program that reads each word's vowels from its Arabic marks and from its transliteration flags no word of Quran.com's word data in these ayahs, nor in the whole Quran (0 of 77,399 words); on the same terms it flags each of five planted errors, and one replaced vowel in 28 of the 29 ayahs of QUL's copy of July (at 42:17 'meezani' for mizana, read by eye). Nothing to do for the dictionary. QUL's API no longer serves this edition (its list of translations has dropped all eight transliterations since July), so the package made from it keeps the July slips until it is made from another copy"
+   },
+   {
+    "n": 36,
+    "date": "2026-12-17",
+    "kind": "Tafsir",
+    "resource": "Tafsir Ibn Kathir",
+    "page": "/resources/tafsir/tafsir-ibn-kathir-english",
+    "title": "Fixed typo in 57:24, 2:3, and 1:7",
+    "ours": "tafsir:qul_tafsir:169 (the English Ibn Kathir in popups; out of the release set) and package:quran_tafsir_ibn_kathir_en (the plugin's package, made from Quran.com's copy of the same work)",
+    "done": "open: our kept copy (QUL, 2026-07) has the three slips the note's own lines name: 'neccessary' in the entry of 1:6-7 (under 1:1 after the loader's mend of surah 1), 'meaing' at 2:3, 'Preordaihnent' in the entry of 57:22-24. Quran.com's copy, which the plugin's package is made from, has the last two and not the first. Both copies also have 'meaing' twice in the entry of 54:6-8, and QUL's copy of 2026-12-18 still has them there (a point for a report to QUL). It waits with the mending of that text, as note 18"
+   },
+   {
+    "n": 35,
+    "date": "2026-12-16",
+    "kind": "Recitation",
+    "resource": "Maher Al-Muaiqly",
+    "page": "/resources/recitation/maher-al-muaiqly-murattal",
+    "title": "Fixed audio file for surah 4",
+    "ours": "",
+    "done": "not ours: a recitation's audio file (4:92); nothing of ours plays audio"
+   },
    {
     "n": 33,
     "date": "2026-11-16",
